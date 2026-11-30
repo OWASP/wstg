@@ -23,7 +23,7 @@ Points 1, 2, and 3 are essential for the vulnerability to be present, while poin
 
 For simplicity's sake, consider GET-accessible URLs (though the discussion applies as well to POST requests). If *victim* has already authenticated themselves, submitting another request causes the cookie to be automatically sent with it. The figure below illustrates the user accessing an application on `www.example.com`.
 
-![Session Riding](images/10-session_riding.gif)\
+![Session Riding](images/10-session_riding.svg)\
 *Figure 10.5-1: Session Riding*
 
 The GET request could be sent by the user in several different ways:
