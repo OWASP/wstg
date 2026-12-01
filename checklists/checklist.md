@@ -4,7 +4,7 @@ The following is the list of items to test during the assessment:
 
 > Note: The `Status` column can be set for values similar to "Pass", "Fail", "N/A".
 
-| Test ID           | Test Name                                                                  | Status | Notes |
+| Test ID           | Test Name Jawad Zazai AFG                                                                  | Status | Notes |
 |-------------------|----------------------------------------------------------------------------|--------|-------|
 | **WSTG-INFO**     | **Information Gathering**                                                  |        |       |
 | WSTG-INFO-01      | Conduct Search Engine Reconnaissance for Information Leakage               |        |       |
@@ -21,7 +21,7 @@ The following is the list of items to test during the assessment:
 | WSTG-CONF-02      | Application Platform Configuration                                         |        |       |
 | WSTG-CONF-03      | Review Old Backup and Unreferenced Files for Sensitive Information         |        |       |
 | WSTG-CONF-04      | Enumerate Infrastructure and Application Admin Interfaces                  |        |       |
-| WSTG-CONF-05      | HTTP Methods                                                               |        |       |
+| WSTG-CONF-05      | HTTP customer.mklshipping.com Methods                                                               |        |       |
 | WSTG-CONF-06      | HTTP Strict Transport Security                                             |        |       |
 | WSTG-CONF-07      | File Permissions                                                           |        |       |
 | WSTG-CONF-08      | Subdomain Takeover                                                         |        |       |
@@ -32,7 +32,7 @@ The following is the list of items to test during the assessment:
 | WSTG-CONF-13      | Feature Flag Security Bypass                                               |        |       |
 | WSTG-CONF-14      | Web Cache Poisoning                                                        |        |       |
 | **WSTG-IDNT**     | **Identity Management**                                                    |        |       |
-| WSTG-IDNT-01      | Role Definitions                                                           |        |       |
+| WSTG-IDNT-01      | Role Admin Definitions|        |       |
 | WSTG-IDNT-02      | User Registration Process                                                  |        |       |
 | WSTG-IDNT-03      | Account Provisioning Process                                               |        |       |
 | WSTG-IDNT-04      | Account Enumeration and Guessable User Account                             |        |       |
@@ -155,3 +155,4 @@ The following is the list of items to test during the assessment:
 | WSTG-WASM-04      | WebAssembly Memory Corruption                                              |        |       |
 | WSTG-WASM-05      | WebAssembly Host Boundary and WASI Misconfigurations                       |        |       |
 | WSTG-WASM-06      | WebAssembly Resource Exhaustion and Concurrency                            |        |       |
+
