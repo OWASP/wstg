@@ -60,6 +60,8 @@ The [`Path`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies#Sc
 - `path=/docs`
 - `path=/docs/admin`
 
+A narrow `Path` does not isolate an application from others on the same host, though. `Path` only decides which requests carry the cookie, and [RFC 6265](https://www.rfc-editor.org/rfc/rfc6265#section-4.1.2.4) warns that it "cannot be relied upon for security". A page on any other path of the same origin can still read a cookie that is not `HttpOnly`, for example by loading a page under the cookie's path in an iframe and reading its `document.cookie`. Applications that must not share cookies should be served from separate hosts instead.
+
 #### Expires Attribute
 
 The [`Expires`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies#Permanent_cookies) attribute is used to:
