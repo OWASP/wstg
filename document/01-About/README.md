@@ -46,6 +46,7 @@ This document is released under the [Creative Commons 4.0 License](https://creat
 - Manh Pham Tien
 - Mark Clayton
 - Meysam Bal-afkan
+- Miela Marshall (st4rburn)
 - Mohamed Bassia (0xBassia)
 - Mohammad Hossein Sadeghian
 - Omar Jezi
