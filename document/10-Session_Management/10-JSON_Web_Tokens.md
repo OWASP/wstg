@@ -213,7 +213,7 @@ jwt.verify(token, publicKey);
 jwt.verify(token, secretKey);
 ```
 
-This means that if the JWT is signed using `publicKey` as a secret key for the `HS256` algorithm, the signature will be considered valid.
+In versions before 4.2.2 ([CVE-2015-9235](https://github.com/advisories/GHSA-c7hr-j4mj-j2w6)), this means that if the JWT is signed using `publicKey` as a secret key for the `HS256` algorithm, the signature will be considered valid. Later versions reject such a token by default, but versions up to 8.5.1 still accept it when the application allows both algorithm types, for example `jwt.verify(token, publicKey, { algorithms: ['RS256', 'HS256'] })` ([CVE-2022-23541](https://github.com/advisories/GHSA-hjrf-2m68-5959)). Version 9.0.0 and later reject it in both cases.
 
 In order to exploit this issue, the public key must be obtained. The most common way this can happen is if the application re-uses the same key for both signing JWTs and as part of the TLS certificate. In this case, the key can be downloaded from the server using a command such as the following:
 
