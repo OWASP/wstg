@@ -55,7 +55,9 @@ Test the running application for vulnerabilities that static analysis or manual 
 
 - Dynamic Application Security Testing (DAST) tools like ZAP or Burp Suite crawl and fuzz the application
 - Manual penetration testing validates exploitability, tests integration points, and probes business logic
-- Configuration review ensures no unnecessary services are enabled, default credentials are changed, security headers are present, and TLS/SSL versions and ciphers are appropriate These activities can target staging or production environments, run on-demand or on a scheduled cadence, and be conducted by an internal team, a third-party consultant, or via a [bug bounty program](1-Bug_Bounty_Programs.md). For methodologies and frameworks for penetration testing, see [Appendix G](../19-Appendix/G-Penetration_Testing_Methodologies.md).
+- Configuration review ensures no unnecessary services are enabled, default credentials are changed, security headers are present, and TLS/SSL versions and ciphers are appropriate
+
+These activities can target staging or production environments, run on-demand or on a scheduled cadence, and be conducted by an internal team, a third-party consultant, or via a [bug bounty program](1-Bug_Bounty_Programs.md). For methodologies and frameworks for penetration testing, see [Appendix G](../19-Appendix/G-Penetration_Testing_Methodologies.md).
 
 ### Continuous Integration Pipeline Testing
 
@@ -63,7 +65,9 @@ Integrate security testing into continuous integration (CI) and continuous deliv
 
 - At build time, run SAST, SCA, and secret scanning
 - In staging, run DAST and IaC/container image scanning
-- Before release, require security sign-off and define thresholds for blocking deployment This is the connective tissue that allows code review, automated scanning, and dynamic testing to run continuously without becoming a bottleneck. Consult [OWASP SAMM](https://owaspsamm.org/model/) and [NIST SSDF](https://csrc.nist.gov/publications/detail/sp/800-218/final) for guidance on scaling these practices.
+- Before release, require security sign-off and define thresholds for blocking deployment
+
+This is the connective tissue that allows code review, automated scanning, and dynamic testing to run continuously without becoming a bottleneck. Consult [OWASP SAMM](https://owaspsamm.org/model/) and [NIST SSDF](https://csrc.nist.gov/publications/detail/sp/800-218/final) for guidance on scaling these practices.
 
 ### Continuous and Crowd-Sourced Testing
 
