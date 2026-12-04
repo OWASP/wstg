@@ -216,6 +216,7 @@ The following table summarizes some special variables and functions to look at w
 - [XSS Filter Evasion Cheat Sheet](https://owasp.org/www-community/xss-filter-evasion-cheatsheet)
 - [OWASP Top 10 for Large Language Model Applications (LLM01: Prompt Injection and LLM05: Improper Output Handling)](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 - [OWASP LLM Prompt Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)
+- [OWASP AI Testing Guide](https://owasp.org/www-project-ai-testing-guide/)
 
 ### Books
 
