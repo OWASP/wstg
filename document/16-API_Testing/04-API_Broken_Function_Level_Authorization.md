@@ -69,7 +69,7 @@ To test for BFLA through AI tool integrations:
 - Log in as a lower-privilege user (for example, a regular user or guest) and identify what backend actions or tools the AI assistant can invoke.
 - Instruct the assistant using natural language to execute administrative or role-restricted functions (for example, listing all user accounts, modifying another user's role, or deleting a user).
 - Test alternative phrasings or multi-turn prompts to distinguish prompt-level refusals from genuine server-side authorization checks.
-- Verify that the underlying API endpoint enforces the authenticated user's role on the server-side and returns `403 Forbidden` (rather than executing the privileged function under the AI backend's service token).
+- Verify that the underlying API endpoint enforces the authenticated user's role on the server-side and returns `403 Forbidden` or `401 Unauthorized` (rather than executing the privileged function under the AI backend's service token).
 
 ## Indicators of BFLA
 
