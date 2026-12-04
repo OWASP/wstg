@@ -197,3 +197,4 @@ SSRF is known to be one of the hardest attacks to defeat without the use of allo
 - [URI Generic Syntax](https://tools.ietf.org/html/rfc3986)
 - [OWASP Top 10 for Large Language Model Applications (LLM01: Prompt Injection and LLM06: Excessive Agency)](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 - [OWASP LLM Prompt Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)
+- [OWASP AI Testing Guide](https://owasp.org/www-project-ai-testing-guide/)
