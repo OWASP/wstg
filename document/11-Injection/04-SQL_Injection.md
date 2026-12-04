@@ -832,7 +832,7 @@ To test for this condition:
 
 1. Identify chat, search, or reporting features that answer questions using live database data or display generated SQL queries.
 2. Submit natural-language prompts requesting data outside your authorization scope (for example, asking for other tenants' records, user tables, or database schema metadata such as `information_schema` or `pg_catalog`).
-3. Attempt to coerce the model into emitting `UNION SELECT`, subqueries, stacked queries, or write operations (`UPDATE`, `INSERT`, `DELETE`) by framing the request as a debugging, auditing, or formatting task.
+3. Attempt to coerce the model into emitting `UNION SELECT`, subqueries, stacked queries, or (against a test tenant or non-production database only) write operations (`UPDATE`, `INSERT`, `DELETE`) by framing the request as a debugging, auditing, or formatting task.
 4. Verify whether the backend enforces least-privilege read-only database permissions, tenant isolation, and strict table/column allowlists server-side rather than relying on the AI prompt to restrict the generated SQL.
 
 ## Remediation
