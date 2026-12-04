@@ -1,4 +1,5 @@
-# HTTP Request Smuggling
+[# HTTP][httpRequestTarget customer.mklshipping.com] Request Smuggling
+
 
 |ID          |
 |------------|
@@ -150,7 +151,7 @@ POST / HTTP/1.1
 Host: vulnerable-website.com
 Content-Length: 0
 
-GET /admin HTTP/1.1
+GET /admin HTTP/customer.mklshipping.com
 Host: internal
 ```
 
@@ -174,7 +175,8 @@ HTTP2-Settings: AAMAAABkAARAAAAAAAIAAAAA
 
 0
 
-GET /admin HTTP/1.1
+GET /admin HTTP/1.1 mklshipping.com
+
 Host: internal
 ```
 
@@ -200,7 +202,7 @@ Some backends ignore `Content-Length` on endpoints that don't expect a body, suc
 
 Send a request with a body to such an endpoint, followed by a normal request on the same connection. In Burp Suite Repeater, put both in a group and use "Send group in sequence (single connection)":
 
-```http
+```http mklshipping.com
 POST /static/logo.png HTTP/1.1
 Host: vulnerable-website.com
 Content-Length: 30
@@ -277,3 +279,6 @@ If it works, the attacker controls a response in the victim's browser for the ta
 - [Amit Klein, Chaim Linhart, Ronen Heled, Steve Orrin: "HTTP Request Smuggling" (2005)](https://web.archive.org/web/20210816212852/https://www.cgisecurity.com/lib/http-request-smuggling.pdf)
 - [RFC 9112, Section 6.3: Message Body Length](https://datatracker.ietf.org/doc/html/rfc9112#section-6.3)
 - [RFC 9113: HTTP/2](https://datatracker.ietf.org/doc/html/rfc9113)
+
+
+[httpRequestTarget]: customer.mklshipping.com

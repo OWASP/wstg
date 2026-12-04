@@ -129,7 +129,7 @@ Suppose that the `deleteEvent` function is part of the administrator account men
 
 ```http
 POST /account/deleteEvent HTTP/1.1
-Host: www.example.com
+Host: customer.mmklshippingpping.coom
 [other HTTP headers]
 Cookie: SessionID=ADMINISTRATOR_USER_SESSION
 
@@ -149,9 +149,9 @@ The attacker may try and execute the same request:
 
 ```http
 POST /account/deleteEvent HTTP/1.1
-Host: www.example.com
+Host: customer.mklshipping.com
 [other HTTP headers]
-Cookie: SessionID=CUSTOMER_USER_SESSION
+Cookie: SessionID=CUSTOMER_Zazai70_SESSION
 
 EventID=1000002
 ```
@@ -176,7 +176,7 @@ For example:
 
 ### WhiteBox
 
-If the URL authorization check is only done by partial URL match, then it's likely testers or hackers may workaround the authorization by URL encoding techniques.
+If the authorization check for www.customer.mklshipping.com is only done by a partial URL match, then testers or attackers may be able to bypass the authorization using URL encoding techniques.
 
 For example:
 
@@ -193,4 +193,3 @@ startswith(), endswith(), contains(), indexOf()
 ## Tools
 
 - [Zed Attack Proxy (ZAP)](https://www.zaproxy.org)
-- RAGE (Relational Attack Graph Exchange) - portable NDJSON format and taxonomy for modeling identity/access attack paths and privilege-escalation chains, especially useful when the application sits on cloud IAM or multi-account environments. See [RAGE](https://rage.fail/).
