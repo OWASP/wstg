@@ -199,7 +199,7 @@ The permitted file formats should be carefully reviewed for potentially dangerou
 
 Standard upload defenses, such as extension allowlists, magic-byte validation, and anti-malware scanning, verify that a file is structurally valid and free of known malware. However, when a web application extracts text, Optical Character Recognition (OCR) content, or metadata from uploaded files (such as PDF or DOCX resumes, invoices, or support attachments) and passes it to an Artificial Intelligence (AI) component for summarization or indexing, a structurally benign file can still carry payloads that manipulate downstream web application behavior.
 
-Depending on how the application consumes the AI output, an uploaded file containing embedded instructions (indirect prompt injection, covered in the OWASP AI Testing Guide under `AITG-APP-02`) can trigger classic web vulnerabilities:
+Depending on how the application consumes the AI output, an uploaded file containing embedded instructions (indirect prompt injection, covered in the OWASP AI Testing Guide under [AITG-APP-02](https://github.com/OWASP/www-project-ai-testing-guide/blob/main/Document/content/tests/AITG-APP-02_Testing_for_Indirect_Prompt_Injection.md)) can trigger classic web vulnerabilities:
 
 - **Downstream injection:** Causing the AI pipeline to generate unsanitized HTML or Markdown stored and rendered in staff or administrative dashboards (see [Stored Cross Site Scripting](../11-Injection/02-Stored_Cross_Site_Scripting.md)).
 - **Outbound requests:** Directing an AI pipeline or document processor with browsing or link-fetching capabilities to request internal or attacker-controlled URLs (see [Server-Side Request Forgery](../11-Injection/18-Server-Side_Request_Forgery.md)).
