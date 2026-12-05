@@ -299,6 +299,14 @@ seq 1 200 | xargs -P 200 -I{} curl -s -o /dev/null -w "%{http_code} %{time_total
 
 Compare response codes and response times against the documented capacity of the API or a baseline measured at normal load. Insecure behavior: the API shows no connection throttling (no `429` or `503` responses) and response times remain stable at volumes far exceeding documented limits, indicating absent per-client connection caps.
 
+### Test Per-Account Usage Limits on AI Endpoints
+
+APIs backed by Artificial Intelligence (AI) models or automated processing pipelines can consume significantly higher compute resources and third-party API quota per request than standard endpoints. Standard request-per-minute (RPM) rate limits alone may not prevent resource exhaustion or cost abuse if individual requests can bypass per-account usage controls.
+
+In an agreed test window or staging environment, test whether the API enforces account-level usage controls:
+
+- **Per-user quota enforcement:** Verify that usage or compute quotas are tied to authenticated user or tenant accounts rather than client-controlled headers, IP rotation, or disposable anonymous sessions.
+
 ## Related Test Cases
 
 - [GraphQL (WSTG-APIT-99)](99-GraphQL.md)
