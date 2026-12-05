@@ -197,11 +197,10 @@ The permitted file formats should be carefully reviewed for potentially dangerou
 
 #### Files Processed by AI Pipelines
 
-Standard upload defenses, such as extension allowlists, magic-byte validation, and anti-malware scanning, verify that a file is structurally valid and free of known malware. However, when a web application extracts text, Optical Character Recognition (OCR) content, or metadata from uploaded files (such as PDF or DOCX resumes, invoices, or support attachments) and passes it to an Artificial Intelligence (AI) component for summarization, indexing, or automated decision-making, a structurally benign file can still carry payloads that manipulate downstream web application behavior.
+Standard upload defenses, such as extension allowlists, magic-byte validation, and anti-malware scanning, verify that a file is structurally valid and free of known malware. However, when a web application extracts text, Optical Character Recognition (OCR) content, or metadata from uploaded files (such as PDF or DOCX resumes, invoices, or support attachments) and passes it to an Artificial Intelligence (AI) component for summarization or indexing, a structurally benign file can still carry payloads that manipulate downstream web application behavior.
 
-Depending on how the application consumes the AI output, an uploaded file containing embedded instructions (indirect prompt injection) can lead to concrete web vulnerabilities:
+Depending on how the application consumes the AI output, an uploaded file containing embedded instructions (indirect prompt injection, covered in the OWASP AI Testing Guide under `AITG-APP-02`) can trigger classic web vulnerabilities:
 
-- **Business logic manipulation:** Influencing automated screening, scoring, categorization, or approval workflows (for example, embedding hidden instructions in an uploaded resume or claim document).
 - **Downstream injection:** Causing the AI pipeline to generate unsanitized HTML or Markdown stored and rendered in staff or administrative dashboards (see [Stored Cross Site Scripting](../11-Injection/02-Stored_Cross_Site_Scripting.md)).
 - **Outbound requests:** Directing an AI pipeline or document processor with browsing or link-fetching capabilities to request internal or attacker-controlled URLs (see [Server-Side Request Forgery](../11-Injection/18-Server-Side_Request_Forgery.md)).
 
@@ -209,7 +208,7 @@ To test for this condition:
 
 1. Identify file upload endpoints whose contents are parsed, summarized, or evaluated by an AI feature rather than merely stored for download.
 2. Prepare a structurally valid file of an allowed type (such as a PDF or DOCX) containing test instructions in the document body, visually hidden text (such as white text on a white background), or document metadata (for example, PDF `Author` or `Subject` fields set with `exiftool`).
-3. Upload the file and verify whether it passes standard upload filters and influences the downstream application state, renders unescaped output in a web view, or triggers an outbound request to a controlled endpoint.
+3. Upload the file and verify whether it passes standard upload filters and renders unescaped output in a web view or triggers an outbound request to a controlled endpoint.
 
 ### Source Code Review
 
