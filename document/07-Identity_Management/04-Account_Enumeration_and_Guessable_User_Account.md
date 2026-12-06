@@ -60,7 +60,7 @@ Now, the tester should try to insert an invalid user ID and a wrong password and
 >
 > or a message like the following one:
 >
-> `Login failed for User foo: invalid Account`
+> `Login failed for User foo: invalid Account`
 >
 > Generally the application should respond with the same error message and length to the different incorrect requests. If the responses are not the same, the tester should investigate and find out the key that creates a difference between the two responses. For example:
 >
@@ -102,7 +102,7 @@ Some of the common errors received from web servers are:
 Example:
 
 - `https://www.foo.com/account1` - we receive from web server: 403 Forbidden
-- `https://www.foo.com/account2` - we receive from web server: 404 file Not Found
+- `https://www.foo.com/account2` - we receive from web server: 404 file Not Found
 
 In the first case the user exists, but the tester cannot view the web page, in second case instead the user "account2" does not exist. By collecting this information testers can enumerate the users.
 
@@ -112,8 +112,8 @@ Testers can receive useful information on Title of web page, where they can obta
 
 For instance, if a user cannot authenticate to an application and receives a web page whose title is similar to:
 
-- `Invalid user`
-- `Invalid authentication`
+- `Invalid user`
+- `Invalid authentication`
 
 #### Analyzing a Message Received from a Recovery Facility
 
@@ -122,7 +122,7 @@ When we use a recovery facility (i.e. a forgotten password function) a vulnerabl
 For example, messages similar to the following:
 
 - `Invalid username: email address is not valid or the specified user was not found.`
-- `Valid username: Your password has been successfully sent to the email address you registered with.`
+- `Valid username: Your password has been successfully sent to the email address you registered with.`
 
 #### Friendly 404 Error Message
 

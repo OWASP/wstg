@@ -10,7 +10,7 @@ Many web applications use and manage files as part of their daily operation. Usi
 
 Traditionally, web servers and web applications implement authentication mechanisms to control access to files and resources. Web servers try to confine users' files inside a "root directory" or "web document root", which represents a physical directory on the file system. Users have to consider this directory as the base directory into the hierarchical structure of the web application.
 
-The definition of the privileges is made using Access Control Lists (ACL) which identify which users or groups are supposed to be able to access, modify, or execute a specific file on the server. These mechanisms are designed to prevent malicious users from accessing sensitive files (for example, the common `/etc/passwd` file on a UNIX-like platform) or to avoid the execution of system commands.
+The definition of the privileges is made using Access Control Lists (ACL) which identify which users or groups are supposed to be able to access, modify, or execute a specific file on the server. These mechanisms are designed to prevent malicious users from accessing sensitive files (for example, the common `/etc/passwd` file on a UNIX-like platform) or to avoid the execution of system commands.
 
 Many web applications use server-side scripts to include different kinds of files. It is quite common to use this method to manage images, templates, load static texts, and so on. Unfortunately, these applications expose security vulnerabilities if input parameters (i.e., form parameters, cookie values) are not correctly validated.
 
@@ -18,7 +18,7 @@ In web servers and web applications, this kind of problem arises in path travers
 
 For the purpose of the OWASP Testing Guide, only the security threats related to web applications will be considered and not threats to web servers (e.g., the infamous `%5c` escape code into Microsoft IIS web server). Further reading suggestions will be provided in the references section for interested readers.
 
-This kind of attack is also known as the dot-dot-slash attack (`../`), directory traversal, directory climbing, or backtracking.
+This kind of attack is also known as the dot-dot-slash attack (`../`), directory traversal, directory climbing, or backtracking.
 
 During an assessment, to discover path traversal and file include flaws, testers need to perform two different stages:
 

@@ -1,6 +1,6 @@
 # Browser Storage
 
-|ID          |
+|ID          |
 |------------|
 |WSTG-CLNT-11|
 
@@ -38,9 +38,9 @@ The maximum storage capacity of `localStorage` varies between browsers.
 
 ```javascript
 for (let i = 0; i < localStorage.length; i++) {
-  const key = localStorage.key(i);
-  const value = localStorage.getItem(key);
-  console.log(`${key}: ${value}`);
+  const key = localStorage.key(i);
+  const value = localStorage.getItem(key);
+  console.log(`${key}: ${value}`);
 }
 ```
 
@@ -58,9 +58,9 @@ The maximum storage capacity of `sessionStorage` varies between browsers.
 
 ```javascript
 for (let i = 0; i < sessionStorage.length; i++) {
-  const key = sessionStorage.key(i);
-  const value = sessionStorage.getItem(key);
-  console.log(`${key}: ${value}`);
+  const key = sessionStorage.key(i);
+  const value = sessionStorage.getItem(key);
+  console.log(`${key}: ${value}`);
 }
 ```
 
@@ -78,27 +78,27 @@ W3C recommendation on [Web Crypto API](https://www.w3.org/TR/WebCryptoAPI/) [rec
 
 ```javascript
 const dumpIndexedDB = dbName => {
-  const DB_VERSION = 1;
-  const req = indexedDB.open(dbName, DB_VERSION);
-  req.onsuccess = function() {
-    const db = req.result;
-    const objectStoreNames = db.objectStoreNames || [];
+  const DB_VERSION = 1;
+  const req = indexedDB.open(dbName, DB_VERSION);
+  req.onsuccess = function() {
+    const db = req.result;
+    const objectStoreNames = db.objectStoreNames || [];
 
-    console.log(`[*] Database: ${dbName}`);
+    console.log(`[*] Database: ${dbName}`);
 
-    Array.from(objectStoreNames).forEach(storeName => {
-      const txn = db.transaction(storeName, 'readonly');
-      const objectStore = txn.objectStore(storeName);
+    Array.from(objectStoreNames).forEach(storeName => {
+      const txn = db.transaction(storeName, 'readonly');
+      const objectStore = txn.objectStore(storeName);
 
-      console.log(`\t[+] ObjectStore: ${storeName}`);
+      console.log(`\t[+] ObjectStore: ${storeName}`);
 
-      // Print all entries in objectStore with name `storeName`
-      objectStore.getAll().onsuccess = event => {
-        const items = event.target.result || [];
-        items.forEach(item => console.log(`\t\t[-] `, item));
-      };
-    });
-  };
+      // Print all entries in objectStore with name `storeName`
+      objectStore.getAll().onsuccess = event => {
+        const items = event.target.result || [];
+        items.forEach(item => console.log(`\t\t[-] `, item));
+      };
+    });
+  };
 };
 
 indexedDB.databases().then(dbs => dbs.forEach(db => dumpIndexedDB(db.name)));
@@ -122,8 +122,8 @@ Sometimes web developers initialize and maintain global state that is available 
 
 ```javascript
 window.MY_STATE = {
-  counter: 0,
-  flag: false,
+  counter: 0,
+  flag: false,
 };
 ```
 
@@ -133,24 +133,24 @@ Any data attached on the `window` object will be lost when the page is refreshed
 
 ```javascript
 (() => {
-  // create an iframe and append to body to load a clean window object
-  const iframe = document.createElement('iframe');
-  iframe.style.display = 'none';
-  document.body.appendChild(iframe);
+  // create an iframe and append to body to load a clean window object
+  const iframe = document.createElement('iframe');
+  iframe.style.display = 'none';
+  document.body.appendChild(iframe);
 
-  // get the current list of properties on window
-  const currentWindow = Object.getOwnPropertyNames(window);
+  // get the current list of properties on window
+  const currentWindow = Object.getOwnPropertyNames(window);
 
-  // filter the list against the properties that exist in the clean window
-  const results = currentWindow.filter(
-    prop => !iframe.contentWindow.hasOwnProperty(prop)
-  );
+  // filter the list against the properties that exist in the clean window
+  const results = currentWindow.filter(
+    prop => !iframe.contentWindow.hasOwnProperty(prop)
+  );
 
-  // remove iframe
-  document.body.removeChild(iframe);
+  // remove iframe
+  document.body.removeChild(iframe);
 
-  // log key-value entries that are different
-  results.forEach(key => console.log(`${key}: ${window[key]}`));
+  // log key-value entries that are different
+  results.forEach(key => console.log(`${key}: ${window[key]}`));
 })();
 ```
 
