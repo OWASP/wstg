@@ -155,6 +155,10 @@ The [`__Secure-`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cooki
   1. The cookie must be set with the `Secure` attribute.
   2. The cookie must be set from a URI considered secure by the user agent.
 
+#### Prefix Case
+
+Servers should set prefixes with the exact case shown above, but browsers [match both prefixes case-insensitively](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis#section-5.4), so `__SECURE-SID` and `__host-SID` must meet the same conditions. A browser that still matches the prefixes case-sensitively accepts such cookies without those conditions. If the application reads cookie names case-insensitively, a network attacker can use plain HTTP to set `__SeCuRe-SID=evil` in such a browser next to the real `__Secure-SID`, and the application cannot tell the two apart. The tester should check that the application looks up prefixed cookies by their exact name, for example by sending both `__Secure-SID` and `__SeCuRe-SID` with different values and confirming which one it uses.
+
 ### Strong Practices
 
 Based on the application needs, and how the cookie should function, the attributes and prefixes must be applied. The more the cookie is locked down, the better.
