@@ -75,7 +75,8 @@ RSA/ECB/OAEPWithSHA-1AndMGF1Padding (2048)
 RSA/ECB/OAEPWithSHA-256AndMGF1Padding (2048)
 ```
 
-- Search for `ECB`, it's not allowed to be used in padding.
+- Search for `ECB`. ECB is a block cipher mode, not a padding, and it should not be used for symmetric encryption such as `AES/ECB/PKCS5Padding`. Also flag transformations that name only the algorithm, such as `Cipher.getInstance("AES")`: when the mode and padding are omitted, the SunJCE provider uses ECB and PKCS5Padding by default (see [Cipher Transformations](https://docs.oracle.com/en/java/javase/21/security/oracle-providers.html#GUID-BC92B7F1-D15C-432A-B725-9BBA9FEF61DB)).
+- The `ECB` in RSA transformations such as `RSA/ECB/OAEPWithSHA-256AndMGF1Padding` above is not a finding. RSA encrypts one block at a time, and the SunJCE provider lists `ECB` as the only mode for RSA.
 - Review if different IV (initial Vector) is used.
 
 ```java
