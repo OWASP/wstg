@@ -23,7 +23,7 @@ The request still carries `Host: rebind.attacker.example:8080`, and it does not 
 - Routers, printers, cameras and other devices on the local network.
 - Cloud instance metadata services, when the browser runs on a cloud instance.
 
-DNS rebinding is also used against servers. When an application protects against [Server-Side Request Forgery](../11-Injection/18-Server-Side_Request_Forgery.md) by resolving a hostname, checking that the IP address is public, and then letting its HTTP client resolve the name again, a DNS server that changes its answer between the two lookups can make the second request go to an internal address.
+DNS rebinding is also used against servers. When an application protects against [Server-Side Request Forgery](../11-Injection/16-Server-Side_Request_Forgery.md) by resolving a hostname, checking that the IP address is public, and then letting its HTTP client resolve the name again, a DNS server that changes its answer between the two lookups can make the second request go to an internal address.
 
 ## Test Objectives
 
@@ -76,8 +76,8 @@ If the application fetches URLs supplied by users and blocks internal addresses,
 
 ## Related Test Cases
 
-- [Server-Side Request Forgery](../11-Injection/18-Server-Side_Request_Forgery.md)
-- [Host Header Injection](../11-Injection/16-Host_Header_Injection.md)
+- [Server-Side Request Forgery](../11-Injection/16-Server-Side_Request_Forgery.md)
+- [Host Header Injection](../11-Injection/14-Host_Header_Injection.md)
 - [Cross Origin Resource Sharing](07-Cross_Origin_Resource_Sharing.md)
 - [WebSockets](09-WebSockets.md)
 - [Enumerate Infrastructure and Application Admin Interfaces](../06-Configuration_and_Deployment_Management/04-Enumerate_Infrastructure_and_Application_Admin_Interfaces.md)

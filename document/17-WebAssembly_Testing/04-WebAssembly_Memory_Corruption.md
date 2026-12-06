@@ -243,8 +243,8 @@ To test for cross-boundary integer truncation and internal overflows:
 - [WebAssembly Reconnaissance](01-WebAssembly_Reconnaissance.md)
 - [WebAssembly Static Analysis](02-WebAssembly_Static_Analysis.md)
 - [WebAssembly Dynamic Analysis](03-WebAssembly_Dynamic_Analysis.md)
-- [Format String Injection](../11-Injection/12-Format_String_Injection.md)
-- [DOM-Based Cross Site Scripting](../15-Client-side/01-DOM-based_Cross_Site_Scripting.md)
+- [Format String Injection](../11-Injection/10-Format_String_Injection.md)
+- [DOM-Based Cross Site Scripting](../15-Client-side/01.3-DOM-based_Cross_Site_Scripting.md)
 
 ## Remediation
 

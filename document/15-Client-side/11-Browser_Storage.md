@@ -181,7 +181,7 @@ In addition to enumerating storage entries, testers should:
 
 ### Attack Chain
 
-Following the identification of any of the above attack vectors, an attack chain can be formed with different types of client-side attacks, such as [DOM based XSS](01-DOM-based_Cross_Site_Scripting.md) attacks.
+Following the identification of any of the above attack vectors, an attack chain can be formed with different types of client-side attacks, such as [DOM based XSS](01.3-DOM-based_Cross_Site_Scripting.md) attacks.
 
 ## Remediation
 

@@ -121,7 +121,7 @@ Data serialized as JSON on a single `data:` line is safe from this, because JSON
 
 ### Test Client-Side Handling of Events
 
-Review the handlers that process events. If event data is written to the page with `innerHTML`, `insertAdjacentHTML`, a template engine without escaping, or a Markdown renderer that allows HTML, test it as described in [DOM-Based Cross Site Scripting](01-DOM-based_Cross_Site_Scripting.md). This is common in applications that render streamed language model output as Markdown. Also check whether handlers act on event data without checking it, for example by following a URL from an event as in [Client-side URL Redirect](04-Client-side_URL_Redirect.md).
+Review the handlers that process events. If event data is written to the page with `innerHTML`, `insertAdjacentHTML`, a template engine without escaping, or a Markdown renderer that allows HTML, test it as described in [DOM-Based Cross Site Scripting](01.3-DOM-based_Cross_Site_Scripting.md). This is common in applications that render streamed language model output as Markdown. Also check whether handlers act on event data without checking it, for example by following a URL from an event as in [Client-side URL Redirect](04-Client-side_URL_Redirect.md).
 
 ### Test Caching and Resource Limits
 
@@ -133,9 +133,9 @@ Review the handlers that process events. If event data is written to the page wi
 
 - [WebSockets](09-WebSockets.md)
 - [Cross Origin Resource Sharing](07-Cross_Origin_Resource_Sharing.md)
-- [DOM-Based Cross Site Scripting](01-DOM-based_Cross_Site_Scripting.md)
+- [DOM-Based Cross Site Scripting](01.3-DOM-based_Cross_Site_Scripting.md)
 - [Logout Functionality](../10-Session_Management/06-Logout_Functionality.md)
-- [HTTP Response Splitting](../11-Injection/14-HTTP_Response_Splitting.md)
+- [HTTP Response Splitting](../11-Injection/12-HTTP_Response_Splitting.md)
 
 ## Remediation
 

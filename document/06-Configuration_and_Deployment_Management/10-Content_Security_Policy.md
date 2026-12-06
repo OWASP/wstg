@@ -68,7 +68,7 @@ If `strict-dynamic` is used:
 - Confirm whether `require-trusted-types-for 'script'` is present. Without it, Trusted Types is not enforced even if `trusted-types` policy names are declared.
 - Enumerate the named policies allowed by `trusted-types` (e.g. `trusted-types policyA policyB;`). Review each policy's `createHTML`/`createScript`/`createScriptURL` implementation (typically in application JavaScript) for sanitization gaps - a permissive or pass-through policy defeats the protection.
 - Check for `trusted-types *` or a `default` policy that is overly permissive, since either can allow arbitrary strings through.
-- Because Trusted Types only covers DOM XSS sinks reachable from script, cross-reference this with [DOM-based Cross-Site Scripting](../15-Client-side/01-DOM-based_Cross_Site_Scripting.md) testing - CSP/Trusted Types is a mitigating control there, not a substitute for fixing the underlying sink.
+- Because Trusted Types only covers DOM XSS sinks reachable from script, cross-reference this with [DOM-based Cross-Site Scripting](../15-Client-side/01.3-DOM-based_Cross_Site_Scripting.md) testing - CSP/Trusted Types is a mitigating control there, not a substitute for fixing the underlying sink.
 - Trusted Types does not cover markup-based injection (e.g. HTML injection via server-rendered templates); cross-reference [HTML Injection](../15-Client-side/03-HTML_Injection.md) for that class of issue.
 
 ### Evaluate CSP Reporting Mechanisms

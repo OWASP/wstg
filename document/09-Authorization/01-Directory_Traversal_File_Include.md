@@ -150,8 +150,8 @@ file= ..\..\boot.ini
 
 ## Related Test Cases
 
-- [File Inclusion](../11-Injection/10.1-File_Inclusion.md)
-- [Server-Side Request Forgery](../11-Injection/18-Server-Side_Request_Forgery.md)
+- [File Inclusion](../11-Injection/08.1-File_Inclusion.md)
+- [Server-Side Request Forgery](../11-Injection/16-Server-Side_Request_Forgery.md)
 
 ## Tools
 

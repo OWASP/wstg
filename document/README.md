@@ -182,75 +182,71 @@
 
 ## 11. [Injection](11-Injection/README.md)
 
-### 11.1 [Reflected Cross Site Scripting](11-Injection/01-Reflected_Cross_Site_Scripting.md)
+### 11.1 [HTTP Parameter Pollution](11-Injection/01-HTTP_Parameter_Pollution.md)
 
-### 11.2 [Stored Cross Site Scripting](11-Injection/02-Stored_Cross_Site_Scripting.md)
+### 11.2 [SQL Injection](11-Injection/02-SQL_Injection.md)
 
-### 11.3 [HTTP Parameter Pollution](11-Injection/03-HTTP_Parameter_Pollution.md)
+#### 11.2.1 [Oracle](11-Injection/02.1-Oracle.md)
 
-### 11.4 [SQL Injection](11-Injection/04-SQL_Injection.md)
+#### 11.2.2 [MySQL](11-Injection/02.2-MySQL.md)
 
-#### 11.4.1 [Oracle](11-Injection/04.1-Oracle.md)
+#### 11.2.3 [SQL Server](11-Injection/02.3-SQL_Server.md)
 
-#### 11.4.2 [MySQL](11-Injection/04.2-MySQL.md)
+#### 11.2.4 [PostgreSQL](11-Injection/02.4-PostgreSQL.md)
 
-#### 11.4.3 [SQL Server](11-Injection/04.3-SQL_Server.md)
+#### 11.2.5 [MS Access](11-Injection/02.5-MS_Access.md)
 
-#### 11.4.4 [PostgreSQL](11-Injection/04.4-PostgreSQL.md)
+#### 11.2.6 [NoSQL Injection](11-Injection/02.6-NoSQL_Injection.md)
 
-#### 11.4.5 [MS Access](11-Injection/04.5-MS_Access.md)
+#### 11.2.7 [ORM Injection](11-Injection/02.7-ORM_Injection.md)
 
-#### 11.4.6 [NoSQL Injection](11-Injection/04.6-NoSQL_Injection.md)
+### 11.3 [LDAP Injection](11-Injection/03-LDAP_Injection.md)
 
-#### 11.4.7 [ORM Injection](11-Injection/04.7-ORM_Injection.md)
+### 11.4 [XML Injection](11-Injection/04-XML_Injection.md)
 
-### 11.5 [LDAP Injection](11-Injection/05-LDAP_Injection.md)
+### 11.5 [SSI Injection](11-Injection/05-SSI_Injection.md)
 
-### 11.6 [XML Injection](11-Injection/06-XML_Injection.md)
+### 11.6 [XPath Injection](11-Injection/06-XPath_Injection.md)
 
-### 11.7 [SSI Injection](11-Injection/07-SSI_Injection.md)
+### 11.7 [IMAP SMTP Injection](11-Injection/07-IMAP_SMTP_Injection.md)
 
-### 11.8 [XPath Injection](11-Injection/08-XPath_Injection.md)
+### 11.8 [Code Injection](11-Injection/08-Code_Injection.md)
 
-### 11.9 [IMAP SMTP Injection](11-Injection/09-IMAP_SMTP_Injection.md)
+#### 11.8.1 [File Inclusion](11-Injection/08.1-File_Inclusion.md)
 
-### 11.10 [Code Injection](11-Injection/10-Code_Injection.md)
+### 11.9 [Command Injection](11-Injection/09-Command_Injection.md)
 
-#### 11.10.1 [File Inclusion](11-Injection/10.1-File_Inclusion.md)
+### 11.10 [Format String Injection](11-Injection/10-Format_String_Injection.md)
 
-### 11.11 [Command Injection](11-Injection/11-Command_Injection.md)
+### 11.11 [Incubated Vulnerability](11-Injection/11-Incubated_Vulnerability.md)
 
-### 11.12 [Format String Injection](11-Injection/12-Format_String_Injection.md)
+### 11.12 [HTTP Response Splitting](11-Injection/12-HTTP_Response_Splitting.md)
 
-### 11.13 [Incubated Vulnerability](11-Injection/13-Incubated_Vulnerability.md)
+### 11.13 [HTTP Request Smuggling](11-Injection/13-HTTP_Request_Smuggling.md)
 
-### 11.14 [HTTP Response Splitting](11-Injection/14-HTTP_Response_Splitting.md)
+### 11.14 [Host Header Injection](11-Injection/14-Host_Header_Injection.md)
 
-### 11.15 [HTTP Request Smuggling](11-Injection/15-HTTP_Request_Smuggling.md)
+### 11.15 [Server-side Template Injection](11-Injection/15-Server-side_Template_Injection.md)
 
-### 11.16 [Host Header Injection](11-Injection/16-Host_Header_Injection.md)
+### 11.16 [Server-Side Request Forgery](11-Injection/16-Server-Side_Request_Forgery.md)
 
-### 11.17 [Server-side Template Injection](11-Injection/17-Server-side_Template_Injection.md)
+### 11.17 [Mass Assignment](11-Injection/17-Mass_Assignment.md)
 
-### 11.18 [Server-Side Request Forgery](11-Injection/18-Server-Side_Request_Forgery.md)
+### 11.18 [CSV Injection](11-Injection/18-CSV_Injection.md)
 
-### 11.19 [Mass Assignment](11-Injection/19-Mass_Assignment.md)
+### 11.19 [Prototype Pollution](11-Injection/19-Prototype_Pollution.md)
 
-### 11.20 [CSV Injection](11-Injection/20-CSV_Injection.md)
+### 11.20 [Insecure Deserialization](11-Injection/20-Insecure_Deserialization.md)
 
-### 11.21 [Prototype Pollution](11-Injection/21-Prototype_Pollution.md)
+### 11.21 [Server-side URL Redirect](11-Injection/21-Server-side_URL_Redirect.md)
 
-### 11.22 [Insecure Deserialization](11-Injection/22-Insecure_Deserialization.md)
+### 11.22 [Unicode Normalization and Case Mapping](11-Injection/22-Unicode_Normalization_and_Case_Mapping.md)
 
-### 11.23 [Server-side URL Redirect](11-Injection/23-Server-side_URL_Redirect.md)
+### 11.23 [JSON Parser Differentials](11-Injection/23-JSON_Parser_Differentials.md)
 
-### 11.24 [Unicode Normalization and Case Mapping](11-Injection/24-Unicode_Normalization_and_Case_Mapping.md)
+### 11.24 [Server-side Document Rendering Injection](11-Injection/24-Server-side_Document_Rendering_Injection.md)
 
-### 11.25 [JSON Parser Differentials](11-Injection/25-JSON_Parser_Differentials.md)
-
-### 11.26 [Server-side Document Rendering Injection](11-Injection/26-Server-side_Document_Rendering_Injection.md)
-
-### 11.27 [Regular Expression Denial of Service](11-Injection/27-Regular_Expression_Denial_of_Service.md)
+### 11.25 [Regular Expression Denial of Service](11-Injection/25-Regular_Expression_Denial_of_Service.md)
 
 ## 12. [Error Handling](12-Error_Handling/README.md)
 
@@ -294,9 +290,15 @@
 
 ## 15. [Client-side](15-Client-side/README.md)
 
-### 15.1 [DOM-Based Cross Site Scripting](15-Client-side/01-DOM-based_Cross_Site_Scripting.md)
+### 15.1 [Cross Site Scripting](15-Client-side/01-Cross_Site_Scripting.md)
 
-#### 15.1.1 [Self DOM Based Cross Site Scripting](15-Client-side/01.1-Self_DOM_Based_Cross_Site_Scripting.md)
+#### 15.1.1 [Reflected Cross Site Scripting](15-Client-side/01.1-Reflected_Cross_Site_Scripting.md)
+
+#### 15.1.2 [Stored Cross Site Scripting](15-Client-side/01.2-Stored_Cross_Site_Scripting.md)
+
+#### 15.1.3 [DOM-Based Cross Site Scripting](15-Client-side/01.3-DOM-based_Cross_Site_Scripting.md)
+
+#### 15.1.4 [Self DOM Based Cross Site Scripting](15-Client-side/01.4-Self_DOM_Based_Cross_Site_Scripting.md)
 
 ### 15.2 [JavaScript Execution](15-Client-side/02-JavaScript_Execution.md)
 
