@@ -21,7 +21,7 @@ DOM clobbering is an attack that abuses named access. The attacker injects marku
 
 Since the attack only needs HTML, it works in places where script injection is blocked. Depending on how the clobbered value is used, the impact includes:
 
-- [Cross-site scripting (XSS)](01-DOM-based_Cross_Site_Scripting.md), for example when the value becomes the `src` of a script.
+- [Cross-site scripting (XSS)](01.3-DOM-based_Cross_Site_Scripting.md), for example when the value becomes the `src` of a script.
 - An [open redirect](04-Client-side_URL_Redirect.md) when the value is assigned to `location`.
 - Bypassing client-side security checks, such as `if (window.isAdmin)`.
 - Bypassing client-side HTML filters by breaking the properties they rely on, such as `attributes`.

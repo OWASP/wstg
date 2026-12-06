@@ -124,7 +124,7 @@ To test for cross-tenant state leakage:
 
 - [WebAssembly Static Analysis](02-WebAssembly_Static_Analysis.md)
 - [WebAssembly Dynamic Analysis](03-WebAssembly_Dynamic_Analysis.md)
-- [DOM-Based Cross Site Scripting](../15-Client-side/01-DOM-based_Cross_Site_Scripting.md)
+- [DOM-Based Cross Site Scripting](../15-Client-side/01.3-DOM-based_Cross_Site_Scripting.md)
 
 ## Remediation
 

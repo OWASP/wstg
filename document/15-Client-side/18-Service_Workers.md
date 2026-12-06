@@ -16,7 +16,7 @@ This lifetime and position make a service worker a high-value target:
 - A worker installed through a cross-site scripting (XSS) flaw can survive after the flaw is fixed, because the worker stays registered in the victim's browser.
 - Cached responses can be served to the wrong user or after logout when the caching logic is careless.
 
-This page covers what is specific to service workers. For general script injection, see [JavaScript Execution](02-JavaScript_Execution.md) and [DOM-Based Cross Site Scripting](01-DOM-based_Cross_Site_Scripting.md). For other client-side storage, see [Browser Storage](11-Browser_Storage.md).
+This page covers what is specific to service workers. For general script injection, see [JavaScript Execution](02-JavaScript_Execution.md) and [DOM-Based Cross Site Scripting](01.3-DOM-based_Cross_Site_Scripting.md). For other client-side storage, see [Browser Storage](11-Browser_Storage.md).
 
 ## Test Objectives
 

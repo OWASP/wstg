@@ -15,7 +15,7 @@ Two flows are common:
 
 In the usual HTTP POST binding, the browser carries the `SAMLResponse` to the SP's Assertion Consumer Service (ACS) endpoint as a base64-encoded form field. Because the browser (and so the user, or an attacker) handles the message, the SP must verify everything it relies on. The most common failures are in signature validation and in how the SP reads the XML after validating it.
 
-This page covers what is specific to SAML. For XML parsing flaws such as XML external entities, see [XML Injection](../11-Injection/06-XML_Injection.md). For session handling after login, see [Session Management](../10-Session_Management/README.md).
+This page covers what is specific to SAML. For XML parsing flaws such as XML external entities, see [XML Injection](../11-Injection/04-XML_Injection.md). For session handling after login, see [Session Management](../10-Session_Management/README.md).
 
 ## Test Objectives
 

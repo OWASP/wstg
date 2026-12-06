@@ -109,7 +109,7 @@ In this model, the user is emailed a link that contains a token. They can then c
 
 - Can you inject a different host header?
 
-  If the application trusts the value of the `Host` header and uses this to generate the password reset link, it may be possible to steal tokens by injecting a modified `Host` header into the request. See the [Host Header Injection](../11-Injection/16-Host_Header_Injection.md) guide for further information.
+  If the application trusts the value of the `Host` header and uses this to generate the password reset link, it may be possible to steal tokens by injecting a modified `Host` header into the request. See the [Host Header Injection](../11-Injection/14-Host_Header_Injection.md) guide for further information.
 
 - Is the link exposed to third parties?
 

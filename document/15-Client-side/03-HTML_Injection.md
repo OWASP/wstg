@@ -230,8 +230,8 @@ Although `Origin` validation may appear sufficient against conventional cross-or
 - [CSS Injection](05-CSS_Injection.md): exfiltrating data with styles when scripts are blocked.
 - [DOM Clobbering](15-DOM_Clobbering.md): using injected `id` and `name` attributes to change how existing scripts behave.
 - [Cross Site Request Forgery](../10-Session_Management/05-Cross_Site_Request_Forgery.md)
-- [Reflected Cross Site Scripting](../11-Injection/01-Reflected_Cross_Site_Scripting.md)
-- [Stored Cross Site Scripting](../11-Injection/02-Stored_Cross_Site_Scripting.md)
+- [Reflected Cross Site Scripting](01.1-Reflected_Cross_Site_Scripting.md)
+- [Stored Cross Site Scripting](01.2-Stored_Cross_Site_Scripting.md)
 
 ## Remediation
 

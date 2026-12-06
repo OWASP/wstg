@@ -65,7 +65,7 @@ Because the back end often accepts extra or unexpected fields, a sink may act ev
 
 ## Related Test Cases
 
-- [DOM-Based Cross Site Scripting](01-DOM-based_Cross_Site_Scripting.md)
+- [DOM-Based Cross Site Scripting](01.3-DOM-based_Cross_Site_Scripting.md)
 - [Cross Site Request Forgery](../10-Session_Management/05-Cross_Site_Request_Forgery.md)
 - [Directory Traversal and File Include](../09-Authorization/01-Directory_Traversal_File_Include.md)
 - [Client-side URL Redirect](04-Client-side_URL_Redirect.md)
