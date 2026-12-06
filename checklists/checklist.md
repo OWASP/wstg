@@ -70,33 +70,31 @@ The following is the list of items to test during the assessment:
 | WSTG-SESS-10      | JSON Web Tokens                                                            |        |       |
 | WSTG-SESS-11      | Concurrent Sessions                                                        |        |       |
 | **WSTG-INJT**     | **Injection**                                                              |        |       |
-| WSTG-INJT-01      | Reflected Cross Site Scripting                                             |        |       |
-| WSTG-INJT-02      | Stored Cross Site Scripting                                                |        |       |
-| WSTG-INJT-03      | HTTP Parameter Pollution                                                   |        |       |
-| WSTG-INJT-04      | SQL Injection                                                              |        |       |
-| WSTG-INJT-05      | LDAP Injection                                                             |        |       |
-| WSTG-INJT-06      | XML Injection                                                              |        |       |
-| WSTG-INJT-07      | SSI Injection                                                              |        |       |
-| WSTG-INJT-08      | XPath Injection                                                            |        |       |
-| WSTG-INJT-09      | IMAP SMTP Injection                                                        |        |       |
-| WSTG-INJT-10      | Code Injection                                                             |        |       |
-| WSTG-INJT-11      | Command Injection                                                          |        |       |
-| WSTG-INJT-12      | Format String Injection                                                    |        |       |
-| WSTG-INJT-13      | Incubated Vulnerability                                                    |        |       |
-| WSTG-INJT-14      | HTTP Response Splitting                                                    |        |       |
-| WSTG-INJT-15      | HTTP Request Smuggling                                                     |        |       |
-| WSTG-INJT-16      | Host Header Injection                                                      |        |       |
-| WSTG-INJT-17      | Server-side Template Injection                                             |        |       |
-| WSTG-INJT-18      | Server-Side Request Forgery                                                |        |       |
-| WSTG-INJT-19      | Mass Assignment                                                            |        |       |
-| WSTG-INJT-20      | CSV Injection                                                              |        |       |
-| WSTG-INJT-21      | Prototype Pollution                                                        |        |       |
-| WSTG-INJT-22      | Insecure Deserialization                                                   |        |       |
-| WSTG-INJT-23      | Server-side URL Redirect                                                   |        |       |
-| WSTG-INJT-24      | Unicode Normalization and Case Mapping                                     |        |       |
-| WSTG-INJT-25      | JSON Parser Differentials                                                  |        |       |
-| WSTG-INJT-26      | Server-side Document Rendering Injection                                   |        |       |
-| WSTG-INJT-27      | Regular Expression Denial of Service                                       |        |       |
+| WSTG-INJT-01      | HTTP Parameter Pollution                                                   |        |       |
+| WSTG-INJT-02      | SQL Injection                                                              |        |       |
+| WSTG-INJT-03      | LDAP Injection                                                             |        |       |
+| WSTG-INJT-04      | XML Injection                                                              |        |       |
+| WSTG-INJT-05      | SSI Injection                                                              |        |       |
+| WSTG-INJT-06      | XPath Injection                                                            |        |       |
+| WSTG-INJT-07      | IMAP SMTP Injection                                                        |        |       |
+| WSTG-INJT-08      | Code Injection                                                             |        |       |
+| WSTG-INJT-09      | Command Injection                                                          |        |       |
+| WSTG-INJT-10      | Format String Injection                                                    |        |       |
+| WSTG-INJT-11      | Incubated Vulnerability                                                    |        |       |
+| WSTG-INJT-12      | HTTP Response Splitting                                                    |        |       |
+| WSTG-INJT-13      | HTTP Request Smuggling                                                     |        |       |
+| WSTG-INJT-14      | Host Header Injection                                                      |        |       |
+| WSTG-INJT-15      | Server-side Template Injection                                             |        |       |
+| WSTG-INJT-16      | Server-Side Request Forgery                                                |        |       |
+| WSTG-INJT-17      | Mass Assignment                                                            |        |       |
+| WSTG-INJT-18      | CSV Injection                                                              |        |       |
+| WSTG-INJT-19      | Prototype Pollution                                                        |        |       |
+| WSTG-INJT-20      | Insecure Deserialization                                                   |        |       |
+| WSTG-INJT-21      | Server-side URL Redirect                                                   |        |       |
+| WSTG-INJT-22      | Unicode Normalization and Case Mapping                                     |        |       |
+| WSTG-INJT-23      | JSON Parser Differentials                                                  |        |       |
+| WSTG-INJT-24      | Server-side Document Rendering Injection                                   |        |       |
+| WSTG-INJT-25      | Regular Expression Denial of Service                                       |        |       |
 | **WSTG-ERRH**     | **Error Handling**                                                         |        |       |
 | WSTG-ERRH-01      | Improper Error Handling                                                    |        |       |
 | **WSTG-CRYP**     | **Weak Cryptography**                                                      |        |       |
@@ -117,7 +115,7 @@ The following is the list of items to test during the assessment:
 | WSTG-BUSL-10      | Payment Functionality                                                      |        |       |
 | WSTG-BUSL-11      | Denial of Inventory                                                        |        |       |
 | **WSTG-CLNT**     | **Client-side**                                                            |        |       |
-| WSTG-CLNT-01      | DOM-Based Cross Site Scripting                                             |        |       |
+| WSTG-CLNT-01      | Cross Site Scripting                                                       |        |       |
 | WSTG-CLNT-02      | JavaScript Execution                                                       |        |       |
 | WSTG-CLNT-03      | HTML Injection                                                             |        |       |
 | WSTG-CLNT-04      | Client-side URL Redirect                                                   |        |       |
