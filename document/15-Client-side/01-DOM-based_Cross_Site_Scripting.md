@@ -20,7 +20,7 @@ This hypothetical example uses the following client-side code:
 
 ```html
 <script>
-document.write("Site is at: " + document.location.href + ".");
+document.write("Site is at: " + document.location.href + ".");
 </script>
 ```
 
@@ -45,15 +45,15 @@ User input comes in two main forms:
 Here are two examples of how the server may insert data into JavaScript:
 
 ```js
-var data = "<escaped data from the server>";
-var result = someFunction("<escaped data from the server>");
+var data = "<escaped data from the server>";
+var result = someFunction("<escaped data from the server>");
 ```
 
 Here are two examples of input from client-side JavaScript objects:
 
 ```js
-var data = window.location;
-var result = someFunction(window.referrer);
+var data = window.location;
+var result = someFunction(window.referrer);
 ```
 
 While there is little difference to the JavaScript code in how they are retrieved, it is important to note that when input is received via the server, the server can apply any permutations to the data that it desires. On the other hand, the permutations performed by JavaScript objects are fairly well understood and documented. If `someFunction` in the above example were a sink, then the exploitability in the former case would depend on the filtering done by the server, whereas in the latter case it would depend on the encoding done by the browser on the `window.referrer` object. Stefano Di Paulo has written an excellent article on what browsers return when asked for the various elements of a [URL using the document and location attributes](https://github.com/wisec/domxsswiki/wiki/location,-documentURI-and-URL-sources).

@@ -46,17 +46,17 @@ For example:
 The following server's answer shows a hidden field in the HTML returned to the user after a successful authentication.
 
 ```html
-HTTP/1.1 200 OK
-Server: Netscape-Enterprise/6.0
-Date: Wed, 1 Apr 2006 13:51:20 GMT
-Set-Cookie: USER=aW78ryrGrTWs4MnOd32Fs51yDqp; path=/; domain=www.example.com
-Set-Cookie: SESSION=k+KmKeHXTgDi1J5fT7Zz; path=/; domain= www.example.com
-Cache-Control: no-cache
-Pragma: No-cache
-Content-length: 247
-Content-Type: text/html
-Expires: Thu, 01 Jan 1970 00:00:00 GMT
-Connection: close
+HTTP/1.1 200 OK
+Server: Netscape-Enterprise/6.0
+Date: Wed, 1 Apr 2006 13:51:20 GMT
+Set-Cookie: USER=aW78ryrGrTWs4MnOd32Fs51yDqp; path=/; domain=www.example.com
+Set-Cookie: SESSION=k+KmKeHXTgDi1J5fT7Zz; path=/; domain= www.example.com
+Cache-Control: no-cache
+Pragma: No-cache
+Content-length: 247
+Content-Type: text/html
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Connection: close
 
 <form  name="autoriz" method="POST" action = "visual.jsp">
 <input type="hidden" name="profile" value="SysGuest">\
@@ -89,7 +89,7 @@ Some sites limit access or count the number of failed login attempts based on IP
 For example:
 
 ```text
-X-Forwarded-For: 8.1.1.1
+X-Forwarded-For: 8.1.1.1
 ```
 
 In this case, if the site uses the value of `X-forwarded-For` as client IP address, tester may change the IP value of the `X-forwarded-For` HTTP header to workaround the IP source identification.
@@ -181,7 +181,7 @@ If the URL authorization check is only done by partial URL match, then it's like
 For example:
 
 ```text
-startswith(), endswith(), contains(), indexOf()
+startswith(), endswith(), contains(), indexOf()
 ```
 
 ## References

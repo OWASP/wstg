@@ -26,7 +26,7 @@ In this section we give an explanation of the testing strategy that will be show
 The first step is to make a request to the site to be tested (*e.g.* `www.example.com`). If the tester requests the following:
 
 ```http
-GET / HTTP/1.1
+GET / HTTP/1.1
 Host: www.example.com
 ```
 
