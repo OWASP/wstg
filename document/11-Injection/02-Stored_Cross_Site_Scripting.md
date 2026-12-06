@@ -82,7 +82,7 @@ In this case, the tester needs to find a way to inject code outside the `<input>
 
 This involves testing the input validation and filtering controls of the application. Basic injection examples in this case:
 
-- `aaa@aa.com&quot;&gt;&lt;script&gt;alert(document.cookie)&lt;/script&gt;`
+- `aaa@aa.com"><script>alert(document.cookie)</script>`
 - `aaa@aa.com%22%3E%3Cscript%3Ealert(document.cookie)%3C%2Fscript%3E`
 
 Ensure the input is submitted through the application. This normally involves disabling JavaScript if client-side security controls are implemented or modifying the HTTP request with a web proxy. It is also important to test the same injection with both HTTP GET and POST requests. The above injection results in a popup window containing the cookie values.
