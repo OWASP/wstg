@@ -10,12 +10,12 @@ Web Messaging (also known as [Cross Document Messaging](https://html.spec.whatwg
 
 This restriction within the browser is in place to prevent a malicious website from reading confidential data from other iframes, tabs, etc; however, there are some legitimate cases where two trusted websites need to exchange data with each other. To meet this need, Cross Document Messaging was introduced in the [WHATWG HTML5](https://html.spec.whatwg.org/multipage/) draft specification and was implemented in all major browsers. It enables secure communications between multiple origins across iframes, tabs and windows.
 
-The messaging API introduced the [`postMessage()` method](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage), with which plain-text messages can be sent cross-origin. It consists of two parameters: message, and domain.
+The messaging API introduced the [`postMessage()` method](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage), with which data can be sent cross-origin. It takes two main parameters: the message, which can be any value the [structured clone algorithm](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Structured_clone_algorithm) can copy (not only strings), and `targetOrigin`, the origin the receiving window must have for the message to be delivered.
 
-There are some security concerns when using `*` as the domain that we discuss below. In order to receive messages, the receiving website needs to add a new event handler, which has the following attributes:
+There are some security concerns when using `*` as the `targetOrigin` that we discuss below. In order to receive messages, the receiving website needs to add a new event handler, which has the following attributes:
 
 - Data, the content of the incoming message;
-- Origin of the sender document; and
+- Origin of the sender document, as a serialized origin such as `https://chat.example.com`; and
 - Source, the source window.
 
 Here is an example of the messaging API in use. To send a message:
@@ -29,7 +29,7 @@ To receive a message:
 ```js
 window.addEventListener("message", handler, true);
 function handler(event) {
-    if(event.origin === 'chat.example.com') {
+    if(event.origin === 'https://chat.example.com') {
         /* process message (event.data) */
     } else {
         /* ignore messages from untrusted domains */
@@ -39,7 +39,7 @@ function handler(event) {
 
 ### Origin Security
 
-The origin is made up of a scheme, hostname, and port. It uniquely identifies the domain sending or receiving the message, and does not include the path or the fragment part of the URL. For instance, `https://example.com` will be considered different from `http://example.com` because the scheme of the former is `https`, while the latter is `http`. This also applies to web servers running in the same domain but on different ports.
+The origin is made up of a scheme, hostname, and port. It uniquely identifies the domain sending or receiving the message, and does not include the path or the fragment part of the URL. For instance, `https://example.com` will be considered different from `http://example.com` because the scheme of the former is `https`, while the latter is `http`. This also applies to web servers running in the same domain but on different ports. `event.origin` holds the origin in serialized form: the scheme, `://`, the host, and `:port` only when the port is not the scheme's default, for example `https://example.com` or `http://example.com:8080`. A check against a bare hostname such as `event.origin === 'example.com'` never matches, so the receiver has to compare against the full origin.
 
 ## Test Objectives
 
@@ -52,7 +52,7 @@ The origin is made up of a scheme, hostname, and port. It uniquely identifies th
 
 Testers should check whether the application code is filtering and processing messages from trusted domains. Within the sending domain, also ensure that the receiving domain is explicitly stated, and that `*` is not used as the second argument of `postMessage()`. This practice could introduce security concerns and could lead to, in the case of a redirection or if the origin changes by other means, the website sending data to unknown hosts, and therefore, leaking confidential data to malicious servers.
 
-If the website fails to add security controls to restrict the domains or origins that are allowed to send messages to a website, it is likely to introduce a security risk. Testers should examine the code for message event listeners and get the callback function from the `addEventListener` method for further analysis. Domains must always be verified prior to data manipulation.
+If the website fails to add security controls to restrict the domains or origins that are allowed to send messages to a website, it is likely to introduce a security risk. Testers should examine the code for message event listeners and get the callback function from the `addEventListener` method for further analysis. Domains must always be verified prior to data manipulation. Look for checks that compare `event.origin` with a bare hostname, which never match, and for partial matches such as `indexOf()`, `startsWith()`, or unanchored regular expressions, which an attacker-controlled origin can satisfy (see the example below).
 
 ### Examine Input Validation
 
@@ -98,7 +98,7 @@ Here is an example with input validation vulnerabilities that may lead to XSS at
 window.addEventListener("message", callback, true);
 
 function callback(e) {
-        if(e.origin === "trusted.domain.com") {
+        if(e.origin === "https://trusted.domain.com") {
             element.innerHTML= e.data;
         }
 }
