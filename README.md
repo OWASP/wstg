@@ -71,6 +71,10 @@ To learn how to contribute successfully, read the [contribution guide](CONTRIBUT
 
 Successful contributors appear on [the project's list of authors, reviewers, or editors](document/01-About/README.md).
 
+### Contributor Recognition
+
+Merged contributions to this repository are eligible for an official verifiable certificate via [OWASP-CRT](https://crt.owasp.org).
+
 ## Chat With Us
 
 We're easy to find on Slack:
