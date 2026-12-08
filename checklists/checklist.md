@@ -143,9 +143,9 @@ The following is the list of items to test during the assessment:
 | WSTG-APIT-05      | Testing API Authentication Mechanisms                                      |        |       |
 | WSTG-APIT-06      | API Rate Limiting and Resource Consumption                                 |        |       |
 | WSTG-APIT-07      | API Mass Assignment                                                        |        |       |
+| WSTG-APIT-08      | GraphQL                                                                    |        |       |
 | WSTG-APIT-09      | Inbound Webhooks                                                           |        |       |
 | WSTG-APIT-10      | gRPC                                                                       |        |       |
-| WSTG-APIT-99      | GraphQL                                                                    |        |       |
 | **WSTG-WASM**     | **WebAssembly Testing**                                                    |        |       |
 | WSTG-WASM-01      | WebAssembly Reconnaissance                                                 |        |       |
 | WSTG-WASM-02      | WebAssembly Static Analysis                                                |        |       |
