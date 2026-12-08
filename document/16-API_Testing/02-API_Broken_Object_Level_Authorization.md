@@ -49,7 +49,7 @@ Test various **HTTP methods** for BOLA vulnerabilities:
 
 ### Test BOLA in GraphQL APIs
 
-For **GraphQL APIs**, send a query with a modified object ID in the query parameters (see [GraphQL](99-GraphQL.md)):
+For **GraphQL APIs**, send a query with a modified object ID in the query parameters (see [GraphQL](08-GraphQL.md)):
 
 Example: `query { user(id: "124") { name, email } }`.
 
@@ -83,4 +83,4 @@ Example: `GET /api/users` returns data for all users instead of only the authent
 
 - [OWASP API Security Top 10: BOLA](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)
 - [Insecure Direct Object References (IDOR)](../09-Authorization/04-Insecure_Direct_Object_References.md)
-- [GraphQL](99-GraphQL.md)
+- [GraphQL](08-GraphQL.md)

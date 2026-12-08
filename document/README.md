@@ -356,11 +356,11 @@
 
 ### 16.7 [API Mass Assignment](16-API_Testing/07-API_Mass_Assignment.md)
 
+### 16.8 [GraphQL](16-API_Testing/08-GraphQL.md)
+
 ### 16.9 [Inbound Webhooks](16-API_Testing/09-Inbound_Webhooks.md)
 
 ### 16.10 [gRPC](16-API_Testing/10-gRPC.md)
-
-### 16.99 [GraphQL](16-API_Testing/99-GraphQL.md)
 
 ## 17. [WebAssembly Testing](17-WebAssembly_Testing/README.md)
 

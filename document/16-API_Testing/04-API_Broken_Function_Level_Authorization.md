@@ -96,7 +96,7 @@ To prevent BFLA vulnerabilities, implement the following mitigations:
 
 - [OWASP API Security Top 10: BFLA](https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/)
 - [Privilege Escalation](../09-Authorization/03-Privilege_Escalation.md)
-- [GraphQL](99-GraphQL.md)
+- [GraphQL](08-GraphQL.md)
 - [OWASP Top 10 for Large Language Model Applications (LLM06: Excessive Agency)](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 - [OWASP AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html)
 - [PortSwigger Web Security Academy: Web LLM attacks](https://portswigger.net/web-security/llm-attacks)
