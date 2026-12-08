@@ -18,8 +18,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  create_pr:
-    name: Create Pull Request
+  publish:
+    name: Publish Checklists
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -59,35 +59,37 @@ jobs:
     - name: Setup Environment Variables
       if: env.CHANGED == 'true'
       run: |
-        # Setup some env vars etc for future use
-        echo "SRC_BASE=OWASP/wstg@$(git log -1 --format=format:%h)" >> "$GITHUB_ENV"
-        # Fixed branch: reruns update the one in-flight PR instead of opening new ones
-        echo "BRANCH=checklists-update" >> "$GITHUB_ENV"
         echo "SHORT_DATE=$(date +"%Y-%m-%d")" >> "$GITHUB_ENV"
-    - name: Create Feature Branch
-      if: env.CHANGED == 'true'
-      run: |
-        # Checkout what will be the new feature branch
-        git checkout -b "$BRANCH"
-    - name: Push Feature Branch and Raise PR
+    - name: Commit and Push to master
       if: env.CHANGED == 'true'
       env:
         GH_TOKEN: ${{ secrets.wstg_deploy_token }}
       run: |
-        # If there are changes: add, commit, PR
+        # wstgbot must be allowed to bypass the master branch protection.
+        # If another merge lands first the push is rejected: rebuild from the
+        # new master and try again, so the checklists always match master.
         gh auth setup-git
-        git add checklists/
-        if ! git diff-index --quiet HEAD --; then
-          git remote set-url origin "https://github.com/OWASP/wstg.git"
-          git commit -m "Publish Latest checklists $SHORT_DATE" -m "Updates based on $SRC_BASE"
-          # Rebuilt from current master each run, so overwrite any in-flight branch
-          git push --set-upstream origin "$BRANCH" --force
-          if [ "$(gh pr list -R OWASP/wstg --head "$BRANCH" --state open --json number --jq length)" = "0" ]; then
-            gh pr create -R OWASP/wstg --head "$BRANCH" --fill
-          else
-            gh pr edit "$BRANCH" -R OWASP/wstg --title "Publish Latest checklists $SHORT_DATE" --body "Updates based on $SRC_BASE"
+        git remote set-url origin "https://github.com/OWASP/wstg.git"
+        for attempt in 1 2 3; do
+          git add checklists/
+          if git diff --cached --quiet; then
+            echo "Checklists are already up to date."
+            exit 0
           fi
-        fi
+          SRC_BASE="OWASP/wstg@$(git log -1 --format=format:%h)"
+          git commit -m "Publish Latest checklists $SHORT_DATE" -m "Updates based on $SRC_BASE"
+          if git push origin HEAD:master; then
+            exit 0
+          fi
+          echo "Push rejected (attempt $attempt), rebuilding from the latest master."
+          git fetch --depth=1 origin master
+          git reset --hard FETCH_HEAD
+          python3 ./.github/json/scripts/generate_checklist_json.py
+          python3 ./.github/xlsx/scripts/build-checklist.py
+          python3 ./.github/md/scripts/build-checklist-md.py
+        done
+        echo "Could not push the checklists after 3 attempts." >&2
+        exit 1
     - name: Set XLSX Publishing Secrets
       if: env.CHANGED == 'true'
       run: |
