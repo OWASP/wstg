@@ -16,8 +16,8 @@
 
 16.7 [API Mass Assignment](07-API_Mass_Assignment.md)
 
+16.8 [GraphQL](08-GraphQL.md)
+
 16.9 [Inbound Webhooks](09-Inbound_Webhooks.md)
 
 16.10 [gRPC](10-gRPC.md)
-
-16.99 [GraphQL](99-GraphQL.md)

@@ -216,7 +216,7 @@ Increase batch sizes (10, 100, 1000) and observe whether the server rejects over
 
 ### Test GraphQL Query Complexity
 
-For comprehensive GraphQL denial-of-service testing (query depth, batching attacks, and alias-based denylist bypass), see [GraphQL (WSTG-APIT-99)](99-GraphQL.md). When testing rate limits specifically, verify that:
+For comprehensive GraphQL denial-of-service testing (query depth, batching attacks, and alias-based denylist bypass), see [GraphQL (WSTG-APIT-08)](08-GraphQL.md). When testing rate limits specifically, verify that:
 
 - Query batching is capped (for example, no more than a fixed number of queries per batch request).
 - Alias count per query is limited to prevent multiplying field resolution cost.
@@ -307,7 +307,7 @@ In an agreed test window or staging environment, verify that usage and compute q
 
 ## Related Test Cases
 
-- [GraphQL (WSTG-APIT-99)](99-GraphQL.md)
+- [GraphQL (WSTG-APIT-08)](08-GraphQL.md)
 - [HTTP Parameter Pollution](../11-Injection/01-HTTP_Parameter_Pollution.md)
 - [Weak Lock Out Mechanism](../08-Authentication/02-Weak_Lock_Out_Mechanism.md)
 - [Testing Multi-Factor Authentication](../08-Authentication/10-Multi-Factor_Authentication.md)

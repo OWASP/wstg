@@ -91,7 +91,7 @@ Test each such field with the payloads above and the [bypasses below](#common-fi
 - Other fetching features: link previews and PDF or screenshot generation (see [PDF Generators](#pdf-generators)), and URL-based file import.
 - Request methods: webhook deliveries are usually `POST`, which many internal services (including cloud metadata) do not answer, so confirm with a destination you control before concluding the target is unreachable.
 
-For GraphQL, aliasing or batching the same URL-accepting mutation or query can probe many internal hosts or ports in a single request. See [GraphQL](../16-API_Testing/99-GraphQL.md#batching-attacks).
+For GraphQL, aliasing or batching the same URL-accepting mutation or query can probe many internal hosts or ports in a single request. See [GraphQL](../16-API_Testing/08-GraphQL.md#batching-attacks).
 
 ### Cloud and Container Metadata
 
@@ -177,7 +177,7 @@ For additional payloads and bypass techniques, see the [references](#references)
 - [Directory Traversal and File Include](../09-Authorization/01-Directory_Traversal_File_Include.md)
 - [File Inclusion](08.1-File_Inclusion.md)
 - [Inbound Webhooks](../16-API_Testing/09-Inbound_Webhooks.md)
-- [GraphQL](../16-API_Testing/99-GraphQL.md)
+- [GraphQL](../16-API_Testing/08-GraphQL.md)
 
 ## Remediation
 
