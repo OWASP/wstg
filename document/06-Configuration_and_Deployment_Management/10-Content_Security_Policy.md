@@ -32,12 +32,12 @@ Inspect the policy for insecure or overly permissive directives:
 
 - `unsafe-inline` allows inline scripts or styles and significantly weakens XSS protections.
 - `unsafe-eval` permits dynamic code evaluation (`eval()`), increasing bypass risk.
-- `unsafe-hashes` may allow inline execution if hashes are predictable or improperly scoped.
+- [`unsafe-hashes`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy#unsafe-hashes) lets hash sources also match inline event handlers (such as `onclick`) and `style` attributes. Check that each allowed hash belongs to an attribute the application still needs.
 - Wildcard (`*`) sources may allow loading resources from any origin.
     - Partial wildcards such as `https://*` or `*.cdn.com` should be carefully evaluated.
     - Determine whether allowlisted domains host JSONP endpoints or user-controlled content.
 - Absence or misuse of `frame-ancestors` may expose the application to clickjacking.
-- Missing `object-src`, `base-uri`, or restrictive `default-src` directives may weaken policy effectiveness.
+- A missing `object-src` is only a gap when `default-src` does not restrict it either, because fetch directives such as `object-src` and `script-src` [fall back to `default-src`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/default-src). `base-uri`, `form-action` and `frame-ancestors` do not fall back to it, so `default-src 'none'` alone leaves them unrestricted. Check for them separately.
 - Review usage of `require-trusted-types-for` and `trusted-types`. In high-risk applications, absence of Trusted Types may leave DOM-based injection sinks exposed. If `trusted-types` policies are defined, ensure they are not overly permissive.
 - Check for duplicate directives or conflicting policy definitions that may result in unintended enforcement behavior.
 
