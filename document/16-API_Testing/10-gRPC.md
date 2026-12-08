@@ -112,6 +112,8 @@ Tools that can build and send gRPC requests from the service definitions include
 
 - [grpcurl](https://github.com/fullstorydev/grpcurl)
 - [grpcui](https://github.com/fullstorydev/grpcui)
+- [buf curl](https://buf.build/docs/curl/) - Calls gRPC, gRPC-Web, and Connect methods using server reflection or a local schema.
+- [ghz](https://ghz.sh/) - gRPC load testing tool, for checking stream, message, and call limits.
 - [ZAP](https://www.zaproxy.org/) with the [gRPC add-on](https://www.zaproxy.org/docs/desktop/addons/grpc-support/)
 - [Burp Suite](https://portswigger.net/burp) with the [Blackbox Protobuf](https://github.com/nccgroup/blackboxprotobuf) extension
 

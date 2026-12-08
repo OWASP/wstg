@@ -333,6 +333,9 @@ In an agreed test window or staging environment, verify that usage and compute q
 - [curl](https://curl.se/) - Command-line HTTP client used in the examples above.
 - [hey](https://github.com/rakyll/hey) - HTTP load generator for measuring behavior under concurrent load.
 - [k6](https://k6.io/) - Scriptable load testing tool.
+- [vegeta](https://github.com/tsenart/vegeta) - HTTP load generator that sends requests at a constant rate, useful for finding the exact point where a limit starts to apply.
+- [Locust](https://github.com/locustio/locust) - Load testing tool that scripts multi-step user flows in Python, for limits that apply per account or per workflow.
+- [Turbo Intruder](https://github.com/PortSwigger/turbo-intruder) - Burp extension for sending large numbers of requests quickly, including single-packet attacks that test whether a limit holds when requests arrive at the same time.
 
 ## References
 

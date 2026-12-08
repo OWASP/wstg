@@ -85,7 +85,9 @@ The application should acknowledge an exact duplicate without applying the side 
 
 - [Zed Attack Proxy](https://www.zaproxy.org)
 - [Burp Suite](https://portswigger.net/burp)
-- Vendor webhook CLI or signed-request test harness for the integration under test
+- Vendor webhook CLIs, such as the [Stripe CLI](https://docs.stripe.com/cli), or a signed-request test harness for the integration under test, to send signed test events to a receiver
+- [webhook.site](https://webhook.site/) - Records what a sender actually delivers (headers, signature, and body), so you can replay and modify a delivery against the receiver. Use test data only, since a third party stores the deliveries.
+- [smee.io](https://smee.io/) - Forwards real deliveries to a receiver that is not reachable from the internet, such as a local test instance.
 
 ## References
 
