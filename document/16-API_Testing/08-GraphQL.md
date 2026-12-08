@@ -605,7 +605,8 @@ Test for this by sending a state-changing mutation in the following ways, using 
 
 - As a `GET` request, with the mutation in the `query` parameter: `GET /graphql?query=mutation{...}`.
 - As a `POST` request with `Content-Type: application/x-www-form-urlencoded` and a body of `query=mutation{...}`.
-- As a `POST` request with the usual JSON body but `Content-Type: text/plain` or `multipart/form-data`.
+- As a `POST` request with the usual JSON body, for example `{"query":"mutation{...}"}`, but `Content-Type: text/plain`. A cross-site form with `enctype="text/plain"` or a `fetch` call can send this.
+- As a `POST` request with `Content-Type: multipart/form-data`, with the mutation in a form field. Servers that support file uploads through the [GraphQL multipart request specification](https://github.com/jaydenseric/graphql-multipart-request-spec) read the request from an `operations` field that holds the JSON request, followed by a `map` field (`{}` when there are no files). Other servers may read a `query` field instead.
 
 If any of these requests runs the mutation, check whether the session cookie's `SameSite` attribute or any other control stops it from being sent cross-site. GraphQL Cop runs the first two checks.
 
