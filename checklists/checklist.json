@@ -1429,6 +1429,16 @@
           ]
         },
         {
+          "name": "GraphQL",
+          "id": "WSTG-APIT-08",
+          "reference": "https://wstg.owasp.org/latest/16-API_Testing/08-GraphQL",
+          "objectives": [
+            "Assess that a secure and production-ready configuration is deployed.",
+            "Validate all input fields against generic attacks.",
+            "Ensure that proper access controls are applied."
+          ]
+        },
+        {
           "name": "Inbound Webhooks",
           "id": "WSTG-APIT-09",
           "reference": "https://wstg.owasp.org/latest/16-API_Testing/09-Inbound_Webhooks",
@@ -1448,16 +1458,6 @@
             "Determine whether reflection and built-in services expose information that should not be public.",
             "Assess whether authentication and authorization are enforced for every method, call type, and entry point.",
             "Assess how the service handles unexpected message content, sizes, and errors."
-          ]
-        },
-        {
-          "name": "GraphQL",
-          "id": "WSTG-APIT-99",
-          "reference": "https://wstg.owasp.org/latest/16-API_Testing/99-GraphQL",
-          "objectives": [
-            "Assess that a secure and production-ready configuration is deployed.",
-            "Validate all input fields against generic attacks.",
-            "Ensure that proper access controls are applied."
           ]
         }
       ]
