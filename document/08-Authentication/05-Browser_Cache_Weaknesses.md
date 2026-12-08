@@ -53,12 +53,12 @@ The exact location where that information is stored depends on the client operat
 
 - Mozilla Firefox:
     - Unix/Linux: `~/.cache/mozilla/firefox/`
-    - Windows: `C:\Users\<user_name>\AppData\Local\Mozilla\Firefox\Profiles\<profile-id>\Cache2\`
+    - Windows: `C:\Users\<user_name>\AppData\Local\Mozilla\Firefox\Profiles\<profile-id>\cache2\`
 - Microsoft Edge:
-    - Windows: `C:\Users\<user_name>\AppData\Local\Microsoft\Edge\User Data\Default\Cache`
+    - Windows: `C:\Users\<user_name>\AppData\Local\Microsoft\Edge\User Data\Default\Cache\Cache_Data`
     - Unix/Linux: `~/.cache/microsoft-edge`
 - Chrome:
-    - Windows: `C:\Users\<user_name>\AppData\Local\Google\Chrome\User Data\Default\Cache`
+    - Windows: `C:\Users\<user_name>\AppData\Local\Google\Chrome\User Data\Default\Cache\Cache_Data`
     - Unix/Linux: `~/.cache/google-chrome`
 
 #### Reviewing Cached Information

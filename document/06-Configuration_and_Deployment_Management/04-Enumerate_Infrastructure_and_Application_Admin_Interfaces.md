@@ -116,7 +116,6 @@ Nginx:
 /index.htm
 /index.php
 /nginx_status
-/index.php
 /nginx.conf
 /html/error
 ```

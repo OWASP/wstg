@@ -16,15 +16,12 @@ This document is released under the [Creative Commons 4.0 License](https://creat
 
 ## Leaders
 
-- Elie Saad
 - Rick Mitchell
 
 ## Core Team
 
 - Srinivas Chippagiri (Salesforce Inc)
 - Enes Baldemir
-- Rejah Rehim
-- Victoria Drake
 
 ## Authors
 
@@ -53,6 +50,7 @@ This document is released under the [Creative Commons 4.0 License](https://creat
 - Or Asaf
 - Phu Nguyen (Tony)
 - rbsec
+- Rejah Rehim
 - Rick Mitchell
 - Rishu Ranjan
 - Rubal Jain
@@ -100,13 +98,10 @@ This document is released under the [Creative Commons 4.0 License](https://creat
 
 ## Trademarks
 
-- Java, Java Web Server, and JSP are registered trademarks of Sun Microsystems, Inc.
-- Merriam-Webster is a trademark of Merriam-Webster, Inc.
+- Java is a registered trademark of Oracle and/or its affiliates.
 - Microsoft is a registered trademark of Microsoft Corporation.
-- Octave is a service mark of Carnegie Mellon University.
 - Open Worldwide Application Security Project and OWASP are registered trademarks of the OWASP Foundation, Inc.
-- VeriSign and Thawte are registered trademarks of VeriSign, Inc.
-- Visa is a registered trademark of VISA USA.
+- Visa is a registered trademark of Visa International Service Association.
 
 All other products and company names may be trademarks of their respective owners. Use of a term in this document should not be regarded as affecting the validity of any trademark or service mark.
 

@@ -78,13 +78,15 @@ Many AI crawlers, used by AI companies to collect training data, have been obser
 
 From a testing perspective, `robots.txt` entries intended to block AI crawlers (e.g., `User-Agent: GPTBot`, `User-Agent: ClaudeBot`) may be ineffective and sensitive paths listed in `robots.txt` remain discoverable by any crawler that ignores the protocol.
 
-#### Analyze robots.txt Using Google Webmaster Tools
+#### Analyze robots.txt Using Google Search Console
 
-Site owners can use the Google "Analyze robots.txt" function to analyze the site as part of its [Google Webmaster Tools](https://search.google.com/search-console/about). This tool can assist with testing and the procedure is as follows:
+Site owners (or testers granted access to a verified property) can use [Google Search Console](https://search.google.com/search-console/about) to see how Google processes the `robots.txt` file. The former "robots.txt Tester" was retired in 2023 and replaced by the robots.txt report. The procedure is as follows:
 
-1. Sign into Google Webmaster Tools with a Google account.
-2. On the dashboard, enter the URL for the site to be analyzed.
-3. Choose between the available methods and follow the on screen instruction.
+1. Sign into Google Search Console with a Google account that has access to the property.
+2. Open **Settings**, then under **Crawling** open the **robots.txt** report to see the files Google found, when they were last fetched, and any parsing errors or warnings.
+3. Use the **URL Inspection** tool on specific URLs to confirm whether they are blocked by `robots.txt`.
+
+For testing without Search Console access, open-source parsers such as [Google's robotstxt library](https://github.com/google/robotstxt) can be used to evaluate rules against specific paths.
 
 ### META Tags
 

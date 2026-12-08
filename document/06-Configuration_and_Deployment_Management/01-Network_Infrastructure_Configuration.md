@@ -76,7 +76,7 @@ Some companies choose not to manage all aspects of their web server applications
 - [ScoutSuite](https://github.com/nccgroup/ScoutSuite) - multi-cloud (AWS/Azure/GCP) security configuration auditing, including security groups/NSGs and network exposure.
 - [Prowler](https://github.com/prowler-cloud/prowler) - AWS/Azure/GCP security assessment, including network and firewall rule checks.
 - [kube-bench](https://github.com/aquasecurity/kube-bench) - CIS Kubernetes Benchmark scanner.
-- [kube-hunter](https://github.com/aquasecurity/kube-hunter) - identifies exposed Kubernetes network-facing components.
+- [kube-hunter](https://github.com/aquasecurity/kube-hunter) - identifies exposed Kubernetes network-facing components (no commits since March 2024). [Kubescape](https://github.com/kubescape/kubescape) is a more actively developed alternative for Kubernetes posture scanning.
 - [Shodan](https://www.shodan.io/) / [Censys](https://censys.com/) - internet-wide scan data useful for identifying unintentionally exposed infrastructure during black-box assessments.
 
 ## References

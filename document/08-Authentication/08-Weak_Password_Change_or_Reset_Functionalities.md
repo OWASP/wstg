@@ -97,7 +97,7 @@ In this model, the user is emailed a link that contains a token. They can then c
 
   The security of the process is entirely reliant on an attacker not being able to guess or brute-force a token. The tokens should be generated with a Cryptographically Secure Pseudo-Random Number Generator (CSPRNG), and should be sufficiently long that it is impractical for an attacker to guess or brute-force. At least 128 bits (or 32 hex characters) is a sufficient minimum to make such an online attack impractical.
 
-  Tokens should never be generated based on known values, such as by taking the MD5 hash of the user's email with `md5($email)`, or using GUIDs which may use insecure PRNG functions, or may not even be random depending on the type.
+  Tokens should never be generated based on known values, such as by taking a hash of the user's email (for example `md5($email)` or `sha256($email)`), since anyone who knows the input can calculate the token, or using GUIDs which may use insecure PRNG functions, or may not even be random depending on the type.
 
   Testers should also verify how password reset tokens are stored on the server. If reset tokens are stored in plaintext in the database, an attacker who gains database access may be able to reuse them to reset user passwords. A more secure implementation stores a hashed version of the token and compares the hash during validation.
 

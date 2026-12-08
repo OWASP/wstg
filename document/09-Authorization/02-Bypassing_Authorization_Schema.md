@@ -203,7 +203,7 @@ Often admin panels or administrative related bits of functionality are only acce
     - `127.0.0.1` (or anything in the `127.0.0.0/8` address space)
     - `::1` (IPv6 only contains one official loopback address)
     - `localhost`
-    - Any [RFC1918](https://tools.ietf.org/html/rfc1918) address:
+    - Any [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918) address:
         - `10.0.0.0/8`
         - `172.16.0.0/12`
         - `192.168.0.0/16`

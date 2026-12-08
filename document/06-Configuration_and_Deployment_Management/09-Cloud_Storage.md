@@ -50,13 +50,13 @@ A `200` with an XML `<EnumerationResults>` body on the list probe means the cont
 
 URL format (public XML-style endpoint): `https://storage.googleapis.com/<bucket-name>/<object-name>`.
 
-| Probe | curl | gsutil (gray-box) |
+| Probe | curl | gcloud storage (gray-box) |
 |---|---|---|
-| List | `curl "https://storage.googleapis.com/storage/v1/b/<bucket>/o"` | `gsutil ls gs://<bucket>` |
-| Get | `curl "https://storage.googleapis.com/<bucket>/<object>"` | `gsutil cat gs://<bucket>/<object>` |
-| Write | `curl -X POST --data-binary @test.txt "https://storage.googleapis.com/upload/storage/v1/b/<bucket>/o?uploadType=media&name=test.txt"` | `gsutil cp test.txt gs://<bucket>/test.txt` |
+| List | `curl "https://storage.googleapis.com/storage/v1/b/<bucket>/o"` | `gcloud storage ls gs://<bucket>` |
+| Get | `curl "https://storage.googleapis.com/<bucket>/<object>"` | `gcloud storage cat gs://<bucket>/<object>` |
+| Write | `curl -X POST --data-binary @test.txt "https://storage.googleapis.com/upload/storage/v1/b/<bucket>/o?uploadType=media&name=test.txt"` | `gcloud storage cp test.txt gs://<bucket>/test.txt` |
 
-A `200` with a JSON object list on the list probe means public listing is enabled, commonly via an `allUsers`/`allAuthenticatedUsers` IAM binding or legacy ACL rather than GCS's default. `gsutil iam get gs://<bucket>` confirms the binding directly where credentials are available.
+A `200` with a JSON object list on the list probe means public listing is enabled, commonly via an `allUsers`/`allAuthenticatedUsers` IAM binding or legacy ACL rather than GCS's default. `gcloud storage buckets get-iam-policy gs://<bucket>` confirms the binding directly where credentials are available.
 
 On Windows, replace single quotes (`'`) with double quotes (`"`) in the curl commands above.
 
@@ -66,7 +66,7 @@ Beyond a simple public/private toggle, all three providers support fine-grained 
 
 - AWS S3: review bucket policies and ACLs for grants to `AllUsers`/`AuthenticatedUsers` (the S3 equivalent of "public"), and for bucket policies that grant broad `s3:*` or `s3:GetObject`/`s3:PutObject` to a wildcard principal (`"Principal": "*"`) or to another AWS account that shouldn't need access. Also confirm [S3 Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html) is enabled at the account/bucket level unless explicitly required otherwise - it acts as a safety net even if an individual policy is misconfigured. `aws s3api get-bucket-acl` and `aws s3api get-bucket-policy` show the effective configuration in gray-box testing.
 - Azure Blob Storage: review the container's public access level (`Private`/`Blob`/`Container`) as above, and separately review any Shared Access Signature (SAS) policies and RBAC role assignments (`Storage Blob Data Reader/Contributor`) scoped to the storage account for grants wider than needed.
-- GCS: review IAM bindings (`gsutil iam get gs://<bucket>`) and any legacy per-object/per-bucket ACLs for `allUsers` (public) or `allAuthenticatedUsers` (any Google account, not just this application's users) bindings, since the latter is often mistaken for "still private" when it is not.
+- GCS: review IAM bindings (`gcloud storage buckets get-iam-policy gs://<bucket>`) and any legacy per-object/per-bucket ACLs for `allUsers` (public) or `allAuthenticatedUsers` (any Google account, not just this application's users) bindings, since the latter is often mistaken for "still private" when it is not.
 
 In all three cases, distinguish objects that are public by design (e.g. static site assets, public downloads) from configuration, backup, or user-data objects that ended up public unintentionally - the intent behind the object, not just its reachability, determines whether a finding is real.
 
@@ -92,7 +92,7 @@ Object versioning (keeping prior versions of an object after it is overwritten o
 
 - [AWS CLI](https://aws.amazon.com/cli/)
 - [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/) / [Azure Storage Explorer](https://azure.microsoft.com/en-us/products/storage/storage-explorer)
-- [gcloud storage](https://docs.cloud.google.com/sdk/gcloud/reference/storage) (Google Cloud CLI; legacy [gsutil](https://cloud.google.com/storage/docs/gsutil))
+- [gcloud storage](https://docs.cloud.google.com/sdk/gcloud/reference/storage) (Google Cloud CLI; replaces the legacy [gsutil](https://cloud.google.com/storage/docs/gsutil))
 - [S3Scanner](https://github.com/sa7mon/S3Scanner) - bucket discovery and permission enumeration
 - [cloud_enum](https://github.com/initstring/cloud_enum) - multi-cloud (AWS/Azure/GCP) storage enumeration
 - [ScoutSuite](https://github.com/nccgroup/ScoutSuite) / [Prowler](https://github.com/prowler-cloud/prowler) - broader cloud security posture review, including storage ACL/IAM findings

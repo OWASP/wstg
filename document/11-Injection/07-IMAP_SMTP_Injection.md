@@ -195,5 +195,5 @@ Footer = V101 FETCH 4791
 
 ### Whitepapers
 
-- [RFC 0821 "Simple Mail Transfer Protocol"](https://tools.ietf.org/html/rfc821)
-- [RFC 3501 "Internet Message Access Protocol - Version 4rev1"](https://tools.ietf.org/html/rfc3501)
+- [RFC 5321 "Simple Mail Transfer Protocol"](https://www.rfc-editor.org/rfc/rfc5321)
+- [RFC 9051 "Internet Message Access Protocol (IMAP) - Version 4rev2"](https://www.rfc-editor.org/rfc/rfc9051)

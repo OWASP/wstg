@@ -48,14 +48,14 @@ This input will add an image tag to the page that will execute arbitrary JavaScr
 Consider the following HTML code and script:
 
 ```html
-<script src="../js/jquery-1.7.1.js"></script>
+<script src="../js/jquery-3.7.1.js"></script>
 <script>
 function setMessage(){
     var t=location.hash.slice(1);
     $("div[id="+t+"]").text("The DOM is now loaded and can be manipulated.");
 }
-$(document).ready(setMessage  );
-$(window).bind("hashchange",setMessage)
+$(setMessage);
+$(window).on("hashchange",setMessage);
 </script>
 <body>
     <script src="../js/embed.js"></script>

@@ -41,7 +41,7 @@ In browser and Node.js runtimes, the host controls what a module can do via the 
    wasm-objdump -x -j Import module.wasm
    ```
 
-   For modules built against the WebAssembly Component Model (WASI Preview 2), inspect the typed WebAssembly Interface Type (WIT) imports instead:
+   For modules built against the WebAssembly Component Model (WASI Preview 2 / 0.2, or WASI 0.3, which is the current stable release and adds async functions with `stream<T>` and `future<T>`), inspect the typed WebAssembly Interface Type (WIT) imports instead:
 
    ```sh
    wasm-tools component wit component.wasm
@@ -97,7 +97,7 @@ WASI uses a capability-based model where the host grants access to specific dire
 Server-side and edge WASI workloads often run alongside host secrets and internal networks.
 
 1. Inspect imports for environment access (`environ_get` and `environ_sizes_get` in WASI Preview 1, or `wasi:cli/environment` in Preview 2) and networking (`sock_accept`, `sock_recv`, `sock_send`, or `wasi:http/outgoing-handler` and `wasi:sockets`).
-2. Check whether the host runtime inherits the full host environment (for example, `--inherit-env` in Wasmtime or passing `process.env` directly into a WASI context). If the Wasm module logs diagnostics, renders templates, or executes user-supplied plugins, test whether host secrets (cloud credentials, database connection strings, or API tokens) can be read from the guest environment.
+2. Check whether the host runtime inherits the full host environment (consult the runtime's current documentation for its environment options, or look for host code passing `process.env` directly into a WASI context). If the Wasm module logs diagnostics, renders templates, or executes user-supplied plugins, test whether host secrets (cloud credentials, database connection strings, or API tokens) can be read from the guest environment.
 3. When the module has outbound HTTP or socket capabilities (either through WASI interfaces or host-imported `fetch` bindings), test for SSRF:
    - Supply internal target addresses such as `http://169.254.169.254/latest/meta-data/`, `http://127.0.0.1:<port>/`, or internal cluster DNS names.
    - Test DNS rebinding and HTTP redirects (such as an external URL returning `302 Found` to `http://127.0.0.1/`) to verify whether the host enforces allowlists after redirect resolution and IP resolution rather than only on the initial URL string.
@@ -116,7 +116,8 @@ To test for cross-tenant state leakage:
 
 ### Analysis Notes and Limitations
 
-- WASI Preview 1 versus Preview 2 (Component Model): Legacy WASI modules import flat C-style functions from `wasi_snapshot_preview1`, whereas newer WASI Preview 2 components import versioned WIT interfaces (`wasi:filesystem`, `wasi:cli`, `wasi:http`, `wasi:sockets`). Standard `wasm-objdump` does not parse Component Model binaries; use `wasm-tools component wit` to inspect their capability surface.
+- WASI Preview 1 versus Preview 2 and 0.3 (Component Model): Legacy WASI modules import flat C-style functions from `wasi_snapshot_preview1` (45 functions; its socket support is limited to `sock_accept`, `sock_recv`, `sock_send` and `sock_shutdown`, with no `listen` or `connect`). WASI Preview 2 (0.2, released January 2024) components and WASI 0.3 (released June 2026, the current stable release) import versioned WIT interfaces (`wasi:filesystem`, `wasi:cli`, `wasi:http`, `wasi:sockets`) that can be reviewed one interface at a time, and 0.3 removes the `wasi:io` package. Standard `wasm-objdump` does not parse Component Model binaries; use `wasm-tools component wit` to inspect their capability surface. Record the exact interface versions in the report, because they differ between runtime releases.
+- Host adapters: A Preview 1 module may be run on a newer host through an adapter that maps its flat imports onto component interfaces. Verify from the host configuration that the adapter does not grant the module broader capabilities (filesystem, environment, network) than the module needs.
 - Runtime sandbox bugs versus misconfigurations: This test case evaluates host configuration and boundary trust assumptions. Escape vulnerabilities caused by bugs in the underlying Wasm engine (such as JIT compiler or bounds-check flaws in V8, Wasmtime, or Wasmer) depend on the exact engine version and should be tracked against vendor security advisories.
 - Capability lifetime: In most Wasm runtimes, capabilities passed at instantiation (such as preopened file descriptors or closures inside `importObject`) remain valid for the entire lifetime of the instance and cannot be revoked dynamically once execution begins.
 
@@ -138,7 +139,7 @@ To test for cross-tenant state leakage:
 ## Tools
 
 - [WebAssembly Binary Toolkit (WABT)](https://github.com/WebAssembly/wabt) - `wasm-objdump -x -j Import` for enumerating core module and WASI Preview 1 imports.
-- [wasm-tools](https://github.com/bytecodealliance/wasm-tools) - `wasm-tools component wit` for inspecting WASI Preview 2 and Component Model interfaces.
+- [wasm-tools](https://github.com/bytecodealliance/wasm-tools) - `wasm-tools component wit` for inspecting WASI Preview 2, WASI 0.3 and Component Model interfaces.
 - [Wasmtime](https://github.com/bytecodealliance/wasmtime) - Bytecode Alliance WebAssembly runtime with fine-grained WASI capability flags for local reproduction and testing.
 - [ZAP](https://www.zaproxy.org/) and [Burp Suite](https://portswigger.net/burp) - Intercepting proxies for testing SSRF, path traversal, and cross-tenant state leakage against server-side and edge Wasm endpoints.
 

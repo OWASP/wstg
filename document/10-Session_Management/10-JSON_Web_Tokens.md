@@ -65,7 +65,7 @@ The payload of the JWT contains the actual data. An example payload is shown bel
 
 The payload is it not usually encrypted, so review it to determine whether there is any sensitive of potentially inappropriate data included within it.
 
-This JWT includes the username and administrative status of the user, as well as two standard claims (`iat` and `exp`). These claims are defined in [RFC 7519](https://tools.ietf.org/html/rfc7519#section-4.1), a brief summary of them is given in the table below:
+This JWT includes the username and administrative status of the user, as well as two standard claims (`iat` and `exp`). These claims are defined in [RFC 7519](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1), a brief summary of them is given in the table below:
 
 | Claim | Full Name | Description |
 |-------|-----------|-------------|
@@ -227,7 +227,7 @@ In order to test this, modify the contents of the JWT, and then use the previous
 
 ### Attacker Provided Public Key (Embedded JWK)
 
-The [JSON Web Signature (JWS) standard (RFC 7515 §4.1.3)](https://tools.ietf.org/html/rfc7515#section-4.1.3) allows the public key used to verify the signature to be embedded directly into the header using the `jwk` parameter. If the server-side verification library blindly accepts this embedded key without checking it against a truststore or allowlist of known public keys, an attacker can embed their own public key and sign forged tokens with the corresponding private key.
+The [JSON Web Signature (JWS) standard (RFC 7515 §4.1.3)](https://datatracker.ietf.org/doc/html/rfc7515#section-4.1.3) allows the public key used to verify the signature to be embedded directly into the header using the `jwk` parameter. If the server-side verification library blindly accepts this embedded key without checking it against a truststore or allowlist of known public keys, an attacker can embed their own public key and sign forged tokens with the corresponding private key.
 
 For example, an attacker can embed their public key directly into the header:
 
@@ -285,7 +285,7 @@ This allows an attacker to force the application to use a known key (e.g., "atta
 
 ### JWKS URL (jku) and X.509 URL (x5u) Header Injection
 
-The [JSON Web Signature (JWS) specification (RFC 7515 §4.1.2, §4.1.5)](https://tools.ietf.org/html/rfc7515#section-4.1.2) supports header parameters that point to external public key stores:
+The [JSON Web Signature (JWS) specification (RFC 7515 §4.1.2, §4.1.5)](https://datatracker.ietf.org/doc/html/rfc7515#section-4.1.2) supports header parameters that point to external public key stores:
 
 - `jku` (JWK Set URL): A URI referring to a resource for a set of JSON-encoded public keys.
 - `x5u` (X.509 URL): A URI referring to a resource for a set of X.509 public key certificates.
@@ -336,8 +336,8 @@ The `x5u` parameter can be tested the same way: instead of hosting a JWKS docume
 
 In distributed microservice and multi-tenant architectures, multiple distinct services frequently share a centralized Identity Provider (IdP). A common authorization flaw occurs when a downstream service validates the cryptographic signature of the token against the IdP, but fails to assert that the token was explicitly issued for that specific service.
 
-- `aud` (Audience): Identifies the recipients that the JWT is intended for ([RFC 7519 §4.1.3](https://tools.ietf.org/html/rfc7519#section-4.1.3)).
-- `iss` (Issuer): Identifies the principal that issued the JWT ([RFC 7519 §4.1.1](https://tools.ietf.org/html/rfc7519#section-4.1.1)).
+- `aud` (Audience): Identifies the recipients that the JWT is intended for ([RFC 7519 §4.1.3](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.3)).
+- `iss` (Issuer): Identifies the principal that issued the JWT ([RFC 7519 §4.1.1](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.1)).
 
 If Service B trusts the IdP signature but omits `aud` validation, an attacker with valid credentials on a low-privilege Service A can capture their token and replay it against Service B.
 
@@ -381,7 +381,7 @@ If Service B trusts the IdP signature but omits `aud` validation, an attacker wi
 
 ## References
 
-- [RFC 7515 JSON Web Signature (JWS)](https://tools.ietf.org/html/rfc7515)
-- [RFC 7519 JSON Web Token (JWT)](https://tools.ietf.org/html/rfc7519)
-- [RFC 8725 JSON Web Token Best Current Practices](https://tools.ietf.org/html/rfc8725)
+- [RFC 7515 JSON Web Signature (JWS)](https://datatracker.ietf.org/doc/html/rfc7515)
+- [RFC 7519 JSON Web Token (JWT)](https://datatracker.ietf.org/doc/html/rfc7519)
+- [RFC 8725 JSON Web Token Best Current Practices](https://datatracker.ietf.org/doc/html/rfc8725)
 - [OWASP JSON Web Token Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html)

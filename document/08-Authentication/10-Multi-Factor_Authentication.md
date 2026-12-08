@@ -50,7 +50,7 @@ All of the different login methods should be reviewed, to ensure that MFA is enf
 
 If the authentication is done in multiple steps then it may be possible to bypass it by completing the first step of the authentication process (entering the username and password), and then force-browsing to the application or making direct API requests without completing the second stage (entering the MFA code).
 
-If the authentication is using a OpenID Connect (OIDC) provider that allows custom authentication flows (or policies) such as Azure B2C, there may be multiple flows defined, some of which may not require MFA. For example if the application authenticates with a flow called `B2C_1_SignInWithMFA`, then try tampering that to `B2C_1_SignIn`, `B2C_1_SignInWithoutMFA` or other similar values.
+If the authentication is using a OpenID Connect (OIDC) provider that allows custom authentication flows (or policies) such as Microsoft Entra External ID (formerly Azure AD B2C), there may be multiple flows defined, some of which may not require MFA. For example if the application authenticates with a flow called `B2C_1_SignInWithMFA`, then try tampering that to `B2C_1_SignIn`, `B2C_1_SignInWithoutMFA` or other similar values.
 
 In some cases, there may also be intentional MFA bypasses implemented, such as not requiring MFA:
 

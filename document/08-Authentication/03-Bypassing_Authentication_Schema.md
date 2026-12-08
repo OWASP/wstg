@@ -84,7 +84,7 @@ The following figure shows that with a simple SQL injection attack, it is someti
 
 ### PHP Loose Comparison
 
-If an attacker has been able to retrieve the application source code by exploiting a previously discovered vulnerability (e.g., directory traversal), or from a web repository (Open Source Applications), it could be possible to perform refined attacks against the implementation of the authentication process.
+If an attacker has been able to retrieve the application source code by exploiting a previously discovered vulnerability (e.g., directory traversal), or from a web repository (Open Source Applications), it could be possible to perform refined attacks against the implementation of the authentication process. The example below is from phpBB 2.0.12, but the same class of bug applies to modern code that compares secrets or hashes with the loose `==` operator.
 
 In the following example (PHPBB 2.0.12 - Authentication Bypass Vulnerability), at line 2 the `unserialize()` function parses a user supplied cookie and sets values inside the `$sessiondata` array. At line 7, the user's MD5 password hash stored inside the backend database (`$auto_login_key`) is compared to the one supplied (`$sessiondata['autologinid']`) by the user.
 
@@ -137,6 +137,8 @@ This can be exploitable where two password hashes are compared, and both of them
 The two passwords are clearly different, but since they both hash to strings that equal zero in scientific notation ("0e462097431906509019562988736854" and "0e405967825401955372549139051580" respectively), the comparison will return true and the user will be logged in.
 
 In order to test for this, first you need to identify the type of hashing used by the application. Then you can set a password on a user account that produces this type of hash, and then attempt to login with a different password that would produce a different hashes that would also evaluate to zero. Strings for various password hashes are available in the [spaze/hashes](https://github.com/spaze/hashes) GitHub repository.
+
+> Note: PHP 8 changed how numbers are compared with non-numeric strings (for example `0 == "abc"` is now `false`). However, two numeric strings such as `"0e462097431906509019562988736854"` and `"0e405967825401955372549139051580"` are still compared as numbers by `==`, so magic hash collisions remain exploitable on current PHP versions. Secure code should use `password_verify()` for passwords, and `hash_equals()` or the strict `===` operator for other secret comparisons.
 
 If this is successful, it not only implies that the application is insecurely comparing password hashes, but also that they're not salting passwords, and most likely that they're using a legacy hashing algorithm.
 

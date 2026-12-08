@@ -162,7 +162,7 @@ Some applications block references to `localhost` and `127.0.0.1`. This can be c
 - String obfuscation
 - Creating a public DNS on a domain you own that resolves to `127.0.0.1`
 
-Sometimes the application allows input that matches a certain expression, like a domain. That can be circumvented if the URL schema parser is not properly implemented, resulting in attacks similar to [semantic attacks](https://tools.ietf.org/html/rfc3986#section-7.6).
+Sometimes the application allows input that matches a certain expression, like a domain. That can be circumvented if the URL schema parser is not properly implemented, resulting in attacks similar to [semantic attacks](https://datatracker.ietf.org/doc/html/rfc3986#section-7.6).
 
 - Using the `@` character to separate between the userinfo and the host: `https://expected-domain@attacker-domain`
 - URL fragmentation with the `#` character: `https://attacker-domain#expected-domain`
@@ -194,7 +194,7 @@ SSRF is known to be one of the hardest attacks to defeat without the use of allo
 - [Bugcrowd Webinar: SSRF](https://www.bugcrowd.com/resources/levelup/server-side-forgery-request/)
 - [Hackerone Blog: SSRF](https://www.hackerone.com/blog-How-To-Server-Side-Request-Forgery-SSRF)
 - [Hacker101: SSRF](https://www.hacker101.com/sessions/ssrf.html)
-- [URI Generic Syntax](https://tools.ietf.org/html/rfc3986)
+- [URI Generic Syntax](https://datatracker.ietf.org/doc/html/rfc3986)
 - [OWASP Top 10 for Large Language Model Applications (LLM01: Prompt Injection and LLM06: Excessive Agency)](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 - [OWASP LLM Prompt Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)
 - [OWASP AI Testing Guide](https://owasp.org/projects/ai-testing-guide)
