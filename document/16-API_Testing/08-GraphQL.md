@@ -599,14 +599,15 @@ For every query that appears to be blocked or restricted, try prefixing it with 
 
 ### Cross-Site Request Forgery
 
-GraphQL endpoints usually expect a JSON body sent with `Content-Type: application/json`, which a cross-site HTML form cannot send. Some servers also accept queries in a `GET` query string, or `POST` bodies sent as `application/x-www-form-urlencoded`, and these can be sent cross-site. If the API authenticates with cookies, this opens it to [Cross Site Request Forgery](../10-Session_Management/05-Cross_Site_Request_Forgery.md).
+GraphQL endpoints usually expect a JSON body sent with `Content-Type: application/json`, which a cross-site HTML form cannot send. Some servers also accept queries in a `GET` query string, accept form-encoded `POST` bodies, or parse the body as JSON whatever its content type. A browser sends all of these cross-site without a CORS preflight. If the API authenticates with cookies, this opens it to [Cross Site Request Forgery](../10-Session_Management/05-Cross_Site_Request_Forgery.md).
 
 Test for this by sending a state-changing mutation in the following ways, using a valid session cookie:
 
 - As a `GET` request, with the mutation in the `query` parameter: `GET /graphql?query=mutation{...}`.
 - As a `POST` request with `Content-Type: application/x-www-form-urlencoded` and a body of `query=mutation{...}`.
+- As a `POST` request with the usual JSON body but `Content-Type: text/plain` or `multipart/form-data`.
 
-If either request runs the mutation, check whether the session cookie's `SameSite` attribute or any other control stops it from being sent cross-site. GraphQL Cop runs both checks.
+If any of these requests runs the mutation, check whether the session cookie's `SameSite` attribute or any other control stops it from being sent cross-site. GraphQL Cop runs the first two checks.
 
 ### Detailed Error Message
 
@@ -638,7 +639,7 @@ A tester should try and gain access to underlying API methods as it may be possi
     - Add object request rate limiting in code.
     - Prevent batching for sensitive objects.
     - Limit the number of queries that can run at one time.
-- Do not accept queries over `GET` or as form-encoded `POST` bodies, or at least never run mutations from them, to prevent cross-site request forgery.
+- Prevent cross-site request forgery: never run mutations from `GET` requests, which the [GraphQL over HTTP specification](https://graphql.github.io/graphql-over-http/draft/) forbids, and only accept `POST` bodies with a JSON content type. Alternatively, require a custom header that forces a CORS preflight, as Apollo Server's `csrfPrevention` option does (on by default since Apollo Server 4).
 - Middleware such as [GraphQL Armor](https://github.com/Escape-Technologies/graphql-armor) for Apollo Server and GraphQL Yoga applies several of these limits (depth, cost, aliases, directives, tokens) and blocks field suggestions.
 - Prevent query denylist bypass: implement access controls at the resolver level rather than relying solely on operation-name blocklists, since GraphQL aliases let callers invoke any field under an arbitrary name.
 
