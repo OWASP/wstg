@@ -4,17 +4,17 @@
 
 16.1 [API Reconnaissance](01-API_Reconnaissance.md)
 
-16.2 [API Broken Object Level Authorization](02-API_Broken_Object_Level_Authorization.md)
+16.2 [API Broken Object Level Authorization](02-Broken_Object_Level_Authorization.md)
 
 16.3 [Excessive Data Exposure](03-Excessive_Data_Exposure.md)
 
-16.4 [API Broken Function Level Authorization](04-API_Broken_Function_Level_Authorization.md)
+16.4 [API Broken Function Level Authorization](04-Broken_Function_Level_Authorization.md)
 
 16.5 [Testing API Authentication Mechanisms](05-Testing_API_Authentication_Mechanisms.md)
 
-16.6 [API Rate Limiting and Resource Consumption](06-API_Rate_Limiting_and_Resource_Consumption.md)
+16.6 [API Rate Limiting and Resource Consumption](06-Rate_Limiting_and_Resource_Consumption.md)
 
-16.7 [API Mass Assignment](07-API_Mass_Assignment.md)
+16.7 [API Mass Assignment](07-Mass_Assignment.md)
 
 16.8 [GraphQL](08-GraphQL.md)
 

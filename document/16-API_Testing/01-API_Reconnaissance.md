@@ -220,7 +220,7 @@ The generated file begins as follows:
     },
 ```
 
-Import the document with the ZAP [OpenAPI Support](https://www.zaproxy.org/docs/desktop/addons/openapi-support/) add-on or the Burp Suite OpenAPI Parser extension (see [General Tools](#general-tools)). The proxy adds every endpoint to its site tree, so you can run the tests in this section against them. Noir replaces each path parameter with a sample value, so a route with an `:id` placeholder appears as `/api/v1/mobile/1`, and keeps the original names under `x-noir-unmapped-path-params`. Use these when testing for [API Broken Object Level Authorization](02-API_Broken_Object_Level_Authorization.md).
+Import the document with the ZAP [OpenAPI Support](https://www.zaproxy.org/docs/desktop/addons/openapi-support/) add-on or the Burp Suite OpenAPI Parser extension (see [General Tools](#general-tools)). The proxy adds every endpoint to its site tree, so you can run the tests in this section against them. Noir replaces each path parameter with a sample value, so a route with an `:id` placeholder appears as `/api/v1/mobile/1`, and keeps the original names under `x-noir-unmapped-path-params`. Use these when testing for [API Broken Object Level Authorization](02-Broken_Object_Level_Authorization.md).
 
 ### Port Scanning
 

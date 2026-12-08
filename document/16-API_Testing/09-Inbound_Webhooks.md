@@ -60,13 +60,13 @@ The application should acknowledge an exact duplicate without applying the side 
 
 1. Disable or uninstall the integration as an authorized user, then replay a previously valid event. It must fail.
 2. Rotate the signing secret, then replay events signed with the old secret.
-3. As a low-privilege user, attempt to list, edit, or delete another team's webhook configuration. Apply [API Broken Object Level Authorization](02-API_Broken_Object_Level_Authorization.md) and [API Broken Function Level Authorization](04-API_Broken_Function_Level_Authorization.md).
+3. As a low-privilege user, attempt to list, edit, or delete another team's webhook configuration. Apply [API Broken Object Level Authorization](02-Broken_Object_Level_Authorization.md) and [API Broken Function Level Authorization](04-Broken_Function_Level_Authorization.md).
 4. Confirm disabled hooks do not remain active while disappearing from the management UI.
 
 ## Related Test Cases
 
-- [API Broken Object Level Authorization](02-API_Broken_Object_Level_Authorization.md)
-- [API Broken Function Level Authorization](04-API_Broken_Function_Level_Authorization.md)
+- [API Broken Object Level Authorization](02-Broken_Object_Level_Authorization.md)
+- [API Broken Function Level Authorization](04-Broken_Function_Level_Authorization.md)
 - [Payment Functionality](../14-Business_Logic/10-Payment_Functionality.md)
 - [Server-Side Request Forgery](../11-Injection/16-Server-Side_Request_Forgery.md)
 - [Weak Transport Layer Security](../13-Weak_Cryptography/01-Weak_Transport_Layer_Security.md)

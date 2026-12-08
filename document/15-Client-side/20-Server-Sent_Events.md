@@ -127,7 +127,7 @@ Review the handlers that process events. If event data is written to the page wi
 
 - Check that private streams are sent with `Cache-Control: no-store`, and that a shared cache or CDN does not serve one user's stream to another. See [Browser Cache Weaknesses](../08-Authentication/05-Browser_Cache_Weaknesses.md).
 - Check that streams are only served over HTTPS. A page served over HTTPS cannot open an `http://` stream, but the stream URL may still be reachable over HTTP.
-- Open many streams with one account and check whether the server limits them per user and closes idle connections. Long-lived connections use server resources even when no events are sent. See [API Rate Limiting and Resource Consumption](../16-API_Testing/06-API_Rate_Limiting_and_Resource_Consumption.md).
+- Open many streams with one account and check whether the server limits them per user and closes idle connections. Long-lived connections use server resources even when no events are sent. See [API Rate Limiting and Resource Consumption](../16-API_Testing/06-Rate_Limiting_and_Resource_Consumption.md).
 
 ## Related Test Cases
 
