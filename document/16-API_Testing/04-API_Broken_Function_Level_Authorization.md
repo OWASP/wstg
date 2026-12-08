@@ -91,14 +91,14 @@ To prevent BFLA vulnerabilities, implement the following mitigations:
 - **Burp Suite**: Use **Repeater** or **Intruder** to send requests as lower-privilege users to test if function-level restrictions are enforced.
 - [Autorize](https://github.com/PortSwigger/autorize) (Burp extension): Browse the API as a high-privilege user while Autorize repeats each request with a low-privilege user's session and with no session, and flags responses that look the same.
 - **Postman**: Manually send API requests as different user roles and observe responses.
-- **Fuzzing Tools**: Use fuzzers to test different function parameters and methods to identify potential authorization weaknesses.
+- **Fuzzing Tools**: Use the ZAP Fuzzer, Burp Intruder, or [ffuf](https://github.com/ffuf/ffuf) to test different function paths, parameters, and HTTP methods for authorization weaknesses.
+- **Practice Labs**: [OWASP crAPI](https://github.com/OWASP/crAPI) and [VAmPI](https://github.com/erev0s/VAmPI) are intentionally vulnerable APIs for practicing this test.
 
 ## References
 
 - [OWASP API Security Top 10: BFLA](https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/)
 - [Privilege Escalation](../09-Authorization/03-Privilege_Escalation.md)
 - [GraphQL](08-GraphQL.md)
-- [OWASP crAPI](https://github.com/OWASP/crAPI) and [VAmPI](https://github.com/erev0s/VAmPI): Intentionally vulnerable APIs for practicing the OWASP API Security Top 10 tests.
 - [OWASP Top 10 for Large Language Model Applications (LLM06: Excessive Agency)](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 - [OWASP AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html)
 - [PortSwigger Web Security Academy: Web LLM attacks](https://portswigger.net/web-security/llm-attacks)
