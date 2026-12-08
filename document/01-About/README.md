@@ -118,4 +118,4 @@ Contact details for the [OWASP Foundation](https://owasp.org/) are available [on
 
 [![Follow OWASP on LinkedIn](images/follow_badge.png)](https://www.linkedin.com/company/owasp/)
 
-[![Follow @owasp_wstg on twitter](https://img.shields.io/twitter/follow/owasp_wstg?style=social)](https://twitter.com/owasp_wstg)
+[![Follow OWASP WSTG on X](https://img.shields.io/twitter/follow/owasp_wstg?style=social)](https://x.com/owasp_wstg)
