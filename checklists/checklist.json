@@ -1370,7 +1370,7 @@
         {
           "name": "API Broken Object Level Authorization",
           "id": "WSTG-APIT-02",
-          "reference": "https://wstg.owasp.org/latest/16-API_Testing/02-API_Broken_Object_Level_Authorization",
+          "reference": "https://wstg.owasp.org/latest/16-API_Testing/02-Broken_Object_Level_Authorization",
           "objectives": [
             "The objective of this test is to identify whether the API enforces proper **object-level authorization** checks, ensuring that users can only access and manipulate objects they are authorized to interact with."
           ]
@@ -1388,7 +1388,7 @@
         {
           "name": "API Broken Function Level Authorization",
           "id": "WSTG-APIT-04",
-          "reference": "https://wstg.owasp.org/latest/16-API_Testing/04-API_Broken_Function_Level_Authorization",
+          "reference": "https://wstg.owasp.org/latest/16-API_Testing/04-Broken_Function_Level_Authorization",
           "objectives": [
             "The goal of this test is to determine if the API enforces **role or privilege-based access control** to restrict users from accessing or executing functions they are not authorized to use. This ensures that function-level security boundaries are properly enforced."
           ]
@@ -1409,7 +1409,7 @@
         {
           "name": "API Rate Limiting and Resource Consumption",
           "id": "WSTG-APIT-06",
-          "reference": "https://wstg.owasp.org/latest/16-API_Testing/06-API_Rate_Limiting_and_Resource_Consumption",
+          "reference": "https://wstg.owasp.org/latest/16-API_Testing/06-Rate_Limiting_and_Resource_Consumption",
           "objectives": [
             "Verify that per-client and per-endpoint rate limits are enforced.",
             "Identify bypass techniques for existing rate limits.",
@@ -1420,7 +1420,7 @@
         {
           "name": "API Mass Assignment",
           "id": "WSTG-APIT-07",
-          "reference": "https://wstg.owasp.org/latest/16-API_Testing/07-API_Mass_Assignment",
+          "reference": "https://wstg.owasp.org/latest/16-API_Testing/07-Mass_Assignment",
           "objectives": [
             "Identify API endpoints that accept structured input (JSON, XML, form-encoded) for object creation or modification.",
             "Determine which object properties can be set through client-supplied data by comparing API responses across methods.",
