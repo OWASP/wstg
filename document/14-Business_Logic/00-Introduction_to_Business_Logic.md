@@ -53,8 +53,8 @@ To View and Modify HTTP/HTTPS Headers, Post Parameters, and Observe the DOM of t
 
 ## Miscellaneous Test Tools
 
-- [Web Developer toolbar](https://chromewebstore.google.com/detail/bfbameneiokkgbdmiekhjnmfkcnldhhm)
-    - The Web Developer extension adds a toolbar button to the browser with various web developer tools. This is the official port of the Web Developer extension for Firefox.
+- [Web Developer toolbar](https://addons.mozilla.org/en-US/firefox/addon/web-developer/)
+    - The Web Developer extension adds a toolbar button to the browser with various web developer tools. This is the official Firefox add-on version of the Web Developer extension.
 - [HTTP Request Maker for Firefox](https://addons.mozilla.org/en-US/firefox/addon/http-request-maker)
     - Request Maker is a tool for penetration testing. With it you can easily capture requests made by web pages, tamper with the URL, headers and POST data and, of course, make new requests
 - [Cookie Editor for Chrome](https://chromewebstore.google.com/detail/cookie-editor/hlkenndednhfkekhgcdicdfddnkalmdm)

@@ -63,8 +63,8 @@ The following is a basic example:
 <a id="a1">Click me</a>
 <b>Hi</b>
 <script>
-    $("a").click(function(){
-        $("b").attr("style","color: " + location.hash.slice(1));
+    document.querySelector("a").addEventListener("click", function() {
+        document.querySelector("b").setAttribute("style", "color: " + location.hash.slice(1));
     });
 </script>
 ```

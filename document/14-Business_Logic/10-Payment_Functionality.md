@@ -43,6 +43,13 @@ The current versions of these questionnaires are available from the [PCI SSC Doc
 
 In addition to the differences in the attack surface and risk profile of each approach, there is also a significant difference in the number of requirements between SAQ A and SAQ D that the organization needs to meet. As such, it's worth highlighting applications that are not using an redirect or IFRAME, as they represent increased technical and compliance risks.
 
+PCI DSS v4.0.1 is the current version of the standard at the time of writing. For SAQ A, the PCI SSC [FAQ 1588](https://www.pcisecuritystandards.org/faqs/1588) explains that e-commerce merchants whose pages embed a third-party payment page or form (such as an IFRAME) must confirm that their site is not susceptible to attacks from scripts that could affect the merchant's e-commerce system. This can be met by implementing the PCI DSS payment page script management and change and tamper detection requirements (6.4.3 and 11.6.1), or by obtaining confirmation from the compliant third-party service provider. The criterion does not apply to pure redirects or fully outsourced payment pages.
+
+When testing a checkout page that embeds a payment form:
+
+- List every script loaded on the page (including those loaded by tag managers, analytics and chat widgets), and check that each one is expected and loaded from a trusted origin.
+- Check whether the page uses a restrictive Content Security Policy (see [Content Security Policy](../06-Configuration_and_Deployment_Management/10-Content_Security_Policy.md)) and [Subresource Integrity](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) for third-party scripts.
+
 ### Quantity Tampering
 
 Most e-commerce sites allow users to add items to a basket before they start the checkout process. This basket should keep track of which items that have been added, and the quantity of each item. The quantity should normally be a positive integer, but if the site does not properly validate this then it may be possible to specify a decimal quantity of an item (such as `0.1`), or a negative quantity (such as `-1`). Depending on the backend processing, adding negative quantities of an item may result in a negative value, reducing the overall cost of the basket.
@@ -171,6 +178,27 @@ If the value of items on the site changes over time (for example on a currency e
 
 If the site allows the user to make payments using cryptocurrencies (which are usually far more volatile), it may be possible to exploit this by obtaining a fixed price in that cryptocurrency, and then waiting to see if the value rises or falls compared to the main currency used by the site.
 
+### 3-D Secure and Strong Customer Authentication
+
+Many card payments are protected with 3-D Secure and, in some regions, Strong Customer Authentication (SCA) requirements. The application must verify the outcome of the authentication with the payment provider on the server, rather than trusting what the browser returns. Test whether:
+
+- Tampering with, replaying or omitting the authentication result passed back to the application allows the order to complete.
+- Completing authentication for a low-value order, and then changing the amount, currency or basket contents before the payment is captured, is still accepted.
+- A successful authentication can be reused for a second order.
+- Force-browsing the post-authentication return URL (as described in [Breaking Payment Flows](#breaking-payment-flows)) marks the order as paid.
+- Client-supplied parameters can request that authentication be skipped or reduced.
+- A failed or abandoned authentication challenge can be bypassed by switching payment method or retrying with the same basket.
+
+### Digital Wallets
+
+Wallets such as Google Pay and Apple Pay return a payment token to the website, which the application passes to its backend and on to the payment service provider (see the [Google Pay web overview](https://developers.google.com/pay/api/web/overview)). Test whether the application:
+
+- Takes the amount and currency from the server-side basket rather than from values sent by the client in the wallet payment request.
+- Rejects a payment token that has been replayed, or that was generated for a different amount or merchant.
+- Treats a client-side "payment succeeded" event as proof of payment, rather than waiting for confirmation from the payment provider.
+
+Wallet flows often bypass the application's own card entry form and its validation, so the price, currency and quantity tests described above should be repeated through this path.
+
 ### Discount Codes
 
 If the application supports discount codes, then there are various checks that should be carried out:
@@ -205,11 +233,26 @@ It may also be possible to skip the entire payment process for the transaction. 
 
 Depending on whether the application actually validates that the payment on the gateway was successful, it may be possible to force-browse to the `success.php` page (possibly including a transaction ID if one is required), which would cause the site to process the order as though the payment was successful. Additionally, it may be possible to make repeated requests to the `success.php` page to cause an order to be processed multiple times.
 
+Many payment providers also notify the application of payment events asynchronously using webhooks. If the application does not verify these, it may be possible to mark orders as paid or refunded by sending forged requests to the webhook endpoint. For example, [Stripe](https://docs.stripe.com/webhooks) includes a signature in the `Stripe-Signature` header, which is an HMAC-SHA256 over the payload and a timestamp using a signing secret. Test whether the application:
+
+- Accepts webhook requests with a missing, invalid or truncated signature.
+- Accepts a validly signed request that has been replayed after the timestamp tolerance (the default is five minutes in Stripe's libraries) has passed.
+- Processes the same event more than once, or processes events out of order (for example, a "paid" event after a "refunded" event).
+
 ### Exploiting Transaction Processing Fees
 
 Merchants normally have to pay fees for every transaction processed, which are typically made up of a small fixed fee, and a percentage of the total value. This means that receiving very small payments (such as $0.01) may result in the merchant actually losing money, as the transaction processing fees are greater than the total value of the transaction.
 
 This issue is rarely exploitable on e-commerce sites, as the price of the cheapest item is usually high enough to prevent it. However, if the site allows customers to make payments with arbitrary amounts (such as donations), check that it enforces a sensible minimum value.
+
+### Refunds and Partial Captures
+
+If the application allows refunds, cancellations or partial captures, test whether it is possible to:
+
+- Refund more than the original amount, or refund the same transaction more than once (including with concurrent requests, see [Race Conditions](#race-conditions)).
+- Refund an item that was not part of the order, or that was already returned.
+- Direct a refund to a different card or account than the one used for the original payment.
+- Capture more than the authorized amount, or capture after canceling the order.
 
 ### Test Payment Cards
 
@@ -220,6 +263,7 @@ Examples of these test details for various payment gateways are listed below:
 - [Adyen - Test Card Numbers](https://docs.adyen.com/development-resources/test-cards-and-credentials/test-card-numbers)
 - [Globalpay - Test Cards](https://developer.globalpayments.com/resources/test-cards)
 - [Stripe - Basic Test Card Numbers](https://docs.stripe.com/testing#cards)
+- [Stripe - Regulatory test cards (including 3D Secure authentication)](https://docs.stripe.com/testing#regulatory-cards)
 
 ### Logistics
 
@@ -372,6 +416,8 @@ A single unexpected response is not proof of a race. Repeat the burst several ti
 - [HTTP Parameter Pollution](../11-Injection/01-HTTP_Parameter_Pollution.md)
 - [SQL Injection](../11-Injection/02-SQL_Injection.md)
 - [Circumvention of Work Flows](06-Circumvention_of_Work_Flows.md)
+- [Content Security Policy](../06-Configuration_and_Deployment_Management/10-Content_Security_Policy.md)
+- [Race Conditions](#race-conditions) (earlier in this document)
 
 ## Remediation
 
@@ -382,6 +428,10 @@ A single unexpected response is not proof of a race. Repeat the burst several ti
     - The only things included in client-side requests should be item IDs and quantities.
 - Implement appropriate input validation and business logic constraints (such as checking for negative item numbers or values).
 - Ensure that application payment flow is robust and that steps can't be performed out of sequence.
+- Confirm the payment status with the payment provider server-to-server before fulfilling an order, and do not rely on browser redirects or client-side events.
+- Bind any 3-D Secure or wallet authentication result to the order, amount and currency it was issued for, and reject reuse.
+- Verify the signature and timestamp of all payment provider webhooks, and process each event idempotently.
+- Where an embedded payment form is used, maintain an inventory of scripts on the payment page and protect them with a restrictive Content Security Policy and Subresource Integrity.
 - Prevent race conditions by making each check and the update that depends on it a single atomic operation:
     - Use a conditional update, such as `UPDATE coupons SET used = true WHERE code = ? AND used = false`, and check the number of affected rows.
     - Use database transactions with row-level locking (`SELECT ... FOR UPDATE`) or optimistic locking with version columns.
@@ -399,6 +449,9 @@ A single unexpected response is not proof of a race. Repeat the burst several ti
 ## References
 
 - [Payment Card Industry Data Security Standard (PCI DSS)](https://www.pcisecuritystandards.org/document_library/)
+- [PCI SSC FAQ 1588: SAQ A script requirements](https://www.pcisecuritystandards.org/faqs/1588)
+- [Google Pay API for the web: Overview](https://developers.google.com/pay/api/web/overview)
+- [Stripe: Receive Stripe events in your webhook endpoint](https://docs.stripe.com/webhooks)
 - [Visa Processing E-Commerce Payments guidance](https://web.archive.org/web/2023/https://www.visa.co.uk/dam/VCOM/regional/ve/unitedkingdom/PDF/risk/processing-e-commerce-payments-guide-73-17337.pdf)
 - [PortSwigger Research: Smashing the state machine: the true potential of web race conditions](https://portswigger.net/research/smashing-the-state-machine)
 - [PortSwigger Web Security Academy: Race conditions](https://portswigger.net/web-security/race-conditions)

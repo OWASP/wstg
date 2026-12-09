@@ -79,7 +79,7 @@ This will display a calendar view showing all available snapshots of the site ov
 Additional services for viewing cached or archived web pages include:
 
 - [archive.ph](https://archive.ph) (also known as archive.md) - On-demand archiving service that creates permanent snapshots
-- [CachedView](https://cachedview.com/) - Aggregates cached pages from multiple sources including Google Cache historical data, Wayback Machine, and others
+- [CachedView](https://cachedview.com/) - Aggregates cached pages from multiple sources such as the Wayback Machine. Note that Google removed its own cached-page link and the `cache:` operator in 2024, so it can no longer be used as a source
 
 ### Automated Archive URL Collection
 

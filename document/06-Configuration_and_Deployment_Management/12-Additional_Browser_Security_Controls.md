@@ -97,6 +97,8 @@ Clear-Site-Data: "cache","cookies","storage"
     Referrer-Policy: no-referrer
     ```
 
+    Note that `X-Permitted-Cross-Domain-Policies` only affects legacy Adobe clients (Flash, Acrobat/Reader) that load `crossdomain.xml` policy files. Browsers no longer support Flash, so `none` is a low-cost defense-in-depth setting rather than a primary control.
+
 - **Cross-Reference Documentation:** Use resources such as the [Mozilla Developer Network: Security Headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers) to review secure and insecure directives.
 
 ### Check for Duplicate, Deprecated / Obsolete Headers

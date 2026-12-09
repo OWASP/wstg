@@ -12,6 +12,8 @@ Web applications heavily use databases to store and access the data they need fo
 
 Since, from a conceptual point of view, XPath is very similar to SQL in its purpose and applications, an interesting result is that XPath injection attacks follow the same logic as [SQL Injection](https://owasp.org/www-community/attacks/SQL_Injection) attacks. In some aspects, XPath is even more powerful than standard SQL, as its whole power is already present in its specifications, whereas a large number of the techniques that can be used in a SQL Injection attack depend on the characteristics of the SQL dialect used by the target database. This means that XPath injection attacks can be much more adaptable and ubiquitous. Another advantage of an XPath injection attack is that, unlike SQL, no ACLs are enforced, as our query can access every part of the XML document.
 
+The examples in this chapter use XPath 1.0, which is still what many built-in XML libraries implement. Some applications use processors that implement XPath 2.0 or later (for example Saxon), which add functions such as `matches()` (regular expressions) and `doc()` (document access). Where the processor version can be identified, test for these additional functions, as they can widen what an injection can extract or reach. See the [XPath 3.1 specification](https://www.w3.org/TR/xpath-31/).
+
 ## Test Objectives
 
 - Identify XPATH injection points.
@@ -66,3 +68,4 @@ If there is no knowledge about the XML data internal details and if the applicat
 
 - [Amit Klein: "Blind XPath Injection"](https://dl.packetstormsecurity.net/papers/bypass/Blind_XPath_Injection_20040518.pdf)
 - [XPath 1.0 specifications](https://www.w3.org/TR/1999/REC-xpath-19991116/)
+- [XPath 3.1 specifications](https://www.w3.org/TR/xpath-31/)

@@ -150,7 +150,7 @@ unfurl "https://example.com/page?query=123"
 
 - [Spotbugs](https://spotbugs.github.io)
 - [Find Security Bugs](https://find-sec-bugs.github.io)
-- [phpcs-security-audit](https://github.com/squizlabs/PHP_CodeSniffer)
+- [phpcs-security-audit](https://github.com/FloeDesignTechnologies/phpcs-security-audit)
 - [PMD](https://pmd.github.io)
 - [Microsoft's .NET Analyzers](https://learn.microsoft.com/en-us/visualstudio/code-quality/install-net-analyzers)
 - [SonarQube Community Edition](https://www.sonarsource.com/products/sonarqube/)

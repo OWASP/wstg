@@ -149,9 +149,8 @@ The most obvious way in which a misconfigured server may disclose unreferenced p
 
 Numerous vulnerabilities have been found in individual web servers which allow an attacker to enumerate unreferenced content, for example:
 
-- Apache `?M=D` directory listing vulnerability.
-- Various IIS script source disclosure vulnerabilities.
-- IIS WebDAV directory listing vulnerabilities.
+- Historical Apache (`?M=D`) and IIS (script source disclosure and WebDAV directory listing) vulnerabilities, which may still affect unpatched legacy servers.
+- Directory listing enabled by configuration (for example Apache `Options +Indexes`, Nginx `autoindex on`, or IIS directory browsing), or by a vulnerable or misconfigured component such as an exposed development server or static file handler.
 
 #### Use of Publicly Available Information
 
@@ -206,8 +205,7 @@ For an effective protection strategy, testing should be combined with a security
 
 ```xml
 <Location ~ ".snapshot">
-    Order deny,allow
-    Deny from all
+    Require all denied
 </Location>
 ```
 

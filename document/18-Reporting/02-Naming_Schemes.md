@@ -54,7 +54,7 @@ Each `SWID` tag is represented as a standardized XML format. A `SWID` tag is com
 
 ## Common Platform Enumeration
 
-The Common Platform Enumeration scheme (`CPE`) is a structured naming scheme for information technology systems, software, and packages maintained by `NVD`. Commonly used in conjunction with the Common Vulnerabilities and Exposures identification codes (e.g. `CVE-2017-0147`). Despite being considered a deprecated scheme superseded by `SWID`, `CPE` is still widely used by several security solutions.
+The Common Platform Enumeration scheme (`CPE`) is a structured naming scheme for information technology systems, software, and packages maintained by `NVD`. Commonly used in conjunction with the Common Vulnerabilities and Exposures identification codes (e.g. `CVE-2017-0147`). `NVD` uses `CPE` to record which products and versions a CVE applies to, and `CPE` is widely used by security solutions. For packages in software ecosystems, `PURL` is often a better fit (see below).
 
 Defined as a Dictionary of registered values provided by `NVD`. Each `CPE` code can be defined as a well-formatted name or as a URL. Each value MUST follow this structure:
 
@@ -123,7 +123,7 @@ The definition for each component is:
 | Operating System | CPE or SWID |
 | Operating System Package | PURL or SWID |
 
-> Note: Due to the deprecated status of `CPE`, industry recommended seems to be that new projects implement `SWID` when they need to decide between the two methods. Even though `CPE` is known to be a widely used naming schema within current active projects and solutions.
+> Note: `CPE` remains the scheme `NVD` uses to match vulnerabilities to products, so it is the practical choice when findings need to be correlated with CVE data. `SWID` is more commonly seen in software asset management, and adoption outside that area is limited.
 
 ## References
 

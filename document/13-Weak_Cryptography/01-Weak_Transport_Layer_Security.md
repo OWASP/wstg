@@ -22,15 +22,15 @@ Transport layer security related issues can be broadly split into the following 
 
 ### Server Configuration
 
-There are a large number of protocol versions, ciphers, and extensions supported by TLS. Many of these are considered to be legacy, and have cryptographic weaknesses, such as those listed below. New weaknesses are likely to be identified over time, so this list may be incomplete.
+There are a large number of protocol versions, ciphers, and extensions supported by TLS. Many of these are considered to be legacy, and have cryptographic weaknesses, such as those listed below. Most of the attacks named here are historical and current software disables the affected protocols and ciphers by default, so the aim of testing is to confirm that they have not been (re-)enabled, for example for compatibility with legacy clients. Only TLS 1.2 and TLS 1.3 should normally be enabled. New weaknesses are likely to be identified over time, so this list may be incomplete.
 
 - [SSLv2 (DROWN)](https://drownattack.com/)
 - [SSLv3 (POODLE)](https://en.wikipedia.org/wiki/POODLE)
 - [TLSv1.0 (BEAST)](https://www.acunetix.com/blog/web-security-zone/what-is-beast-attack/)
-- [TLSv1.1 (Deprecated by RFC 8996)](https://tools.ietf.org/html/rfc8996)
+- [TLSv1.1 (Deprecated by RFC 8996)](https://datatracker.ietf.org/doc/html/rfc8996)
 - [EXPORT ciphers suites (FREAK)](https://en.wikipedia.org/wiki/FREAK)
-- NULL ciphers ([they only provide authentication](https://tools.ietf.org/html/rfc4785)).
-- Anonymous ciphers (these may be supported on SMTP servers, as discussed in [RFC 7672](https://tools.ietf.org/html/rfc7672#section-8.2))
+- NULL ciphers ([they only provide authentication](https://datatracker.ietf.org/doc/html/rfc4785)).
+- Anonymous ciphers (these may be supported on SMTP servers, as discussed in [RFC 7672](https://datatracker.ietf.org/doc/html/rfc7672#section-8.2))
 - [RC4 ciphers (NOMORE)](https://www.rc4nomore.com/)
 - CBC mode ciphers (BEAST, [Lucky 13](https://en.wikipedia.org/wiki/Lucky_Thirteen_attack))
 - [TLS compression (CRIME)](https://en.wikipedia.org/wiki/CRIME)
@@ -80,7 +80,7 @@ Certificates can also leak information about internal systems or domain names in
 
 ### Implementation Vulnerabilities
 
-Over the years there have been vulnerabilities in the various TLS implementations. There are too many to list here, but some of the key examples are:
+Over the years there have been vulnerabilities in the various TLS implementations. There are too many to list here, but some historically significant examples are listed below. These are all long patched, so the practical test is to ensure that the TLS libraries, appliances, and operating systems in use are supported and up to date, rather than to probe for these specific issues:
 
 - [Debian OpenSSL Predictable Random Number Generator](https://www.debian.org/security/2008/dsa-1571) (CVE-2008-0166)
 - [OpenSSL Insecure Renegotiation](https://www.openssl.org/news/secadv/20091111.txt) (CVE-2009-3555)
@@ -106,7 +106,7 @@ Mixed active content is when active resources (such as scripts to CSS) are loade
 
 Many sites will accept connections over unencrypted HTTP, and then immediately redirect the user to the secure (HTTPS) version of the site with a `301 Moved Permanently` redirect. The HTTPS version of the site then sets the `Strict-Transport-Security` header to instruct the browser to always use HTTPS in future.
 
-However, if an attacker is able to intercept this initial request, they could redirect the user to a malicious site, or use a tool such as [sslstrip](https://github.com/moxie0/sslstrip) to intercept subsequent requests.
+However, if an attacker is able to intercept this initial request, they could redirect the user to a malicious site, or perform an "SSL stripping" attack (originally demonstrated by [sslstrip](https://github.com/moxie0/sslstrip), which is no longer maintained, and since implemented in tools such as [bettercap](https://www.bettercap.org/)) to intercept subsequent requests.
 
 In order to defend against this type of attack, the site must be added to the [preload list](https://hstspreload.org).
 
@@ -123,11 +123,11 @@ There are a large number of scanning tools that can be used to identify weakness
 
 ### Manual Testing
 
-It is also possible to carry out most checks manually, using command-line looks such as `openssl s_client` or `gnutls-cli` to connect with specific protocols, ciphers or options.
+It is also possible to carry out most checks manually, using command-line tools such as `openssl s_client` or `gnutls-cli` to connect with specific protocols, ciphers or options.
 
-When testing like this, be aware that the version of OpenSSL or GnuTLS shipped with most modern systems may will not support some outdated and insecure protocols such as SSLv2 or EXPORT ciphers. Make sure that your version supports the outdated versions before using it for testing, or you'll end up with false negatives.
+When testing like this, be aware that the version of OpenSSL or GnuTLS shipped with most modern systems may not support some outdated and insecure protocols such as SSLv2 or EXPORT ciphers. Make sure that your version supports the outdated versions before using it for testing, or you'll end up with false negatives.
 
-It can also be possible to performed limited testing using a web browser, as modern browsers will provide details of the protocols and ciphers that are being used in their developer tools. They also provide an easy way to test whether a certificate is considered trusted, by browsing to the service and seeing if you are presented with a certificate warning.
+It can also be possible to perform limited testing using a web browser, as modern browsers will provide details of the protocols and ciphers that are being used in their developer tools. They also provide an easy way to test whether a certificate is considered trusted, by browsing to the service and seeing if you are presented with a certificate warning.
 
 ## References
 

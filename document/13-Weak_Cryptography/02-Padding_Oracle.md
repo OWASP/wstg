@@ -10,6 +10,8 @@ A padding oracle is a function of an application which decrypts encrypted data p
 
 Block ciphers encrypt data only in blocks of certain sizes. Block sizes used by common ciphers are 8 and 16 bytes. Data where the size doesn't match a multiple of the block size of the used cipher has to be padded in a specific manner so the decryptor is able to strip the padding. A commonly used padding scheme is PKCS#7. It fills the remaining bytes with the value of the padding length.
 
+Padding oracles are only possible with padded block cipher modes such as CBC. Authenticated encryption modes such as AES-GCM and ChaCha20-Poly1305 do not use padding and verify integrity before releasing any plaintext, and TLS 1.3 removed CBC cipher suites entirely, so the issue is now mostly found in application-level cryptography and legacy systems. Common places to look include encrypted cookies, tokens, hidden fields and URL parameters that use custom or framework-provided CBC encryption (for example legacy ASP.NET ViewState and resource handlers, or Java code using `AES/CBC/PKCS5Padding` without a MAC), JSON Web Encryption (JWE) implementations using `A128CBC-HS256` and similar algorithms where the MAC is not verified before decryption, and older appliances or TLS stacks that still offer CBC cipher suites (see [Zombie POODLE and GOLDENDOODLE](https://blog.qualys.com/product-tech/2019/04/22/zombie-poodle-and-goldendoodle-vulnerabilities)).
+
 ### Example 1
 
 If the padding has the length of 5 bytes, the byte value `0x05` is repeated five times after the plain text.
@@ -64,7 +66,7 @@ Compare the responses carefully. Search especially for exceptions and messages w
 
 Verify that all places where encrypted data from the client, that should only be known by the server, is decrypted. The following conditions should be met by such code:
 
-1. The integrity of the cipher text should be verified by a secure mechanism, like HMAC or authenticated cipher operation modes like GCM or CCM.
+1. The integrity of the cipher text should be verified by a secure mechanism, like HMAC (verified in constant time, before decryption, i.e. encrypt-then-MAC) or, preferably, authenticated encryption (AEAD) modes like AES-GCM, AES-CCM or ChaCha20-Poly1305, which do not use padding at all.
 2. All error states while decryption and further processing are handled uniformly.
 
 ### Example 4
@@ -73,11 +75,13 @@ Verify that all places where encrypted data from the client, that should only be
 
 ## Tools
 
-- [PadBuster](https://github.com/GDSSecurity/PadBuster)
+- [PadBuster](https://github.com/AonCyberLabs/PadBuster)
+- [padre](https://github.com/glebarez/padre)
 - [Poracle](https://github.com/iagox86/Poracle)
 - [python-paddingoracle](https://github.com/mwielgoszewski/python-paddingoracle)
 
 ## References
 
 - [Wikipedia - Padding Oracle Attack](https://en.wikipedia.org/wiki/Padding_oracle_attack)
+- [OWASP Cryptographic Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html)
 - [Juliano Rizzo, Thai Duong, "Practical Padding Oracle Attacks"](https://www.usenix.org/event/woot10/tech/full_papers/Rizzo.pdf)

@@ -166,16 +166,13 @@ Common tools used for DNS enumeration include:
 
 Example using `dig`:
 
+Query specific record types rather than `ANY`. Many resolvers and authoritative servers now return minimal or refused responses to `ANY` queries ([RFC 8482](https://www.rfc-editor.org/rfc/rfc8482)).
+
 ```bash
-dig example.com ANY
+dig +noall +answer example.com A example.com MX example.com NS example.com TXT
 ```
 
 ```text
-; <<>> DiG 9.10.6 <<>> example.com ANY
-;; QUESTION SECTION:
-;example.com.                  IN      ANY
-
-;; ANSWER SECTION:
 example.com.            86400   IN      A       93.184.216.34
 example.com.            86400   IN      MX      10 mail.example.com.
 example.com.            86400   IN      NS      ns1.secure.net.

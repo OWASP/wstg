@@ -10,7 +10,7 @@ The Lightweight Directory Access Protocol (LDAP) is used to store information ab
 
 A web application could use LDAP in order to let users authenticate or search other users' information inside a corporate structure. The goal of LDAP injection attacks is to inject LDAP search filters metacharacters in a query which will be executed by the application.
 
-[Rfc2254](https://www.ietf.org/rfc/rfc2254.txt) defines a grammar on how to build a search filter on LDAPv3 and extends [Rfc1960](https://www.ietf.org/rfc/rfc1960.txt) (LDAPv2).
+[RFC 4515](https://www.rfc-editor.org/rfc/rfc4515) defines a grammar on how to build a search filter on LDAPv3.
 
 An LDAP search filter is constructed in Polish notation, also known as [Polish notation prefix notation](https://en.wikipedia.org/wiki/Polish_notation).
 
@@ -109,5 +109,5 @@ which is correct and always true. This way, the tester will gain logged-in statu
 
 - [Sacha Faust: LDAP Injection: Are Your Applications Vulnerable?](https://networkdls.com/File/Entity/article-archive/ldap-injection.pdf)
 - [IBM paper: Understanding LDAP](https://www.redbooks.ibm.com/redbooks/pdfs/sg244986.pdf)
-- [RFC 1960: A String Representation of LDAP Search Filters](https://www.ietf.org/rfc/rfc1960.txt)
+- [RFC 4515: Lightweight Directory Access Protocol (LDAP): String Representation of Search Filters](https://www.rfc-editor.org/rfc/rfc4515)
 - [LDAP injection](https://www.blackhat.com/presentations/bh-europe-08/Alonso-Parada/Whitepaper/bh-eu-08-alonso-parada-WP.pdf)

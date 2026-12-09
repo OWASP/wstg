@@ -26,7 +26,8 @@ This vulnerability is particularly common in Single Page Applications (SPAs) whe
 
 The first step is to identify if a client-side framework is in use. Testers should look for specific attributes in the HTML source code or specific HTTP response headers.
 
-- **Angular:** Look for attributes like `ng-app`, `ng-model`, or `ng-bind`.
+- **AngularJS (1.x):** Look for attributes like `ng-app`, `ng-model`, or `ng-bind`. AngularJS reached end of life in January 2022, but is still found in legacy applications.
+- **Angular (2+):** Look for `ng-version` on the root element and `<app-root>`-style component tags. Modern Angular does not scan the DOM for user-supplied templates, so CSTI there generally requires runtime (JIT) compilation of attacker-influenced template strings.
 - **Vue.js:** Look for attributes starting with `v-`, such as `v-if`, `v-for`, or the presence of the Vue global object in the console.
 - **Alpine.js:** Look for `x-data`, `x-html`.
 
@@ -49,9 +50,9 @@ Inject the string: {{ 7*7 }}
 - If the application renders `49`, CSTI is present.
 - If the application renders {% raw %}`{{ 7*7 }}`{% endraw %}, it is likely not vulnerable or strict contextual escaping is in place.
 
-#### Angular
+#### AngularJS (1.x)
 
-Angular acts on the DOM. If an attacker can inject a string containing Angular expressions into the DOM before Angular bootstraps or compiles it, the expression will be executed.
+AngularJS acts on the DOM. If an attacker can inject a string containing Angular expressions into the DOM before Angular bootstraps or compiles it, the expression will be executed.
 
 **Payloads for Detection:**
 
@@ -62,9 +63,9 @@ Angular acts on the DOM. If an attacker can inject a string containing Angular e
 
 {% endraw %}
 
-In older versions of Angular (1.x), the template engine works in a sandbox. Exploitation requires breaking out of this sandbox. The complexity of the payload depends heavily on the specific version.
+AngularJS versions before 1.6 evaluate expressions in a sandbox, and exploitation requires breaking out of it. The complexity of the payload depends heavily on the specific version, and the example below only works on AngularJS 1.5.0 to 1.5.8. The sandbox was removed in AngularJS 1.6, so on 1.6 and later the plain probe above (for example `constructor.constructor('alert(1)')()`) is sufficient.
 
-**Example Payload (Angular 1.5.x sandbox bypass):**
+**Example Payload (AngularJS 1.5.0-1.5.8 sandbox bypass):**
 
 {% raw %}
 
@@ -74,9 +75,16 @@ In older versions of Angular (1.x), the template engine works in a sandbox. Expl
 
 {% endraw %}
 
+#### Angular (2+)
+
+Modern Angular compiles templates ahead of time and sanitizes bound values by default, so the AngularJS-style expression injection above does not apply. Testers should instead look for:
+
+- Runtime compilation of attacker-influenced template strings (for example, a component whose `template` is built from user input and compiled with the JIT compiler).
+- Calls to `DomSanitizer.bypassSecurityTrustHtml()` (and the other `bypassSecurityTrust*` methods) on untrusted data, or `[innerHTML]` bindings fed by such data.
+
 #### Vue.js
 
-Vue.js is also susceptible if developers use the `v-html` directive with user input or if they mount a Vue instance on a DOM element that already contains user-controlled HTML.
+Vue.js is also susceptible if developers use the `v-html` directive with user input, if they compile templates at runtime from user-controlled strings (for example, the `template` option or `compile()` from the full build), or if they mount a Vue instance on a DOM element that already contains user-controlled HTML.
 
 **Payloads for Detection:**
 
@@ -86,7 +94,7 @@ Vue.js is also susceptible if developers use the `v-html` directive with user in
 
 {% endraw %}
 
-**Example Payload (Vue.js 2.x):**
+**Example Payload (Vue.js 2.x, end of life since 31 December 2023):**
 
 {% raw %}
 
@@ -113,12 +121,19 @@ Alpine.js relies heavily on DOM attributes. If an attacker can control an attrib
 In a gray-box scenario, testers verify how user input is handled in the frontend code. The key is to identify where "sinks" that interpret HTML or Template Syntax are used with "tainted" sources (user input).
 
 **Angular Sinks:**
-Search for usages of `$compile` or `ng-bind-html`.
+For AngularJS (1.x), search for usages of `$compile` or `ng-bind-html`.
 If `ng-bind-html` is used, check if `$sce` (Strict Contextual Escaping) is properly configured or if `$sce.trustAsHtml()` is used on untrusted data.
 
 ```javascript
-// Vulnerable example in Angular
+// Vulnerable example in AngularJS
 $scope.htmlSnippet = $sce.trustAsHtml(userInput);
+```
+
+For Angular (2+), search for `bypassSecurityTrust*` calls and runtime template compilation.
+
+```typescript
+// Vulnerable example in Angular
+this.html = this.sanitizer.bypassSecurityTrustHtml(userInput);
 ```
 
 **Vue.js Sinks:**
@@ -149,11 +164,13 @@ Look for `unsafe-eval` in the CSP. Many template engines (especially older ones)
 ## Remediation
 
 - **Avoid Rendering User Input as HTML:** Whenever possible, use safe directives that treat input as text only.
-    - Angular: Use `ng-bind` instead of `ng-bind-html`.
+    - AngularJS: Use `ng-bind` instead of `ng-bind-html`.
+    - Angular: Bind with `{{ }}` or `[textContent]` instead of `[innerHTML]`, and avoid `bypassSecurityTrust*`.
     - Vue: Use `v-text` or curly braces {% raw %}`{{ }}`{% endraw %} (which auto-escape HTML) instead of `v-html`.
     - React: Avoid `dangerouslySetInnerHTML`.
 - **Sanitization:** If HTML rendering is required, use a dedicated sanitization library (like DOMPurify) to strip dangerous tags and attributes before passing the data to the framework.
 - **Content Security Policy (CSP):** Implement a strict CSP that disables `unsafe-eval` and restricts script sources.
+- **Migrate off End-of-Life Frameworks:** AngularJS (1.x) and Vue 2 no longer receive security fixes. Plan migration to supported versions.
 - **Use Offline Compilation:** For frameworks like Vue or React, prefer using build steps (webpack, vite) that compile templates ahead of time rather than using the runtime compiler that parses DOM content.
 
 ### Tools
@@ -164,7 +181,7 @@ Look for `unsafe-eval` in the CSP. Many template engines (especially older ones)
 
 ### Whitepapers and Articles
 
-- [PortSwigger: Client-Side Template Injection](https://portswigger.net/research/server-side-template-injection)
+- [PortSwigger: Server-Side Template Injection (includes client-side template injection)](https://portswigger.net/research/server-side-template-injection)
 - [Gareth Heyes: Angular Sandbox Bypasses](https://portswigger.net/research/dom-based-angularjs-sandbox-escapes)
 - [Vue.js Security Guide](https://vuejs.org/guide/best-practices/security.html)
 - [Angular Security Guide](https://angular.dev/best-practices/security)

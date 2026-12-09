@@ -40,7 +40,7 @@ By the 2020s modern developments evolved REST with technologies such as GraphQL.
 
 REST APIs use Uniform Resource Identifiers (URIs) to access resources. URIs are a crucial element of a REST Architecture. A URI is a string of characters that uniquely identifies a particular resource. URIs are used extensively on the internet to locate and interact with resources, such as web pages, files, and services.
 
-A URI consists of several components, each serving a specific purpose. The generic URI syntax as defined in [RFC3986](https://tools.ietf.org/html/rfc3986) is below:
+A URI consists of several components, each serving a specific purpose. The generic URI syntax as defined in [RFC3986](https://datatracker.ietf.org/doc/html/rfc3986) is below:
 
 > `URI = scheme "://" authority "/" path [ "?" query ] [ "#" fragment ]`
 

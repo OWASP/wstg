@@ -1,7 +1,8 @@
 # A. History
 
-The Testing Guide v4 was released in 2014. The Testing guide originated in 2003 with Dan Cuthbert as one of the original editors. It was handed over to Eoin Keary in 2005 and transformed into a wiki. From 2013 Andrew Muller co-lead the project with Matteo Meucci into 2018/2019. Point releases after v4 and the ramp toward v5 is being lead by Rick Mitchell and Elie Saad.
+The Testing Guide v4 was released in 2014. The Testing guide originated in 2003 with Dan Cuthbert as one of the original editors. It was handed over to Eoin Keary in 2005 and transformed into a wiki. From 2013 Andrew Muller co-led the project with Matteo Meucci into 2018/2019. Point releases after v4 were led by Rick Mitchell and Elie Saad. The ramp from v4.2 to 5.0 was led by Rick Mitchell, supported by Garth Boyd, Srinivas Chippagiri, and Enes Baldemir.
 
+- December, 2020: OWASP Web Security Testing Guide, Version 4.2
 - April, 2020: OWASP Testing Guide, Version 4.1
 - September, 2014: OWASP Testing Guide, Version 4.0
 - September, 2008: OWASP Testing Guide, Version 3.0
@@ -11,6 +12,7 @@ The Testing Guide v4 was released in 2014. The Testing guide originated in 2003 
 
 ## Leaders
 
+- Elie Saad: OWASP Web Testing Guide Lead 2019-2025.
 - Matteo Meucci: OWASP Testing Guide Lead 2007-2020.
 - Andrew Muller: OWASP Testing Guide Lead 2013-2019.
 - Eoin Keary: OWASP Testing Guide Lead 2005-2007.

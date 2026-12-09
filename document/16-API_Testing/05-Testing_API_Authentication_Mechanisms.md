@@ -57,7 +57,9 @@ curl -X POST https://auth.example.com/token \
 
 Insecure behavior: the server grants a token with broader scope than authorized, or the API does not enforce scope restrictions on resource access.
 
-#### 2. Implicit Flow Token Exposure
+#### 2. Detect Implicit Flow Usage and Token Exposure
+
+Inspect the authorization request in the browser or proxy. If `response_type` contains `token`, the implicit flow is in use. Also send `response_type=token` to a client that is registered only for the authorization code flow, and check whether the authorization server honors it (a downgrade).
 
 For implicit flow (`response_type=token`), the access token appears in the URL fragment after redirect:
 
@@ -72,7 +74,7 @@ The URL fragment is not included in the `Referer` header (RFC 9110 section 10.1.
 - Client-side code may store the token in `localStorage`, making it readable by any script on the same origin.
 - A redirect from the callback page whose `Location` header has no fragment inherits the fragment of the callback URL (RFC 9110 section 10.2.2), so redirect chains carry the token to the next site. Test any redirects that follow the callback.
 
-The implicit flow is deprecated by the OAuth 2.0 Security BCP. For testing of deprecated grant types, see [OAuth Weaknesses (WSTG-ATHZ-05)](../09-Authorization/05-OAuth_Weaknesses.md).
+RFC 9700 (OAuth 2.0 Security Best Current Practice) states that clients SHOULD NOT use the implicit grant (response type `token`) or other response types issuing access tokens in the authorization response, unless access token injection is prevented and the token leakage vectors are mitigated. Clients should use the authorization code flow (`response_type=code`) with PKCE instead, which delivers the token over a back-channel request to the token endpoint. Report use of `response_type=token` as a finding, and recommend the authorization code flow. For PKCE downgrade tests, see [OAuth Authorization Server Weaknesses](../09-Authorization/05.1-OAuth_Authorization_Server_Weaknesses.md). For testing of other deprecated grant types, see [OAuth Weaknesses (WSTG-ATHZ-05)](../09-Authorization/05-OAuth_Weaknesses.md).
 
 ### Test API Key Security
 
@@ -86,11 +88,16 @@ Inspect whether the API key is sent in the URL query string or in a header:
 # Insecure: key in URL (logged by proxies, servers, CDNs)
 curl "https://api.example.com/v1/data?api_key=sk_live_abc123"
 
-# Secure: key in header
+# Preferred: key in header
 curl -H "X-API-Key: sk_live_abc123" https://api.example.com/v1/data
 ```
 
-Query strings are recorded in server, proxy, and CDN logs and in browser history, so treat a key sent as a query parameter as exposed to anyone with access to those records.
+Query strings are recorded in server, proxy, API gateway, WAF, and CDN logs, in browser history, in analytics tools, and in the `Referer` header of outbound requests. They are also easily shared in screenshots and support tickets. Treat a key sent as a query parameter as exposed to anyone with access to those records. RFC 6750 section 2.3 says the URI query method for bearer tokens SHOULD NOT be used unless it is impossible to use the `Authorization` header or request body.
+
+Also test:
+
+- Send the same key in a header and in the query string, and check whether the server accepts the query string form at all. Accepting it is a finding even if the official clients use headers.
+- Search captured proxy history, error pages, and any logs the tester is permitted to read for the key itself, and check whether the server redacts it in its own logs.
 
 #### 2. Key Scoping
 
@@ -224,13 +231,14 @@ Insecure behavior: all 50 requests return the same error response (such as `401`
 
 ## Remediation
 
-- Transmit API keys in headers, not URL parameters. Scope keys to specific services and environments. Support key rotation with a short, defined overlap period, and revoke old keys when it ends.
+- Accept API keys only in headers (for example `Authorization` or a dedicated header) and over TLS, not in URL parameters. Rotate any key that has ever been sent in a URL, and strip query-string secrets at the edge (gateway, WAF, or proxy). Scope keys to specific services and environments. Support key rotation with a short, defined overlap period, and revoke old keys when it ends.
 - Set appropriate token lifetimes. Invalidate refresh tokens and session-backed tokens on logout, password change, and privilege change. For public clients, rotate refresh tokens or sender-constrain them, and revoke the token family on reuse detection.
 - Enforce token scope at the resource server. Reject token requests that exceed the authorized scope.
 - Apply authentication to every route regardless of HTTP method, and deny by default.
 - If session cookies are accepted by the API, ensure CSRF defenses (`SameSite`, CSRF token, `Origin` check) are in place.
 - Rate limit authentication and token endpoints, and apply lockout controls as described in [Weak Lock Out Mechanism (WSTG-ATHN-02)](../08-Authentication/02-Weak_Lock_Out_Mechanism.md).
 - For JWT header parameter hardening (`kid`, `jku`, `x5u` allowlisting, algorithm pinning), see [JSON Web Tokens (WSTG-SESS-10)](../10-Session_Management/10-JSON_Web_Tokens.md).
+- Do not use the implicit grant (RFC 9700 section 2.1.2). Use the authorization code flow with PKCE, and reject `response_type=token` for clients that do not need it.
 - For PKCE enforcement and authorization server hardening, see [OAuth Authorization Server Weaknesses](../09-Authorization/05.1-OAuth_Authorization_Server_Weaknesses.md).
 
 ## Tools
@@ -251,6 +259,7 @@ Insecure behavior: all 50 requests return the same error response (such as `401`
 - [RFC 6750: The OAuth 2.0 Authorization Framework - Bearer Token Usage](https://datatracker.ietf.org/doc/html/rfc6750)
 - [RFC 9110: HTTP Semantics](https://datatracker.ietf.org/doc/html/rfc9110)
 - [RFC 9700: Best Current Practice for OAuth 2.0 Security](https://datatracker.ietf.org/doc/html/rfc9700)
+- [RFC 6750 section 2.3: URI Query Parameter](https://datatracker.ietf.org/doc/html/rfc6750#section-2.3)
 - [CWE-287: Improper Authentication](https://cwe.mitre.org/data/definitions/287.html)
 - [CWE-294: Authentication Bypass by Capture-replay](https://cwe.mitre.org/data/definitions/294.html)
 - [CWE-307: Improper Restriction of Excessive Authentication Attempts](https://cwe.mitre.org/data/definitions/307.html)
