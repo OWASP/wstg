@@ -272,6 +272,12 @@ Insecure behavior: the mutation accepts and persists the injected fields.
 - Write integration tests that verify rejected properties remain unchanged after an update request.
 - For general mass assignment prevention patterns, see [WSTG-INJT-17](../11-Injection/17-Mass_Assignment.md) and the [OWASP Mass Assignment Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html).
 
+## Tools
+
+- [ZAP](https://www.zaproxy.org/) and [Burp Suite](https://portswigger.net/burp) - Intercept write requests and resend them with added or changed properties.
+- [Param Miner](https://github.com/PortSwigger/param-miner) - Burp extension that guesses hidden parameters, which can reveal properties that the documentation and responses do not show.
+- [Arjun](https://github.com/s0md3v/Arjun) - Discovers hidden HTTP parameters, including in JSON request bodies.
+
 ## References
 
 - [OWASP API Security Top 10 - API3:2023 Broken Object Property Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/)

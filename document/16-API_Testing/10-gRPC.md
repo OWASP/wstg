@@ -69,7 +69,7 @@ gRPC sends credentials as request metadata, which is carried in HTTP/2 headers, 
 - Call each method without credentials, with an expired token, and with a token of a low-privileged user.
 - Test all four call types: unary, server streaming, client streaming, and bidirectional streaming. In several gRPC libraries, interceptors for unary and streaming calls are registered separately, and a server that only adds an authentication interceptor for unary calls leaves its streaming methods open.
 - For long-lived streams, check whether the server notices when the token expires or the user's access is removed during the stream.
-- Change object identifiers in the request messages to test object level authorization, as described in [API Broken Object Level Authorization](02-API_Broken_Object_Level_Authorization.md). Call internal or admin methods as a normal user, as described in [API Broken Function Level Authorization](04-API_Broken_Function_Level_Authorization.md).
+- Change object identifiers in the request messages to test object level authorization, as described in [API Broken Object Level Authorization](02-Broken_Object_Level_Authorization.md). Call internal or admin methods as a normal user, as described in [API Broken Function Level Authorization](04-Broken_Function_Level_Authorization.md).
 
 ### Entry Points
 
@@ -112,6 +112,8 @@ Tools that can build and send gRPC requests from the service definitions include
 
 - [grpcurl](https://github.com/fullstorydev/grpcurl)
 - [grpcui](https://github.com/fullstorydev/grpcui)
+- [buf curl](https://buf.build/docs/curl/) - Calls gRPC, gRPC-Web, and Connect methods using server reflection or a local schema.
+- [ghz](https://ghz.sh/) - gRPC load testing tool, for checking stream, message, and call limits.
 - [ZAP](https://www.zaproxy.org/) with the [gRPC add-on](https://www.zaproxy.org/docs/desktop/addons/grpc-support/)
 - [Burp Suite](https://portswigger.net/burp) with the [Blackbox Protobuf](https://github.com/nccgroup/blackboxprotobuf) extension
 

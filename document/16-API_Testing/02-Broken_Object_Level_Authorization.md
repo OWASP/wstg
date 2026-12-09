@@ -76,8 +76,10 @@ Example: `GET /api/users` returns data for all users instead of only the authent
 
 - **ZAP**: Automated scanners or manual proxy tools can help test object references in API requests.
 - **Burp Suite**: Use the **Repeater** or **Intruder** tools to manipulate object IDs and send multiple requests to test access control.
+- [Autorize](https://github.com/PortSwigger/autorize) (Burp extension): Browse the API as a high-privilege user while Autorize repeats each request with a low-privilege user's session and with no session, and flags responses that look the same.
 - **Postman**: Send requests with altered object IDs and observe the responses.
-- **Fuzzing Tools**: Use fuzzers to brute-force object IDs and check for unauthorized access.
+- **Fuzzing Tools**: Use the ZAP Fuzzer, Burp Intruder, or [ffuf](https://github.com/ffuf/ffuf) to iterate through object IDs and check for unauthorized access.
+- **Practice Labs**: [OWASP crAPI](https://github.com/OWASP/crAPI) and [VAmPI](https://github.com/erev0s/VAmPI) are intentionally vulnerable APIs for practicing this test.
 
 ## References
 
