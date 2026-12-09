@@ -295,7 +295,7 @@ One common approach to querying CT logs is to use publicly available search port
 
 For instance: `https://crt.sh/?q=%25.example.com`
 
-> Note: [crt.sh](https://crt.sh) has occasional periods of downtime or high latency. [Merklemap](https://www.merklemap.com/) and [SSLMate's Cert Spotter](https://sslmate.com/certspotter/) are alternative Certificate Transparency search services worth having as a fallback.
+> Note: [crt.sh](https://crt.sh) has occasional periods of downtime or high latency. [Merklemap](https://www.merklemap.com/) and [SSLMate's Cert Spotter](https://sslmate.com/certspotter/) are alternative Certificate Transparency search services worth having as a fallback. Cert Spotter's [search API](https://sslmate.com/help/reference/ct_search_api_v1) only lists unexpired certificates, so hostnames that appear only in expired certificates, often the deprecated or legacy systems listed above, will be missing from its results. Keep the hostname list from earlier runs and validate those names as well.
 
 ![CT Log Search Example](images/05-ct_logs_example.png)  
 
