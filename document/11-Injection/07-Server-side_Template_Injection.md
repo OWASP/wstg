@@ -2,7 +2,7 @@
 
 |ID          |
 |------------|
-|WSTG-INJT-15|
+|WSTG-INJT-07|
 
 ## Summary
 
@@ -28,7 +28,7 @@ public function getFilter($name)
 In the getFilter function the `call_user_func($callback, $name)` is vulnerable to SSTI: the `name` parameter is fetched from the HTTP GET request and executed by the server:
 
 ![SSTI XVWA Example](images/11-ssti_xvwa.jpeg)\
-*Figure 11.17-1: SSTI XVWA Example*
+*Figure 11.7-1: SSTI XVWA Example*
 
 ### Example - Flask/Jinja2
 

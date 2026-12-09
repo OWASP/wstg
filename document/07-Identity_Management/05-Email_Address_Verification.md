@@ -93,7 +93,7 @@ If a variant delivers the verification email to the tester while the application
 - [Account Enumeration and Guessable User Account](04-Account_Enumeration_and_Guessable_User_Account.md)
 - [Weak Password Change or Reset Functionalities](../08-Authentication/08-Weak_Password_Change_or_Reset_Functionalities.md)
 - [OpenID Connect Relying Party](../08-Authentication/13-OpenID_Connect_Relying_Party.md)
-- [Host Header Injection](../11-Injection/14-Host_Header_Injection.md)
+- [Host Header Injection](../11-Injection/21-Host_Header_Injection.md)
 
 ## Remediation
 

@@ -2,7 +2,7 @@
 
 |ID          |
 |------------|
-|WSTG-INJT-09|
+|WSTG-INJT-06|
 
 ## Summary
 

@@ -2,7 +2,7 @@
 
 |ID          |
 |------------|
-|WSTG-INJT-01|
+|WSTG-INJT-18|
 
 ## Summary
 
@@ -103,7 +103,7 @@ Content-Type: application/json
 }
 ```
 
-and submit the new request. Duplicate keys in a JSON body are handled by the JSON parser rather than the query string parser; see [JSON Parser Differentials](23-JSON_Parser_Differentials.md).
+and submit the new request. Duplicate keys in a JSON body are handled by the JSON parser rather than the query string parser; see [JSON Parser Differentials](11-JSON_Parser_Differentials.md).
 
 Analyze the response page to determine which value(s) were parsed. In the above example, the search results may show `kittens`, `puppies`, some combination of both (`kittens,puppies` or `kittens~puppies` or `['kittens','puppies']`), may give an empty result, or error page.
 
@@ -140,7 +140,7 @@ Look for inputs that the application is likely to pass on, such as search fields
     - For a parameter the application appends after the input, such as `name=peter%26publicProfile=false`, the injected value comes first, so it wins on stacks that use the first occurrence, such as Flask or Go.
     - For the input's own parameter, such as `name=peter%26name=admin`, the injected value comes last, so it wins on stacks that use the last occurrence, such as PHP or Django. The application may check access for `peter` while the internal API returns `admin`.
 - `%2f` with `..`: if the value is placed in a path, such as `/api/users/{name}`, then `name=peter%2f..%2fadmin` is decoded to `peter/../admin` and the internal URL becomes `/api/users/peter/../admin`. Some HTTP clients, such as Node.js `fetch` and Python `requests`, resolve these dot segments before sending the request, so it goes to `/api/users/admin`. Others send them as they are, and a proxy or the internal server may or may not resolve them. This depends on the HTTP client, any intermediaries, and the internal server, so confirm the effect from the responses rather than assuming it. More `..%2f` segments can reach other internal endpoints. This is the server-side counterpart of [Client-side Path Traversal](../15-Client-side/17-Client-side_Path_Traversal.md).
-- `"` in JSON bodies: if the value is copied into a JSON body by string formatting, such as `{"name":"INPUT","role":"user"}`, then `peter","is_admin":true,"x":"y` adds an `is_admin` field. A field that the template already contains after the input, such as `role`, ends up in the body twice, and most JSON parsers keep the last occurrence, so the injected value is ignored. See [JSON Parser Differentials](23-JSON_Parser_Differentials.md). If the input is itself sent as JSON, escape the quotes (`\"`) so that they survive the first parser.
+- `"` in JSON bodies: if the value is copied into a JSON body by string formatting, such as `{"name":"INPUT","role":"user"}`, then `peter","is_admin":true,"x":"y` adds an `is_admin` field. A field that the template already contains after the input, such as `role`, ends up in the body twice, and most JSON parsers keep the last occurrence, so the injected value is ignored. See [JSON Parser Differentials](11-JSON_Parser_Differentials.md). If the input is itself sent as JSON, escape the quotes (`\"`) so that they survive the first parser.
 
 Compare each response with the response for a plain value. An error that mentions an unexpected parameter, a result that ignores a filter, or data for a different object all suggest that the input reaches an internal request unencoded.
 

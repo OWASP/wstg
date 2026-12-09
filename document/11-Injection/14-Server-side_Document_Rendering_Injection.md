@@ -2,7 +2,7 @@
 
 |ID          |
 |------------|
-|WSTG-INJT-24|
+|WSTG-INJT-14|
 
 ## Summary
 
@@ -11,7 +11,7 @@ Many applications turn user-supplied content into documents on the server: invoi
 These engines are much more capable than the application usually needs. A headless browser runs JavaScript, follows links to files and internal addresses, and loads fonts, images and style sheets from anywhere. When user input reaches the content being rendered without being escaped, an attacker can use the engine to:
 
 - Read local files or internal web pages, and see the result in the rendered document.
-- Send requests to internal services and cloud metadata endpoints, as described in [Server-Side Request Forgery](16-Server-Side_Request_Forgery.md).
+- Send requests to internal services and cloud metadata endpoints, as described in [Server-Side Request Forgery](23-Server-Side_Request_Forgery.md).
 - Run JavaScript inside the renderer, which can send requests to other URLs and, depending on origin, CORS and the renderer's configuration, may be able to read the responses.
 - Exploit vulnerabilities in the engine itself, which are common in libraries that are no longer maintained or in tools that parse many formats.
 
@@ -48,7 +48,7 @@ Put simple markup in each field that appears in the document, such as `<b>bold</
 - An image or style sheet from a server you control, for example `<img src="https://attacker.example/x.png">` or `<link rel="stylesheet" href="https://attacker.example/x.css">`. A request to that server confirms the renderer loads external resources and shows its IP address and `User-Agent`.
 - JavaScript that changes the page, for example `<script>document.write(navigator.userAgent)</script>`. If the user agent appears in the document, scripts run, and the renderer's version is visible too.
 - Local files, for example `<iframe src="file:///etc/passwd" width="800" height="600"></iframe>`, and on Windows `file:///c:/windows/win.ini`. Whether this works depends on the engine, its settings, and how the HTML is loaded into it.
-- Internal addresses, such as `http://127.0.0.1/`, `http://localhost:8080/` and cloud metadata endpoints. See [Server-Side Request Forgery](16-Server-Side_Request_Forgery.md) for the addresses and bypasses to try.
+- Internal addresses, such as `http://127.0.0.1/`, `http://localhost:8080/` and cloud metadata endpoints. See [Server-Side Request Forgery](23-Server-Side_Request_Forgery.md) for the addresses and bypasses to try.
 
 When scripts run, check whether a script can send a request to an internal URL and insert the response into the document. Whether the response is readable depends on the origin, CORS and the renderer's configuration, since the same-origin policy still applies in most headless browsers. When it is not readable, the request can still be useful as a blind SSRF probe, and a readable response turns it into a data leak. Also check whether the rendering is done with the user's session or with a service account, since internal pages may then show data the user should not see.
 
@@ -58,7 +58,7 @@ If the engine is a known library, test for its published issues. For dompdf, che
 
 Converting files also uses a rendering engine:
 
-- SVG files can reference other files and URLs, for example with `<image href="file:///etc/passwd"/>` or an `href` to an internal address, and can include XML entities. See [XML Injection](04-XML_Injection.md) for entity-based attacks.
+- SVG files can reference other files and URLs, for example with `<image href="file:///etc/passwd"/>` or an `href` to an internal address, and can include XML entities. See [XML Injection](10-XML_Injection.md) for entity-based attacks.
 - Image conversion tools that guess the format from the content may parse formats the application does not expect. Check the version of the tool against known vulnerabilities, such as ImageTragick for ImageMagick.
 - Office documents converted on the server can contain links to external images, linked objects and fields that are fetched or evaluated during conversion.
 
@@ -70,9 +70,9 @@ If the application accepts XML and applies an XSLT style sheet, check whether th
 
 ## Related Test Cases
 
-- [Server-Side Request Forgery](16-Server-Side_Request_Forgery.md)
-- [Server-side Template Injection](15-Server-side_Template_Injection.md)
-- [XML Injection](04-XML_Injection.md)
+- [Server-Side Request Forgery](23-Server-Side_Request_Forgery.md)
+- [Server-side Template Injection](07-Server-side_Template_Injection.md)
+- [XML Injection](10-XML_Injection.md)
 - [Upload of Malicious Files](../14-Business_Logic/09-Upload_of_Malicious_Files.md)
 
 ## Remediation

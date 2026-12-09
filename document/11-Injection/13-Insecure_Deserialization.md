@@ -2,7 +2,7 @@
 
 |ID          |
 |------------|
-|WSTG-INJT-20|
+|WSTG-INJT-13|
 
 ## Summary
 
@@ -21,7 +21,7 @@ However, it may also result in denial of service (DoS), authentication bypass, a
 control issues, or abuse of application logic.
 
 JSON that is merged into objects in JavaScript runtimes can also enable
-[prototype pollution](19-Prototype_Pollution.md). Treat that as a related
+[prototype pollution](15-Prototype_Pollution.md). Treat that as a related
 test case rather than a separate deserialization format.
 
 ## Test Objectives

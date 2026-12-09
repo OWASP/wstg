@@ -13,8 +13,8 @@ Web cache poisoning occurs when an attacker supplies an unkeyed input that makes
 This test is about discovering and validating the cache key. It is distinct from:
 
 - [Path Confusion](11-Path_Confusion.md), which covers cache deception through path identity mismatches.
-- [Host Header Injection](../11-Injection/14-Host_Header_Injection.md), which covers one common poisoning input.
-- [HTTP Request Smuggling](../11-Injection/13-HTTP_Request_Smuggling.md), which can also poison caches through desynchronization.
+- [Host Header Injection](../11-Injection/21-Host_Header_Injection.md), which covers one common poisoning input.
+- [HTTP Request Smuggling](../11-Injection/20-HTTP_Request_Smuggling.md), which can also poison caches through desynchronization.
 
 ## Test Objectives
 
@@ -133,4 +133,4 @@ If one form returns an error that is stored under the canonical key, ordinary cl
 - [Practical Web Cache Poisoning](https://portswigger.net/research/practical-web-cache-poisoning)
 - [Bypassing Web Cache Poisoning Countermeasures](https://portswigger.net/research/bypassing-web-cache-poisoning-countermeasures)
 - [Path Confusion](11-Path_Confusion.md)
-- [Host Header Injection](../11-Injection/14-Host_Header_Injection.md)
+- [Host Header Injection](../11-Injection/21-Host_Header_Injection.md)
