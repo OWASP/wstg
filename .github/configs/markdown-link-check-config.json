@@ -12,7 +12,8 @@
         { "pattern": "^https://developer\\.android\\.com" },
         { "pattern": "^https://github\\.com" },
         { "pattern": "^https://.*\\.gnu\\.org" },
-        { "pattern": "^https://.*\\.youtube\\.com" }
+        { "pattern": "^https://.*\\.youtube\\.com" },
+        { "pattern": "^https://.*\\.defcon\\.org" }
     ],
     "httpHeaders": [
         {
