@@ -378,7 +378,9 @@
           "reference": "https://wstg.owasp.org/latest/08-Authentication/07-Weak_Security_Question_Answer",
           "objectives": [
             "Determine the complexity and how straight-forward the questions are.",
-            "Assess possible user answers and brute force capabilities."
+            "Assess possible user answers and brute force capabilities.",
+            "Identify whether security questions are used at all (as an authenticator, as a recovery step, or as step-up verification) and whether they can be the sole factor for account recovery.",
+            "Determine whether answers can be discovered through open source intelligence (OSINT) or previously breached data."
           ],
           "cre_ids": [
             "630-577",

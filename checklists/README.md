@@ -16,7 +16,7 @@ Contained in this folder is an Excel file which provides the following worksheet
 
 ## Excel File Hash
 
-SHA-256: 8a835ab5e025d398f09f9e7eb09552b91a97716cfea92c8076f31d11c685ba43
+SHA-256: a843265176096cf26f703ab34b103f2fe6845296b95adf99ba9f2020a22f6a3a
 
 ## Google Sheets Template
 
