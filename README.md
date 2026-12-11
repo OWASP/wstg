@@ -11,7 +11,7 @@ Welcome to the official repository for the Open Worldwide Application Security P
 We are currently working on release version 5.0. You can [read the current document here on GitHub](https://github.com/OWASP/wstg/tree/master/document).
 
 > [!NOTE]
-> Version 5.0 flattens the former chapter 4 (Web Application Security Testing) into top-level chapters, and chapter folders now use two-digit prefixes so they sort correctly. Test identifiers (`WSTG-<category>-<number>`) are unchanged. Links to the older layout keep working through the [versioned releases](https://github.com/OWASP/wstg/releases) (e.g. v4.2), but `latest` links will break.
+> Version 5.0 flattens the former chapter 4 (Web Application Security Testing) into top-level chapters, and chapter folders now use two-digit prefixes so they sort correctly. Test identifiers keep the same `WSTG-<category>-<number>` format, but many scenarios have moved, been merged, or been removed between 4.2 and 5.0, so their identifiers may differ. Links to the older layout keep working through the [versioned releases](https://github.com/OWASP/wstg/releases) (e.g. v4.2), but `latest` links will break.
 >
 > | v4.2 | v5.0 |
 > | --- | --- |
