@@ -11,3 +11,5 @@ Appendix D. [Fuzzing](D-Fuzzing.md)
 Appendix E. [Encoded Injection](E-Encoded_Injection.md)
 
 Appendix F. [Leveraging Dev Tools](F-Leveraging_Dev_Tools.md)
+
+Appendix G. [Penetration Testing Methodologies](G-Penetration_Testing_Methodologies.md)

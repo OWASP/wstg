@@ -52,6 +52,8 @@
 
 ## 5. [Information Gathering](05-Information_Gathering/README.md)
 
+### 5.0 [Information Gathering Overview](05-Information_Gathering/00-Information_Gathering_Overview.md)
+
 ### 5.1 [Conduct Search Engine Reconnaissance for Information Leakage](05-Information_Gathering/01-Conduct_Search_Engine_Reconnaissance_for_Information_Leakage.md)
 
 ### 5.2 [Fingerprint Web Server](05-Information_Gathering/02-Fingerprint_Web_Server.md)
