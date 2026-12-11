@@ -217,7 +217,7 @@ For an effective protection strategy, testing should be combined with a security
 Vulnerability assessment tools tend to include checks to spot web directories having standard names (such as "admin", "test", "backup", etc.), and to report any web directory which allows indexing. If the tester is unable to find directory listing, they should try to check for probable backup extensions. Some tools that can help with this include:
 
 - [Nessus](https://www.tenable.com/products/nessus)
-- [Nikto2](https://cirt.net/Nikto2)
+- [Nikto](https://github.com/sullo/nikto)
 
 ### Web spider tools
 

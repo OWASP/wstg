@@ -169,9 +169,9 @@ Several tools can assist in identifying hidden administrator interfaces and func
 
 - [ZAP - Forced Browse](https://www.zaproxy.org/docs/desktop/addons/forced-browse/) is a currently maintained use of OWASP's previous DirBuster project.
 - [THC-HYDRA](https://github.com/vanhauser-thc/thc-hydra) is a tool that allows brute-forcing of many interfaces, including form-based HTTP authentication.
-- A brute forcer is much more effective when it uses a good dictionary, such as the [Netsparker](https://www.invicti.com/blog/web-security/svn-digger-better-lists-for-forced-browsing) dictionary.
+- A brute forcer is much more effective when it uses a good dictionary, such as the `Discovery/Web-Content` lists in [SecLists](https://github.com/danielmiessler/SecLists/tree/master/Discovery/Web-Content) or the [Assetnote Wordlists](https://wordlists.assetnote.io/).
 - [nuclei](https://github.com/projectdiscovery/nuclei) with the `exposed-panels` and `default-logins` template sets can fingerprint many of the modern admin/CI/CD/orchestration interfaces described above at scale.
-- [kube-hunter](https://github.com/aquasecurity/kube-hunter) - identifies exposed Kubernetes API server, kubelet, and dashboard endpoints.
+- [kube-hunter](https://github.com/aquasecurity/kube-hunter) - identifies exposed Kubernetes API server, kubelet, and dashboard endpoints. It is no longer actively developed, and Aqua Security recommends [Trivy](https://github.com/aquasecurity/trivy) for scanning clusters.
 - [SecLists - Default Credentials](https://github.com/danielmiessler/SecLists/tree/master/Passwords/Default-Credentials)
 
 ## References

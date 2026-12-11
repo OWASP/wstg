@@ -19,6 +19,8 @@ The list contains only tools that are freely available to download and use (alth
     - Fiddler is an intercepting web proxy that is primarily aimed at developers rather than penetration testers, but still provides useful functionality. It also hooks directly into the Windows HTTP APIs, allowing it to intercept traffic from some software that doesn't allow custom proxies to be set.
 - [Gori](https://github.com/hahwul/gori)
     - Gori is an intercepting proxy driven from a terminal user interface (TUI), with tabs for history, repeater and fuzzer, access control replay, JWT, session token analysis, and out-of-band testing. The same project is scriptable through `gori run` and reachable by AI tools through a Model Context Protocol server.
+- [mitmproxy](https://mitmproxy.org/)
+    - mitmproxy is an open source intercepting proxy with a console interface, a web interface (`mitmweb`), and a Python API for scripting changes to requests and responses.
 
 ### Firefox Extensions
 
@@ -91,6 +93,10 @@ The list contains only tools that are freely available to download and use (alth
 ### Content Discovery
 
 - [Gobuster](https://github.com/OJ/gobuster)
+- [feroxbuster](https://github.com/epi052/feroxbuster)
+    - feroxbuster is a recursive content discovery tool that finds unlinked files and directories using wordlists.
+- [Katana](https://github.com/projectdiscovery/katana)
+    - Katana is a web crawler that can run a headless browser to find endpoints in JavaScript-heavy applications.
 - [Waybackurls](https://github.com/tomnomnom/waybackurls)
     - Waybackurls fetches all URLs known to the Wayback Machine for a given domain, useful for reconnaissance.
     - **Usage:**
@@ -129,9 +135,8 @@ unfurl "https://example.com/page?query=123"
 ## Vulnerability Scanners
 
 - [ZAP](https://www.zaproxy.org)
-- [Nikto](https://cirt.net/Nikto2)
+- [Nikto](https://github.com/sullo/nikto)
 - [Nuclei](https://nuclei.projectdiscovery.io/)
-- [SecOps Solution](https://secopsolution.com)
 
 ## Exploitation Frameworks
 
@@ -143,17 +148,29 @@ unfurl "https://example.com/page?query=123"
 - [Kali](https://www.kali.org)
 - [Parrot](https://www.parrotsec.org)
 - [Samurai](https://github.com/SamuraiWTF/samuraiwtf)
-- [Santoku](https://sourceforge.net/projects/santoku/)
 - [BlackArch](https://blackarch.org/downloads.html)
 
 ## Source Code Analyzers
 
 - [Spotbugs](https://spotbugs.github.io)
 - [Find Security Bugs](https://find-sec-bugs.github.io)
-- [phpcs-security-audit](https://github.com/FloeDesignTechnologies/phpcs-security-audit)
 - [PMD](https://pmd.github.io)
 - [Microsoft's .NET Analyzers](https://learn.microsoft.com/en-us/visualstudio/code-quality/install-net-analyzers)
 - [SonarQube Community Edition](https://www.sonarsource.com/products/sonarqube/)
+- [Semgrep Community Edition](https://github.com/semgrep/semgrep)
+- [CodeQL](https://codeql.github.com/)
+- [Bandit](https://github.com/PyCQA/bandit) (Python)
+- [gosec](https://github.com/securego/gosec) (Go)
+- [Brakeman](https://github.com/presidentbeef/brakeman) (Ruby on Rails)
+
+## Dependency and Secret Scanners
+
+- [OWASP Dependency-Check](https://owasp.org/www-project-dependency-check/)
+- [OSV-Scanner](https://github.com/google/osv-scanner)
+- [Trivy](https://github.com/aquasecurity/trivy)
+- [Retire.js](https://github.com/RetireJS/retire.js)
+- [Gitleaks](https://github.com/gitleaks/gitleaks)
+- [TruffleHog](https://github.com/trufflesecurity/trufflehog)
 
 ## Browser Automation Tools
 
@@ -161,10 +178,14 @@ Browser Automation tools are used to validate the functionality of web applicati
 
 ### Open Source Tools
 
-- [HtmlUnit](https://htmlunit.sourceforge.io) - HtmlUnit is a GUI-less browser for Java programs. It models HTML documents and provides an API to invoke pages, fill out forms, click links, and interact with JavaScript and complex AJAX libraries. It can simulate Chrome, Firefox, or Edge depending on configuration, and is typically used for automated testing or web scraping. HtmlUnit can also be used as a Selenium-compatible browser via the [htmlunit-driver](https://github.com/SeleniumHQ/htmlunit-driver). The latest stable release is 4.21.0 (`org.htmlunit:htmlunit:4.21.0`).
+- [HtmlUnit](https://htmlunit.sourceforge.io) - HtmlUnit is a GUI-less browser for Java programs. It models HTML documents and provides an API to invoke pages, fill out forms, click links, and interact with JavaScript and complex AJAX libraries. It can simulate Chrome, Firefox, or Edge depending on configuration, and is typically used for automated testing or web scraping. HtmlUnit can also be used as a Selenium-compatible browser via the [htmlunit-driver](https://github.com/SeleniumHQ/htmlunit-driver).
     - GitHub Repository: [HtmlUnit/htmlunit](https://github.com/HtmlUnit/htmlunit)
 - [Selenium](https://www.selenium.dev)
-    - JavaScript based testing framework, cross-platform and provides a GUI for creating tests.
+    - Browser automation framework with WebDriver bindings for several languages. Selenium IDE records and replays tests from the browser.
+- [Playwright](https://playwright.dev/)
+    - Browser automation framework for Chromium, Firefox, and WebKit, with APIs for JavaScript, Python, Java, and .NET.
+- [Puppeteer](https://pptr.dev/)
+    - Node.js library that controls Chrome or Firefox, often used to script authenticated flows and client-side checks.
 
 ## Online Resources for Security Testing Tool Comparison
 
