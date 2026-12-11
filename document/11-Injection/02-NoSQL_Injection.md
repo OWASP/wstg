@@ -1,5 +1,9 @@
 # NoSQL Injection
 
+|ID          |
+|------------|
+|WSTG-INJT-02|
+
 ## Summary
 
 NoSQL databases provide looser consistency restrictions than traditional SQL databases. By requiring fewer relational constraints and consistency checks, NoSQL databases often offer performance and scaling benefits. Yet these databases are still potentially vulnerable to injection attacks, even if they aren't using the traditional SQL syntax. Because these NoSQL injection attacks may execute within a [procedural language](https://en.wikipedia.org/wiki/Procedural_programming), rather than in the [declarative SQL language](https://en.wikipedia.org/wiki/Declarative_programming), the potential impacts are greater than traditional SQL injection.
@@ -12,7 +16,29 @@ NoSQL injection attacks may execute in different areas of an application than tr
 
 Additional timing attacks may be relevant to the lack of concurrency checks within a NoSQL database. These are not covered under injection testing. At the time of writing MongoDB is the most widely used NoSQL database, and so all examples will feature MongoDB APIs.
 
+## Test Objectives
+
+- Identify NoSQL injection points.
+- Assess whether query operators or server-side JavaScript can be injected.
+- Assess the severity of the injection and the level of access that can be achieved through it.
+
 ## How to Test
+
+### Operator Injection
+
+Many applications pass decoded request data straight into a query object. If the application or framework turns structured input into objects, a tester can replace an expected value with a query operator. JSON APIs accept such objects directly:
+
+```json
+{"username": "admin", "password": {"$ne": null}}
+```
+
+Frameworks that parse bracket notation into nested objects, such as PHP, or Express with the `extended` query parser or `express.urlencoded({ extended: true })` (both the default before Express 5), produce the same object from a query string or form body such as `username=admin&password[$ne]=x`. If the application builds a query like `find({ username: input.username, password: input.password })`, the password condition becomes "not equal to `x`" and the login succeeds without the password.
+
+To test for operator injection:
+
+- Replace string values with operator objects, such as `{"$ne": null}`, `{"$gt": ""}`, or `{"$exists": true}`, in JSON bodies, and use bracket notation (`param[$ne]=x`) in query strings and form bodies.
+- Use `{"$regex": "^a"}` and similar patterns to extract a value one character at a time from differences between responses.
+- Use `$in` and `$nin` with arrays to match many values at once, for example to enumerate usernames.
 
 ### NoSQL Injection Vulnerabilities in MongoDB
 
@@ -25,6 +51,8 @@ The MongoDB `$where` operator typically is used as a simple filter or check, as 
 Optionally JavaScript is also evaluated to allow more advanced conditions.
 
 `db.myCollection.find( { $where: function() { return obj.credits - obj.debits < 0; } } );`
+
+Starting in MongoDB 8.0, server-side JavaScript (`$where`, `$function`, and `$accumulator`) is deprecated, but it still runs unless it has been disabled in the server configuration, so test for it on any version.
 
 ### Example 1
 
@@ -54,11 +82,21 @@ Even if a query depended on no user input, such as the following example, an att
 
 `db.myCollection.find( { $where: function() { return obj.credits - obj.debits < 0; } } );`
 
-One way to potentially assign data to PHP variables is via HTTP Parameter Pollution (see: [HTTP Parameter pollution](01-HTTP_Parameter_Pollution.md)). By creating a variable named `$where` via parameter pollution, one could trigger a MongoDB error indicating that the query is no longer valid. Any value of `$where` other than the string `$where` itself, should suffice to demonstrate vulnerability. An attacker would develop a full exploit by inserting the following:
+One way to potentially assign data to PHP variables is via HTTP Parameter Pollution (see: [HTTP Parameter pollution](18-HTTP_Parameter_Pollution.md)). By creating a variable named `$where` via parameter pollution, one could trigger a MongoDB error indicating that the query is no longer valid. Any value of `$where` other than the string `$where` itself, should suffice to demonstrate vulnerability. An attacker would develop a full exploit by inserting the following:
 
 `$where: function() { //arbitrary JavaScript here }`
 
+## Remediation
+
+- Check the type of every value before it is used in a query, and reject objects or arrays where a string or number is expected. A schema validation layer can enforce this.
+- Build queries from explicitly chosen fields instead of passing request objects through.
+- Reject or strip keys that start with `$` in user-supplied objects, for example with Mongoose's `sanitizeFilter` option.
+- Disable server-side JavaScript if the application does not need it (the `security.javascriptEnabled` setting in MongoDB).
+
 ## References
+
+- [PortSwigger Web Security Academy: NoSQL injection](https://portswigger.net/web-security/nosql-injection)
+- [MongoDB: Server-side JavaScript](https://www.mongodb.com/docs/manual/core/server-side-javascript/)
 
 ### Injection Payloads
 

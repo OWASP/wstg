@@ -2,7 +2,7 @@
 
 |ID          |
 |------------|
-|WSTG-INJT-16|
+|WSTG-INJT-23|
 
 ## Summary
 
@@ -54,7 +54,7 @@ These kind of trust relationships, where requests originating from the local mac
 GET https://example.com/page?page=file:///etc/passwd
 ```
 
-If the parameter is used as a file path rather than a URL, see [File Inclusion](08.1-File_Inclusion.md) and [Directory Traversal and File Include](../09-Authorization/01-Directory_Traversal_File_Include.md).
+If the parameter is used as a file path rather than a URL, see [File Inclusion](05.1-File_Inclusion.md) and [Directory Traversal and File Include](../09-Authorization/01-Directory_Traversal_File_Include.md).
 
 ### HTTP Methods Used
 
@@ -175,7 +175,7 @@ For additional payloads and bypass techniques, see the [references](#references)
 ## Related Test Cases
 
 - [Directory Traversal and File Include](../09-Authorization/01-Directory_Traversal_File_Include.md)
-- [File Inclusion](08.1-File_Inclusion.md)
+- [File Inclusion](05.1-File_Inclusion.md)
 - [Inbound Webhooks](../16-API_Testing/09-Inbound_Webhooks.md)
 - [GraphQL](../16-API_Testing/08-GraphQL.md)
 

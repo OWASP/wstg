@@ -135,7 +135,7 @@ Review the handlers that process events. If event data is written to the page wi
 - [Cross Origin Resource Sharing](07-Cross_Origin_Resource_Sharing.md)
 - [DOM-Based Cross Site Scripting](01.3-DOM-based_Cross_Site_Scripting.md)
 - [Logout Functionality](../10-Session_Management/06-Logout_Functionality.md)
-- [HTTP Response Splitting](../11-Injection/12-HTTP_Response_Splitting.md)
+- [HTTP Response Splitting](../11-Injection/19-HTTP_Response_Splitting.md)
 
 ## Remediation
 

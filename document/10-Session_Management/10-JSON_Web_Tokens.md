@@ -355,7 +355,7 @@ If Service B trusts the IdP signature but omits `aud` validation, an attacker wi
 - [Sensitive Information Sent via Unencrypted Channels](../13-Weak_Cryptography/03-Sensitive_Information_Sent_via_Unencrypted_Channels.md).
 - [Cookies Attributes](02-Cookies_Attributes.md).
 - [Browser Storage](../15-Client-side/11-Browser_Storage.md).
-- [Server-Side Request Forgery](../11-Injection/16-Server-Side_Request_Forgery.md).
+- [Server-Side Request Forgery](../11-Injection/23-Server-Side_Request_Forgery.md).
 
 ## Remediation
 

@@ -2,7 +2,7 @@
 
 |ID          |
 |------------|
-|WSTG-INJT-02|
+|WSTG-INJT-01|
 
 ## Summary
 
@@ -656,6 +656,18 @@ The malicious request would be (for example, on MySQL 8.x):
 
 In this example the tester is checking whether the MySQL version is 8.x or not, making the server to delay the answer by 10 seconds. The tester can increase the delay time and monitor the responses. The tester also doesn’t need to wait for the response. Sometimes he can set a very high value (e.g. 100) and cancel the request after some seconds.
 
+#### Second-Order SQL Injection
+
+In a second-order SQL injection, the input is stored safely, for example with a parameterized `INSERT`, but is later read back and concatenated into another query, often by a different feature or a background job. The payload does nothing where it is entered, so testing only the request that stores it will miss the flaw.
+
+To test for it:
+
+- Store payloads in values that are likely to be reused later, such as usernames, profile fields, addresses, or filenames (for example, a username of `admin'-- -`).
+- Trigger every feature that reads the stored value back, such as password change, profile pages, reports, exports, search, and administrative views. Background jobs may run later, so repeat the checks over time.
+- Look for errors, changed results, or time delays in those features rather than in the original request.
+
+SQL injection can also be the way a payload is stored for another attack. For example, an injected `UPDATE` that writes JavaScript into content shown to other users turns it into [Stored Cross Site Scripting](../15-Client-side/01.2-Stored_Cross_Site_Scripting.md).
+
 #### Stored Procedure Injection
 
 When using dynamic SQL within a stored procedure, the application must properly sanitize the user input to eliminate the risk of code injection. If not sanitized, the user could enter malicious SQL that will be executed within the stored procedure.
@@ -873,13 +885,14 @@ For generic input validation security, refer to the [Input Validation CheatSheet
 
 Technology-specific Testing Guide pages have been created for the following DBMSs:
 
-- [Oracle](02.1-Oracle.md)
-- [MySQL](02.2-MySQL.md)
-- [SQL Server](02.3-SQL_Server.md)
-- [PostgreSQL](02.4-PostgreSQL.md)
-- [MS Access](02.5-MS_Access.md)
-- [NoSQL](02.6-NoSQL_Injection.md)
-- [ORM](02.7-ORM_Injection.md)
+- [Oracle](01.1-Oracle.md)
+- [MySQL](01.2-MySQL.md)
+- [SQL Server](01.3-SQL_Server.md)
+- [PostgreSQL](01.4-PostgreSQL.md)
+- [MS Access](01.5-MS_Access.md)
+- [ORM](01.6-ORM_Injection.md)
+
+For non-relational databases, see [NoSQL Injection](02-NoSQL_Injection.md).
 
 ### Whitepapers
 

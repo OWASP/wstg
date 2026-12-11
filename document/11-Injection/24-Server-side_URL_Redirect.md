@@ -2,7 +2,7 @@
 
 |ID          |
 |------------|
-|WSTG-INJT-21|
+|WSTG-INJT-24|
 
 ## Summary
 
@@ -35,7 +35,7 @@ Browse the application through an intercepting proxy and look for responses that
 - OAuth, OpenID Connect and SAML endpoints.
 - Payment and checkout flows that return from a provider.
 
-Parameter names that often hold a redirect target include `next`, `url`, `target`, `dest`, `destination`, `redirect`, `redirect_url`, `redirect_uri`, `return`, `returnTo`, `return_url`, `continue`, `goto`, `callback`, `RelayState` and `service`. The target can also be part of the path, such as `/redirect/https://partner.example`, or come from a header, such as `Referer` on "go back" links. A redirect built from the `Host` header is covered in [Host Header Injection](14-Host_Header_Injection.md).
+Parameter names that often hold a redirect target include `next`, `url`, `target`, `dest`, `destination`, `redirect`, `redirect_url`, `redirect_uri`, `return`, `returnTo`, `return_url`, `continue`, `goto`, `callback`, `RelayState` and `service`. The target can also be part of the path, such as `/redirect/https://partner.example`, or come from a header, such as `Referer` on "go back" links. A redirect built from the `Host` header is covered in [Host Header Injection](21-Host_Header_Injection.md).
 
 For each input, change the value to a harmless page on a domain under the tester's control and check the response, for example:
 
@@ -73,7 +73,7 @@ Browsers do not follow `javascript:` URLs in a `Location` header. When the value
 ### Chains with Other Features
 
 - If the application is an OAuth or OpenID Connect client, check whether the authorization server accepts a `redirect_uri` that differs from the registered one only in path or query. Combine it with an open redirect on the client's domain and check whether the authorization code or token reaches the tester's domain, in the query, the fragment or the `Referer` header. See [OAuth Authorization Server Weaknesses](../09-Authorization/05.1-OAuth_Authorization_Server_Weaknesses.md).
-- If the application fetches URLs server-side and only allows its own domain, point it at an open redirect on that domain and check whether the fetch follows the redirect. See [Server-Side Request Forgery](16-Server-Side_Request_Forgery.md).
+- If the application fetches URLs server-side and only allows its own domain, point it at an open redirect on that domain and check whether the fetch follows the redirect. See [Server-Side Request Forgery](23-Server-Side_Request_Forgery.md).
 - Check SAML `RelayState` and similar SSO return parameters with the same techniques. See [SAML Authentication](../08-Authentication/11-SAML_Authentication.md).
 
 ### Unvalidated Forwards
@@ -83,8 +83,8 @@ Look for parameters that select a page or handler, such as `?page=`, `?view=` or
 ## Related Test Cases
 
 - [Client-side URL Redirect](../15-Client-side/04-Client-side_URL_Redirect.md)
-- [Host Header Injection](14-Host_Header_Injection.md)
-- [Server-Side Request Forgery](16-Server-Side_Request_Forgery.md)
+- [Host Header Injection](21-Host_Header_Injection.md)
+- [Server-Side Request Forgery](23-Server-Side_Request_Forgery.md)
 - [OAuth Weaknesses](../09-Authorization/05-OAuth_Weaknesses.md)
 - [Bypassing Authorization Schema](../09-Authorization/02-Bypassing_Authorization_Schema.md)
 

@@ -2,7 +2,7 @@
 
 |ID          |
 |------------|
-|WSTG-INJT-22|
+|WSTG-INJT-17|
 
 ## Summary
 
@@ -95,7 +95,7 @@ Find inputs with a maximum length, and submit values within the limit that becom
 
 - [Reflected Cross Site Scripting](../15-Client-side/01.1-Reflected_Cross_Site_Scripting.md)
 - [Stored Cross Site Scripting](../15-Client-side/01.2-Stored_Cross_Site_Scripting.md)
-- [SQL Injection](02-SQL_Injection.md)
+- [SQL Injection](01-SQL_Injection.md)
 - [Directory Traversal and File Include](../09-Authorization/01-Directory_Traversal_File_Include.md)
 - [Account Enumeration and Guessable User Account](../07-Identity_Management/04-Account_Enumeration_and_Guessable_User_Account.md)
 

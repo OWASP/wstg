@@ -142,7 +142,7 @@ Insecure behavior: a `200 OK` on a path variant after the rate limit was trigger
 
 ### Bypass via Parameter Pollution
 
-Test whether the rate limiter and the application parse request bodies differently. If the rate limiter keys on the first occurrence of a field but the application uses the last, an attacker can bypass per-account rate limits. For background on parser-differential attacks, see [HTTP Parameter Pollution](../11-Injection/01-HTTP_Parameter_Pollution.md).
+Test whether the rate limiter and the application parse request bodies differently. If the rate limiter keys on the first occurrence of a field but the application uses the last, an attacker can bypass per-account rate limits. For background on parser-differential attacks, see [HTTP Parameter Pollution](../11-Injection/18-HTTP_Parameter_Pollution.md).
 
 Trigger the rate limit by repeatedly sending failed logins for `real@example.com` until `429` is returned, then test:
 
@@ -308,7 +308,7 @@ In an agreed test window or staging environment, verify that usage and compute q
 ## Related Test Cases
 
 - [GraphQL (WSTG-APIT-08)](08-GraphQL.md)
-- [HTTP Parameter Pollution](../11-Injection/01-HTTP_Parameter_Pollution.md)
+- [HTTP Parameter Pollution](../11-Injection/18-HTTP_Parameter_Pollution.md)
 - [Weak Lock Out Mechanism](../08-Authentication/02-Weak_Lock_Out_Mechanism.md)
 - [Testing Multi-Factor Authentication](../08-Authentication/10-Multi-Factor_Authentication.md)
 - [Number of Times a Function Can Be Used Limits](../14-Business_Logic/05-Number_of_Times_a_Function_Can_Be_Used_Limits.md)
