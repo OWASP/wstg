@@ -109,7 +109,7 @@ Application APIs that conform to REST principles use the response status code of
 
 ## Mapping to the OWASP API Security Top 10
 
-The tests in this chapter, together with related tests elsewhere in this guide, cover the [OWASP API Security Top 10 2023](https://owasp.org/API-Security/editions/2023/en/0x11-t10/). The [GraphQL](08-GraphQL.md) and [gRPC](10-gRPC.md) tests apply several of these risks to those technologies.
+The tests in this chapter, together with related tests elsewhere in this guide, map to the [OWASP API Security Top 10 2023](https://owasp.org/API-Security/editions/2023/en/0x11-t10/). The [GraphQL](08-GraphQL.md) and [gRPC](10-gRPC.md) tests apply several of these risks to those technologies. Where a risk has no dedicated test, the table says so and points to the tests that cover part of it.
 
 | OWASP API Security Top 10 2023 | Tests |
 |---|---|
@@ -122,7 +122,7 @@ The tests in this chapter, together with related tests elsewhere in this guide, 
 | API7 Server-Side Request Forgery | [Server-Side Request Forgery](../11-Injection/23-Server-Side_Request_Forgery.md) |
 | API8 Security Misconfiguration | [Configuration and Deployment Management Testing](../06-Configuration_and_Deployment_Management/README.md) |
 | API9 Improper Inventory Management | [API Reconnaissance](01-Reconnaissance.md) |
-| API10 Unsafe Consumption of APIs | [Inbound Webhooks](09-Inbound_Webhooks.md), for data received from third-party services |
+| API10 Unsafe Consumption of APIs | No dedicated test. Parts are covered by [Inbound Webhooks](09-Inbound_Webhooks.md) (authenticating third-party deliveries), [Injection Testing](../11-Injection/README.md) (data from third-party APIs is untrusted input), [Server-side URL Redirect](../11-Injection/24-Server-side_URL_Redirect.md) (following redirects), and [Weak Transport Layer Security](../13-Weak_Cryptography/01-Weak_Transport_Layer_Security.md) (unencrypted channels) |
 
 ## Tools
 
