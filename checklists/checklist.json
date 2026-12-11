@@ -664,20 +664,21 @@
       "id": "WSTG-INJT",
       "tests": [
         {
-          "name": "HTTP Parameter Pollution",
+          "name": "SQL Injection",
           "id": "WSTG-INJT-01",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/01-HTTP_Parameter_Pollution",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/01-SQL_Injection",
           "objectives": [
-            "Identify the back end and the parsing method used.",
-            "Assess injection points and try bypassing input filters using HPP."
+            "Identify SQL injection points.",
+            "Assess the severity of the injection and the level of access that can be achieved through it."
           ]
         },
         {
-          "name": "SQL Injection",
+          "name": "NoSQL Injection",
           "id": "WSTG-INJT-02",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/02-SQL_Injection",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/02-NoSQL_Injection",
           "objectives": [
-            "Identify SQL injection points.",
+            "Identify NoSQL injection points.",
+            "Assess whether query operators or server-side JavaScript can be injected.",
             "Assess the severity of the injection and the level of access that can be achieved through it."
           ]
         },
@@ -691,45 +692,17 @@
           ]
         },
         {
-          "name": "XML Injection",
-          "id": "WSTG-INJT-04",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/04-XML_Injection",
-          "objectives": [
-            "Identify XML injection points.",
-            "Assess the types of exploits that can be attained and their severities."
-          ]
-        },
-        {
-          "name": "SSI Injection",
-          "id": "WSTG-INJT-05",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/05-SSI_Injection",
-          "objectives": [
-            "Identify SSI injection points.",
-            "Assess the severity of the injection."
-          ]
-        },
-        {
           "name": "XPath Injection",
-          "id": "WSTG-INJT-06",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/06-XPath_Injection",
+          "id": "WSTG-INJT-04",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/04-XPath_Injection",
           "objectives": [
             "Identify XPATH injection points."
           ]
         },
         {
-          "name": "IMAP SMTP Injection",
-          "id": "WSTG-INJT-07",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/07-IMAP_SMTP_Injection",
-          "objectives": [
-            "Identify IMAP/SMTP injection points.",
-            "Understand the data flow and deployment structure of the system.",
-            "Assess the injection impacts."
-          ]
-        },
-        {
           "name": "Code Injection",
-          "id": "WSTG-INJT-08",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/08-Code_Injection",
+          "id": "WSTG-INJT-05",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/05-Code_Injection",
           "objectives": [
             "Identify injection points where you can inject code into the application.",
             "Assess the injection severity."
@@ -737,35 +710,136 @@
         },
         {
           "name": "Command Injection",
-          "id": "WSTG-INJT-09",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/09-Command_Injection",
+          "id": "WSTG-INJT-06",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/06-Command_Injection",
           "objectives": [
             "Identify and assess command injection points.",
             "Bypass special characters and OS commands filter."
           ]
         },
         {
+          "name": "Server-side Template Injection",
+          "id": "WSTG-INJT-07",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/07-Server-side_Template_Injection",
+          "objectives": [
+            "Detect template injection vulnerability points.",
+            "Identify the templating engine.",
+            "Build the exploit."
+          ]
+        },
+        {
+          "name": "SSI Injection",
+          "id": "WSTG-INJT-08",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/08-SSI_Injection",
+          "objectives": [
+            "Identify SSI injection points.",
+            "Assess the severity of the injection."
+          ]
+        },
+        {
           "name": "Format String Injection",
-          "id": "WSTG-INJT-10",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/10-Format_String_Injection",
+          "id": "WSTG-INJT-09",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/09-Format_String_Injection",
           "objectives": [
             "Assess whether injecting format string conversion specifiers into user-controlled fields causes undesired behavior from the application."
           ]
         },
         {
-          "name": "Incubated Vulnerability",
-          "id": "WSTG-INJT-11",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/11-Incubated_Vulnerability",
+          "name": "XML Injection",
+          "id": "WSTG-INJT-10",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/10-XML_Injection",
           "objectives": [
-            "Identify injections that are stored and require a recall step to the stored injection.",
-            "Understand how a recall step could occur.",
-            "Set listeners or activate the recall step if possible."
+            "Identify XML injection points.",
+            "Assess the types of exploits that can be attained and their severities."
+          ]
+        },
+        {
+          "name": "JSON Parser Differentials",
+          "id": "WSTG-INJT-11",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/11-JSON_Parser_Differentials",
+          "objectives": [
+            "Identify places where the same JSON document is parsed by more than one component.",
+            "Determine whether those components disagree on duplicate keys, key matching, invalid characters, non-standard syntax, numbers or trailing data.",
+            "Assess whether a disagreement lets a request pass a check with one value and be processed with another."
+          ]
+        },
+        {
+          "name": "CSV Injection",
+          "id": "WSTG-INJT-12",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/12-CSV_Injection",
+          "objectives": [
+            "Identify CSV/spreadsheet export features that include untrusted input.",
+            "Verify whether attacker-controlled values are interpreted as formulas when the export is opened in common spreadsheet applications.",
+            "Check whether separator/quote injection can move a dangerous prefix to the start of a cell.",
+            "Validate whether mitigations remain effective in Microsoft Excel after saving and re-opening the CSV.",
+            "Assess practical impact based on who opens the export and how it is used."
+          ]
+        },
+        {
+          "name": "Insecure Deserialization",
+          "id": "WSTG-INJT-13",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/13-Insecure_Deserialization",
+          "objectives": [
+            "Identify entry points where the application accepts serialized objects from untrusted",
+            "urces (for example, HTTP headers, parameters, or cookies).",
+            "Determine the serialization format used by the application.",
+            "Assess whether serialized input is validated or restricted prior to deserialization.",
+            "Evaluate whether manipulation of serialized data leads to unsafe behavior or security",
+            "pact."
+          ]
+        },
+        {
+          "name": "Server-side Document Rendering Injection",
+          "id": "WSTG-INJT-14",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/14-Server-side_Document_Rendering_Injection",
+          "objectives": [
+            "Identify features that render user-controlled content into documents or images on the server.",
+            "Identify the rendering engine and determine whether it processes HTML, CSS, JavaScript, external resources or style sheets supplied by the user.",
+            "Assess whether the renderer can be used to read local files, reach internal services or run code."
+          ]
+        },
+        {
+          "name": "Prototype Pollution",
+          "id": "WSTG-INJT-15",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/15-Prototype_Pollution",
+          "objectives": [
+            "Identify functions and libraries that recursively merge, clone, or assign user-controlled properties.",
+            "Determine whether user input can reach and modify `Object.prototype`.",
+            "Identify gadgets that turn prototype pollution into a concrete impact."
+          ]
+        },
+        {
+          "name": "Mass Assignment",
+          "id": "WSTG-INJT-16",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/16-Mass_Assignment",
+          "objectives": [
+            "Identify requests that modify objects",
+            "Assess if it is possible to modify fields never intended to be modified from outside"
+          ]
+        },
+        {
+          "name": "Unicode Normalization and Case Mapping",
+          "id": "WSTG-INJT-17",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/17-Unicode_Normalization_and_Case_Mapping",
+          "objectives": [
+            "Identify where the application normalizes or changes the case of input.",
+            "Determine whether validation, filtering or length checks run before that transformation.",
+            "Assess whether the transformation can be used to bypass filters for injection, path traversal or length limits."
+          ]
+        },
+        {
+          "name": "HTTP Parameter Pollution",
+          "id": "WSTG-INJT-18",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/18-HTTP_Parameter_Pollution",
+          "objectives": [
+            "Identify the back end and the parsing method used.",
+            "Assess injection points and try bypassing input filters using HPP."
           ]
         },
         {
           "name": "HTTP Response Splitting",
-          "id": "WSTG-INJT-12",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/12-HTTP_Response_Splitting",
+          "id": "WSTG-INJT-19",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/19-HTTP_Response_Splitting",
           "objectives": [
             "Identify user-controlled input that is reflected into HTTP response headers.",
             "Assess whether CR (`\\r`) and LF (`\\n`) characters can be injected into response headers.",
@@ -774,8 +848,8 @@
         },
         {
           "name": "HTTP Request Smuggling",
-          "id": "WSTG-INJT-13",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/13-HTTP_Request_Smuggling",
+          "id": "WSTG-INJT-20",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/20-HTTP_Request_Smuggling",
           "objectives": [
             "Identify request boundary inconsistencies between frontend and backend components",
             "Detect classic CL/TE desynchronization vulnerabilities",
@@ -787,27 +861,27 @@
         },
         {
           "name": "Host Header Injection",
-          "id": "WSTG-INJT-14",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/14-Host_Header_Injection",
+          "id": "WSTG-INJT-21",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/21-Host_Header_Injection",
           "objectives": [
             "Assess if the Host header is being parsed dynamically in the application.",
             "Bypass security controls that rely on the header."
           ]
         },
         {
-          "name": "Server-side Template Injection",
-          "id": "WSTG-INJT-15",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/15-Server-side_Template_Injection",
+          "name": "IMAP SMTP Injection",
+          "id": "WSTG-INJT-22",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/22-IMAP_SMTP_Injection",
           "objectives": [
-            "Detect template injection vulnerability points.",
-            "Identify the templating engine.",
-            "Build the exploit."
+            "Identify IMAP/SMTP injection points.",
+            "Understand the data flow and deployment structure of the system.",
+            "Assess the injection impacts."
           ]
         },
         {
           "name": "Server-Side Request Forgery",
-          "id": "WSTG-INJT-16",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/16-Server-Side_Request_Forgery",
+          "id": "WSTG-INJT-23",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/23-Server-Side_Request_Forgery",
           "objectives": [
             "Identify SSRF injection points.",
             "Test if the injection points are exploitable.",
@@ -815,87 +889,13 @@
           ]
         },
         {
-          "name": "Mass Assignment",
-          "id": "WSTG-INJT-17",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/17-Mass_Assignment",
-          "objectives": [
-            "Identify requests that modify objects",
-            "Assess if it is possible to modify fields never intended to be modified from outside"
-          ]
-        },
-        {
-          "name": "CSV Injection",
-          "id": "WSTG-INJT-18",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/18-CSV_Injection",
-          "objectives": [
-            "Identify CSV/spreadsheet export features that include untrusted input.",
-            "Verify whether attacker-controlled values are interpreted as formulas when the export is opened in common spreadsheet applications.",
-            "Check whether separator/quote injection can move a dangerous prefix to the start of a cell.",
-            "Validate whether mitigations remain effective in Microsoft Excel after saving and re-opening the CSV.",
-            "Assess practical impact based on who opens the export and how it is used."
-          ]
-        },
-        {
-          "name": "Prototype Pollution",
-          "id": "WSTG-INJT-19",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/19-Prototype_Pollution",
-          "objectives": [
-            "Identify functions and libraries that recursively merge, clone, or assign user-controlled properties.",
-            "Determine whether user input can reach and modify `Object.prototype`.",
-            "Identify gadgets that turn prototype pollution into a concrete impact."
-          ]
-        },
-        {
-          "name": "Insecure Deserialization",
-          "id": "WSTG-INJT-20",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/20-Insecure_Deserialization",
-          "objectives": [
-            "Identify entry points where the application accepts serialized objects from untrusted",
-            "urces (for example, HTTP headers, parameters, or cookies).",
-            "Determine the serialization format used by the application.",
-            "Assess whether serialized input is validated or restricted prior to deserialization.",
-            "Evaluate whether manipulation of serialized data leads to unsafe behavior or security",
-            "pact."
-          ]
-        },
-        {
           "name": "Server-side URL Redirect",
-          "id": "WSTG-INJT-21",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/21-Server-side_URL_Redirect",
+          "id": "WSTG-INJT-24",
+          "reference": "https://wstg.owasp.org/latest/11-Injection/24-Server-side_URL_Redirect",
           "objectives": [
             "Identify request parameters, path segments and headers that control a redirect or forward.",
             "Assess whether the validation of redirect targets can be bypassed to reach an external site.",
             "Assess whether a redirect can be used to run script, or chained with OAuth, SSO or SSRF."
-          ]
-        },
-        {
-          "name": "Unicode Normalization and Case Mapping",
-          "id": "WSTG-INJT-22",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/22-Unicode_Normalization_and_Case_Mapping",
-          "objectives": [
-            "Identify where the application normalizes or changes the case of input.",
-            "Determine whether validation, filtering or length checks run before that transformation.",
-            "Assess whether the transformation can be used to bypass filters for injection, path traversal or length limits."
-          ]
-        },
-        {
-          "name": "JSON Parser Differentials",
-          "id": "WSTG-INJT-23",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/23-JSON_Parser_Differentials",
-          "objectives": [
-            "Identify places where the same JSON document is parsed by more than one component.",
-            "Determine whether those components disagree on duplicate keys, key matching, invalid characters, non-standard syntax, numbers or trailing data.",
-            "Assess whether a disagreement lets a request pass a check with one value and be processed with another."
-          ]
-        },
-        {
-          "name": "Server-side Document Rendering Injection",
-          "id": "WSTG-INJT-24",
-          "reference": "https://wstg.owasp.org/latest/11-Injection/24-Server-side_Document_Rendering_Injection",
-          "objectives": [
-            "Identify features that render user-controlled content into documents or images on the server.",
-            "Identify the rendering engine and determine whether it processes HTML, CSS, JavaScript, external resources or style sheets supplied by the user.",
-            "Assess whether the renderer can be used to read local files, reach internal services or run code."
           ]
         },
         {

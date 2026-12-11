@@ -70,30 +70,30 @@ The following is the list of items to test during the assessment:
 | WSTG-SESS-10      | JSON Web Tokens                                                            |        |       |
 | WSTG-SESS-11      | Concurrent Sessions                                                        |        |       |
 | **WSTG-INJT**     | **Injection**                                                              |        |       |
-| WSTG-INJT-01      | HTTP Parameter Pollution                                                   |        |       |
-| WSTG-INJT-02      | SQL Injection                                                              |        |       |
+| WSTG-INJT-01      | SQL Injection                                                              |        |       |
+| WSTG-INJT-02      | NoSQL Injection                                                            |        |       |
 | WSTG-INJT-03      | LDAP Injection                                                             |        |       |
-| WSTG-INJT-04      | XML Injection                                                              |        |       |
-| WSTG-INJT-05      | SSI Injection                                                              |        |       |
-| WSTG-INJT-06      | XPath Injection                                                            |        |       |
-| WSTG-INJT-07      | IMAP SMTP Injection                                                        |        |       |
-| WSTG-INJT-08      | Code Injection                                                             |        |       |
-| WSTG-INJT-09      | Command Injection                                                          |        |       |
-| WSTG-INJT-10      | Format String Injection                                                    |        |       |
-| WSTG-INJT-11      | Incubated Vulnerability                                                    |        |       |
-| WSTG-INJT-12      | HTTP Response Splitting                                                    |        |       |
-| WSTG-INJT-13      | HTTP Request Smuggling                                                     |        |       |
-| WSTG-INJT-14      | Host Header Injection                                                      |        |       |
-| WSTG-INJT-15      | Server-side Template Injection                                             |        |       |
-| WSTG-INJT-16      | Server-Side Request Forgery                                                |        |       |
-| WSTG-INJT-17      | Mass Assignment                                                            |        |       |
-| WSTG-INJT-18      | CSV Injection                                                              |        |       |
-| WSTG-INJT-19      | Prototype Pollution                                                        |        |       |
-| WSTG-INJT-20      | Insecure Deserialization                                                   |        |       |
-| WSTG-INJT-21      | Server-side URL Redirect                                                   |        |       |
-| WSTG-INJT-22      | Unicode Normalization and Case Mapping                                     |        |       |
-| WSTG-INJT-23      | JSON Parser Differentials                                                  |        |       |
-| WSTG-INJT-24      | Server-side Document Rendering Injection                                   |        |       |
+| WSTG-INJT-04      | XPath Injection                                                            |        |       |
+| WSTG-INJT-05      | Code Injection                                                             |        |       |
+| WSTG-INJT-06      | Command Injection                                                          |        |       |
+| WSTG-INJT-07      | Server-side Template Injection                                             |        |       |
+| WSTG-INJT-08      | SSI Injection                                                              |        |       |
+| WSTG-INJT-09      | Format String Injection                                                    |        |       |
+| WSTG-INJT-10      | XML Injection                                                              |        |       |
+| WSTG-INJT-11      | JSON Parser Differentials                                                  |        |       |
+| WSTG-INJT-12      | CSV Injection                                                              |        |       |
+| WSTG-INJT-13      | Insecure Deserialization                                                   |        |       |
+| WSTG-INJT-14      | Server-side Document Rendering Injection                                   |        |       |
+| WSTG-INJT-15      | Prototype Pollution                                                        |        |       |
+| WSTG-INJT-16      | Mass Assignment                                                            |        |       |
+| WSTG-INJT-17      | Unicode Normalization and Case Mapping                                     |        |       |
+| WSTG-INJT-18      | HTTP Parameter Pollution                                                   |        |       |
+| WSTG-INJT-19      | HTTP Response Splitting                                                    |        |       |
+| WSTG-INJT-20      | HTTP Request Smuggling                                                     |        |       |
+| WSTG-INJT-21      | Host Header Injection                                                      |        |       |
+| WSTG-INJT-22      | IMAP SMTP Injection                                                        |        |       |
+| WSTG-INJT-23      | Server-Side Request Forgery                                                |        |       |
+| WSTG-INJT-24      | Server-side URL Redirect                                                   |        |       |
 | WSTG-INJT-25      | Regular Expression Denial of Service                                       |        |       |
 | **WSTG-ERRH**     | **Error Handling**                                                         |        |       |
 | WSTG-ERRH-01      | Improper Error Handling                                                    |        |       |
