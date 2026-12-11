@@ -160,6 +160,12 @@ Identify the controllers then verify if controls are in place (both inside the c
 Use built-in features, provided by frameworks, to define bindable and non-bindable fields. An approach based on allowed fields (bindable), in which only the properties that should be updated by the user are explicitly defined, is preferable.
 An architectural approach to prevent the issue is to use the *Data Transfer Object* (DTO) pattern in order to avoid direct binding. The DTO should include only the fields that are meant to be editable by the user.
 
+## Tools
+
+- [ZAP](https://www.zaproxy.org/) and [Burp Suite](https://portswigger.net/burp), to intercept write requests and resend them with added or changed properties
+- [Param Miner](https://github.com/PortSwigger/param-miner), a Burp Suite extension that guesses hidden parameters, including in JSON bodies
+- [Arjun](https://github.com/s0md3v/Arjun), a command-line tool that discovers hidden HTTP parameters
+
 ## References
 
 - [OWASP: API Security](https://github.com/OWASP/API-Security/blob/master/editions/2019/en/0xa6-mass-assignment.md)

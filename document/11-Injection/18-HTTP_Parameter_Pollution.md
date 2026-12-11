@@ -169,6 +169,9 @@ In particular, pay attention to responses having HPP vectors within `data`, `src
 ## Tools
 
 - [ZAP Passive/Active Scanners](https://www.zaproxy.org)
+- [Burp Suite](https://portswigger.net/burp), to repeat parameters and compare how each layer handles them
+- [Param Miner](https://github.com/PortSwigger/param-miner), a Burp Suite extension that guesses hidden parameters, including in JSON bodies
+- [Arjun](https://github.com/s0md3v/Arjun), a command-line tool that discovers hidden HTTP parameters
 
 ## References
 

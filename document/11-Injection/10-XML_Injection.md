@@ -526,6 +526,9 @@ For authoritative, parser-specific configuration snippets, defer to the [XML Ext
 ## Tools
 
 - [XML Injection Fuzz Strings (from wfuzz tool)](https://github.com/xmendez/wfuzz/blob/master/wordlist/Injections/XML.txt)
+- [XXEinjector](https://github.com/enjoiz/XXEinjector), to automate out-of-band XXE file retrieval
+- [oxml_xxe](https://github.com/BuffaloWill/oxml_xxe) and [docem](https://github.com/whitel1st/docem), to embed XXE payloads in Office documents and other XML-based file formats for upload testing
+- [interactsh](https://github.com/projectdiscovery/interactsh) or Burp Collaborator, to receive out-of-band callbacks from blind XXE
 - [dtd-finder](https://github.com/GoSecure/dtd-finder) - a list of known local DTD file paths, plus a scanner that can enumerate DTDs present on a filesystem or inside a container/Docker image, useful for the local-DTD-repurposing technique above.
 
 ## References

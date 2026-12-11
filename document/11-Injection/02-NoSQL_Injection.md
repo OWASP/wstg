@@ -93,6 +93,11 @@ One way to potentially assign data to PHP variables is via HTTP Parameter Pollut
 - Reject or strip keys that start with `$` in user-supplied objects, for example with Mongoose's `sanitizeFilter` option.
 - Disable server-side JavaScript if the application does not need it (the `security.javascriptEnabled` setting in MongoDB).
 
+## Tools
+
+- [ZAP](https://www.zaproxy.org/) and [Burp Suite](https://portswigger.net/burp), to resend requests with operator objects and bracket notation.
+- [NoSQLMap](https://github.com/codingo/NoSQLMap), to automate MongoDB injection and enumeration.
+
 ## References
 
 - [PortSwigger Web Security Academy: NoSQL injection](https://portswigger.net/web-security/nosql-injection)

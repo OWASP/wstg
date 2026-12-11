@@ -870,8 +870,9 @@ For generic input validation security, refer to the [Input Validation CheatSheet
 ## Tools
 
 - [SQL Injection Fuzz Strings (from wfuzz tool) - Fuzzdb](https://github.com/fuzzdb-project/fuzzdb/tree/master/attack/sql-injection)
-- [Bernardo Damele A. G.: sqlmap, automatic SQL injection tool](https://sqlmap.org/)
-- [Muhaimin Dzulfakar: MySqloit, MySql Injection takeover tool](https://github.com/dtrip/mysqloit)
+- [Bernardo Damele A. G.: sqlmap, automatic SQL injection tool](https://sqlmap.org/), whose `--tamper` scripts help get payloads past input filters and WAFs
+- [Ghauri](https://github.com/r0oth3x49/ghauri), an automated SQL injection tool similar to sqlmap
+- [ZAP](https://www.zaproxy.org/) and [Burp Suite](https://portswigger.net/burp), whose active scanners include SQL injection checks
 - [SQL Injection - PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/SQL%20Injection)
 
 ## References

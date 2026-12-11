@@ -124,6 +124,13 @@ Host: intranet.example.org
 
 This could also be achieved by adding an entry for `intranet.example.org` to your hosts file with the public IP address of `www.example.org`, or by overriding DNS resolution in your testing tool.
 
+## Tools
+
+- [Burp Suite](https://portswigger.net/burp) and [ZAP](https://www.zaproxy.org/), to send requests with altered `Host`, `X-Forwarded-Host`, and absolute-URL request lines
+- [Param Miner](https://github.com/PortSwigger/param-miner), a Burp Suite extension that guesses unkeyed headers such as `X-Forwarded-Host`
+- [Collaborator Everywhere](https://github.com/PortSwigger/collaborator-everywhere), a Burp Suite extension that adds out-of-band payloads to headers to reveal servers that fetch them
+- [ffuf](https://github.com/ffuf/ffuf), to discover virtual hosts by fuzzing the `Host` header
+
 ## References
 
 - [What is a Host Header Attack?](https://www.acunetix.com/blog/articles/automated-detection-of-host-header-attacks/)

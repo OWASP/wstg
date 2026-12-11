@@ -308,8 +308,8 @@ The web application and its components should be running under strict permission
 
 - OWASP [WebGoat](https://owasp.org/www-project-webgoat/)
 - [Commix](https://github.com/commixproject/commix)
-- [Invoke-DOSfuscation](https://github.com/danielbohannon/Invoke-DOSfuscation)
-- [Bashfuscator](https://github.com/Bashfuscator/Bashfuscator)
+- [interactsh](https://github.com/projectdiscovery/interactsh), an out-of-band interaction server for confirming blind command injection through DNS or HTTP callbacks
+- [Invoke-DOSfuscation](https://github.com/danielbohannon/Invoke-DOSfuscation) and [Bashfuscator](https://github.com/Bashfuscator/Bashfuscator), no longer maintained but still useful for generating obfuscated Windows and Bash payloads
 
 ## References
 

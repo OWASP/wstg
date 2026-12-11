@@ -239,6 +239,7 @@ for deeper remediation guidance.
 - [PHPGGC](https://github.com/ambionics/phpggc) - PHP gadget chains and payload generator
 - [Freddy, Deserialization Bug Finder](https://portswigger.net/bappstore/ae1cce0c6d6c47528b4af35faebc3ab3) - Burp extension for Java and .NET deserialization detection
 - [Java Deserialization Scanner](https://portswigger.net/bappstore/228336544ebe4e68824b5146dbbd93ae) - Burp extension for Java deserialization scanning and exploitation
+- [marshalsec](https://github.com/mbechler/marshalsec) - payloads for Java libraries beyond native serialization, such as Jackson, XStream, and SnakeYAML
 - [GadgetProbe](https://github.com/BishopFox/GadgetProbe) - identify libraries available on a remote Java classpath
 
 ## References

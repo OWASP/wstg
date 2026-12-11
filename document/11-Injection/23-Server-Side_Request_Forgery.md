@@ -183,6 +183,11 @@ For additional payloads and bypass techniques, see the [references](#references)
 
 SSRF is known to be one of the hardest attacks to defeat without the use of allow lists that require specific IPs and URLs to be allowed. For more on SSRF prevention, read the [Server Side Request Forgery Prevention Cheatsheet](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html).
 
+## Tools
+
+- [Burp Suite](https://portswigger.net/burp) with Burp Collaborator, or [interactsh](https://github.com/projectdiscovery/interactsh), to detect blind SSRF through out-of-band callbacks
+- [SSRFmap](https://github.com/swisskyrepo/SSRFmap), to automate SSRF exploitation against common internal services and cloud metadata endpoints
+
 ## References
 
 - [swisskyrepo: SSRF Payloads](https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Server%20Side%20Request%20Forgery)
