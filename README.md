@@ -11,7 +11,7 @@ Welcome to the official repository for the Open Worldwide Application Security P
 We are currently working on release version 5.0. You can [read the current document here on GitHub](https://github.com/OWASP/wstg/tree/master/document).
 
 > [!NOTE]
-> Version 5.0 flattens the former chapter 4 (Web Application Security Testing) into top-level chapters, and chapter folders now use two-digit prefixes so they sort correctly. Test identifiers (`WSTG-<category>-<number>`) are unchanged. Links to the older layout keep working through the [versioned releases](https://github.com/OWASP/wstg/releases) (e.g. v4.2), but `latest` links will break.
+> Version 5.0 flattens the former chapter 4 (Web Application Security Testing) into top-level chapters, and chapter folders now use two-digit prefixes so they sort correctly. Test identifiers keep the `WSTG-<category>-<number>` format, but some have changed: Input Validation (`WSTG-INPV-*`) is now Injection (`WSTG-INJT-*`) with its tests renumbered by topic, Reflected and Stored XSS moved to Client-side (`WSTG-CLNT-01`), GraphQL is now `WSTG-APIT-08`, and a few tests were merged or removed. The [v5.0 release notes](https://github.com/OWASP/wstg/issues/1393) map the old identifiers to the new ones. Links to the older layout keep working through the [versioned releases](https://github.com/OWASP/wstg/releases) (e.g. v4.2), but `latest` links will break.
 >
 > | v4.2 | v5.0 |
 > | --- | --- |
