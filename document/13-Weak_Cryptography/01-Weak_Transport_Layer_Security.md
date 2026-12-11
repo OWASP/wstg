@@ -127,6 +127,8 @@ It is also possible to carry out most checks manually, using command-line tools 
 
 When testing like this, be aware that the version of OpenSSL or GnuTLS shipped with most modern systems may not support some outdated and insecure protocols such as SSLv2 or EXPORT ciphers. Make sure that your version supports the outdated versions before using it for testing, or you'll end up with false negatives.
 
+The reverse applies to post-quantum key exchange: the client has to support the group as well. For example, `openssl s_client -connect example.org:443 -tls1_3 -groups X25519MLKEM768` needs OpenSSL 3.5 or later. Older versions stop with an error such as `group 'X25519MLKEM768' cannot be set` before contacting the server, so this does not show that the server lacks support.
+
 It can also be possible to perform limited testing using a web browser, as modern browsers will provide details of the protocols and ciphers that are being used in their developer tools. They also provide an easy way to test whether a certificate is considered trusted, by browsing to the service and seeing if you are presented with a certificate warning.
 
 ## References
