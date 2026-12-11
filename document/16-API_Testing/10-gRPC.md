@@ -30,7 +30,7 @@ This page covers what is specific to gRPC. For the general API tests, see [API T
 
 ### Identify gRPC Endpoints
 
-Look for the following when mapping the application, as described in [API Reconnaissance](01-API_Reconnaissance.md):
+Look for the following when mapping the application, as described in [API Reconnaissance](01-Reconnaissance.md):
 
 - Requests with a `content-type` of `application/grpc`, `application/grpc-web`, or `application/grpc-web-text`, and responses with `grpc-status` and `grpc-message` headers or trailers.
 - POST requests to paths such as `/shop.v1.OrderService/GetOrder`.

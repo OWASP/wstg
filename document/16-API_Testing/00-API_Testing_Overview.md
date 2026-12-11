@@ -107,6 +107,32 @@ Application APIs that conform to REST principles use the response status code of
 | 405           | Method Not Allowed    | Invalid method or unknown method used                                                                  |
 | 500           | Internal Server Error | Server failed to process request due to an internal error                                              |
 
+## Mapping to the OWASP API Security Top 10
+
+The tests in this chapter, together with related tests elsewhere in this guide, cover the [OWASP API Security Top 10 2023](https://owasp.org/API-Security/editions/2023/en/0x11-t10/). The [GraphQL](08-GraphQL.md) and [gRPC](10-gRPC.md) tests apply several of these risks to those technologies.
+
+| OWASP API Security Top 10 2023 | Tests |
+|---|---|
+| API1 Broken Object Level Authorization | [Broken Object Level Authorization](02-Broken_Object_Level_Authorization.md) |
+| API2 Broken Authentication | [Testing API Authentication Mechanisms](05-Authentication_Mechanisms.md) |
+| API3 Broken Object Property Level Authorization | [Excessive Data Exposure](03-Excessive_Data_Exposure.md), [Mass Assignment](07-Mass_Assignment.md) |
+| API4 Unrestricted Resource Consumption | [Rate Limiting and Resource Consumption](06-Rate_Limiting_and_Resource_Consumption.md) |
+| API5 Broken Function Level Authorization | [Broken Function Level Authorization](04-Broken_Function_Level_Authorization.md) |
+| API6 Unrestricted Access to Sensitive Business Flows | [Business Logic Testing](../14-Business_Logic/README.md) |
+| API7 Server-Side Request Forgery | [Server-Side Request Forgery](../11-Injection/23-Server-Side_Request_Forgery.md) |
+| API8 Security Misconfiguration | [Configuration and Deployment Management Testing](../06-Configuration_and_Deployment_Management/README.md) |
+| API9 Improper Inventory Management | [API Reconnaissance](01-Reconnaissance.md) |
+| API10 Unsafe Consumption of APIs | [Inbound Webhooks](09-Inbound_Webhooks.md), for data received from third-party services |
+
+## Tools
+
+- [ZAP](https://www.zaproxy.org/) with the [OpenAPI Support](https://www.zaproxy.org/docs/desktop/addons/openapi-support/), [SOAP Support](https://www.zaproxy.org/docs/desktop/addons/soap-support/), and [GraphQL Support](https://www.zaproxy.org/docs/desktop/addons/graphql-support/) add-ons, to import API definitions and scan their endpoints.
+- [Burp Suite](https://portswigger.net/burp). Burp Suite Professional can scan APIs from OpenAPI definitions, SOAP WSDLs, and Postman collections.
+- [Postman](https://www.postman.com/) and [Bruno](https://www.usebruno.com/), API clients for building and replaying requests.
+- [Schemathesis](https://github.com/schemathesis/schemathesis), which generates test requests from OpenAPI and GraphQL schemas and checks the responses against them.
+- [RESTler](https://github.com/microsoft/restler-fuzzer), a stateful REST API fuzzer that infers dependencies between requests from an OpenAPI definition.
+- [OWASP crAPI](https://github.com/OWASP/crAPI), [VAmPI](https://github.com/erev0s/VAmPI), and [Damn Vulnerable GraphQL Application](https://github.com/dolevf/Damn-Vulnerable-GraphQL-Application), intentionally vulnerable APIs for practice.
+
 ## References
 
 1. [OWASP REST Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)

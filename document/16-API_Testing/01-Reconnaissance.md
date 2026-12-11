@@ -142,16 +142,14 @@ Regular expression is more straightforward by searching JS or HTML content for k
 
 #### General Tools
 
-1. [Uproot](https://github.com/0xDexter0us/uproot-JS). A BurpSuite plugin that saves any encountered JS files to disk. This helps extract the files for any analysis by command-line tools.
-2. [OpenAPI Support](https://www.zaproxy.org/docs/desktop/addons/openapi-support/). This ZAP add-on allows you to spider and import OpenAPI (Swagger) definitions, including Swagger 2.0 and OpenAPI 3.x.
-3. [OpenAPI Parser](https://github.com/aress31/openapi-parser). A BurpSuite plugin that parses OpenAPI documents into Burp Suite for automating OpenAPI-based APIs security assessments.
+1. [OpenAPI Support](https://www.zaproxy.org/docs/desktop/addons/openapi-support/). This ZAP add-on allows you to spider and import OpenAPI (Swagger) definitions, including Swagger 2.0 and OpenAPI 3.x.
+2. [Burp Suite API scanning](https://portswigger.net/burp/documentation/desktop/running-scans/api-scans). Burp Suite Professional can import an OpenAPI definition, SOAP WSDL, or Postman collection and scan the endpoints it describes.
+3. [katana](https://github.com/projectdiscovery/katana). A crawler that can drive a headless browser and parse endpoints from JavaScript files and their source maps (`-jc`).
 
 #### Regular Expression Tools
 
-1. [JSParser](https://github.com/nahamsec/JSParser). A Python 2.7 script using Tornado and JSBeautifier to parse relative URLs from JavaScript files. It has not been updated since 2023 and needs a Python 2 environment, so JSLuice or xnLinkFinder (below) are generally easier to run.
-2. [JSMiner](https://github.com/PortSwigger/js-miner). A BurpSuite plugin tries to find interesting stuff inside static files; mainly JavaScript and JSON files. This tool scans "passively" while crawling the application.
-3. [JSpector](https://github.com/hisxo/JSpector). A BurpSuite plugin that passively crawls JavaScript files and automatically creates issues with URLs, endpoints and dangerous methods found on the JS files.
-4. [Link Finder](https://github.com/GerbenJavado/LinkFinder). A python script that finds endpoints in JavaScript files.
+1. [xnLinkFinder](https://github.com/xnl-h4ck3r/xnLinkFinder). A Python tool that discovers endpoints and potential parameters, and builds a target-specific wordlist.
+2. [GAP](https://github.com/xnl-h4ck3r/GAP-Burp-Extension). A Burp Suite extension that finds potential endpoints and parameters in the responses Burp has seen, and generates a custom target wordlist.
 
 #### AST Tools
 
@@ -159,10 +157,8 @@ Regular expression is more straightforward by searching JS or HTML content for k
 
 ### Other Recon Tools
 
-1. [Attack Surface Detector](https://github.com/secdec/attack-surface-detector-burp). A BurpSuite plugin that uses static code analyses to identify web app endpoints by parsing routes and identifying parameters.
-2. [Param Miner](https://github.com/portswigger/param-miner). A BurpSuite plugin that identifies hidden, unlinked parameters.
-3. [xnLinkFinder](https://github.com/xnl-h4ck3r/xnLinkFinder). A python tool used to discover endpoints, potential parameters, and a target specific wordlist for a given target.
-4. [GAP](https://github.com/xnl-h4ck3r/GAP-Burp-Extension). Burp Extension to find potential endpoints, parameters, and generate a custom target wordlist.
+1. [Param Miner](https://github.com/portswigger/param-miner). A Burp Suite extension that identifies hidden, unlinked parameters.
+2. [Arjun](https://github.com/s0md3v/Arjun). A command-line tool that discovers hidden HTTP parameters, including in JSON request bodies.
 
 ### Server-Side Source Code
 
@@ -220,7 +216,7 @@ The generated file begins as follows:
     },
 ```
 
-Import the document with the ZAP [OpenAPI Support](https://www.zaproxy.org/docs/desktop/addons/openapi-support/) add-on or the Burp Suite OpenAPI Parser extension (see [General Tools](#general-tools)). The proxy adds every endpoint to its site tree, so you can run the tests in this section against them. Noir replaces each path parameter with a sample value, so a route with an `:id` placeholder appears as `/api/v1/mobile/1`, and keeps the original names under `x-noir-unmapped-path-params`. Use these when testing for [API Broken Object Level Authorization](02-Broken_Object_Level_Authorization.md).
+Import the document with the ZAP [OpenAPI Support](https://www.zaproxy.org/docs/desktop/addons/openapi-support/) add-on or Burp Suite's API scanning (see [General Tools](#general-tools)). The proxy adds every endpoint to its site tree, so you can run the tests in this section against them. Noir replaces each path parameter with a sample value, so a route with an `:id` placeholder appears as `/api/v1/mobile/1`, and keeps the original names under `x-noir-unmapped-path-params`. Use these when testing for [API Broken Object Level Authorization](02-Broken_Object_Level_Authorization.md).
 
 ### Port Scanning
 
@@ -244,27 +240,19 @@ After endpoint and parameter discovery, use collected request values to optimize
 - Start with marginal invalid values (for example `0` for fields that are always positive integers).
 - Look for sequences so you can test values outside the range currently allocated to the authenticated user.
 
-#### Kiterunner
+#### ffuf, Gobuster, and feroxbuster
 
-[KiteRunner](https://github.com/assetnote/kiterunner) is a tool that performs traditional content discovery and bruteforcing routes/endpoints in modern applications and APIs.
-
-```console
-kr [scan|brute] <input> [flags]
-```
-
-To scan a target for APIs using a wordlist we can:
-
-```console
-kr scan https://example.com/api -w /usr/share/wordlists/apis/routes-large.kite --fail-status-codes 404,403
-```
-
-#### FFUF/DirBuster/GoBuster
-
-All three of FFUF, DirBuster, and GoBuster are designed to discover hidden paths and files on web servers through brute-forcing techniques. All three use customizable wordlists to generate requests to the target web server, attempting to identify valid directories and files. All three support multi-threaded or highly efficient processing to speed up the brute-forcing process.
+[ffuf](https://github.com/ffuf/ffuf), [Gobuster](https://github.com/OJ/gobuster), and [feroxbuster](https://github.com/epi052/feroxbuster) are designed to discover hidden paths and files on web servers through brute-forcing techniques. All three use customizable wordlists to generate requests to the target web server, attempting to identify valid directories and files. All three support multi-threaded or highly efficient processing to speed up the brute-forcing process.
 
 Some common wordlist files for APIs include: [SecLists](https://github.com/danielmiessler/SecLists) in the Discovery/Web-Content/API section, [GraphQL Wordlist](https://github.com/Escape-Technologies/graphql-wordlist), and [Assetnote](https://wordlists.assetnote.io/).
 
-GoBuster Example:
+For APIs, match all status codes and filter out the ones that mean "not found", since an API often answers unknown routes with `400`, `401`, or `405` rather than `404`. For example, with ffuf:
+
+```console
+ffuf -u https://example.com/api/FUZZ -w SecLists/Discovery/Web-Content/api/api-endpoints.txt -mc all -fc 404
+```
+
+Gobuster example:
 
 `gobuster dir -u <target url> -w <wordlist file>`
 
