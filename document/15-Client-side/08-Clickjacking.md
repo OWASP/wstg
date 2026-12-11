@@ -115,6 +115,11 @@ To assess the exposure:
 - For interactive labs on clickjacking visit [Port Swigger Web Page](https://portswigger.net/web-security/clickjacking)
 - For additional resources on clickJacking visit the [OWASP community](https://owasp.org/www-community/attacks/Clickjacking)
 
+## Tools
+
+- [Burp Clickbandit](https://portswigger.net/burp/documentation/desktop/tools/clickbandit), to record clicks on the target page and generate a clickjacking proof of concept
+- Browser developer tools, to check the `X-Frame-Options` and `Content-Security-Policy: frame-ancestors` response headers
+
 ## References
 
 - [OWASP Clickjacking](https://owasp.org/www-community/attacks/Clickjacking)

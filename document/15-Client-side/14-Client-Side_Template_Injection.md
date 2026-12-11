@@ -176,6 +176,8 @@ Look for `unsafe-eval` in the CSP. Many template engines (especially older ones)
 ### Tools
 
 - [DOMPurify](https://github.com/cure53/DOMPurify): A DOM-only, super-fast, uber-tolerant XSS sanitizer for HTML, MathML, and SVG.
+- [Retire.js](https://github.com/RetireJS/retire.js): Identifies JavaScript libraries with known vulnerabilities, such as outdated AngularJS versions.
+- [DOM Invader](https://portswigger.net/burp/documentation/desktop/tools/dominvader): Burp Suite browser extension that helps find where user input reaches the page.
 
 ## References
 

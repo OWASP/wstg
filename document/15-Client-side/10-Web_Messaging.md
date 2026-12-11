@@ -107,3 +107,8 @@ function callback(e) {
 A more secure approach would be to use the property `innerText` instead of `innerHTML`.
 
 For further OWASP resources regarding web messaging, see [OWASP HTML5 Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html)
+
+## Tools
+
+- [DOM Invader](https://portswigger.net/burp/documentation/desktop/tools/dom-invader/web-messages), which logs `postMessage()` traffic, sends crafted messages to the page's `message` handlers, and lets you modify and resend them
+- Browser developer tools, to list `message` event listeners and set breakpoints in them
