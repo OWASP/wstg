@@ -267,6 +267,8 @@ A list of general and well-known tools is presented below. There are also a lot 
 
 - [WhatWeb](https://github.com/urbanadventurer/WhatWeb)
 - [Wappalyzer](https://www.wappalyzer.com/)
+- [webanalyze](https://github.com/rverton/webanalyze), a command-line tool that uses Wappalyzer-style fingerprints to scan many hosts
+- [httpx](https://github.com/projectdiscovery/httpx), whose `-tech-detect` option reports detected technologies for each live host
 - [Retire.js](https://retirejs.github.io/retire.js/)
 - [WPScan](https://github.com/wpscanteam/wpscan)
 

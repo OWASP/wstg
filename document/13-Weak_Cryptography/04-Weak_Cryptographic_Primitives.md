@@ -130,8 +130,9 @@ Other common sensitive keywords: sysadmin, root, privilege, pass, key, code, mas
 
 ## Tools
 
-- Vulnerability scanners such as Nessus, Nmap (scripts), or OpenVAS can scan for use or acceptance of weak encryption against protocol such as SNMP, TLS, SSH, SMTP, etc.
-- Use static code analysis tool to do source code review such as klocwork, Fortify, Coverity, CheckMark for the following cases.
+- Vulnerability scanners such as Nessus, OpenVAS, or Nmap scripts can detect the use or acceptance of weak encryption in protocols such as SNMP, TLS, SSH, and SMTP.
+- [testssl.sh](https://github.com/testssl/testssl.sh) and [SSLyze](https://github.com/nabla-c0d3/sslyze) report weak TLS protocol versions, cipher suites, and key sizes.
+- Static analysis tools such as [Semgrep](https://semgrep.dev/), [CodeQL](https://codeql.github.com/), Klocwork, Fortify, Coverity, or Checkmarx can find the following cases during source code review.
 
 ```text
 CWE-261: Weak Encoding for Password
