@@ -310,8 +310,11 @@ subfinder -d example.com -silent | tee subs.txt
 amass enum -d example.com
 amass subs -names -d example.com -o amass.txt
 
-# Resolve and probe live hosts
-cat subs.txt amass.txt | sort -u | dnsx -silent | httpx -silent -title -tech-detect -status-code -o live.txt
+# Resolve and probe live hosts (live.txt keeps one URL per line for the next steps)
+cat subs.txt amass.txt | sort -u | dnsx -silent | httpx -silent -o live.txt
+
+# Status code, title and detected technology of each live host, for triage
+httpx -l live.txt -silent -status-code -title -tech-detect
 
 # Historical URLs (feed interesting hosts later)
 cat live.txt | unfurl domains | sort -u | gau --subs | tee archive-urls.txt
