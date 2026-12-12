@@ -60,7 +60,7 @@ Static analysis tools can find format string vulnerabilities in either the code 
 
 - C and C++: [Flawfinder](https://dwheeler.com/flawfinder/)
 - Java: FindSecurityBugs rule [FORMAT_STRING_MANIPULATION](https://find-sec-bugs.github.io/bugs.htm#FORMAT_STRING_MANIPULATION)
-- PHP: String formatter Analyzer in [phpsa](https://github.com/ovr/phpsa/blob/master/docs/05_Analyzers.md#function_string_formater)
+- PHP: [PHPStan](https://phpstan.org/) checks that calls to `sprintf()`, `printf()` and related functions pass as many values as the format string has placeholders ([`PrintfParametersRule`](https://github.com/phpstan/phpstan-src/blob/2.4.x/src/Rules/Functions/PrintfParametersRule.php))
 
 ### Manual Code Inspection
 
