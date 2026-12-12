@@ -45,15 +45,15 @@ Use [subfinder](https://github.com/projectdiscovery/subfinder) to discover subdo
 
 This produces a list of subdomains to use in the detection phase.
 
-Resolve and filter the list to only subdomains with a `CNAME`, `NS`, or `MX` record before fingerprinting, since these are the record types most commonly left dangling. [dnsx](https://github.com/projectdiscovery/dnsx) can do this in bulk: `dnsx -l subdomains.txt -cname -resp -o resolved.txt`
+Resolve and filter the list to only subdomains with a `CNAME`, `NS`, or `MX` record before fingerprinting, since these are the record types most commonly left dangling. [dnsx](https://github.com/projectdiscovery/dnsx) can do this in bulk: `dnsx -l subdomains.txt -cname -ns -mx -silent | sort -u > resolved.txt`. Leave out `-resp` here: it appends the record type and value to each line, so the file is no longer a plain host list that the next tools can read.
 
 #### Fingerprint-Based Detection
 
 Fingerprint-based detection works by comparing each subdomain's HTTP response against a database of known vulnerable service responses. The [can-i-take-over-xyz](https://github.com/EdOverflow/can-i-take-over-xyz) project maintains this database, cataloging the specific response strings returned by service providers such as GitHub Pages, AWS S3, Heroku, and Fastly when a resource is unclaimed.
 
-Use [subzy](https://github.com/LukaSikic/subzy) for a quick initial scan: `subzy run --targets subdomains.txt`
+Use [subzy](https://github.com/PentestPad/subzy) for a quick initial scan: `subzy run --targets resolved.txt`
 
-Follow up with [nuclei](https://github.com/projectdiscovery/nuclei) using the dedicated takeover templates for a more accurate result: `nuclei -l subdomains.txt -t takeovers/`
+Follow up with [nuclei](https://github.com/projectdiscovery/nuclei) using the dedicated takeover templates for a more accurate result: `nuclei -l resolved.txt -tags takeover`. The takeover templates are tagged `takeover` and live under `http/takeovers/` and `dns/` in [nuclei-templates](https://github.com/projectdiscovery/nuclei-templates), so the older `-t takeovers/` path no longer matches any template.
 
 A positive result from either tool indicates that a subdomain's response matched a known vulnerable fingerprint, suggesting a dangling DNS record pointing to an unclaimed resource on a third-party service.
 
@@ -139,7 +139,7 @@ To mitigate broken link hijacking, remove or update references to external resou
 
 - [subfinder - Subdomain enumeration tool](https://github.com/projectdiscovery/subfinder)
 - [dnsx - Fast bulk DNS resolution and filtering](https://github.com/projectdiscovery/dnsx)
-- [subzy - Subdomain takeover detection tool](https://github.com/LukaSikic/subzy)
+- [subzy - Subdomain takeover detection tool](https://github.com/PentestPad/subzy)
 - [nuclei - Vulnerability scanner with takeover templates](https://github.com/projectdiscovery/nuclei)
 - [nuclei-templates - Community takeover templates](https://github.com/projectdiscovery/nuclei-templates)
 - [can-i-take-over-xyz - Vulnerable service fingerprint database](https://github.com/EdOverflow/can-i-take-over-xyz)
