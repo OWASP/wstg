@@ -169,22 +169,24 @@ Exploring from there a tester may wish to retrieve the gmail sitemap `https://ww
 - Finding information on Bug Bounties, etc.
 - Social Engineering.
 
-The file may be present either in the root of the webserver or in the `.well-known/` directory, for example:
+RFC 9116 requires the file to be served from the `.well-known/` directory. A copy or a redirect in the root of the webserver is allowed only for legacy compatibility, and when both exist the one under `.well-known/` takes precedence. Check both locations:
 
-- `https://example.com/security.txt`
 - `https://example.com/.well-known/security.txt`
+- `https://example.com/security.txt`
 
-Here is a real world example retrieved from LinkedIn 2020 May 05:
+The RFC makes two fields mandatory: `Contact` and `Expires`. Treat a file as stale when its `Expires` date has passed, when the field is missing, or when the file still declares conformance to one of the earlier Internet-Drafts. Verify the contact details of a stale file before relying on them.
+
+Here is a real world example retrieved from Google 2026 Dec 12:
 
 ```bash
-$ wget --no-verbose https://www.linkedin.com/.well-known/security.txt && cat security.txt
-2020-05-07 12:56:51 URL:https://www.linkedin.com/.well-known/security.txt [333/333] -> "security.txt" [1]
-# Conforms to IETF `draft-foudil-securitytxt-07`
-Contact: mailto:security@linkedin.com
-Contact: https://www.linkedin.com/help/linkedin/answer/62924
-Encryption: https://www.linkedin.com/help/linkedin/answer/79676
-Canonical: https://www.linkedin.com/.well-known/security.txt
-Policy: https://www.linkedin.com/help/linkedin/answer/62924
+$ wget --no-verbose https://www.google.com/.well-known/security.txt && cat security.txt
+Contact: https://g.co/vulnz
+Contact: mailto:security@google.com
+Encryption: https://services.google.com/corporate/publickey.txt
+Acknowledgments: https://bughunters.google.com/
+Policy: https://g.co/vrp
+Hiring: https://g.co/SecurityPrivacyEngJobs
+Expires: 2030-04-01T00:00:00z
 ```
 
 OpenPGP Public Keys contain some metadata that can provide information about the key itself. Here are some common metadata elements that can be extracted from an OpenPGP Public Key:
