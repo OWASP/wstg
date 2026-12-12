@@ -50,8 +50,10 @@ username=user1@example.com&password=Password123
 Example using ffuf to fuzz passwords against a single test account (distributed brute force or password spraying when combined with IP rotation):
 
 ```bash
-ffuf -w passwords.txt -X POST -d "username=test&password=FUZZ" -u https://example.com/login
+ffuf -w passwords.txt -X POST -H "Content-Type: application/x-www-form-urlencoded" -d "username=test&password=FUZZ" -u https://example.com/login -fc 401
 ```
+
+ffuf does not add a `Content-Type` header for `-d` data, so set the one the login form uses; without it, most frameworks do not parse the body and every attempt fails the same way. Adjust the filter (`-fc`, `-fs` or `-fr`) to whatever distinguishes a failed login in the application under test.
 
 For credential stuffing, drive known username and password pairs with Burp Intruder, ZAP Fuzzer, Hydra, or a custom script that submits each pair and rotates source IPs.
 
