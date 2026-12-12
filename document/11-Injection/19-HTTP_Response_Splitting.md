@@ -86,9 +86,9 @@ Different servers or intermediaries may determine message boundaries differently
 
 Ensure that user-supplied input is never placed into HTTP headers without strict validation and sanitization.
 
-- **Input Validation:** Reject or strip input containing Carriage Return (`\r`, `%0d`) or Line Feed (`\n`, `%0a`) characters before it is used in HTTP headers.
-- **URL Encoding:** If the input is part of a URL (e.g., in a `Location` header), ensure it is properly URL-encoded to prevent control characters from being interpreted as delimiters.
-- **Use Secure Frameworks:** Utilize built-in framework functions for setting headers (e.g., `setHeader()`, `addHeader()`) rather than manually constructing raw HTTP response strings. Modern environments typically block header injection by default.
+- Input Validation: reject or strip input containing Carriage Return (`\r`, `%0d`) or Line Feed (`\n`, `%0a`) characters before it is used in HTTP headers.
+- URL Encoding: if the input is part of a URL (e.g., in a `Location` header), ensure it is properly URL-encoded to prevent control characters from being interpreted as delimiters.
+- Use Secure Frameworks: utilize built-in framework functions for setting headers (e.g., `setHeader()`, `addHeader()`) rather than manually constructing raw HTTP response strings. Modern environments typically block header injection by default.
 
 ## Tools
 

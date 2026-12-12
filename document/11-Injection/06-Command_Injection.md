@@ -52,7 +52,7 @@ Content-length: 33
 Doc=Doc1.pdf
 ```
 
-In this post request, we notice how the application retrieves the public documentation. Now we can test if it is possible to add an operating system command to inject in the POST HTTP. Try the following (`https://www.example.com/public/doc`):
+This POST request shows how the application retrieves the public documentation. Now test whether it is possible to add an operating system command to inject in the POST HTTP. Try the following (`https://www.example.com/public/doc`):
 
 ```txt
 POST /public/doc HTTP/1.1
@@ -67,7 +67,7 @@ Content-length: 33
 Doc=Doc1.pdf+|+Dir c:\
 ```
 
-If the application doesn't validate the request, we can obtain the following result:
+If the application doesn't validate the request, the result is:
 
 ```txt
     Exec Results for 'cmd.exe /c type "C:\httpd\public\doc\"Doc=Doc1.pdf+|+Dir c:\'
@@ -103,7 +103,7 @@ If the application doesn't validate the request, we can obtain the following res
                                 Return code: 0
 ```
 
-In this case, we have successfully performed an OS injection attack.
+In this case, the OS command injection attack succeeded.
 
 ## Special Characters for Command Injection
 
@@ -175,32 +175,32 @@ Web applications that integrate Artificial Intelligence (AI) assistants into adm
 To test for this condition:
 
 - Identify AI-assisted features that interact with underlying system utilities (for example, diagnostic assistants, log analyzers, or document/media converters).
-- Supply natural-language inputs or filenames containing shell metacharacters (`;`, `|`, `&&`, `$(...)`, or backticks) and observe whether the AI passes them unescaped into a backend shell invocation.
-- Where the AI generates commands directly, attempt to coerce it into chaining an out-of-band or time-delay verification command (such as `sleep` or a DNS lookup to a controlled domain) and verify whether the backend enforces strict command allowlists and argument arrays rather than invoking a shell interpreter.
+- Supply natural-language inputs or filenames containing shell metacharacters (`;`, `|`, `&&`, `$(...)`, or backticks) and observe whether the AI passes them unescaped into a back-end shell invocation.
+- Where the AI generates commands directly, attempt to coerce it into chaining an out-of-band or time-delay verification command (such as `sleep` or a DNS lookup to a controlled domain) and verify whether the back end enforces strict command allowlists and argument arrays rather than invoking a shell interpreter.
 
 ## Filter Evasion
 
 To prevent OS command injection, web developers often use filters. However, these filters are sometimes not properly implemented which allows attackers to bypass them.
-In this section, we will cover different techniques used to bypass those filters.
+This section covers different techniques used to bypass those filters.
 
 ### Methodology
 
 First of all, it is always good practice to have a basic understanding of how the filter works before trying to bypass it.
-Here is a methodology we can use when we come across a filter:
+Here is a methodology to use when you come across a filter:
 
 - Is the filter client-side or server-side ?
 - Is the filter applied on special characters, OS commands, or both ?
 - Is the webapp using an allowlist or blocklist filter ?
-- What OS is running on the web server? This allows us to have an idea of the commands and special characters we can use.
+- What OS is running on the web server? This gives an idea of the commands and special characters you can use.
 
 ### Special Characters Filter Evasion
 
 As previously mentioned, filters can either be applied on special characters, OS commands or both.
-To bypass filters applied on special characters, we can use environment variables, Bash brace expansion or URL encoding.
+To bypass filters applied on special characters, use environment variables, Bash brace expansion or URL encoding.
 
 #### URL Encoding
 
-URL encoding special characters can allow us to bypass the filter if the web server only blocks the plaintext special characters.
+URL encoding special characters can bypass the filter if the web server only blocks the plaintext special characters.
 Here are some special characters with their URL encoded format:
 
 |Special Character|URL Encoding|
@@ -211,32 +211,32 @@ Here are some special characters with their URL encoded format:
 |&                | %26        |
 |New line         | %0a        |
 
-For instance, instead of using `;whoami`, we could use `%3bwhoami`.
+For instance, instead of using `;whoami`, use `%3bwhoami`.
 
 #### Environment Variables
 
 Special characters like space, semi-colon, tab, or new line will generally be filtered by the web server especially if they are not useful for the specified input.  
-To escape this restriction, we can use environment variables such as **IFS**, **PATH** or **LS_COLORS** on Linux, and **HOMEPATH** on Windows.  
+To escape this restriction, use environment variables such as `IFS`, `PATH`, or `LS_COLORS` on Linux, and `HOMEPATH` on Windows.  
 For instance, on Linux, `/`, `;`, and `[space]` can be replaced respectively with `${PATH:0:1}`, `${LS_COLORS:10:1}`, and `${IFS}`.  
-On Windows CMD, we can replace `\` with `%HOMEPATH:~6,1%`, or use `$env:HOMEPATH[0]` in PowerShell.
+On Windows CMD, replace `\` with `%HOMEPATH:~6,1%`, or use `$env:HOMEPATH[0]` in PowerShell.
 
 #### Bash Brace Expansion
 
 Bash brace expansion is a Bash feature that allows you to execute commands by using curly braces.  
 For example, `{ls,-la}` will execute `ls -la` command. This can be extremely useful if the web server is filtering space, new line, or tab characters.  
-Let's assume that we want to display the content of '/etc/passwd' file. Thus, instead of using `;cat /etc/passwd`, we can use `;{cat,/etc/passwd}`.
+For example, to display the content of the `/etc/passwd` file, use `;{cat,/etc/passwd}` instead of `;cat /etc/passwd`.
 That said, it's important to note that this technique will only work if the web server is using Bash and if characters like `}{/,;` are not filtered.
 
 ### Commands Filter Evasion
 
-In this section, we are going to explore some techniques used to bypass filters applied on operating system commands.
+This section explores some techniques used to bypass filters applied on operating system commands.
 
 #### Case Modification
 
 Case modification is a technique that is used to bypass OS command filters. This will be helpful if the server-side filter is case sensitive.  
-For instance, if we notice during our testing that the web server is blocking `;whoami`, we can try to use instead `;WhoAmi`, and see that the server-side filter is only blocking lowercase commands, we will be able to bypass it.  
+For instance, if the web server is blocking `;whoami`, try `;WhoAmi` instead. If the server-side filter only blocks lowercase commands, this bypasses it.  
 This technique will generally work on Windows systems.  
-On Linux, we will use a technique called **character shifting**. For instance, the command below will translate each uppercase character to its corresponding lowercase character.  
+On Linux, use a technique called character shifting. For instance, the command below will translate each uppercase character to its corresponding lowercase character.  
 
 ```bash
 ;$(tr "[A-Z]" "[a-z]"<<<"WhoaMi")
@@ -247,25 +247,25 @@ On Linux, we will use a technique called **character shifting**. For instance, t
 Characters like `\`; `$@`, `'` can be inserted into Linux OS commands without affecting the normal execution of the command.  
 For example, `who\ami`, `w$@hoami` or `wh'o'ami` will all execute the `whoami` command  
 
-> Note: the number of single quotes `'` in the Linux command must be **even**, otherwise you will get an error. If you're using Windows CMD, make sure to use double quotes `"` instead.  
+> Note: the number of single quotes `'` in the Linux command must be even, otherwise you will get an error. If you're using Windows CMD, make sure to use double quotes `"` instead.  
 Furthermore, you can also use a caret `^` in CMD commands. For example, `whoa^mi` will execute the `whoami` command. This does not work in PowerShell.
 
 #### Base64 Encoding
 
-In certain scenarios, the web server may filter commands such as `whoami`, `id`, etc.  
-Let's suppose that `whoami` is blocked by the web server. Therefore, we cannot use a payload like `;whoami`.  
-To bypass this restriction, we will use the base64 encoded format of `whoami` by executing: `echo -n 'whoami' | base64`. This will return `d2hvYW1p`.
-After that, we will send the following payload: `;bash<<<$(base64 -d<<< d2hvYW1p)` in the vulnerable parameter. This should then bypass the server-side filter and allow us to achieve remote command execution.
+In certain scenarios, the web server may filter commands such as `whoami` or `id`.  
+Suppose that `whoami` is blocked by the web server. Therefore, a payload like `;whoami` does not work.  
+To bypass this restriction, use the base64-encoded form of `whoami`, which you get by running: `echo -n 'whoami' | base64`. This will return `d2hvYW1p`.
+Then send the following payload in the vulnerable parameter: `;bash<<<$(base64 -d<<< d2hvYW1p)`. This should bypass the server-side filter and achieve remote command execution.
 
-**Finally, note that you may need to combine different special characters and OS command filter evasion techniques to successfully bypass the filters put in place by the web server.**
+Finally, note that you may need to combine different special characters and OS command filter evasion techniques to successfully bypass the filters put in place by the web server.
 
 ## Blind Command Injection
 
-Sometimes, we may not be able to see the output from our injected command in the web server's HTTP response. Thus, we will need to find a way to confirm whether or not our injection succeeded. To do that, we can use `HTTP`, `DNS`, or `SMTP` remote servers under our control.  
-We can also use **time delay system commands** like `sleep` (Linux), `timeout` (Windows), or network utility like `ping`.  
-For instance, we can execute `;sleep(5)` and if the web server waits 5 seconds before sending a response back to us, we can confirm that it is vulnerable to a blind command injection.  
-Moreover, we can also **redirect the output of the injected command in the web server's web root**. `;whoami>/var/www/html/poc.txt;`  
-After that, we can execute `curl http://website.com/poc.txt`. If we are able to retrieve the file, we can then confirm that the web server is vulnerable to a blind command injection.
+Sometimes the output of the injected command does not appear in the web server's HTTP response. In that case, confirm whether the injection succeeded in another way, such as with `HTTP`, `DNS`, or `SMTP` remote servers under your control.  
+You can also use time delay system commands like `sleep` (Linux), `timeout` (Windows), or network utility like `ping`.  
+For instance, execute `;sleep(5)`. If the web server waits five seconds before sending a response, it is vulnerable to blind command injection.  
+You can also redirect the output of the injected command to the web server's web root. `;whoami>/var/www/html/poc.txt;`  
+Then execute `curl http://website.com/poc.txt`. If you can retrieve the file, the web server is vulnerable to blind command injection.
 
 ## Dangerous Command Execution APIs
 

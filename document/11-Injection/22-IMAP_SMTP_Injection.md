@@ -8,7 +8,7 @@
 
 This threat affects all applications that communicate with mail servers (IMAP/SMTP), generally webmail applications. The aim of this test is to verify the capacity to inject arbitrary IMAP/SMTP commands into the mail servers, due to input data not being properly sanitized.
 
-The IMAP/SMTP Injection technique is more effective if the mail server is not directly accessible from Internet. Where full communication with the backend mail server is possible, it is recommended to conduct direct testing.
+The IMAP/SMTP Injection technique is more effective if the mail server is not directly accessible from Internet. Where full communication with the back-end mail server is possible, it is recommended to conduct direct testing.
 
 An IMAP/SMTP Injection makes it possible to access a mail server which otherwise would not be directly accessible from the Internet. In some cases, these internal systems do not have the same level of infrastructure security and hardening that is applied to the front-end web servers. Therefore, mail server results may be more vulnerable to attacks by end users (see the scheme presented in Figure 1).
 
@@ -87,7 +87,7 @@ Situations S1 and S2 represent successful IMAP/SMTP injection.
 
 An attacker's aim is receiving the S1 response, as it is an indicator that the application is vulnerable to injection and further manipulation.
 
-Let's suppose that a user retrieves the email headers using the following HTTP request:
+Suppose that a user retrieves the email headers using the following HTTP request:
 
 `https://<webmail>/src/view_header.php?mailbox=INBOX&passed_id=46105&passed_ent_id=0`
 
@@ -116,7 +116,7 @@ On the other hand, the last situation (S3) is not relevant in this paragraph.
 
 After identifying all vulnerable parameters (for example, `passed_id`), the tester needs to determine what level of injection is possible and then design a testing plan to further exploit the application.
 
-In this test case, we have detected that the application's `passed_id` parameter is vulnerable and is used in the following request:
+In this test case, the application's `passed_id` parameter is vulnerable and is used in the following request:
 
 `https://<webmail>/src/read_body.php?mailbox=INBOX&passed_id=46225&startMessage=1`
 
@@ -159,11 +159,11 @@ In any case, the typical structure of an IMAP/SMTP Injection is as follows:
 
 It is important to remember that, in order to execute an IMAP/SMTP command, the previous command must be terminated with the CRLF (`%0d%0a`) sequence.
 
-Let's suppose that in the [Identifying vulnerable parameters](#identifying-vulnerable-parameters) stage, the attacker detects that the parameter `message_id` in the following request is vulnerable:
+Suppose that in the [Identifying vulnerable parameters](#identifying-vulnerable-parameters) stage, the attacker detects that the parameter `message_id` in the following request is vulnerable:
 
 `https://<webmail>/read_email.php?message_id=4791`
 
-Let's suppose also that the outcome of the analysis performed in the stage 2 ("Understanding the data flow and deployment structure of the client") has identified the command and arguments associated with this parameter as:
+Suppose also that the outcome of the analysis performed in the stage 2 ("Understanding the data flow and deployment structure of the client") has identified the command and arguments associated with this parameter as:
 
 `FETCH 4791 BODY[HEADER]`
 

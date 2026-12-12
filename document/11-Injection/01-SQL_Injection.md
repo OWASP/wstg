@@ -20,7 +20,7 @@ Because of the way it was constructed, the user can supply crafted input trying 
 
 `select title, text from news where id=10 or 1=1`
 
-> **_NOTE:_**  Take care when injecting the condition OR 1=1 into a SQL query. Although this may be harmless in the initial context you're injecting into, it's common for applications to use data from a single request in multiple different queries. If your condition reaches an UPDATE or DELETE statement, for example, this can result in an accidental loss of data.
+> Note: Take care when injecting the condition OR 1=1 into a SQL query. Although this may be harmless in the initial context you're injecting into, it's common for applications to use data from a single request in multiple different queries. If your condition reaches an UPDATE or DELETE statement, for example, this can result in an accidental loss of data.
 
 SQL Injection attacks can be divided into the following three classes:
 
@@ -51,7 +51,7 @@ The first step in this test is to understand when the application interacts with
 
 - Authentication forms: when authentication is performed using a web form, chances are that the user credentials are checked against a database that contains all usernames and passwords (or, better, password hashes).
 - Search engines: the string submitted by the user could be used in an SQL query that extracts all relevant records from a database.
-- E-Commerce sites: the products and their characteristics (price, description, availability, etc) are very likely to be stored in a database.
+- E-Commerce sites: the products and their characteristics (such as price, description, and availability) are very likely to be stored in a database.
 
 The tester has to make a list of all input fields whose values could be used in crafting a SQL query, including the hidden fields of POST requests, and then test them separately, trying to interfere with the query and to generate an error. Consider also HTTP headers and Cookies.
 
@@ -64,7 +64,7 @@ character string ''.
 /target/target.asp, line 113
 ```
 
-Also comment delimiters (`--` or `/* */`, etc) and other SQL keywords like `AND` and `OR` can be used to try to modify the query. A very simple but sometimes still effective technique is simply to insert a string where a number is expected, as an error like the following might be generated:
+Also comment delimiters (such as `--` or `/* */`) and other SQL keywords like `AND` and `OR` can be used to try to modify the query. A very simple but sometimes still effective technique is simply to insert a string where a number is expected, as an error like the following might be generated:
 
 ```asp
 Microsoft OLE DB Provider for ODBC Drivers error '80040e07'
@@ -73,7 +73,7 @@ varchar value 'test' to a column of data type int.
 /target/target.asp, line 113
 ```
 
-Monitor all the responses from the web server and have a look at the HTML/JavaScript source code. Sometimes the error is present inside them but for some reason (e.g. JavaScript error, HTML comments, etc) is not presented to the user. A full error message, like those in the examples, provides a wealth of information to the tester to mount a successful injection attack. However, applications often do not provide so much detail: a simple '500 Server Error' or a custom error page might be issued, meaning that we need to use blind injection techniques. In any case, it is very important to test each field separately: only one variable must vary while all the others remain constant, in order to precisely understand which parameters are vulnerable and which are not.
+Monitor all the responses from the web server and have a look at the HTML/JavaScript source code. Sometimes the error is present inside them but for some reason (for example, a JavaScript error or an HTML comment) is not presented to the user. A full error message, like those in the examples, provides a wealth of information to the tester to mount a successful injection attack. However, applications often do not provide so much detail: a simple '500 Server Error' or a custom error page might be issued, meaning that the tester needs to use blind injection techniques. In any case, it is very important to test each field separately: only one variable must vary while all the others remain constant, in order to precisely understand which parameters are vulnerable and which are not.
 
 #### SQL Injection Through Parameter Names
 
@@ -121,7 +121,7 @@ Consider the following SQL query:
 
 `SELECT * FROM Users WHERE Username='$username' AND Password='$password'`
 
-A similar query is generally used from the web application to authenticate a user. If the query returns a value it means that inside the database a user with that set of credentials exists, then the user is allowed to log-in to the system, otherwise access is denied. The values of the input fields are generally obtained from the user through a web form. Suppose we insert the following Username and Password values:
+A similar query is generally used from the web application to authenticate a user. If the query returns a value it means that inside the database a user with that set of credentials exists, then the user is allowed to log-in to the system, otherwise access is denied. The values of the input fields are generally obtained from the user through a web form. Suppose the tester inserts the following Username and Password values:
 
 `$username = 1' or '1' = '1`
 
@@ -131,13 +131,13 @@ The query will be:
 
 `SELECT * FROM Users WHERE Username='1' OR '1' = '1' AND Password='1' OR '1' = '1'`
 
-> **_NOTE:_**  Take care when injecting the condition OR 1=1 into a SQL query. Although this may be harmless in the initial context you're injecting into, it's common for applications to use data from a single request in multiple different queries. If your condition reaches an UPDATE or DELETE statement, for example, this can result in an accidental loss of data.
+> Note: Take care when injecting the condition OR 1=1 into a SQL query. Although this may be harmless in the initial context you're injecting into, it's common for applications to use data from a single request in multiple different queries. If your condition reaches an UPDATE or DELETE statement, for example, this can result in an accidental loss of data.
 
-If we suppose that the values of the parameters are sent to the server through the GET method, and if the domain of the vulnerable site is `www.example.com`, the request that we'll carry out will be:
+If the values of the parameters are sent to the server through the GET method, and the domain of the vulnerable site is `www.example.com`, the request is:
 
 `https://www.example.com/index.php?username=1'%20or%20'1'%20=%20'1&password=1'%20or%20'1'%20=%20'1`
 
-After a short analysis, we notice that the query returns a value (or a set of values) because the condition is always true (`OR 1=1`). In this way, the system has authenticated the user without knowing the username and password.
+After a short analysis, notice that the query returns a value (or a set of values) because the condition is always true (`OR 1=1`). In this way, the system has authenticated the user without knowing the username and password.
 
 > Note: In some systems, the first row of a user table would be an administrator user. This may be the profile returned in some cases.
 
@@ -145,13 +145,13 @@ Another example query is the following:
 
 `SELECT * FROM Users WHERE ((Username='$username') AND (Password=MD5('$password')))`
 
-In this case, there are two problems, one due to the use of the parentheses and one due to the use of the MD5 hash function. First of all, we resolve the problem of the parentheses. That simply consists of adding some closing parentheses until we obtain a corrected query. To resolve the second problem, we try to evade the second condition. We add to our query a final symbol that means that a comment is beginning. In this way, everything that follows such a symbol is considered a comment. Every DBMS has its own syntax for comments, however, a common symbol for the greater majority of databases is `/*`. In Oracle, the symbol is `--`. This said the values that we'll use as Username and Password are:
+In this case, there are two problems, one due to the use of the parentheses and one due to the use of the MD5 hash function. First, resolve the problem of the parentheses by adding closing parentheses until the query is correct. To resolve the second problem, evade the second condition by adding a final symbol to the query that means that a comment is beginning. In this way, everything that follows such a symbol is considered a comment. Every DBMS has its own syntax for comments, however, a common symbol for the greater majority of databases is `/*`. In Oracle, the symbol is `--`. The values to use as Username and Password are therefore:
 
 `$username = 1' or '1' = '1'))/*`
 
 `$password = foo`
 
-In this way, we'll get the following query:
+This produces the following query:
 
 `SELECT * FROM Users WHERE ((Username='1' or '1' = '1'))/*') AND (Password=MD5('$password')))`
 
@@ -161,13 +161,13 @@ The request URL will be:
 
 `https://www.example.com/index.php?username=1'%20or%20'1'%20=%20'1'))/*&password=foo`
 
-This may return some values. Sometimes, the authentication code verifies that the number of returned records/results is exactly equal to 1. In the previous examples, this situation would be difficult (in the database there is only one value per user). To get around this problem, it is enough to insert an SQL command that imposes a condition that the number of the returned results must be one (one record returned). To reach this goal, we use the operator `LIMIT <num>`, where `<num>` is the number of the results/records that we want to be returned. Concerning the previous example, the value of the fields Username and Password will be modified as follows:
+This may return some values. Sometimes, the authentication code verifies that the number of returned records/results is exactly equal to 1. In the previous examples, this situation would be difficult (in the database there is only one value per user). To get around this problem, it is enough to insert an SQL command that imposes a condition that the number of the returned results must be one (one record returned). To reach this goal, use the operator `LIMIT <num>`, where `<num>` is the number of results or records to return. Concerning the previous example, the value of the fields Username and Password will be modified as follows:
 
 `$username = 1' or '1' = '1')) LIMIT 1/*`
 
 `$password = foo`
 
-In this way, we create a request like the following:
+This creates a request like the following:
 
 `https://www.example.com/index.php?username=1'%20or%20'1'%20=%20'1'))%20LIMIT%201/*&password=foo`
 
@@ -189,7 +189,7 @@ Consider the request:
 
 `SELECT * FROM products WHERE id_product=10 AND 1=2`
 
-In this case, probably the application would return some message telling us there is no content available or a blank page. Then the tester can send a true statement and check if there is a valid result:
+In this case, probably the application would return a message saying there is no content available or a blank page. Then the tester can send a true statement and check if there is a valid result:
 
 `https://www.example.com/product.php?id=10 AND 1=1`
 
@@ -209,13 +209,13 @@ This way is possible to execute many queries in a row and independent of the fir
 
 ### Fingerprinting the Database
 
-Even though the SQL language is a standard, every DBMS has its peculiarity and differs from each other in many aspects like special commands, and functions to retrieve data such as users' names and databases, features, comments lines, etc.
+Even though the SQL language is a standard, every DBMS has its peculiarity and differs from each other in many aspects, such as special commands, functions to retrieve data like usernames and database names, features, and comment syntax.
 
-When the testers move to a more advanced SQL injection exploitation they need to know what the backend database is.
+When the testers move to a more advanced SQL injection exploitation they need to know what the back-end database is.
 
 #### Errors Returned by the Application
 
-The first way to find out what backend database is used is by observing the error returned by the application. The following are some examples of error messages:
+The first way to find out what back-end database is used is by observing the error returned by the application. The following are some examples of error messages:
 
 MySQL:
 
@@ -225,7 +225,7 @@ that corresponds to your MySQL server version for the
 right syntax to use near '\'' at line 1
 ```
 
-One complete UNION SELECT with version() can also help to know the backend database.
+One complete UNION SELECT with version() can also help to know the back-end database.
 
 `SELECT id, name FROM users WHERE id=1 UNION SELECT 1, version() limit 1,1`
 
@@ -240,7 +240,7 @@ Microsoft SQL Native Client error '80040e14'
 Unclosed quotation mark after the character string
 ```
 
-One complete UNION SELECT with `@@version` can also help to know the backend database. SQL Server does not support `LIMIT`.
+One complete UNION SELECT with `@@version` can also help to know the back-end database. SQL Server does not support `LIMIT`.
 
 `SELECT id, name FROM users WHERE id=1 UNION SELECT 1, @@version`
 
@@ -271,19 +271,19 @@ If there is no error message or a custom error message, the tester can try to in
 
 #### Union Exploitation Technique
 
-The UNION operator is used in SQL injections to join a query, purposely forged by the tester, to the original query. The result of the forged query will be joined to the result of the original query, allowing the tester to obtain the values of columns of other tables. Suppose, for our example, that the query executed from the server is the following:
+The UNION operator is used in SQL injections to join a query, purposely forged by the tester, to the original query. The result of the forged query will be joined to the result of the original query, allowing the tester to obtain the values of columns of other tables. Suppose, for this example, that the query executed from the server is the following:
 
 `SELECT Name, Phone, Address FROM Users WHERE Id=$id`
 
-We will set the following `$id` value:
+Set the following `$id` value:
 
 `$id=1 UNION ALL SELECT creditCardNumber,1,1 FROM CreditCardTable`
 
-We will have the following query:
+This gives the following query:
 
 `SELECT Name, Phone, Address FROM Users WHERE Id=1 UNION ALL SELECT creditCardNumber,1,1 FROM CreditCardTable`
 
-Which will join the result of the original query with all the credit card numbers in the CreditCardTable table. The keyword `ALL` is necessary to get around queries that use the keyword `DISTINCT`. Moreover, we notice that beyond the credit card numbers, we have selected two other values. These two values are necessary because the two queries must have an equal number of parameters/columns to avoid a syntax error.
+Which will join the result of the original query with all the credit card numbers in the CreditCardTable table. The keyword `ALL` is necessary to get around queries that use the keyword `DISTINCT`. Note that beyond the credit card numbers, the query selects two other values. These two values are necessary because the two queries must have an equal number of parameters/columns to avoid a syntax error.
 
 The first detail a tester needs to find to exploit the SQL injection vulnerability using this technique is the right number of columns in the SELECT statement.
 
@@ -291,11 +291,11 @@ To achieve this, the tester can use the `ORDER BY` clause followed by a number i
 
 `https://www.example.com/product.php?id=10 ORDER BY 10--`
 
-If the query executes with success, the tester can assume in this example that there are 10 or more columns in the `SELECT` statement. If the query fails, then there must be fewer than 10 columns returned by the query. If there is an error message available, it would probably be:
+If the query executes with success, the tester can assume in this example that there are ten or more columns in the `SELECT` statement. If the query fails, then there must be fewer than 10 columns returned by the query. If there is an error message available, it would probably be:
 
 `Unknown column '10' in 'order clause'`
 
-After the tester finds out the number of columns, the next step is to find out the type of columns. Assuming there were 3 columns in the example above, the tester could try each column type, using the NULL value to help them:
+After the tester finds out the number of columns, the next step is to find out the type of columns. Assuming there were three columns in the example above, the tester could try each column type, using the NULL value to help them:
 
 `https://www.example.com/product.php?id=10 UNION SELECT 1,null,null--`
 
@@ -316,16 +316,19 @@ After the successful information gathering, depending on the application, it may
 It’s best when you can exploit a SQL injection with the [union technique](#union-exploitation-technique) because you can retrieve the result of your query in one request.  
 But most of the SQL injections in the wild are blind. Yet, you can turn some of them into union-based injections.
 
-**Identification**  
+##### Identification
+
 Either of the following methods can be used to identify these SQL injections:
 
 1. The vulnerable query returns data, but the injection is blind.
 2. The `ORDER BY` technique works, but you can't achieve a union-based injection.
 
-**Root Cause**  
+##### Root Cause
+
 The reason you can’t use the usual Union techniques is the complexity of the vulnerable query. In the Union Technique, you comment on the rest of the query after your `UNION` payload. It's fine for normal queries, but in more complicated queries it can be problematic. If the first part of the query depends on the second part of it, commenting on the rest of it breaks the original query.  
 
-**Scenario 1**  
+##### Scenario 1
+
 The vulnerable query is a sub-query, and the parent query handles returning the data.
 
 ```text
@@ -344,10 +347,11 @@ WHERE
   );                      --/
 ```
 
-- _Problem:_ If you inject a `UNION` payload, it doesn't affect the returned data. Because you are modifying the `WHERE` section. In fact, you are not appending a `UNION` query to the original query.  
-- _Solution:_ You need to know the query which gets executed in the backend. Then, create your payload based on that. It means closing open parentheses or adding proper keywords if needed.
+- Problem: if you inject a `UNION` payload, it doesn't affect the returned data. Because you are modifying the `WHERE` section. In fact, you are not appending a `UNION` query to the original query.  
+- Solution: you need to know the query which gets executed in the back end. Then, create your payload based on that. It means closing open parentheses or adding proper keywords if needed.
 
-**Scenario 2**  
+##### Scenario 2
+
 The vulnerable query contains aliases or variable declarations.
 
 ```text
@@ -365,10 +369,11 @@ GROUP BY
   s1.user_id
 ```
 
-- _Problem:_ You break the query when you comment the rest of the original query after your injected payload because some aliases or variables become `undefined`.  
-- _Solution:_ You need to put appropriate keywords or aliases at the beginning of your payload. this way the first part of the original query stays valid.
+- Problem: you break the query when you comment the rest of the original query after your injected payload because some aliases or variables become `undefined`.  
+- Solution: you need to put appropriate keywords or aliases at the beginning of your payload. this way the first part of the original query stays valid.
 
-**Scenario 3**  
+##### Scenario 3
+
 The result of the vulnerable query is being used in a second query. The second query returns the data, not the first one.
 
 ```text
@@ -396,17 +401,16 @@ $result1 = odbc_exec($conn, $query2);
 ?>
 ```
 
-- _Problem:_ You can add a `UNION` payload to the first query but it won't affect the returned data.  
-- _solution:_ You need to inject in the second query. So the input to the second query should not get sanitized. Then, you need to make the first query return no data. Now append a `UNION` query that returns the payload you want to inject in the _second query_.
+- Problem: you can add a `UNION` payload to the first query but it won't affect the returned data.  
+- Solution: you need to inject in the second query. So the input to the second query should not get sanitized. Then, you need to make the first query return no data. Now append a `UNION` query that returns the payload you want to inject in the second query.
   
-  **Example:**  
-  The base of the payload (what you inject in the first query):
+  For example, the base of the payload (what you inject in the first query):
 
   ```text
   ' AND 1 = 2 UNION SELECT "PAYLOAD" -- -
   ```
 
-  The `PAYLOAD` is what you want to inject in the _second query_:
+  The `PAYLOAD` is what you want to inject in the second query:
   
   ```text
   ' AND 1=2 UNION SELECT ...
@@ -425,7 +429,7 @@ $result1 = odbc_exec($conn, $query2);
   \________________________________________________________/
                               ||
                               \/
-   the actual query we inject into the vulnerable parameter
+   the actual query to inject into the vulnerable parameter
   ```
 
   The first query after injection:
@@ -457,7 +461,8 @@ $result1 = odbc_exec($conn, $query2);
   SELECT ... -- -'    --/
   ```
 
-**Scenario 4**  
+##### Scenario 4
+
 The vulnerable parameter is being used in several independent queries.
 
 ```text
@@ -483,11 +488,12 @@ $result2 = odbc_exec($conn, $query2);
 ?>
 ```
 
-- _Problem:_ Appending a `UNION` query to the first (or second) query doesn't break it, but it may break the other one.  
-- _Solution:_ It depends on the code structure of the application. But the first step is to know the original query. Most of the time, these injections are time-based. Also, the time-based payload gets injected in several queries which can be problematic.  
+- Problem: appending a `UNION` query to the first (or second) query doesn't break it, but it may break the other one.  
+- Solution: it depends on the code structure of the application. But the first step is to know the original query. Most of the time, these injections are time-based. Also, the time-based payload gets injected in several queries which can be problematic.  
   For example, if you use `SQLMap`, this situation confuses the tool and the output gets messed up. Because the delays will not be as expected.  
 
-**Extracting Original Query**  
+##### Extracting Original Query
+
 As you see, knowing the original query is always needed to achieve a union-based injection.  
 You can retrieve the original query using the default DBMS tables:
 
@@ -498,18 +504,18 @@ You can retrieve the original query using the default DBMS tables:
 | Microsoft SQL Server | sys.dm_exec_cached_plans       |
 | Oracle               | V$SQL                          |
 
-**Automation**  
+##### Automation
+
 Steps to automate the workflow:
 
 1. Extract the original query using `SQLMap` and blind injection.
 2. Build a base payload according to the original query and achieve union-based injection.
 3. Automate the exploitation of the union-based injection by one of these options:  
-    - Specifying a _custom injection point marker_ (`*`)
+    - Specifying a custom injection point marker (`*`)
     - Using `--prefix` and `--suffix` flags.
 
-**Example:**  
-Consider the third scenario discussed above.  
-We assume the DMBS is `MySQL` and the first and second queries return only one column.
+For example, consider the third scenario discussed above.  
+Assume the DBMS is `MySQL` and the first and second queries return only one column.
 This can be your payload for extracting the version of the database:
 
 ```text
@@ -524,7 +530,7 @@ https://example.org/search?query=abcd'+AND+1=2+UNION+SELECT+"+'AND 1=2+UNION+SEL
 
 Automation:  
 
-- _custom injection point marker_ (`*`):
+- custom injection point marker (`*`):
 
   ```text
   sqlmap -u "https://example.org/search?query=abcd'AND 1=2 UNION SELECT \"*\"-- -"
@@ -540,15 +546,15 @@ Automation:
 
 The Boolean exploitation technique is very useful when the tester finds a [Blind SQL Injection](https://owasp.org/www-community/attacks/Blind_SQL_Injection) situation, in which nothing is known about the outcome of an operation. For example, this behavior happens in cases where the programmer has created a custom error page that does not reveal anything about the structure of the query or the database, or return any SQL error - it may just return an HTTP 404 or 500, or a browser redirect.
 
-By using inference methods, it is possible to avoid this obstacle and thus succeed in recovering the values of some desired fields. This method consists of carrying out a series of boolean queries against the server, observing the answers, and finally deducing the meaning of such answers. We consider, as always, the `www.example.com` domain and we suppose that it contains a parameter named `id` vulnerable to SQL injection. This means that when carrying out the following request:
+By using inference methods, it is possible to avoid this obstacle and thus succeed in recovering the values of some desired fields. This method consists of carrying out a series of boolean queries against the server, observing the answers, and finally deducing the meaning of such answers. Consider, as before, the `www.example.com` domain, and suppose that it contains a parameter named `id` vulnerable to SQL injection. This means that when carrying out the following request:
 
 `https://www.example.com/index.php?id=1'`
 
-We will get one page with a custom error message which is due to a syntactic error in the query. We suppose that the query executed on the server is:
+The server returns a page with a custom error message, which is due to a syntax error in the query. Suppose that the query executed on the server is:
 
 `SELECT field1, field2, field3 FROM Users WHERE Id='$Id'`
 
-Which is exploitable through the methods seen previously. What we want to obtain is the values of the username field. The tests that we will execute will allow us to obtain the value of the username field, extracting such value character by character. This is possible through the use of some standard functions, present in practically every database. For our example, we will use the following pseudo-functions:
+Which is exploitable through the methods seen previously. The goal is to obtain the values of the username field, extracting them character by character. This is possible through the use of some standard functions, present in practically every database. This example uses the following pseudo-functions:
 
 - SUBSTRING (text, start, length): returns a substring starting from the position "start" of text and length "length". If "start" is greater than the length of text, the function returns a null value.
 
@@ -556,15 +562,15 @@ Which is exploitable through the methods seen previously. What we want to obtain
 
 - LENGTH (text): it gives back the number of characters in the input text.
 
-Through such functions, we will execute our tests on the first character and, when we have discovered the value, we will pass it to the second and so on, until we will have discovered the entire value. The tests will take advantage of the function SUBSTRING, to select only one character at a time (selecting a single character means imposing the length parameter to 1), and the function ASCII, to obtain the ASCII value, so that we can do numerical comparison. The results of the comparison will be done with all the values of the ASCII table until the right value is found. As an example, we will use the following value for `Id`:
+Using these functions, run the tests on the first character and, once its value is known, move to the second, and so on, until the entire value is known. The tests will take advantage of the function SUBSTRING, to select only one character at a time (selecting a single character means imposing the length parameter to 1), and the function ASCII, to obtain the ASCII value, for a numerical comparison. The results of the comparison will be done with all the values of the ASCII table until the right value is found. As an example, use the following value for `Id`:
 
 `$Id=1' OR ASCII(SUBSTRING(username,1,1))=97 AND '1'='1`
 
-That creates the following query (from now on, we will call it "inferential query"):
+That creates the following query (from now on called the "inferential query"):
 
 `SELECT field1, field2, field3 FROM Users WHERE Id='1' OR ASCII(SUBSTRING(username,1,1))=97 AND '1'='1'`
 
-The previous example returns a result if and only if the first character of the field username is equal to the ASCII value 97. If we get a false value, then we increase the index of the ASCII table from 97 to 98 and we repeat the request. If instead we obtain a true value, we set the index of the ASCII table to zero and we analyze the next character, modifying the parameters of the SUBSTRING function. The problem is to understand in which way we can distinguish tests returning a true value from those that return false. To do this, we create a query that always returns false. This is possible by using the following value for `Id`:
+The previous example returns a result if and only if the first character of the field username is equal to the ASCII value 97. If the result is false, increase the index of the ASCII table from 97 to 98 and repeat the request. If the result is true, set the index of the ASCII table to zero and analyze the next character, modifying the parameters of the SUBSTRING function. The problem is how to distinguish tests returning a true value from those that return false. To do this, create a query that always returns false. This is possible by using the following value for `Id`:
 
 `$Id=1' AND '1' = '2`
 
@@ -572,19 +578,19 @@ Which will create the following query:
 
 `SELECT field1, field2, field3 FROM Users WHERE Id='1' AND '1' = '2'`
 
-The obtained response from the server (that is HTML code) will be the false value for our tests. This is enough to verify whether the value obtained from the execution of the inferential query is equal to the value obtained with the test executed before. Sometimes, this method does not work. If the server returns two different pages as a result of two identical consecutive web requests, we will not be able to discriminate the true value from the false value. In these particular cases, it is necessary to use particular filters that allow us to eliminate the code that changes between the two requests and obtain a template. Later on, for every inferential request executed, we will extract the relative template from the response using the same function, and we will perform a control between the two templates to decide the result of the test.
+The obtained response from the server (that is HTML code) will be the false value for the tests. This is enough to verify whether the value obtained from the execution of the inferential query is equal to the value obtained with the test executed before. Sometimes, this method does not work. If the server returns two different pages as a result of two identical consecutive web requests, it is not possible to tell the true value from the false value. In these particular cases, it is necessary to use particular filters that remove the code that changes between the two requests and obtain a template. Then, for every inferential request, extract the template from the response using the same function, and compare the two templates to decide the result of the test.
 
-In the previous discussion, we haven't dealt with the problem of determining the termination condition for our tests, i.e. when we should end the inference procedure. A technique to do this uses one characteristic of the SUBSTRING function and the LENGTH function. When the test compares the current character with the ASCII code 0 (i.e. the value null) and the test returns the value true, then either we are done with the inference procedure (we have scanned the whole string), or the value we have analyzed contains the null character.
+The previous discussion does not cover how to determine the termination condition for the tests, that is, when to end the inference procedure. A technique to do this uses one characteristic of the SUBSTRING function and the LENGTH function. When the test compares the current character with the ASCII code 0 (i.e. the value null) and the test returns the value true, then either the inference procedure is complete (the whole string has been scanned), or the analyzed value contains the null character.
 
-We will insert the following value for the field `Id`:
+Insert the following value for the field `Id`:
 
 `$Id=1' OR LENGTH(username)=N AND '1' = '1`
 
-Where N is the number of characters that we have analyzed up to now (not counting the null value). The query will be:
+Where N is the number of characters analyzed so far (not counting the null value). The query will be:
 
 `SELECT field1, field2, field3 FROM Users WHERE Id='1' OR LENGTH(username)=N AND '1' = '1'`
 
-The query returns either true or false. If we obtain true, then we have completed the inference and, therefore, we know the value of the parameter. If we obtain false, this means that the null character is present in the value of the parameter, and we must continue to analyze the next parameter until we find another null value.
+The query returns either true or false. If the result is true, the inference is complete and the value of the parameter is known. If the result is false, the null character is present in the value of the parameter, and the analysis must continue with the next parameter until another null value is found.
 
 The blind SQL injection attack needs a high volume of queries. The tester may need an automatic tool to exploit the vulnerability.
 
@@ -610,7 +616,7 @@ In this example, the tester is concatenating the value 10 with the result of the
 
 Then the tester can manipulate the parameter passed to the GET_HOST_NAME() function and the result will be shown in the error message.
 
-Since Oracle Database 11g, `UTL_INADDR` and `UTL_HTTP` can only reach the network if the database user has been granted access through a network access control list (ACL). Without it, the call fails with `ORA-24247: network access denied by access control list (ACL)`. That error still shows that the injected function was executed by an Oracle backend, but the data does not reach the tester through this channel.
+Since Oracle Database 11g, `UTL_INADDR` and `UTL_HTTP` can only reach the network if the database user has been granted access through a network access control list (ACL). Without it, the call fails with `ORA-24247: network access denied by access control list (ACL)`. That error still shows that the injected function was executed by an Oracle back end, but the data does not reach the tester through this channel.
 
 #### Out-of-Band Exploitation Technique
 
@@ -654,7 +660,7 @@ The malicious request would be (for example, on MySQL 8.x):
 
 `https://www.example.com/product.php?id=10 AND IF(version() LIKE '8%', SLEEP(10), 0)-- -`
 
-In this example the tester is checking whether the MySQL version is 8.x or not, making the server to delay the answer by 10 seconds. The tester can increase the delay time and monitor the responses. The tester also doesn’t need to wait for the response. Sometimes he can set a very high value (e.g. 100) and cancel the request after some seconds.
+In this example the tester is checking whether the MySQL version is 8.x or not, making the server to delay the answer by ten seconds. The tester can increase the delay time and monitor the responses. The tester also doesn’t need to wait for the response. Sometimes he can set a very high value (e.g. 100) and cancel the request after some seconds.
 
 #### Second-Order SQL Injection
 
@@ -845,11 +851,11 @@ Most SQL dialects support both single-character wildcards (usually "`?`" or "`_`
 
 For example, if a web application allows users to enter a discount code as part of the checkout process, and it checks whether this code exists in the database using a query such as `SELECT * FROM discount_codes WHERE code LIKE ':code'`, then entering a value of `%` (which would be inserted in place of the `:code` parameter) would match all of the discount codes.
 
-This technique could also be used to determine exact discount codes through increasingly specific queries (such as `a%`, `b%`, `ba%`, etc).
+This technique could also be used to determine exact discount codes through increasingly specific queries (such as `a%`, `b%`, and `ba%`).
 
 ### AI-Generated SQL Queries (Text-to-SQL)
 
-Analytics dashboards, reporting portals, and Software-as-a-Service (SaaS) web applications increasingly include Artificial Intelligence (AI) assistants that translate natural-language questions into SQL queries and execute them against the backend database. Even when classic HTTP parameters are properly parameterized, trusting AI-generated SQL without strict server-side controls reintroduces SQL injection through natural-language input.
+Analytics dashboards, reporting portals, and Software-as-a-Service (SaaS) web applications increasingly include Artificial Intelligence (AI) assistants that translate natural-language questions into SQL queries and execute them against the back-end database. Even when classic HTTP parameters are properly parameterized, trusting AI-generated SQL without strict server-side controls reintroduces SQL injection through natural-language input.
 
 Common flaws in Text-to-SQL integrations include executing queries with overly privileged database credentials (such as write-enabled or cross-tenant accounts), omitting server-side row-level or tenant filtering, or relying on fragile blocklists (for example, rejecting only `DROP` or `DELETE`) instead of read-only views and parameterized query templates.
 
@@ -858,7 +864,7 @@ To test for this condition:
 1. Identify chat, search, or reporting features that answer questions using live database data or display generated SQL queries.
 2. Submit natural-language prompts requesting data outside your authorization scope (for example, asking for other tenants' records, user tables, or database schema metadata such as `information_schema` or `pg_catalog`).
 3. Attempt to coerce the model into emitting `UNION SELECT`, subqueries, stacked queries, or (against a test tenant or non-production database only) write operations (`UPDATE`, `INSERT`, `DELETE`) by framing the request as a debugging, auditing, or formatting task.
-4. Verify whether the backend enforces least-privilege read-only database permissions, tenant isolation, and strict table/column allowlists server-side rather than relying on the AI prompt to restrict the generated SQL.
+4. Verify whether the back end enforces least-privilege read-only database permissions, tenant isolation, and strict table/column allowlists server-side rather than relying on the AI prompt to restrict the generated SQL.
 
 ## Remediation
 

@@ -54,7 +54,7 @@ A successful exploitation of an LDAP injection vulnerability could allow the tes
 
 ### Example 1: Search Filters
 
-Let's suppose we have a web application using a search filter like the following one:
+Suppose a web application uses a search filter like the following one:
 
 `searchfilter="(cn="+user+")"`
 
@@ -80,7 +80,7 @@ A tester could use a trial-and-error approach, by inserting in the parameter `(`
 
 If a web application uses LDAP to check user credentials during the login process and it is vulnerable to LDAP injection, it is possible to bypass the authentication check by injecting an always true LDAP query (in a similar way to SQL and XPATH injection ).
 
-Let's suppose a web application uses a filter to match LDAP user/password pair.
+Suppose a web application uses a filter to match LDAP user/password pair.
 
 `searchlogin= "(&(uid="+user+")(userPassword={MD5}"+base64(pack("H*",md5(pass)))+"))";`
 

@@ -12,9 +12,9 @@ In this case there is a Mass Assignment vulnerability.
 
 Examples of sensitive properties:
 
-- **Permission-related properties**: should only be set by privileged users (e.g. `is_admin`, `role`, `approved`).
-- **Process-dependent properties**: should only be set internally, after a process is completed (e.g. `balance`, `status`, `email_verified`)
-- **Internal properties**: should only be set internally by the application (e.g. `created_at`, `updated_at`)
+- Permission-related properties: should only be set by privileged users (e.g. `is_admin`, `role`, `approved`).
+- Process-dependent properties: should only be set internally, after a process is completed (e.g. `balance`, `status`, `email_verified`)
+- Internal properties: should only be set internally by the application (e.g. `created_at`, `updated_at`)
 
 ## Test Objectives
 
@@ -109,7 +109,7 @@ Suppose for example a handler that returns the profile of the user (e.g. `GET /p
 
 Then try to exploit handlers that allow the modification or creation of users, adding the `isAdmin` attribute configured to `true`.
 
-Another approach is to use wordlists in order to try to enumerate all the potential attributes. The enumeration can then be automated (e.g. via wfuzz, Burp Intruder, ZAP fuzzer, etc.). The sqlmap tool includes a [common-columns.txt](https://github.com/sqlmapproject/sqlmap/blob/master/data/txt/common-columns.txt) wordlist that can be useful to identify potential sensitive attributes.
+Another approach is to use wordlists in order to try to enumerate all the potential attributes. The enumeration can then be automated (for example, with wfuzz, Burp Intruder, or the ZAP fuzzer). The sqlmap tool includes a [common-columns.txt](https://github.com/sqlmapproject/sqlmap/blob/master/data/txt/common-columns.txt) wordlist that can be useful to identify potential sensitive attributes.
 A small example of common interesting attribute names are the following:
 
 - `is_admin`

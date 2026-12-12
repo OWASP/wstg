@@ -12,8 +12,8 @@ JavaScript is a prototype-based language. Almost every object inherits from `Obj
 
 Pollution on its own rarely causes harm directly. Its impact depends on a *gadget*: existing code that later reads a property the attacker managed to plant and then uses it in a sensitive way. The same root cause appears in two contexts:
 
-- **Server-side (Node.js)**: depending on the available gadget, impact ranges from denial of service and bypass of security logic to remote code execution. A well-known example is the Kibana RCE, [CVE-2019-7609](https://nvd.nist.gov/vuln/detail/CVE-2019-7609).
-- **Client-side (browser)**: combined with a suitable gadget it commonly leads to DOM-based [Cross-Site Scripting](../15-Client-side/01.1-Reflected_Cross_Site_Scripting.md) and can be used to bypass client-side defenses.
+- Server-side (Node.js): depending on the available gadget, impact ranges from denial of service and bypass of security logic to remote code execution. A well-known example is the Kibana RCE, [CVE-2019-7609](https://nvd.nist.gov/vuln/detail/CVE-2019-7609).
+- Client-side (browser): combined with a suitable gadget it commonly leads to DOM-based [Cross-Site Scripting](../15-Client-side/01.1-Reflected_Cross_Site_Scripting.md) and can be used to bypass client-side defenses.
 
 ## Test Objectives
 
