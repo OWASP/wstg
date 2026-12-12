@@ -33,8 +33,8 @@ Inspect the policy for insecure or overly permissive directives:
 - `unsafe-inline` allows inline scripts or styles and significantly weakens XSS protections.
 - `unsafe-eval` permits dynamic code evaluation (`eval()`), increasing bypass risk.
 - [`unsafe-hashes`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy#unsafe-hashes) lets hash sources also match inline event handlers (such as `onclick`) and `style` attributes. Check that each allowed hash belongs to an attribute the application still needs.
-- Wildcard (`*`) sources may allow loading resources from any origin.
-    - Partial wildcards such as `https://*` or `*.cdn.com` should be carefully evaluated.
+- A bare `*` source [matches any `http:` or `https:` URL](https://www.w3.org/TR/CSP3/#match-url-to-source-expression), plus URLs that use the page's own scheme. Other schemes such as `data:` and `blob:` only match when they are listed, so check for them separately: `data:` in `script-src`, for example, allows scripts loaded from `data:` URLs.
+    - `https://*` allows any host over HTTPS, so for those loads it is as broad as `*`. `*.cdn.com` allows every subdomain of `cdn.com`, but not `cdn.com` itself.
     - Determine whether allowlisted domains host JSONP endpoints or user-controlled content.
 - Absence or misuse of `frame-ancestors` may expose the application to clickjacking.
 - A missing `object-src` is only a gap when `default-src` does not restrict it either, because fetch directives such as `object-src` and `script-src` [fall back to `default-src`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/default-src). `base-uri`, `form-action` and `frame-ancestors` do not fall back to it, so `default-src 'none'` alone leaves them unrestricted. Check for them separately.
