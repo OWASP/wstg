@@ -91,7 +91,8 @@ Gray-box testing is similar to black-box testing. In gray-box testing, the pente
 ## Tools
 
 - [Zed Attack Proxy (ZAP)](https://www.zaproxy.org)
-- [WebSocket Client](https://github.com/ethicalhack3r/scripts/blob/master/WebSockets.html)
+- [Burp Suite](https://portswigger.net/burp), whose WebSockets history and Repeater can intercept, modify, and replay messages
+- [websocat](https://github.com/vi/websocat) and [wscat](https://github.com/websockets/wscat), command-line WebSocket clients for sending crafted messages and testing the handshake with chosen `Origin` and cookie headers
 
 ## References
 
