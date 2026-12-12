@@ -182,7 +182,7 @@ Reviewing the HTML meta tags (although this tag is [not supported](https://caniu
 ## Tools
 
 - [BurpSuite](https://portswigger.net/burp/releases)
-- [EsPReSSO](https://github.com/portswigger/espresso)
+- [OAUTHScan](https://github.com/akabe1/OAUTHScan), a Burp Suite extension with passive and active checks for OAuth and OpenID Connect flows
 - [ZAP](https://www.zaproxy.org/)
 
 ## References

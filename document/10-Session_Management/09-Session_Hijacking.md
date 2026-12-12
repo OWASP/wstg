@@ -57,4 +57,5 @@ We recommend using two different machines or browsers for the victim and the att
 ## Tools
 
 - [ZAP](https://www.zaproxy.org)
-- [JHijack](https://github.com/yehgdotnet/JHijack)
+- [Burp Suite](https://portswigger.net/burp), to replay requests with a captured session cookie
+- Browser developer tools or a cookie editor extension, to load a captured cookie into a separate browser profile

@@ -77,7 +77,6 @@ Verify that all places where encrypted data from the client, that should only be
 
 - [PadBuster](https://github.com/AonCyberLabs/PadBuster)
 - [padre](https://github.com/glebarez/padre)
-- [Poracle](https://github.com/iagox86/Poracle)
 - [python-paddingoracle](https://github.com/mwielgoszewski/python-paddingoracle)
 
 ## References

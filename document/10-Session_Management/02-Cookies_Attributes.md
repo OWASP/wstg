@@ -175,7 +175,6 @@ Putting all this together, we can define the most secure cookie attribute config
 ### Browser Plug-in
 
 - Browser developer tools (Application or Storage panel)
-- ["FireSheep" for FireFox](https://github.com/codebutler/firesheep)
 - ["Cookie-Editor" for Chrome](https://chromewebstore.google.com/detail/cookie-editor/hlkenndednhfkekhgcdicdfddnkalmdm)
 - ["Cookiebro - Cookie Manager" for FireFox](https://addons.mozilla.org/en-US/firefox/addon/cookiebro/)
 

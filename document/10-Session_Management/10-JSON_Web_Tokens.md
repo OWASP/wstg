@@ -370,6 +370,7 @@ If Service B trusts the IdP signature but omits `aud` validation, an attacker wi
 
 ## Tools
 
+- [hashcat](https://hashcat.net/hashcat/), whose mode 16500 cracks HMAC-signed JWT secrets
 - [John the Ripper](https://github.com/openwall/john)
 - [jwt2john](https://github.com/Sjord/jwtcrack)
 - [jwt-cracker](https://github.com/brendan-rius/c-jwt-cracker)
