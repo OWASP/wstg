@@ -1362,7 +1362,7 @@
         {
           "name": "API Reconnaissance",
           "id": "WSTG-APIT-01",
-          "reference": "https://wstg.owasp.org/latest/16-API_Testing/01-API_Reconnaissance",
+          "reference": "https://wstg.owasp.org/latest/16-API_Testing/01-Reconnaissance",
           "objectives": [
             "Find all API endpoints supported by the backend server code, documented or undocumented.",
             "Find all parameters for each endpoint supported by the backend server, documented or undocumented.",
@@ -1398,7 +1398,7 @@
         {
           "name": "Testing API Authentication Mechanisms",
           "id": "WSTG-APIT-05",
-          "reference": "https://wstg.owasp.org/latest/16-API_Testing/05-Testing_API_Authentication_Mechanisms",
+          "reference": "https://wstg.owasp.org/latest/16-API_Testing/05-Authentication_Mechanisms",
           "objectives": [
             "Assess whether API keys are scoped, rotated, and transmitted securely.",
             "Determine whether bearer tokens are revocable after logout or credential change.",
