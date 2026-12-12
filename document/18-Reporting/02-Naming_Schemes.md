@@ -138,7 +138,7 @@ The definition for each component is:
 
 - [packageurl-go](https://github.com/package-url/packageurl-go)
 - [packageurl-dotnet](https://github.com/package-url/packageurl-dotnet)
-- [packageurl-java](https://github.com/package-url/packageurl-java), [package-url-java](https://github.com/sonatype/package-url-java)
+- [packageurl-java](https://github.com/package-url/packageurl-java)
 - [packageurl-python](https://github.com/package-url/packageurl-python)
 - [packageurl-rust](https://github.com/package-url/packageurl.rs)
 - [packageurl-js](https://github.com/package-url/packageurl-js)
