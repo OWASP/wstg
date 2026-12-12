@@ -267,6 +267,7 @@ If it works, the attacker controls a response in the victim's browser for the ta
 - [HTTP Request Smuggler (Burp Suite Extension)](https://portswigger.net/bappstore/aaaa60ef945341e8a450217a54a11646)
 - [Smuggler (Python) by defparam](https://github.com/defparam/smuggler)
 - [h2csmuggler by Bishop Fox](https://github.com/BishopFox/h2csmuggler)
+- [http2smugl](https://github.com/neex/http2smugl), to test HTTP/2 front ends for downgrade smuggling such as H2.CL and H2.TE
 
 ## References
 

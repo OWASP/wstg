@@ -99,7 +99,8 @@ which is correct and always true. This way, the tester will gain logged-in statu
 
 ## Tools
 
-- [Softerra LDAP Browser](https://www.ldapadministrator.com)
+- [Apache Directory Studio](https://directory.apache.org/studio/), an LDAP browser and directory client
+- `ldapsearch` from [OpenLDAP](https://www.openldap.org/), to send LDAP queries directly when testing a directory in scope
 
 ## References
 
