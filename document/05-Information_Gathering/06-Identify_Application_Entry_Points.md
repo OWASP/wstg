@@ -219,7 +219,7 @@ To send every endpoint through an intercepting proxy for manual testing, add `--
 noir scan railsgoat -u http://localhost:3000 --probe-via http://127.0.0.1:8080
 ```
 
-Noir can also export an OpenAPI document for import into ZAP or Burp Suite. See [API Reconnaissance](../16-API_Testing/01-API_Reconnaissance.md#server-side-source-code) for an example.
+Noir can also export an OpenAPI document for import into ZAP or Burp Suite. See [API Reconnaissance](../16-API_Testing/01-Reconnaissance.md#server-side-source-code) for an example.
 
 ### Application Entry Points
 
@@ -266,7 +266,7 @@ Having a variety of injection locations provides the attacker with chaining poss
 - Content and parameter discovery: [ffuf](https://github.com/ffuf/ffuf), [feroxbuster](https://github.com/epi052/feroxbuster), [Arjun](https://github.com/s0md3v/Arjun)
 - Crawlers: [katana](https://github.com/projectdiscovery/katana), [hakrawler](https://github.com/hakluke/hakrawler)
 - Historical URL sources: [gau](https://github.com/lc/gau), [waybackurls](https://github.com/tomnomnom/waybackurls), [waymore](https://github.com/xnl-h4ck3r/waymore)
-- See also the tooling listed in [API Reconnaissance](../16-API_Testing/01-API_Reconnaissance.md) (Kiterunner, LinkFinder, jsluice, xnLinkFinder, Param Miner, etc.)
+- See also the tooling listed in [API Reconnaissance](../16-API_Testing/01-Reconnaissance.md) (Kiterunner, LinkFinder, jsluice, xnLinkFinder, Param Miner, etc.)
 
 ## References
 

@@ -135,7 +135,7 @@ jsluice secrets bundle.js
 python linkfinder.py -i bundle.js -o cli
 ```
 
-Cross-reference extracted endpoints and parameters with the results of archive URL collection (gau / waybackurls / waymore) and the techniques described in [Identify Application Entry Points](06-Identify_Application_Entry_Points.md), and the [API Reconnaissance](../16-API_Testing/01-API_Reconnaissance.md) chapter.
+Cross-reference extracted endpoints and parameters with the results of archive URL collection (gau / waybackurls / waymore) and the techniques described in [Identify Application Entry Points](06-Identify_Application_Entry_Points.md), and the [API Reconnaissance](../16-API_Testing/01-Reconnaissance.md) chapter.
 
 ### Identifying Source Map Files
 

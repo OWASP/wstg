@@ -86,10 +86,10 @@ Inspect whether the API key is sent in the URL query string or in a header:
 
 ```bash
 # Insecure: key in URL (logged by proxies, servers, CDNs)
-curl "https://api.example.com/v1/data?api_key=sk_live_abc123"
+curl "https://api.example.com/v1/data?api_key=example-api-key"
 
 # Preferred: key in header
-curl -H "X-API-Key: sk_live_abc123" https://api.example.com/v1/data
+curl -H "X-API-Key: example-api-key" https://api.example.com/v1/data
 ```
 
 Query strings are recorded in server, proxy, API gateway, WAF, and CDN logs, in browser history, in analytics tools, and in the `Referer` header of outbound requests. They are also easily shared in screenshots and support tickets. Treat a key sent as a query parameter as exposed to anyone with access to those records. RFC 6750 section 2.3 says the URI query method for bearer tokens SHOULD NOT be used unless it is impossible to use the `Authorization` header or request body.
@@ -131,7 +131,7 @@ Also test revocation propagation delay: after revoking a key, send requests at i
 
 #### 4. Key Exposure in Client-Side Code
 
-Search client-side code for embedded API keys using the techniques in [API Reconnaissance (WSTG-APIT-01)](01-API_Reconnaissance.md#the-client-side-application) and [Excessive Data Exposure (WSTG-APIT-03)](03-Excessive_Data_Exposure.md#examine-javascript-source-maps-and-client-side-bundles). Also check mobile application packages (APK/IPA). For each key found, determine its scope using the key scoping tests above.
+Search client-side code for embedded API keys using the techniques in [API Reconnaissance (WSTG-APIT-01)](01-Reconnaissance.md#the-client-side-application) and [Excessive Data Exposure (WSTG-APIT-03)](03-Excessive_Data_Exposure.md#examine-javascript-source-maps-and-client-side-bundles). Also check mobile application packages (APK/IPA). For each key found, determine its scope using the key scoping tests above.
 
 Insecure behavior: a key with write or privileged scope is embedded in code delivered to clients.
 
@@ -227,7 +227,7 @@ Insecure behavior: all 50 requests return the same error response (such as `401`
 - [Weak Lock Out Mechanism (WSTG-ATHN-02)](../08-Authentication/02-Weak_Lock_Out_Mechanism.md)
 - [Cross Site Request Forgery (WSTG-SESS-05)](../10-Session_Management/05-Cross_Site_Request_Forgery.md)
 - [HTTP Methods (WSTG-CONF-05)](../06-Configuration_and_Deployment_Management/05-HTTP_Methods.md)
-- [API Reconnaissance (WSTG-APIT-01)](01-API_Reconnaissance.md)
+- [API Reconnaissance (WSTG-APIT-01)](01-Reconnaissance.md)
 
 ## Remediation
 
@@ -247,6 +247,9 @@ Insecure behavior: all 50 requests return the same error response (such as `401`
 - [Burp Suite](https://portswigger.net/burp) - Intercepting proxy with Repeater and Intruder for replaying tokens and testing rate limits.
 - [Postman](https://www.postman.com/) - API client for sending requests with different credentials, scopes, and keys.
 - [curl](https://curl.se/) - Command-line HTTP client used in the examples above.
+- [jwt_tool](https://github.com/ticarpi/jwt_tool) - Tests JWTs for known weaknesses, such as `alg` confusion, unverified signatures, and weak secrets, and tampers with claims.
+- [JWT Editor](https://github.com/PortSwigger/jwt-editor) - Burp Suite extension for decoding, editing, and re-signing JWTs in Repeater.
+- [mitmproxy](https://mitmproxy.org/) - Scriptable intercepting proxy, useful for rewriting tokens and headers on every request from a mobile or desktop client.
 
 ## References
 
