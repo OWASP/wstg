@@ -6,9 +6,9 @@
 
 ## Summary
 
-Cross Site Script Inclusion (XSSI) vulnerability allows sensitive data leakage across-origin or cross-domain boundaries. Sensitive data could include authentication-related data (login states, cookies, auth tokens, session IDs, etc.) or user's personal or sensitive personal data (email addresses, phone numbers, credit card details, social security numbers, etc.). XSSI is a client-side attack similar to Cross Site Request Forgery (CSRF) but has a different purpose. Where CSRF uses the authenticated user context to execute certain state-changing actions inside a victim’s page (e.g. transfer money to the attacker's account, modify privileges, reset password, etc.), XSSI instead uses JavaScript on the client-side to leak sensitive data from authenticated sessions.
+Cross Site Script Inclusion (XSSI) vulnerability allows sensitive data leakage across-origin or cross-domain boundaries. Sensitive data could include authentication-related data (such as login states, cookies, auth tokens, and session IDs) or user's personal or sensitive personal data (such as email addresses, phone numbers, credit card details, and social security numbers). XSSI is a client-side attack similar to Cross Site Request Forgery (CSRF) but has a different purpose. Where CSRF uses the authenticated user context to execute certain state-changing actions inside a victim’s page (for example, transferring money to the attacker's account, modifying privileges, or resetting a password), XSSI instead uses JavaScript on the client-side to leak sensitive data from authenticated sessions.
 
-By default, websites are only allowed to access data if they are from the same origin. This is a key application security principle and governed by the same-origin policy (defined by [RFC 6454](https://datatracker.ietf.org/doc/html/rfc6454)). An origin is defined as the combination of URI scheme (HTTP or HTTPS), hostname, and port number. However, this policy is not applicable for HTML `<script>` tag inclusions. This exception is necessary, as without it websites would not be able to consume third party services, perform traffic analysis, or use advertisement platforms, etc.
+By default, websites are only allowed to access data if they are from the same origin. This is a key application security principle and governed by the same-origin policy (defined by [RFC 6454](https://datatracker.ietf.org/doc/html/rfc6454)). An origin is defined as the combination of URI scheme (HTTP or HTTPS), hostname, and port number. However, this policy is not applicable for HTML `<script>` tag inclusions. This exception is necessary, as without it websites would not be able to consume third party services, perform traffic analysis, or use advertisement platforms.
 
 When the browser opens a website with `<script>` tags, the resources are fetched from the cross-origin domain. The resources then run in the same context as the including site or browser, which presents the opportunity to leak sensitive data. In most cases, this is achieved using JavaScript, however, the script source doesn't have to be a JavaScript file with type `text/javascript` or `.js` extension.
 
@@ -73,7 +73,7 @@ The attack site, `attackingwebsite.com`, has an `index.html` with the following 
 </html>
 ```
 
-In this example, a victim is authenticated with `victim.com`. An attacker lures the victim to `attackingwebsite.com` via social engineering, phishing emails, etc. The victim's browser then fetches `api.js`, resulting in the sensitive data being leaked via the global JavaScript variable and displayed using `innerHTML`.
+In this example, a victim is authenticated with `victim.com`. An attacker lures the victim to `attackingwebsite.com` through social engineering or phishing emails. The victim's browser then fetches `api.js`, resulting in the sensitive data being leaked via the global JavaScript variable and displayed using `innerHTML`.
 
 ### 2. Sensitive Data Leakage via Global Function Parameters
 

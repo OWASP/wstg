@@ -8,7 +8,7 @@
 
 Traditionally, the HTTP protocol only allows one request/response per TCP connection. Asynchronous JavaScript and XML (AJAX) allows clients to send and receive data asynchronously (in the background without a page refresh) to the server, however, AJAX requires the client to initiate the requests and wait for the server responses (half-duplex).
 
-[WebSockets](https://websockets.spec.whatwg.org/#network-intro) allow the client or server to create a 'full-duplex' (two-way) communication channel, allowing the client and server to truly communicate asynchronously. WebSockets conduct their initial *upgrade* handshake over HTTP and from then on all communication is carried out over TCP channels by use of frames. For more, see the [WebSocket Protocol](https://datatracker.ietf.org/doc/html/rfc6455).
+[WebSockets](https://websockets.spec.whatwg.org/#network-intro) allow the client or server to create a 'full-duplex' (two-way) communication channel, allowing the client and server to truly communicate asynchronously. WebSockets conduct their initial upgrade handshake over HTTP and from then on all communication is carried out over TCP channels by use of frames. For more, see the [WebSocket Protocol](https://datatracker.ietf.org/doc/html/rfc6455).
 
 ### Origin
 
@@ -43,7 +43,7 @@ As with any data originating from untrusted sources, the data should be properly
    - Browsers send a lowercase `Origin`. Focus on values a real browser or embed can produce: the exact allowed origin, a malicious prefix or suffix that still matches a loose check (`https://attackerallowed.example` / `https://allowed.example.attacker.test`), an unexpected port, an IDNA/punycode twin, scheme mismatches (`http` versus `https`), and `Origin: null` from a sandboxed iframe. The server must compare a parsed scheme, host, and port, not a substring or loose regular expression.
 3. Confidentiality and Integrity.
    - Check that the WebSocket connection is using TLS to transport sensitive information `wss://`.
-   - Check the HTTPS Implementation for security issues (Valid Certificate, BEAST, CRIME, RC4, etc). Refer to the [Weak Transport Layer Security](../13-Weak_Cryptography/01-Weak_Transport_Layer_Security.md) section of this guide.
+   - Check the HTTPS Implementation for security issues (such as a valid certificate, BEAST, CRIME, and RC4). Refer to the [Weak Transport Layer Security](../13-Weak_Cryptography/01-Weak_Transport_Layer_Security.md) section of this guide.
 4. Authentication.
    - WebSockets do not handle authentication, normal black-box authentication tests should be carried out. Refer to the [Authentication Testing](../08-Authentication/README.md) sections of this guide.
    - If the handshake carries a token in the URL, query string, or first message, confirm it is not logged by intermediaries and that it expires with the HTTP session.
@@ -72,7 +72,7 @@ To test revocation on a live subscription, keep A's socket subscribed to `c_a`, 
 
 #### Intercepting With ZAP
 
-Once we have identified that the application is using WebSockets (as described above) we can use the [Zed Attack Proxy (ZAP)](https://www.zaproxy.org) to intercept the WebSocket request and responses. ZAP can then be used to replay and fuzz the WebSocket request/responses.
+Once you have identified that the application is using WebSockets (as described above), use the [Zed Attack Proxy (ZAP)](https://www.zaproxy.org) to intercept the WebSocket request and responses. ZAP can then be used to replay and fuzz the WebSocket request/responses.
 
 ![ZAP WebSockets](images/15-owasp_zap_websockets.png)\
 *Figure 15.9-1: ZAP WebSockets*

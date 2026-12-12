@@ -8,11 +8,11 @@
 
 Web Messaging (also known as [Cross Document Messaging](https://html.spec.whatwg.org/multipage/web-messaging.html#web-messaging)) allows applications running on different domains to communicate in a secure manner. Before the introduction of web messaging, the communication of different origins (between iframes, tabs and windows) was restricted by the same origin policy and enforced by the browser. Developers used multiple hacks in order to accomplish these tasks, and most of them were mainly insecure.
 
-This restriction within the browser is in place to prevent a malicious website from reading confidential data from other iframes, tabs, etc; however, there are some legitimate cases where two trusted websites need to exchange data with each other. To meet this need, Cross Document Messaging was introduced in the [WHATWG HTML5](https://html.spec.whatwg.org/multipage/) draft specification and was implemented in all major browsers. It enables secure communications between multiple origins across iframes, tabs and windows.
+This restriction within the browser is in place to prevent a malicious website from reading confidential data from other iframes or tabs; however, there are some legitimate cases where two trusted websites need to exchange data with each other. To meet this need, Cross Document Messaging was introduced in the [WHATWG HTML5](https://html.spec.whatwg.org/multipage/) draft specification and was implemented in all major browsers. It enables secure communications between multiple origins across iframes, tabs and windows.
 
 The messaging API introduced the [`postMessage()` method](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage), with which data can be sent cross-origin. It takes two main parameters: the message, which can be any value the [structured clone algorithm](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Structured_clone_algorithm) can copy (not only strings), and `targetOrigin`, the origin the receiving window must have for the message to be delivered.
 
-There are some security concerns when using `*` as the `targetOrigin` that we discuss below. In order to receive messages, the receiving website needs to add a new event handler, which has the following attributes:
+There are some security concerns when using `*` as the `targetOrigin` that are discussed below. In order to receive messages, the receiving website needs to add a new event handler, which has the following attributes:
 
 - Data, the content of the incoming message;
 - Origin of the sender document, as a serialized origin such as `https://chat.example.com`; and
@@ -62,7 +62,7 @@ Although the website is theoretically accepting messages from trusted domains on
 
 JavaScript code should be analyzed to determine how web messaging is implemented. In particular, testers should be interested in how the website is restricting messages from untrusted domains, and how the data is handled even for trusted domains.
 
-In this example, access is needed for every subdomain (www, chat, forums, ...) within the owasp.org domain. The code is trying to accept any domain with `.owasp.org`:
+In this example, access is needed for every subdomain (such as www, chat, and forums) within the owasp.org domain. The code is trying to accept any domain with `.owasp.org`:
 
 ```js
 window.addEventListener("message", callback, true);

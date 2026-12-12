@@ -126,7 +126,7 @@ A consistent difference, such as a search that does more work when it finds resu
 
 Look at the response headers of the state-dependent endpoints found above.
 
-- **Fetch Metadata**: browsers send `Sec-Fetch-Site`, `Sec-Fetch-Mode` and `Sec-Fetch-Dest` with each request. A resource isolation policy rejects cross-site requests that are not top-level navigations. Replay a request with the headers a cross-site `<script>` would send and see whether the server still answers normally:
+- Fetch Metadata: browsers send `Sec-Fetch-Site`, `Sec-Fetch-Mode` and `Sec-Fetch-Dest` with each request. A resource isolation policy rejects cross-site requests that are not top-level navigations. Replay a request with the headers a cross-site `<script>` would send and see whether the server still answers normally:
 
   ```bash
   curl -i 'https://target.example/api/search?q=invoice' \
@@ -140,10 +140,10 @@ Look at the response headers of the state-dependent endpoints found above.
 
   The server itself must reject the disallowed cross-site request, for example with a `403`. `Vary` doesn't enforce anything. If the response differs based on any of these headers, check that `Vary` lists those headers, and only the ones that influence the response. Without it a cache can serve the response that was meant for a same-origin request to a cross-site one.
 
-- **Cross-Origin-Opener-Policy**: with `Cross-Origin-Opener-Policy: same-origin`, a page opened from another site gets its own browsing context group, so the opener loses access to it and frame counting through `window.open()` stops working.
-- **Cross-Origin-Resource-Policy**: `Cross-Origin-Resource-Policy: same-origin` stops every other origin from loading the response as a subresource, while `same-site` still allows other origins within the same site, such as a sibling subdomain. The right setting depends on the trust boundary, so check that it isn't looser than the application needs.
-- **Framing controls**: `Content-Security-Policy: frame-ancestors` or `X-Frame-Options` stop the page from being framed, which removes the frame-based variants.
-- **Cache**: modern browsers partition the HTTP cache by the top-level site, which stops most cache-probing leaks. Responses with sensitive, user-specific content should still use `Cache-Control: no-store`.
+- Cross-Origin-Opener-Policy: with `Cross-Origin-Opener-Policy: same-origin`, a page opened from another site gets its own browsing context group, so the opener loses access to it and frame counting through `window.open()` stops working.
+- Cross-Origin-Resource-Policy: `Cross-Origin-Resource-Policy: same-origin` stops every other origin from loading the response as a subresource, while `same-site` still allows other origins within the same site, such as a sibling subdomain. The right setting depends on the trust boundary, so check that it isn't looser than the application needs.
+- Framing controls: `Content-Security-Policy: frame-ancestors` or `X-Frame-Options` stop the page from being framed, which removes the frame-based variants.
+- Cache: modern browsers partition the HTTP cache by the top-level site, which stops most cache-probing leaks. Responses with sensitive, user-specific content should still use `Cache-Control: no-store`.
 
 ## Remediation
 

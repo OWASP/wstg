@@ -12,7 +12,7 @@ Since the user was on the original domain when the new tab opened, they are less
 
 Links opened via the `window.open` JavaScript function are also vulnerable to this attack.
 
-_NOTE: [Modern browsers](https://caniuse.com/mdn-html_elements_a_implicit_noopener) treat links with `target="_blank"` as if `rel="noopener"` were set, so plain links are only vulnerable in older browsers (for example, versions prior to Google Chrome 88). Links with `rel="opener"`, and pages opened with `window.open()` without the `noopener` window feature, are still vulnerable in modern browsers._
+> Note: [Modern browsers](https://caniuse.com/mdn-html_elements_a_implicit_noopener) treat links with `target="_blank"` as if `rel="noopener"` were set, so plain links are only vulnerable in older browsers (for example, versions prior to Google Chrome 88). Links with `rel="opener"`, and pages opened with `window.open()` without the `noopener` window feature, are still vulnerable in modern browsers.
 
 ### Example
 
