@@ -8,7 +8,7 @@
 
 Reconnaissance is an important step in any pentesting engagement. This includes API pentesting. Reconnaissance significantly enhances the effectiveness of the testing process by gathering information about the API and developing an understanding of the target. This phase not only increases the likelihood of discovering critical security issues but also ensures a comprehensive evaluation of the APIs' security posture.
 
-This guide has a section on [Information Gathering](../05-Information_Gathering/README.md) which can apply when auditing APIs. However, there are some differences. As security researchers, we often focus on specific areas and searching this guide for the sections that apply can be time consuming. To ensure the researcher has a single location to focus on APIs this section concentrates on those items that apply to APIs and provides references to supporting content elsewhere in the guide.
+This guide has a section on [Information Gathering](../05-Information_Gathering/README.md) which can apply when auditing APIs. However, there are some differences. Security researchers often focus on specific areas, and searching this guide for the sections that apply can be time consuming. To ensure the researcher has a single location to focus on APIs this section concentrates on those items that apply to APIs and provides references to supporting content elsewhere in the guide.
 
 ### API Types
 
@@ -24,12 +24,12 @@ Public APIs may also be documented on shared libraries or directories of APIs.
 
 #### Private APIs
 
-The visibility of private APIs depends on who the intended consumer is. An API can be private, but only accessible to subscribed clients (also known as `partners`) or only accessible to internal clients, such as other departments within the same company. Finding private APIs using reconnaissance techniques is also important. These APIs can be discovered using a number of techniques which we will discuss below.
+The visibility of private APIs depends on who the intended consumer is. An API can be private, but only accessible to subscribed clients (also known as `partners`) or only accessible to internal clients, such as other departments within the same company. Finding private APIs using reconnaissance techniques is also important. These APIs can be discovered using a number of techniques, which are discussed below.
 
 ## Test Objectives
 
-- Find all API endpoints supported by the backend server code, documented or undocumented.
-- Find all parameters for each endpoint supported by the backend server, documented or undocumented.
+- Find all API endpoints supported by the back-end server code, documented or undocumented.
+- Find all parameters for each endpoint supported by the back-end server, documented or undocumented.
 - Discover interesting data related to APIs in HTML and JavaScript sent to clients.
 
 ## How to Test
@@ -74,7 +74,7 @@ The [Information Gathering](../05-Information_Gathering/README.md) section refer
 
 ### GitDorking
 
-If the application uses GitHub, GitLab, or other public facing Git based repositories then we can also search for any clues or sensitive content (also known as `GitDorking`). This information can include passwords, API keys, configuration files, and other confidential data that developers may accidentally or inadvertently commit to their repositories. Organizations can accidentally share sensitive code, sample, or test code that may provide clues to implementation details. The personal GitHub accounts of the target's employees may also accidentally release information that can provide clues.
+If the application uses GitHub, GitLab, or other public-facing Git-based repositories, then also search them for any clues or sensitive content (also known as `GitDorking`). This information can include passwords, API keys, configuration files, and other confidential data that developers may accidentally or inadvertently commit to their repositories. Organizations can accidentally share sensitive code, sample, or test code that may provide clues to implementation details. The personal GitHub accounts of the target's employees may also accidentally release information that can provide clues.
 
 ### Browsing and Spidering the Application
 
@@ -82,7 +82,7 @@ Even if you have the API documentation browsing the application is a good idea. 
 
 Browsing the application with an intercepting proxy such as ZAP or Burp Suite records endpoints for later inspection. In addition, using their built-in spidering functionality, intercepting proxies can help generate a comprehensive list of endpoints. From the spidered URLs look for links with obvious API URL naming schemes. These include:
 
-- `https://example.com/api/v1` (or v2 etc)  
+- `https://example.com/api/v1` (or `v2`, `v3`)  
 - `https://example.com/graphql`
 
 Or subdomains the applications may consume or depend upon:
@@ -108,7 +108,7 @@ Analyze the collected requests to identify non-standard or hidden parameters:
 
 ### Google Dorking
 
-Using passive reconnaissance techniques such as Google Dorking with directives such as `site` and `inurl` allows us to tailor a search for common API keywords that the Google indexer may have found. Review [Conduct Search Engine Reconnaissance for Information Leakage](../05-Information_Gathering/01-Conduct_Search_Engine_Reconnaissance_for_Information_Leakage.md) for additional information.
+Using passive reconnaissance techniques such as Google Dorking with directives such as `site` and `inurl` allows you to tailor a search for common API keywords that the Google indexer may have found. Review [Conduct Search Engine Reconnaissance for Information Leakage](../05-Information_Gathering/01-Conduct_Search_Engine_Reconnaissance_for_Information_Leakage.md) for additional information.
 
 Here are a few API specific examples:
 
@@ -118,7 +118,7 @@ Here are a few API specific examples:
 
 Other keywords can include `"v1"`, `"api"`, `"graphql"`.
 
-We can extend the Google Dorking to include subdomains of the target.
+Extend the Google Dorking to include subdomains of the target.
 
 Wordlists are helpful here for a comprehensive list of common words used in APIs.
 
@@ -126,7 +126,7 @@ Wordlists are helpful here for a comprehensive list of common words used in APIs
 
 In general APIs change over time. But deprecated or older version may still be operational either on purpose or by misconfiguration. These should also be tested as there is a good chance that they will contain vulnerabilities that newer versions have fixed. In addition, changes to APIs show newer features which may be less robust and therefore a good candidate for testing.
 
-To discover older versions we can use the `Wayback machine` to help find older endpoints. A helpful tool know as TomNomNom's [WayBackUrls](https://github.com/tomnomnom/waybackurls) fetches all the URLs that the Wayback Machine knows about for a domain.
+To discover older versions, use the `Wayback Machine` to help find older endpoints. A helpful tool known as TomNomNom's [WayBackUrls](https://github.com/tomnomnom/waybackurls) fetches all the URLs that the Wayback Machine knows about for a domain.
 
 - [WayBackUrls](https://github.com/tomnomnom/waybackurls). Fetch all the URLs that the Wayback Machine knows about for a domain.
 - [waymore](https://github.com/xnl-h4ck3r/waymore). Find way more from the Wayback Machine, Common Crawl, Alien Vault OTX, URLScan & VirusTotal.
@@ -134,9 +134,9 @@ To discover older versions we can use the `Wayback machine` to help find older e
 
 ### The Client-Side Application
 
-An excellent source of API and other information is the HTML and JavaScript that the server sends to the client. Sometimes, the client application leaks sensitive information including APIs and secrets. The [Review Web Page Content for Information Leakage](../05-Information_Gathering/05-Review_Web_Page_Content_for_Information_Leakage.md) section has some general information for reviewing web content for leakage. Here we will expand to focus on reviewing the JavaScript content for API related secrets.
+An excellent source of API and other information is the HTML and JavaScript that the server sends to the client. Sometimes, the client application leaks sensitive information including APIs and secrets. The [Review Web Page Content for Information Leakage](../05-Information_Gathering/05-Review_Web_Page_Content_for_Information_Leakage.md) section has some general information for reviewing web content for leakage. This section focuses on reviewing the JavaScript content for API-related secrets.
 
-There are a variety of tools that we can use to help us extract sensitive information from JavaScript transmitted to the browser. These tools are typically based on one of two approaches: Regular Expressions or Abstract Syntax Trees (AST). Then there are generalized tools that help us organize or manage JS files for investigation by AST and Regular Expression tools.
+There are a variety of tools that help extract sensitive information from JavaScript transmitted to the browser. These tools are typically based on one of two approaches: Regular Expressions or Abstract Syntax Trees (AST). Then there are generalized tools that help organize or manage JS files for investigation by AST and Regular Expression tools.
 
 Regular expression is more straightforward by searching JS or HTML content for known patterns. However, this approach can miss content not explicitly identified in the Regular Expression. Given the structure of some JS this approach can miss a lot. ASTs on the other hand are tree-like structures that represent the syntax of source code. Each node in the tree corresponds to a part of the code. For JavaScript, an AST breaks the code into basic components, allowing tools and compilers to understand and modify the code easily.
 

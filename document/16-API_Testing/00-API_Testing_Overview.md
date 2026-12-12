@@ -12,7 +12,7 @@ This chapter attempts to guide the security researcher in the concepts necessary
 
 ## Which API Technology?
 
-Before we make assumptions about the type of API we are testing, it can be helpful to be aware of the full scope of the problem space that the security researcher may encounter. These include:
+Before making assumptions about the type of API under test, it can be helpful to be aware of the full scope of the problem space that the security researcher may encounter. These include:
 
 1. Representational State Transfer (REST) APIs
 2. Simple Object Access Protocol (SOAP) APIs
@@ -44,11 +44,11 @@ A URI consists of several components, each serving a specific purpose. The gener
 
 > `URI = scheme "://" authority "/" path [ "?" query ] [ "#" fragment ]`
 
-For REST, the **scheme** is typically `HTTP` or `HTTPS` but generically indicates the protocol or method used to access the resource. Other common schemes include `ftp`, `mailto`, and `file`.
+For REST, the scheme is typically `HTTP` or `HTTPS` but generically indicates the protocol or method used to access the resource. Other common schemes include `ftp`, `mailto`, and `file`.
 
-The **authority** specifies the domain name or IP address of the server where the resource resides, and may include a port number. It may also include userinfo as a subcomponent.
+The authority specifies the domain name or IP address of the server where the resource resides, and may include a port number. It may also include userinfo as a subcomponent.
 
-The **path** specifies the specific location of the resource on the server. We are interested in the path of URI as the relationship between user and resources. For example, `https://api.example.com/admin/testing/report` may show a test report. There is relationship between the user admin and their reports.
+The path specifies the specific location of the resource on the server. The path of the URI matters for testing because it shows the relationship between users and resources. For example, `https://api.example.com/admin/testing/report` may show a test report. There is relationship between the user admin and their reports.
 
 The path of any URI will define a REST API resource model. Resources are separated by a forward slash and based on Top-Down design.
 
@@ -58,9 +58,9 @@ For example:
 - `https://api.example.com/admin/testing/`
 - `https://api.example.com/admin/`
 
-The **query** provides additional parameters for the resource. It starts with a `?` and consists of key-value pairs separated by `&`.
+The query provides additional parameters for the resource. It starts with a `?` and consists of key-value pairs separated by `&`.
 
-The **fragment** indicates a specific part of the resource, such as a section within a web page. It starts with a `#`. It's worth noting that fragment identifiers are only processed client-side and not sent to the server.
+The fragment indicates a specific part of the resource, such as a section within a web page. It starts with a `#`. It's worth noting that fragment identifiers are only processed client-side and not sent to the server.
 
 ### HTTP Methods
 

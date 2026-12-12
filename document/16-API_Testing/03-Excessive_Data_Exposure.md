@@ -6,7 +6,7 @@
 
 ## Summary
 
-Excessive data exposure occurs when an API returns more information in its responses than the client needs to display or function. This commonly happens when developers implement API endpoints by serializing entire backend objects (such as database models or internal data structures) directly into API responses, relying on the client-side code to filter out sensitive fields before presenting them to the user.
+Excessive data exposure occurs when an API returns more information in its responses than the client needs to display or function. This commonly happens when developers implement API endpoints by serializing entire back end objects (such as database models or internal data structures) directly into API responses, relying on the client-side code to filter out sensitive fields before presenting them to the user.
 
 The problem is that API responses are directly accessible to anyone who can make requests, regardless of what the user interface chooses to display. An attacker inspecting raw API traffic can observe all returned fields, including those the UI intentionally hides. This can expose passwords, authentication tokens, internal identifiers, personally identifiable information (PII), financial data, infrastructure details, or internal business logic.
 
@@ -52,11 +52,11 @@ In this case, the API returns password hashes, social security numbers, API keys
 
 Do not limit testing to a single endpoint. Check responses from multiple endpoint types:
 
-- **User and account endpoints:** `GET /api/users/{id}`, `GET /api/me`, `GET /api/account`
-- **List and search endpoints:** `GET /api/users`, `GET /api/orders?status=completed` (list endpoints frequently return the same full object for every item in the list, amplifying the exposure)
-- **Related object endpoints:** `GET /api/orders/{id}` may embed full user objects, payment details, or shipping addresses within the order response
-- **Error responses:** Failed requests may return verbose error messages containing stack traces, internal file paths, database query details, or configuration values
-- **Administrative or internal endpoints:** Check if endpoints intended for internal use are accessible externally and return elevated data
+- User and account endpoints: `GET /api/users/{id}`, `GET /api/me`, `GET /api/account`
+- List and search endpoints: `GET /api/users`, `GET /api/orders?status=completed` (list endpoints frequently return the same full object for every item in the list, amplifying the exposure)
+- Related object endpoints: `GET /api/orders/{id}` may embed full user objects, payment details, or shipping addresses within the order response
+- Error responses: failed requests may return verbose error messages containing stack traces, internal file paths, database query details, or configuration values
+- Administrative or internal endpoints: check if endpoints intended for internal use are accessible externally and return elevated data
 
 ### Test with Different User Privilege Levels
 
@@ -70,7 +70,7 @@ For example, `GET /api/users/124` might return the full object including sensiti
 
 ### Analyze Nested and Embedded Objects
 
-Modern APIs frequently embed related objects within responses. A single API call may return deeply nested structures that expose data from multiple backend systems.
+Modern APIs frequently embed related objects within responses. A single API call may return deeply nested structures that expose data from multiple back-end systems.
 
 Example: An order endpoint returning an embedded customer object, a payment object, and a shipping object:
 
@@ -120,7 +120,7 @@ GraphQL APIs present a specific form of this issue. While GraphQL allows clients
     }
     ```
 
-2. Look for fields such as `passwordHash`, `apiKey`, `ssn`, `internalId`, `role`, or `isAdmin` that are queryable but not used by the frontend.
+2. Look for fields such as `passwordHash`, `apiKey`, `ssn`, `internalId`, `role`, or `isAdmin` that are queryable but not used by the front end.
 3. Attempt to query these fields directly:
 
     ```graphql
@@ -137,9 +137,9 @@ GraphQL APIs present a specific form of this issue. While GraphQL allows clients
 
 ### Examine JavaScript Source Maps and Client-Side Bundles
 
-Frontend JavaScript bundles and source maps can inadvertently reveal the expected API response structure, including fields the UI intentionally hides. If source maps are publicly accessible (e.g., at `main.js.map`), they can expose:
+Front end JavaScript bundles and source maps can inadvertently reveal the expected API response structure, including fields the UI intentionally hides. If source maps are publicly accessible (e.g., at `main.js.map`), they can expose:
 
-- The full list of fields the frontend expects from API responses
+- The full list of fields the front end expects from API responses
 - Internal API endpoint paths
 - Authentication and authorization flow logic
 - Hardcoded API keys, tokens, or configuration values
@@ -157,10 +157,10 @@ If the source map is accessible and contains `sourcesContent`, the original sour
 
 APIs may leak sensitive information through error responses, particularly when running in development or debug mode:
 
-- **Stack traces** revealing internal file paths, framework versions, and code structure
-- **Database error messages** exposing table names, column names, or query syntax
-- **Verbose validation errors** listing all expected fields, including those not documented in the public API
-- **Debug headers** such as `X-Debug-Token`, `X-Powered-By`, or custom headers containing internal information
+- Stack traces revealing internal file paths, framework versions, and code structure
+- Database error messages exposing table names, column names, or query syntax
+- Verbose validation errors listing all expected fields, including those not documented in the public API
+- Debug headers such as `X-Debug-Token`, `X-Powered-By`, or custom headers containing internal information
 
 Trigger error responses by sending malformed input, invalid authentication, or requests for non-existent resources, and inspect the full response including headers.
 
@@ -176,21 +176,21 @@ To test for excessive data exposure in AI and RAG endpoints:
 
 ## Remediation
 
-- **Implement server-side response filtering.** Never return raw database objects or full model serializations in API responses. Explicitly define response schemas that include only the fields the client needs for each endpoint and context.
-- **Use Data Transfer Objects (DTOs) or serialization allowlists.** Map internal objects to purpose-specific response objects that contain only permitted fields. Most web frameworks provide mechanisms for this (e.g., serializers in Django REST Framework, JsonView in Spring, or ActiveModel::Serializers in Rails).
-- **Apply field-level access control.** Some fields (such as email addresses or phone numbers) may be appropriate for one consumer but not another. Implement logic to include or exclude fields based on the requesting user's role and their relationship to the requested resource.
-- **Avoid exposing internal identifiers.** Use external-facing identifiers (such as UUIDs or opaque tokens) rather than sequential internal database IDs, which reveal record counts and enable enumeration.
-- **Restrict GraphQL schemas.** Remove sensitive fields from the GraphQL schema entirely rather than relying on resolver-level checks. If a field must exist in the schema for internal use, apply authorization directives to prevent unauthorized access.
-- **Disable source maps in production.** Do not deploy JavaScript source maps to production environments. Configure the build pipeline to exclude `.map` files from production artifacts.
-- **Sanitize error responses.** Return generic error messages in production. Log detailed error information server-side but do not include stack traces, internal paths, or query details in client-facing responses.
+- Implement server-side response filtering: never return raw database objects or full model serializations in API responses. Explicitly define response schemas that include only the fields the client needs for each endpoint and context.
+- Use Data Transfer Objects (DTOs) or serialization allowlists: map internal objects to purpose-specific response objects that contain only permitted fields. Most web frameworks provide mechanisms for this (e.g., serializers in Django REST Framework, JsonView in Spring, or ActiveModel::Serializers in Rails).
+- Apply field-level access control: some fields (such as email addresses or phone numbers) may be appropriate for one consumer but not another. Implement logic to include or exclude fields based on the requesting user's role and their relationship to the requested resource.
+- Avoid exposing internal identifiers: use external-facing identifiers (such as UUIDs or opaque tokens) rather than sequential internal database IDs, which reveal record counts and enable enumeration.
+- Restrict GraphQL schemas: remove sensitive fields from the GraphQL schema entirely rather than relying on resolver-level checks. If a field must exist in the schema for internal use, apply authorization directives to prevent unauthorized access.
+- Disable source maps in production: do not deploy JavaScript source maps to production environments. Configure the build pipeline to exclude `.map` files from production artifacts.
+- Sanitize error responses: return generic error messages in production. Log detailed error information server-side but do not include stack traces, internal paths, or query details in client-facing responses.
 
 ## Tools
 
-- **Burp Suite:** Use the Comparer tool to diff displayed UI content against raw API responses. The Repeater and Intruder tools can be used to systematically test endpoints with different parameters and authentication contexts.
-- **ZAP (Zed Attack Proxy):** Intercept and inspect API responses, use active scan rules to identify information disclosure, and fuzzing capabilities to trigger verbose error responses.
-- **Postman:** Send API requests with different authentication tokens and compare response bodies to identify role-dependent data exposure differences.
-- **Browser Developer Tools:** The Network tab provides immediate visibility into API responses without requiring a proxy setup. Useful for quick comparison of UI-rendered data vs raw response content.
-- **jq:** Command-line JSON processor for extracting and comparing fields across API responses: `curl -s https://api.example.com/users/me | jq 'keys'` lists all returned fields.
+- Burp Suite: use the Comparer tool to diff displayed UI content against raw API responses. The Repeater and Intruder tools can be used to systematically test endpoints with different parameters and authentication contexts.
+- ZAP (Zed Attack Proxy): intercept and inspect API responses, use active scan rules to identify information disclosure, and fuzzing capabilities to trigger verbose error responses.
+- Postman: send API requests with different authentication tokens and compare response bodies to identify role-dependent data exposure differences.
+- Browser Developer Tools: the Network tab provides immediate visibility into API responses without requiring a proxy setup. Useful for quick comparison of UI-rendered data vs raw response content.
+- jq: command-line JSON processor for extracting and comparing fields across API responses: `curl -s https://api.example.com/users/me | jq 'keys'` lists all returned fields.
 
 ## References
 

@@ -177,7 +177,7 @@ curl -s -X PATCH -H "Content-Type: application/json" \
   https://api.example.com/v1/users/me
 ```
 
-If the API backend uses a NoSQL database such as MongoDB, operators like `$push` passed in a JSON body may be interpreted as database commands. This is NoSQL operator injection, not mass assignment. See [NoSQL Injection](../11-Injection/02-NoSQL_Injection.md) for those tests.
+If the API back end uses a NoSQL database such as MongoDB, operators like `$push` passed in a JSON body may be interpreted as database commands. This is NoSQL operator injection, not mass assignment. See [NoSQL Injection](../11-Injection/02-NoSQL_Injection.md) for those tests.
 
 ### Test Content-Type Manipulation
 
