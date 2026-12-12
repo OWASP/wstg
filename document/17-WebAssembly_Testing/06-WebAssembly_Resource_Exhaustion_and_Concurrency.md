@@ -152,7 +152,7 @@ Because `COEP: require-corp` blocks cross-origin subresources unless they opt in
 
 - [WebAssembly Binary Toolkit (WABT)](https://github.com/WebAssembly/wabt) - `wasm-objdump` and `wasm2wat` for inspecting declared memory/table limits, `shared` flags, `memory.grow`, and atomic instructions.
 - [Chrome DevTools](https://developer.chrome.com/docs/devtools/wasm/) and [Firefox DevTools](https://firefox-source-docs.mozilla.org/devtools-user/) - Monitoring memory growth, CPU throttling to widen race windows, and inspecting `COOP`/`COEP`/`CORP` response headers.
-- [Wasmtime](https://github.com/bytecodealliance/wasmtime) - Supports `--fuel`, `--epoch-interruption`, and `StoreLimits` for testing and verifying resource-bounded Wasm execution.
+- [Wasmtime](https://github.com/bytecodealliance/wasmtime) - Runs a module with fuel metering (`-W fuel=N`), a wall-clock timeout that uses epoch interruption (`-W timeout=10s`) or a memory cap (`-W max-memory-size=N`) for testing resource-bounded Wasm execution; embedders set the same limits through the `Config` and `StoreLimits` APIs.
 
 ## References
 
