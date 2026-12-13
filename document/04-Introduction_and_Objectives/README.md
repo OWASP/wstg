@@ -62,7 +62,7 @@ In this case, the application has two access points (parameters `a` and `b`). Al
 
 During active testing, use the methodologies described in the following sections.
 
-The set of active tests has been split into 12 categories:
+The set of active tests has been split into 13 categories:
 
 - Information Gathering
 - Configuration and Deployment Management Testing
@@ -76,3 +76,4 @@ The set of active tests has been split into 12 categories:
 - Business Logic Testing
 - Client-side Testing
 - API Testing
+- WebAssembly Testing
