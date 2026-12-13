@@ -68,7 +68,7 @@ Upload validation decisions must be enforced by the server, not inferred from cl
 2. Using an intercepting proxy, alter the response presented to the test browser to indicate successful validation or a different permitted file type. Observe whether the client enables otherwise restricted actions or constructs a subsequent association request from these values.
 3. Independently modify the subsequent request, where applicable, to change the file reference, declared type, destination field, or validation status. Do not assume that changing the response changes server-side state.
 4. Submit the resulting request through the application's normal workflow and verify that the server independently checks the referenced object's actual content, ownership, authorization, and destination field restrictions.
-5. Confirm the server rejects invalid associations even if client-side checks were bypassed or response-derived metadata was altered. Record a finding only if a prohibited operation is accepted by the backend.
+5. Confirm the server rejects invalid associations even if client-side checks were bypassed or response-derived metadata was altered. Record a finding only if a prohibited operation is accepted by the back end.
 
 Response and request tampering are testing techniques, not vulnerabilities by themselves. A client-side display change or an accepted HTTP response code alone does not establish a server-side validation bypass.
 

@@ -16,7 +16,7 @@ The application may allow the upload of malicious files that include exploits or
 
 ### Example
 
-A common example of this vulnerability is an application such as a blog or forum that allows users to upload images and other media files. While these are considered safe, if an attacker is able to upload executable code (such as a PHP script), this could allow them to execute operating system commands, read and modify information in the filesystem, access the backend database and fully compromise the server.
+A common example of this vulnerability is an application such as a blog or forum that allows users to upload images and other media files. While these are considered safe, if an attacker is able to upload executable code (such as a PHP script), this could allow them to execute operating system commands, read and modify information in the filesystem, access the back-end database and fully compromise the server.
 
 ## Test Objectives
 
@@ -43,7 +43,7 @@ Uploading this kind of shell onto an internet facing server is dangerous, becaus
 - Password protecting the shell.
 - Implementing IP based restrictions on the shell.
 
-**Remember to remove the shell when you are done.**
+Remember to remove the shell when you are done.
 
 The example below shows a simple PHP based shell, that executes operating system commands passed to it in a GET parameter, and can only be accessed from a specific IP address:
 
@@ -83,7 +83,7 @@ If the filtering is performed on the server-side, then various techniques can be
 - On PHP servers running as CGI or FastCGI (such as PHP-FPM), upload a `.user.ini` file containing `auto_prepend_file=image.png`. If the directory also contains a PHP script, the uploaded image will be included and executed before that script runs.
 - Embed code in the file's metadata so that it still passes content checks. For example, `exiftool -Comment='<?php phpinfo(); ?>' image.jpg` adds a harmless PHP proof of execution to a valid JPEG. The code runs if the server later processes the file as code, such as through one of the configuration changes above or a [File Inclusion](../11-Injection/05.1-File_Inclusion.md) vulnerability.
 
-In some situations, you may need to combine the different filter evasion techniques discussed above in order to successfully bypass server-side filters.**
+In some situations, you may need to combine the different filter evasion techniques discussed above in order to successfully bypass server-side filters.
 
 ### Malicious File Contents
 
@@ -103,7 +103,7 @@ If the application extracts archives (such as ZIP files), then it may be possibl
 
 A test against Archive Directory Traversal should include two parts:
 
-1. A malicious archive that breaks out of the target directory when extracted. This malicious archive should contain two files: a `base` file, extracted into the target directory, and a `traversed` file that attempts to navigate up the directory tree to hit the root folder - adding a file into the `tmp` directory. A malicious path will contain many levels of `../` (*i.e.* `../../../../../../../../tmp/traversed`) to stand a better chance of reaching the root directory. Once the attack is successful, the tester can find `/tmp/traversed` to be created on the webserver through the ZIP slip attack.
+1. A malicious archive that breaks out of the target directory when extracted. This malicious archive should contain two files: a `base` file, extracted into the target directory, and a `traversed` file that attempts to navigate up the directory tree to hit the root folder - adding a file into the `tmp` directory. A malicious path will contain many levels of `../` (i.e., `../../../../../../../../tmp/traversed`) to stand a better chance of reaching the root directory. Once the attack is successful, the tester can find `/tmp/traversed` to be created on the webserver through the ZIP slip attack.
 2. Logic that extracts compressed files either using custom code or a library. Archive Directory Traversal vulnerabilities exist when the extraction functionality doesn’t validate file paths in the archive. The example below shows a vulnerable implementation in Java:
 
 ```java
@@ -144,7 +144,7 @@ An attacker can craft an archive containing a symbolic link that points to a sen
 
 For example, a malicious archive may contain: `link.txt -> /etc/passwd`
 
-If the backend extracts this archive without validating or rejecting symbolic links, and the application reads `link.txt`, it may inadvertently disclose the contents of `/etc/passwd`.
+If the back end extracts this archive without validating or rejecting symbolic links, and the application reads `link.txt`, it may inadvertently disclose the contents of `/etc/passwd`.
 
 ##### How to Test
 
@@ -173,7 +173,7 @@ dd if=/dev/zero bs=1M count=1024 | zip -9 > bomb.zip
 
 There are a number of methods that can be used to achieve much higher compression ratios, including multiple levels of compression, [abusing the ZIP format](https://www.bamsoftware.com/hacks/zipbomb/) and [quines](https://research.swtch.com/zip) (which are archives that contain a copy of themselves, causing infinite recursion).
 
-A successful ZIP bomb attack will result in a denial of service, and can also lead to increased costs if an auto-scaling cloud platform is used. **Do not carry out this kind of attack unless you have considered these risks and have written approval to do so.**
+A successful ZIP bomb attack will result in a denial of service, and can also lead to increased costs if an auto-scaling cloud platform is used. Do not carry out this kind of attack unless you have considered these risks and have written approval to do so.
 
 #### XML Files
 
@@ -201,8 +201,8 @@ Standard upload defenses, such as extension allowlists, magic-byte validation, a
 
 Depending on how the application consumes the AI output, an uploaded file containing embedded instructions (indirect prompt injection, covered in the OWASP AI Testing Guide under [AITG-APP-02](https://github.com/OWASP/www-project-ai-testing-guide/blob/main/Document/content/tests/AITG-APP-02_Testing_for_Indirect_Prompt_Injection.md)) can trigger classic web vulnerabilities:
 
-- **Downstream injection:** Causing the AI pipeline to generate unsanitized HTML or Markdown stored and rendered in staff or administrative dashboards (see [Stored Cross Site Scripting](../15-Client-side/01.2-Stored_Cross_Site_Scripting.md)).
-- **Outbound requests:** Directing an AI pipeline or document processor with browsing or link-fetching capabilities to request internal or attacker-controlled URLs (see [Server-Side Request Forgery](../11-Injection/23-Server-Side_Request_Forgery.md)).
+- Downstream injection: Causing the AI pipeline to generate unsanitized HTML or Markdown stored and rendered in staff or administrative dashboards (see [Stored Cross Site Scripting](../15-Client-side/01.2-Stored_Cross_Site_Scripting.md)).
+- Outbound requests: Directing an AI pipeline or document processor with browsing or link-fetching capabilities to request internal or attacker-controlled URLs (see [Server-Side Request Forgery](../11-Injection/23-Server-Side_Request_Forgery.md)).
 
 To test for this condition:
 
