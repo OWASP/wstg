@@ -288,9 +288,9 @@
           "id": "WSTG-IDNT-04",
           "reference": "https://wstg.owasp.org/latest/07-Identity_Management/04-Account_Enumeration_and_Guessable_User_Account",
           "objectives": [
-            "Review processes that pertain to user identification (*e.g.* registration, login, etc.).",
+            "Review processes that pertain to user identification, such as registration and login.",
             "Enumerate users where possible through response analysis.",
-            "Determine whether look-alike or differently normalized identifiers can impersonate, duplicate or take over an existing account."
+            "Determine whether look-alike or differently normalized identifiers can impersonate, duplicate, or take over an existing account."
           ]
         },
         {
