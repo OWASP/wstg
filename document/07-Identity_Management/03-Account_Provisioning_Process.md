@@ -16,8 +16,8 @@ The provisioning of accounts presents an opportunity for an attacker to create a
 
 Determine which roles are able to provision users and what sort of accounts they can provision.
 
-- Is there any verification, vetting and authorization of provisioning requests?
-- Is there any verification, vetting and authorization of de-provisioning requests?
+- Is there any verification, vetting, and authorization of provisioning requests?
+- Is there any verification, vetting, and authorization of de-provisioning requests?
 - Can an administrator provision other administrators or just users?
 - Can an administrator or other user provision accounts with privileges greater than their own?
 - Can an administrator or user de-provision themselves?
@@ -30,11 +30,11 @@ In WordPress, only a user's name and email address are required to provision the
 ![WordPress User Add](images/07-wordpress_useradd.png)\
 *Figure 7.3-1: WordPress User Add*
 
-De-provisioning of users requires the administrator to select the users to be de-provisioned, select Delete from the dropdown menu (circled) and then applying this action. The administrator is then presented with a dialog box asking what to do with the user's posts (delete or transfer them).
+De-provisioning of users requires the administrator to select the users to be de-provisioned, select **Delete** from the dropdown menu (circled), and then apply this action. The administrator is then presented with a dialog box asking what to do with the user's posts (delete or transfer them).
 
 ![WordPress Auth and Users](images/07-wordpress_authandusers.png)\
 *Figure 7.3-2: WordPress Auth and Users*
 
 ## Tools
 
-While the most thorough and accurate approach to completing this test is to conduct it manually, HTTP proxy tools could be also useful.
+While the most thorough and accurate approach to completing this test is to conduct it manually, HTTP proxy tools can also be useful.
