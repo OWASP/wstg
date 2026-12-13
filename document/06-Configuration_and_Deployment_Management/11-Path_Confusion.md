@@ -23,11 +23,11 @@ As a result, to prevent other attacks, this configuration should be evaluated by
 
 ### Black-Box Testing
 
-In a black-box testing scenario, the tester should replace all the existing paths with paths that do not exist, and then examine the behavior and status code of the target.
+In a black-box testing scenario, replace all the existing paths with paths that do not exist, and then examine the behavior and status code of the target.
 
-For example, there is a path in the application that is a dashboard and shows the amount of the user's account balance (money, game credits, etc).
+For example, there is a path in the application that is a dashboard and shows the amount of the user's account balance (money or game credits).
 
-Assume the path is `https://example.com/user/dashboard`, the tester should test the different modes that the developer may have considered for this path. For Web Cache Deception vulnerabilities the analyst should consider a path such as `https:// example.com/user/dashboard/non.js` if dashboard information is visible, and the target uses a CDN (or other web cache), then Web Cache Deception attacks are likely applicable.
+Assume the path is `https://example.com/user/dashboard`, test the different modes that the developer may have considered for this path. For Web Cache Deception vulnerabilities consider a path such as `https:// example.com/user/dashboard/non.js` if dashboard information is visible, and the target uses a CDN (or other web cache), then Web Cache Deception attacks are likely applicable.
 
 For each protected or routed path, also test the following variants and compare status code, response body, and which control (if any) is applied, against the baseline path:
 
@@ -43,7 +43,7 @@ A finding exists when any variant reaches a different outcome (bypasses auth, hi
 
 Examine the application routing configuration, Most of the time, developers use regular expressions in application routing.
 
-In this example, in the `urls.py` file of a Django framework application, we see an example of Path Confusion. The developer did not use the correct regular expression resulting in a vulnerability:
+In this example, in the `urls.py` file of a Django framework application, you can see an example of Path Confusion. The developer did not use the correct regular expression resulting in a vulnerability:
 
 ```python
     from django.urls import re_path

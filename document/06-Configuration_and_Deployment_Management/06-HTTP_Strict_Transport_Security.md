@@ -32,7 +32,7 @@ Strict-Transport-Security: max-age=31536000
 
 - Evaluate the directive values, an example preload-eligible header being `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`:
     - `max-age` (seconds until the browser stops forcing HTTPS for this host) should be at least `31536000` (1 year), or `63072000` (2 years) if the domain is being submitted to, or already on, the HSTS preload list; flag anything materially shorter or `max-age=0` outside of an intentional HSTS-disable rollback.
-    - Check whether `includeSubDomains` (extends the policy to every subdomain of the host that sent the header) is present and, if so, spot-check a sample of those subdomains - including ones outside the immediate application (mail, internal tools, staging, etc.) - to confirm they all serve valid HTTPS. A subdomain that cannot serve HTTPS will become unreachable to browsers that have cached the policy. The scope follows the host that sent the header: on `example.com` it covers `mail.example.com`, but on `app.example.com` it only covers names under `app.example.com`, so check the base domain's response too.
+    - Check whether `includeSubDomains` (extends the policy to every subdomain of the host that sent the header) is present and, if so, spot-check a sample of those subdomains - including ones outside the immediate application (such as mail, internal tools, and staging) - to confirm they all serve valid HTTPS. A subdomain that cannot serve HTTPS will become unreachable to browsers that have cached the policy. The scope follows the host that sent the header: on `example.com` it covers `mail.example.com`, but on `app.example.com` it only covers names under `app.example.com`, so check the base domain's response too.
     - Check whether `preload` is present, and if so, confirm the domain actually appears on the [Chromium HSTS preload list](https://hstspreload.org/) that Chrome, Firefox, Safari, and Edge all consume (the `preload` directive itself has no browser effect; only actual list membership matters):
 
 ```bash
@@ -60,7 +60,7 @@ Submission to the HSTS preload list ([hstspreload.org](https://hstspreload.org/)
 - Serve a valid HTTPS certificate on the base domain, and redirect any HTTP request on that domain to HTTPS.
 - Serve HTTPS, with a valid certificate, on the `www` subdomain if a DNS record for it exists.
 - Send the `Strict-Transport-Security` header on the base domain's HTTPS response with `max-age` of at least `31536000` (one year, though the site recommends `63072000`), and both `includeSubDomains` and `preload` present.
-- Confirm every subdomain, including ones outside the immediate application (mail, internal tools, staging, etc.), can serve HTTPS, since `includeSubDomains` applies preload-forced HTTPS to all of them.
+- Confirm every subdomain, including ones outside the immediate application (such as mail, internal tools, and staging), can serve HTTPS, since `includeSubDomains` applies preload-forced HTTPS to all of them.
 
 Because preload-list changes ship inside browser releases and are difficult/slow to reverse (removal can take months to propagate to users on older cached browser builds), submission should be treated as a one-way, organization-level decision - confirm this is authorized before submitting, and do not submit a target's domain during an assessment.
 
