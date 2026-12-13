@@ -23,7 +23,7 @@ Usually, people refer to *vertical escalation* when it is possible to access res
 
 ### Role/Privilege Manipulation
 
-In every portion of the application where a user can create information in the database (e.g., making a payment, adding a contact, or sending a message), can receive information (statement of account, order details, etc.), or delete information (drop users, messages, etc.), it is necessary to record that functionality. The tester should try to access such functions as another user in order to verify if it is possible to access a function that should not be permitted by the user's role/privilege (but might be permitted as another user).
+In every portion of the application where a user can create information in the database (e.g., making a payment, adding a contact, or sending a message), can receive information (such as a statement of account or order details), or delete information (such as dropping users or messages), it is necessary to record that functionality. The tester should try to access such functions as another user in order to verify if it is possible to access a function that should not be permitted by the user's role/privilege (but might be permitted as another user).
 
 #### Manipulation of User Group
 
@@ -66,7 +66,7 @@ Connection: close
 </tr>
 ```
 
-What if the tester modifies the value of the variable `profile` to `SysAdmin`? Is it possible to become **administrator**?
+What if the tester modifies the value of the variable `profile` to `SysAdmin`? Is it possible to become administrator?
 
 #### Manipulation of Condition Value
 
