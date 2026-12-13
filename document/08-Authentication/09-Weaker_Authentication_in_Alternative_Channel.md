@@ -14,7 +14,7 @@ The alternative user interaction channels could be utilized to circumvent the pr
 - Mobile, or specific device, optimized website
 - Accessibility optimized website
 - Alternative country and language websites
-- Parallel websites that utilize the same user accounts (e.g. another website offering different functionally of the same organization, a partner website with which user accounts are shared)
+- Parallel websites that utilize the same user accounts (for example, another website offering different functionally of the same organization, a partner website with which user accounts are shared)
 - Development, test, UAT and staging versions of the standard website
 
 But they could also be other types of application or business processes:
@@ -73,11 +73,11 @@ For each alternative channel where user accounts or functionality are shared, id
 
 In this example, mobile has an extra function "change password" but does not offer "log out". A limited number of tasks are also possible by phoning the call center. Call centers can be interesting, because their identity confirmation checks might be weaker than the website's, allowing this channel to be used to aid an attack against a user's account.
 
-While enumerating these it is worth taking note of how session management is undertaken, in case there is overlap across any channels (e.g. cookies scoped to the same parent domain name, concurrent sessions allowed across channels, but not on the same channel).
+While enumerating these it is worth taking note of how session management is undertaken, in case there is overlap across any channels (for example, cookies scoped to the same parent domain name, concurrent sessions allowed across channels, but not on the same channel).
 
 ### Review and Test
 
-Alternative channels should be mentioned in the testing report, even if they are marked as "information only" or "out of scope". In some cases the test scope might include the alternative channel (e.g. because it is just another path on the target hostname), or may be added to the scope after discussion with the owners of all the channels. If testing is permitted and authorized, all the other authentication tests in this guide should then be performed, and compared against the primary channel.
+Alternative channels should be mentioned in the testing report, even if they are marked as "information only" or "out of scope". In some cases the test scope might include the alternative channel (for example, because it is just another path on the target hostname), or may be added to the scope after discussion with the owners of all the channels. If testing is permitted and authorized, all the other authentication tests in this guide should then be performed, and compared against the primary channel.
 
 ## Related Test Cases
 
