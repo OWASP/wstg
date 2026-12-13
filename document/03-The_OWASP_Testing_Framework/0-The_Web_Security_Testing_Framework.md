@@ -24,7 +24,7 @@ Establish and document security policies, secure coding standards, and security 
 - Infrastructure as code (IaC), container images, and cloud configuration
 - Supply chain and dependency risk
 - Incident response and monitoring requirements
-- Applicable compliance standards (PCI DSS, HIPAA, GDPR, SOC 2, ISO/IEC 27001, etc.)
+- Applicable compliance standards (such as PCI DSS, HIPAA, GDPR, SOC 2, or ISO/IEC 27001)
 
 Revisit this baseline whenever requirements, regulations, or business priorities change.
 
@@ -37,15 +37,15 @@ Review design and architecture documentation (specifications, models, infrastruc
 - Client-side architectures: single-page applications (SPA), state handling, cross-origin resource sharing (CORS) policy
 - Third-party dependencies and managed services: trust boundaries, compliance responsibilities
 
-Undertake threat modeling to identify realistic attack scenarios and ensure each threat has been mitigated, accepted as residual risk, or transferred to a third party. This occurs at multiple levels: system-wide threat modeling when architecture changes, and work-item-level threat modeling (e.g., for individual user stories) to identify threats specific to new features or changes. Tools such as [OWASP Threat Dragon](https://owasp.org/www-project-threat-dragon/) and [Pythonic Threat Modeling](https://owasp.org/www-project-pytm/) can help structure this exercise.
+Undertake threat modeling to identify realistic attack scenarios and ensure each threat has been mitigated, accepted as residual risk, or transferred to a third party. This occurs at multiple levels: system-wide threat modeling when architecture changes, and work-item-level threat modeling (for example, for individual user stories) to identify threats specific to new features or changes. Tools such as [OWASP Threat Dragon](https://owasp.org/www-project-threat-dragon/) and [Pythonic Threat Modeling](https://owasp.org/www-project-pytm/) can help structure this exercise.
 
 ### Code-Level Review and Analysis
 
 Manually review code for security defects, particularly in complex logic, cryptographic implementations, access control, and API code. Combine manual review with automated static analysis:
 
-- **Static Application Security Testing (SAST)** tools scan source code for known vulnerability patterns.
-- **Secret scanning** tools detect accidentally committed credentials before they reach version control.
-- **Software Composition Analysis (SCA)** tools scan dependencies for known vulnerabilities.
+- Static Application Security Testing (SAST) tools scan source code for known vulnerability patterns.
+- Secret scanning tools detect accidentally committed credentials before they reach version control.
+- Software Composition Analysis (SCA) tools scan dependencies for known vulnerabilities.
 
 Use tools such as SonarQube, Semgrep, TruffleHog, OWASP Dependency-Check, or Snyk, and establish policies for remediating vulnerable dependencies. These activities are ideally integrated into the development environment (IDE plugins, pre-commit hooks) and the build pipeline, running on every commit or pull request.
 
