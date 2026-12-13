@@ -46,7 +46,7 @@
           "objectives": [
             "Review web page comments, metadata, and redirect bodies to find any information leakage.",
             "Gather JavaScript files and review the JS code to better understand the application and to find any information leakage.",
-            "Identify if source map files or other frontend debug files exist."
+            "Identify if source map files or other front-end debug files exist."
           ]
         },
         {
