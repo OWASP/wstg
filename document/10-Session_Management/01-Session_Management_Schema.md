@@ -93,7 +93,7 @@ If static elements to the Tokens are identified, further samples should be gathe
 The following areas should be addressed during the single and multiple Session ID structure testing:
 
 - What parts of the Session ID are static?
-- What clear-text confidential information is stored in the Session ID? E.g. usernames/UID, IP addresses
+- What clear-text confidential information is stored in the Session ID? For example, usernames, UIDs, or IP addresses.
 - What easily decoded confidential information is stored?
 - What information can be deduced from the structure of the Session ID?
 - What portions of the Session ID are static for the same log in conditions?
