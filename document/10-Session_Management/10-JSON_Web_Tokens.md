@@ -265,7 +265,7 @@ For example, an attacker can modify the header to point to an empty file:
 }
 ```
 
-Since the content of `/dev/null` is empty, the attacker can then sign the malicious token using an **empty string** as the secret key. If the server is vulnerable, it will read the empty file, use the empty string to verify the signature, and accept the forged token.
+Since the content of `/dev/null` is empty, the attacker can then sign the malicious token using an empty string as the secret key. If the server is vulnerable, it will read the empty file, use the empty string to verify the signature, and accept the forged token.
 
 #### Command/SQL Injection
 

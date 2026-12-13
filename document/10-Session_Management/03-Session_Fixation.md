@@ -21,9 +21,9 @@ Full HSTS adoption occurs when a host activates HSTS for itself and all its sub-
 
 ## How to Test
 
-In this section we give an explanation of the testing strategy that will be shown in the next section.
+This section explains the testing strategy shown in the next section.
 
-The first step is to make a request to the site to be tested (*e.g.* `www.example.com`). If the tester requests the following:
+The first step is to make a request to the site to be tested (for example, `www.example.com`). If the tester requests the following:
 
 ```http
 GET / HTTP/1.1
@@ -85,7 +85,7 @@ The tester can send a valid session identifier to a user (possibly using a socia
 
 ### Test with Forced Cookies
 
-This testing strategy is targeted at network attackers, hence it only needs to be applied to sites without full HSTS adoption (sites with full HSTS adoption are secure, since all their cookies have integrity). We assume to have two testing accounts on the site under test, one to act as the victim and one to act as the attacker. We simulate a scenario where the attacker forces in the victim's browser all the cookies which are not freshly issued after login and do not have integrity. After the victim's login, the attacker presents the forced cookies to the site to access the victim's account: if they are enough to act on the victim's behalf, session fixation is possible.
+This testing strategy is targeted at network attackers, hence it only needs to be applied to sites without full HSTS adoption (sites with full HSTS adoption are secure, since all their cookies have integrity). The strategy assumes two testing accounts on the site under test, one to act as the victim and one to act as the attacker. It simulates a scenario where the attacker forces in the victim's browser all the cookies which are not freshly issued after login and do not have integrity. After the victim's login, the attacker presents the forced cookies to the site to access the victim's account: if they are enough to act on the victim's behalf, session fixation is possible.
 
 Here are the steps for executing this test:
 
@@ -101,7 +101,7 @@ Here are the steps for executing this test:
 10. Clear the cookie jar and login again as the victim.
 11. Observe whether the operation at step 9 has been performed successfully in the victim's account. If so, the attack was successful; otherwise, the site is secure against session fixation.
 
-We recommend using two different machines or browsers for the victim and the attacker. This allows you to decrease the number of false positives if the web application does fingerprinting to verify access enabled from a given cookie. A shorter but less precise variant of the testing strategy only requires one testing account. It follows the same steps, but it halts at step 6.
+Use two different machines or browsers for the victim and the attacker. This allows you to decrease the number of false positives if the web application does fingerprinting to verify access enabled from a given cookie. A shorter but less precise variant of the testing strategy only requires one testing account. It follows the same steps, but it halts at step 6.
 
 ## Remediation
 
