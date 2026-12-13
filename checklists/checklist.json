@@ -1364,8 +1364,8 @@
           "id": "WSTG-APIT-01",
           "reference": "https://wstg.owasp.org/latest/16-API_Testing/01-Reconnaissance",
           "objectives": [
-            "Find all API endpoints supported by the backend server code, documented or undocumented.",
-            "Find all parameters for each endpoint supported by the backend server, documented or undocumented.",
+            "Find all API endpoints supported by the back-end server code, documented or undocumented.",
+            "Find all parameters for each endpoint supported by the back-end server, documented or undocumented.",
             "Discover interesting data related to APIs in HTML and JavaScript sent to clients."
           ]
         },
@@ -1374,7 +1374,7 @@
           "id": "WSTG-APIT-02",
           "reference": "https://wstg.owasp.org/latest/16-API_Testing/02-Broken_Object_Level_Authorization",
           "objectives": [
-            "The objective of this test is to identify whether the API enforces proper **object-level authorization** checks, ensuring that users can only access and manipulate objects they are authorized to interact with."
+            "The objective of this test is to identify whether the API enforces proper object-level authorization checks, ensuring that users can only access and manipulate objects they are authorized to interact with."
           ]
         },
         {
@@ -1392,7 +1392,7 @@
           "id": "WSTG-APIT-04",
           "reference": "https://wstg.owasp.org/latest/16-API_Testing/04-Broken_Function_Level_Authorization",
           "objectives": [
-            "The goal of this test is to determine if the API enforces **role or privilege-based access control** to restrict users from accessing or executing functions they are not authorized to use. This ensures that function-level security boundaries are properly enforced."
+            "The goal of this test is to determine if the API enforces role or privilege-based access control to restrict users from accessing or executing functions they are not authorized to use. This ensures that function-level security boundaries are properly enforced."
           ]
         },
         {
