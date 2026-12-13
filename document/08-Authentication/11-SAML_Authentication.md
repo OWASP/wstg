@@ -10,8 +10,8 @@ Security Assertion Markup Language (SAML) 2.0 is an XML-based standard for singl
 
 Two flows are common:
 
-- **SP-initiated:** the user visits the SP, which sends an authentication request (`AuthnRequest`) to the IdP and receives a `SAMLResponse` in return.
-- **IdP-initiated:** the user starts at the IdP, which sends a `SAMLResponse` to the SP without a prior request.
+- SP-initiated: the user visits the SP, which sends an authentication request (`AuthnRequest`) to the IdP and receives a `SAMLResponse` in return.
+- IdP-initiated: the user starts at the IdP, which sends a `SAMLResponse` to the SP without a prior request.
 
 In the usual HTTP POST binding, the browser carries the `SAMLResponse` to the SP's Assertion Consumer Service (ACS) endpoint as a base64-encoded form field. Because the browser (and so the user, or an attacker) handles the message, the SP must verify everything it relies on. The most common failures are in signature validation and in how the SP reads the XML after validating it.
 
@@ -64,7 +64,7 @@ A related flaw is a parser differential, where the SP uses one XML parser to ver
 
 ### Test NameID and Attribute Handling
 
-- **Comment injection:** some parsers return only the text node before a comment. A `NameID` of `user@example.com<!---->.attacker.com` may then be read as `user@example.com`, while the signature still verifies because exclusive canonicalization drops comments, so the signed value doesn't change. Test with the value of an account you control, and check which identity the SP creates.
+- Comment injection: some parsers return only the text node before a comment. A `NameID` of `user@example.com<!---->.attacker.com` may then be read as `user@example.com`, while the signature still verifies because exclusive canonicalization drops comments, so the signed value doesn't change. Test with the value of an account you control, and check which identity the SP creates.
 - Check how the SP maps `NameID` or attributes to local accounts. If it matches by email address or username only, an attacker who controls an account at the IdP, or at an IdP the SP trusts, may be able to claim another user's identity.
 - Check whether attributes that decide roles or groups are accepted from the assertion without limits.
 
@@ -72,12 +72,12 @@ A related flaw is a parser differential, where the SP uses one XML parser to ver
 
 Change or replay the assertion, using the cases the SP should reject:
 
-- **Audience:** an assertion issued for a different SP (a different `Audience` value) is accepted.
-- **Validity period:** an assertion used after `NotOnOrAfter`, or before `NotBefore`, is accepted. Allow for a small clock skew.
-- **Recipient:** `SubjectConfirmationData` `Recipient` is not compared to the ACS URL.
-- **Replay:** the same assertion (`ID`) is accepted more than once, including after logout.
-- **InResponseTo:** in an SP-initiated flow, a response that does not answer a request this SP made is accepted.
-- **Issuer:** a response from an issuer other than the configured IdP is accepted.
+- Audience: an assertion issued for a different SP (a different `Audience` value) is accepted.
+- Validity period: an assertion used after `NotOnOrAfter`, or before `NotBefore`, is accepted. Allow for a small clock skew.
+- Recipient: `SubjectConfirmationData` `Recipient` is not compared to the ACS URL.
+- Replay: the same assertion (`ID`) is accepted more than once, including after logout.
+- InResponseTo: in an SP-initiated flow, a response that does not answer a request this SP made is accepted.
+- Issuer: a response from an issuer other than the configured IdP is accepted.
 
 ### Test IdP-Initiated and RelayState Handling
 

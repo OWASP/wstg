@@ -25,10 +25,10 @@ The presence of security questions in an application should therefore be reporte
 
 The majority of pre-generated questions are fairly simplistic in nature and can lead to insecure answers. For example:
 
-- The answers may be known to family members or close friends of the user, e.g. "What is your mother's maiden name?", "What is your date of birth?"
-- The answers may be easily guessable, e.g. "What is your favorite color?", "What is your favorite baseball team?"
-- The answers may be brute forcible, e.g. "What is the first name of your favorite high school teacher?" - the answer is probably on some easily downloadable lists of popular first names, and therefore a simple brute force attack can be scripted.
-- The answers may be publicly discoverable, e.g. "What is your favorite movie?" - the answer may easily be found on the user's social media profile page.
+- The answers may be known to family members or close friends of the user, for example "What is your mother's maiden name?", "What is your date of birth?"
+- The answers may be easily guessable, for example "What is your favorite color?", "What is your favorite baseball team?"
+- The answers may be brute forcible, for example "What is the first name of your favorite high school teacher?" - the answer is probably on some easily downloadable lists of popular first names, and therefore a simple brute force attack can be scripted.
+- The answers may be publicly discoverable, for example "What is your favorite movie?" - the answer may easily be found on the user's social media profile page.
 
 ### Self-generated Questions
 

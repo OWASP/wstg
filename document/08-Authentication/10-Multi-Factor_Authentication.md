@@ -6,7 +6,7 @@
 
 ## Summary
 
-Many applications implement Multi-Factor Authentication (MFA) as an additional layer of security to protect the login process. This is also known as two-factor authentication (2FA) or two-step verification (2SV) - although these are not strictly the same thing. MFA means asking the user to provide *at least* two different [authentication factors](#types-of-mfa) when logging in.
+Many applications implement Multi-Factor Authentication (MFA) as an additional layer of security to protect the login process. This is also known as two-factor authentication (2FA) or two-step verification (2SV) - although these are not strictly the same thing. MFA means asking the user to provide at least two different [authentication factors](#types-of-mfa) when logging in.
 
 MFA adds additional complexity to both the authentication functionality, and also to other security-related areas (such as credential management and password recovery), meaning that it is critical for it to be implemented in a correct and robust manner.
 
@@ -20,7 +20,7 @@ MFA adds additional complexity to both the authentication functionality, and als
 
 ### Types of MFA
 
-MFA means that *at least* two of the following factors are required to authentication:
+MFA means that at least two of the following factors are required to authentication:
 
 | Factor | Examples |
 |--------|----------|
@@ -31,7 +31,7 @@ MFA means that *at least* two of the following factors are required to authentic
 
 \* Email only really constitutes "something you have" if the email account itself is protected with MFA. As such, it should be considered weaker than other alternatives such as certificates or TOTP, and may not be accepted as MFA under some definitions.
 
-It's worth noting that requiring multiple examples of a single factor (such as needing both a password and a PIN) **does not constitute MFA**, although it may provide some security benefits over a simple password, and may be considered two-step verification (2SV).
+It's worth noting that requiring multiple examples of a single factor (such as needing both a password and a PIN) does not constitute MFA, although it may provide some security benefits over a simple password, and may be considered two-step verification (2SV).
 
 Due to the complexity of implementing biometrics in a browser-based environment, "Something You Are" is rarely used for web applications, although it is starting to be adopted using standards such as WebAuthn. The most common second factor is "Something You Have".
 
@@ -60,7 +60,7 @@ In some cases, there may also be intentional MFA bypasses implemented, such as n
 
 Where an application supports both local and federated logins, it may be possible to bypass the MFA if there is no strong separation between these two types of accounts. For example, if a user registers a local account and configures MFA for it, but does not have MFA configured on their account on the federated login provider, it may be possible for an attacker to re-register (or link) a federated account on the target application with the same email address by compromising the user's account on the federated login provider.
 
-Finally, if the MFA is implemented on a different system to the main application (such as on a reverse proxy, in order to protect a legacy application that does not natively support MFA), then it may be possible to bypass it by connecting directly to the backend application server, as discussed in the guide on how to [map the application architecture](../05-Information_Gathering/09-Map_Application_Architecture.md#content-delivery-network-cdn).
+Finally, if the MFA is implemented on a different system to the main application (such as on a reverse proxy, in order to protect a legacy application that does not natively support MFA), then it may be possible to bypass it by connecting directly to the back-end application server, as discussed in the guide on how to [map the application architecture](../05-Information_Gathering/09-Map_Application_Architecture.md#content-delivery-network-cdn).
 
 ### Check MFA Management
 
@@ -82,13 +82,13 @@ Some applications will provide the user with a list of recovery or backup codes 
 - They are securely generated.
 - They can only be used once.
 - Brute-force protection is in place (such as account lockout).
-- The user is notified (via email, SMS, etc) when a code is used.
+- The user is notified (for example via email or SMS) when a code is used.
 
 See the ["Backup Codes" section in the Forgotten Password Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html#backup-codes) for further details.
 
 #### MFA Reset Process
 
-If the application implements an MFA reset process, this should be tested in the same way that the [password reset process](08-Weak_Password_Change_or_Reset_Functionalities.md) is tested. It is important that this process is *at least* as strong as the MFA implementation for the application.
+If the application implements an MFA reset process, this should be tested in the same way that the [password reset process](08-Weak_Password_Change_or_Reset_Functionalities.md) is tested. It is important that this process is at least as strong as the MFA implementation for the application.
 
 #### Alternative Authentication
 
@@ -115,7 +115,7 @@ The OTP is typically entered after the user has provided their username and pass
 
 Depending on the type of OTPs used, there are also some other specific checks that should be performed:
 
-- How are OTPs sent to user (email, SMS, phone, etc)
+- How are OTPs sent to the user (for example email, SMS, or phone call)?
     - Is there rate limiting to prevent SMS/phone spam costing money?
 - How strong are OTPs (length and keyspace)?
 - How long are OTPs valid for?
@@ -160,7 +160,7 @@ An alternative approach to OTP codes is to send a push notification to the user'
 
 Properly evaluating the security of this requires the scope of testing to be expanded to cover both the mobile app, and any supporting APIs or services used by it; meaning that it would often be outside of the scope of a traditional web application test. However, there are a couple of simple checks that can be performed without testing the mobile app, including:
 
-- Does the notification provide sufficient context (IP addresses, location, etc) for the user to make an informed decision about whether to approve or deny it?
+- Does the notification provide sufficient context (such as IP address and location) for the user to make an informed decision about whether to approve or deny it?
 - Is there any kind of challenge and response mechanism (such as providing a code on the site that the user needs to enter into the app - often called "number matching" or "number challenge")?
 - Is there any rate limiting or mechanisms to prevent the user from being spammed with notifications in the hope that they will just blindly accept one?
 
