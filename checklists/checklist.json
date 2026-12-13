@@ -230,7 +230,7 @@
           "reference": "https://wstg.owasp.org/latest/06-Configuration_and_Deployment_Management/13-Feature_Flag_Security_Bypass",
           "objectives": [
             "Identify feature flags and kill-switches that control security-relevant functionality.",
-            "Determine whether feature flag states can be manipulated by an unauthorized client, and verify that backend security controls remain enforced independently of client-side flag state.",
+            "Determine whether feature flag states can be manipulated by an unauthorized client, and verify that back-end security controls remain enforced independently of client-side flag state.",
             "Verify that security controls remain consistently enforced across flag transitions, rollbacks, staged deployments, and services or instances, including whether stale security assertions or session state can be reused after a transition.",
             "Evaluate fail-safe behavior when the feature flag service is unavailable.",
             "Identify sensitive information exposed through feature flag configurations, and stale flags that may expose deprecated or unpatched code paths."
