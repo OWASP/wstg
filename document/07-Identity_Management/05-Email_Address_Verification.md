@@ -32,10 +32,10 @@ Use at least two tester-controlled mailboxes on different domains, and if the ap
 
 List every place where the application relies on an email address:
 
-- Registration, login and password reset.
+- Registration, login, and password reset.
 - Linking of single sign-on identities to existing accounts, and creation of accounts from single sign-on.
 - Invitations, and automatic membership of an organization or tenant based on the domain of the address.
-- Role mapping, allowlists and blocklists that use the domain, such as "only `@example.com` addresses can register" or "users from `@example.com` are administrators".
+- Role mapping, allowlists, and blocklists that use the domain, such as "only `@example.com` addresses can register" or "users from `@example.com` are administrators".
 - Notifications and approval flows that are sent to the address, for example email-based approval of a login or a payment.
 
 For each one, note whether the application requires the address to be verified first.
@@ -66,26 +66,26 @@ For each one, note whether the application requires the address to be verified f
 
 In these tests, tester A plays the attacker and tester B plays the victim, using an address that B controls.
 
-1. **Classic and federated merge:** A registers with B's address and a password, without verifying it. B then signs in with a single sign-on provider that returns the same address. Check whether the application merges the accounts and whether A's password still works afterwards.
-2. **Unexpired session:** A registers with B's address and stays signed in. B then claims the account, for example by resetting the password through the address. Check whether A's session is still valid.
-3. **Trojan identifier:** A registers with B's address and links an identity A controls, such as a second single sign-on account or a phone number. After B claims the account, check whether A can still sign in with that identity.
-4. **Unexpired email change:** A registers with B's address, starts a change to an address A controls, and does not confirm it. After B claims the account, A confirms the change. Check whether the link is still accepted.
+1. Classic and federated merge: A registers with B's address and a password, without verifying it. B then signs in with a single sign-on provider that returns the same address. Check whether the application merges the accounts and whether A's password still works afterwards.
+2. Unexpired session: A registers with B's address and stays signed in. B then claims the account, for example by resetting the password through the address. Check whether A's session is still valid.
+3. Trojan identifier: A registers with B's address and links an identity A controls, such as a second single sign-on account or a phone number. After B claims the account, check whether A can still sign in with that identity.
+4. Unexpired email change: A registers with B's address, starts a change to an address A controls, and does not confirm it. After B claims the account, A confirms the change. Check whether the link is still accepted.
 
 Any of these that succeed allow the attacker to access the account once the victim starts using it.
 
 ### Test for Parser Discrepancies
 
-An address that the application validates as `user@trusted.example` may be delivered somewhere else if the code that sends the email, the mail library or a mail server parses it differently. This matters most where the application grants access based on the domain, but it can also be used to verify an address the tester does not own.
+An address that the application validates as `user@trusted.example` may be delivered somewhere else if the code that sends the email, the mail library, or a mail server parses it differently. This matters most where the application grants access based on the domain, but it can also be used to verify an address you do not own.
 
 Submit variants of an address in the trusted domain that, under some parsers, point to a tester-controlled mailbox, and check where the verification email arrives and which address the application displays and stores. Useful variants include:
 
-- **Quoted local parts:** `"attacker@attacker.example"@trusted.example` is a valid address on `trusted.example`, but code that takes everything after the first `@` as the domain, or a mail component that ignores the quotes, can treat it as an address on `attacker.example`.
-- **Comments:** `attacker@attacker.example(@trusted.example)` can pass a check that only looks for `@trusted.example` somewhere in the address, while parsers that remove comments, such as `parseaddr()` in Python's `email.utils`, read it as `attacker@attacker.example`.
-- **Encoded-words:** some mail libraries decode [RFC 2047](https://www.rfc-editor.org/rfc/rfc2047) encoded-words, which are meant for display names, inside the address itself. In Q encoding `=40` is `@`, so an address such as `=?utf-8?q?attacker=40attacker.example?=@trusted.example` can be validated as a `trusted.example` address and decoded to a different one when the email is sent. Try other charsets and the `b` (Base64) encoding too.
-- **Routing syntax:** source routes such as `@trusted.example:attacker@attacker.example`, the percent hack `attacker%attacker.example@trusted.example`, and UUCP bang paths such as `attacker.example!attacker@trusted.example` are obsolete, but some parsers and mail servers still handle them.
-- **Unicode and Punycode:** characters that some libraries convert to `@`, quotes or angle brackets when they normalize the address or decode Punycode.
+- Quoted local parts: `"attacker@attacker.example"@trusted.example` is a valid address on `trusted.example`, but code that takes everything after the first `@` as the domain, or a mail component that ignores the quotes, can treat it as an address on `attacker.example`.
+- Comments: `attacker@attacker.example(@trusted.example)` can pass a check that only looks for `@trusted.example` somewhere in the address, while parsers that remove comments, such as `parseaddr()` in Python's `email.utils`, read it as `attacker@attacker.example`.
+- Encoded-words: some mail libraries decode [RFC 2047](https://www.rfc-editor.org/rfc/rfc2047) encoded-words, which are meant for display names, inside the address itself. In Q encoding `=40` is `@`, so an address such as `=?utf-8?q?attacker=40attacker.example?=@trusted.example` can be validated as a `trusted.example` address and decoded to a different one when the email is sent. Try other charsets and the `b` (Base64) encoding too.
+- Routing syntax: source routes such as `@trusted.example:attacker@attacker.example`, the percent hack `attacker%attacker.example@trusted.example`, and UUCP bang paths such as `attacker.example!attacker@trusted.example` are obsolete, but some parsers and mail servers still handle them.
+- Unicode and Punycode: characters that some libraries convert to `@`, quotes or angle brackets when they normalize the address or decode Punycode.
 
-If a variant delivers the verification email to the tester while the application shows an address on the trusted domain, check what that address grants, such as joining the organization of `trusted.example` or getting the role mapped to its domain.
+If a variant delivers the verification email to you while the application shows an address on the trusted domain, check what that address grants, such as joining the organization of `trusted.example` or getting the role mapped to its domain.
 
 ## Related Test Cases
 
@@ -97,11 +97,11 @@ If a variant delivers the verification email to the tester while the application
 
 ## Remediation
 
-- Do not grant anything that depends on the identity of an email address until the address is verified, including organization membership, role mapping, invitations and linking of single sign-on identities.
-- Bind verification tokens to the account and to the exact address they were sent to, make them single use, expire them, and invalidate them when the address changes or a new token is issued.
+- Do not grant anything that depends on the identity of an email address until the address is verified, including organization membership, role mapping, invitations, and linking of single sign-on identities.
+- Bind verification tokens to the account and to the exact address they were sent to, make them single-use, expire them, and invalidate them when the address changes or a new token is issued.
 - Require re-authentication to change the email address, verify the new address before it replaces the old one, and notify the old address with a way to revert the change.
 - When an unverified account is claimed through its address, for example by password reset or single sign-on, end its other sessions and remove the password, identities and pending changes that were added before verification.
-- Parse email addresses with one strict parser, reject syntax that the application does not need, such as quoted local parts, comments, source routes and encoded-words, and pass the parsed address to the mail library instead of the original input. Make domain-based decisions on that parsed address only.
+- Parse email addresses with one strict parser, reject syntax that the application does not need, such as quoted local parts, comments, source routes, and encoded-words, and pass the parsed address to the mail library instead of the original input. Make domain-based decisions on that parsed address only.
 
 ## Tools
 
