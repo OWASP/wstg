@@ -45,7 +45,7 @@ Authorization: Bearer <regular_user_token>
 
 ### Test Function-Level Access with Different HTTP Methods
 
-Test various HTTP methods for BFLA vulnerabilities. Test each identified resource with alternative HTTP methods. Issue requests using methods other than those documented (such as `PUT`, `DELETE`, or `PATCH`) against endpoints that normally accept only `GET` or `POST`. Record any difference in response behavior or authorization outcome.
+Test various HTTP methods for BFLA vulnerabilities. Test each identified resource with alternative HTTP methods. Issue requests using methods other than those documented (such as `PUT`, `DELETE`, `PATCH`, or `QUERY`) against endpoints that normally accept only `GET` or `POST`. Record any difference in response behavior or authorization outcome.
 
 - GET: attempt to access information available only to high-privilege users, such as administrators.
     - Example: `GET /api/admin/getAllUsers`
@@ -53,6 +53,8 @@ Test various HTTP methods for BFLA vulnerabilities. Test each identified resourc
     - Example: `POST /api/admin/promoteUser { "userId": "12345", "newRole": "admin" }`
 - DELETE: attempt to delete sensitive resources, such as removing user accounts or data.
     - Example: `DELETE /api/admin/deleteUser/12345`
+- QUERY: if the API supports the [`QUERY` method](../06-Configuration_and_Deployment_Management/05-HTTP_Methods.md#query), use it to request data available only to high-privilege users, and check that the same role checks apply as for `GET`.
+    - Example: `QUERY /api/admin/users { "role": "admin" }`
 
 ### Test for BFLA in GraphQL APIs
 

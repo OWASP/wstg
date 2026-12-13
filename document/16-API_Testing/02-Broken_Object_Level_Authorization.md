@@ -46,6 +46,7 @@ Test various HTTP methods for BOLA vulnerabilities:
 - GET: try accessing unauthorized objects by manipulating the object ID in the request.
 - POST/PUT/PATCH: attempt to create or modify objects that belong to other users.
 - DELETE: try to delete an object owned by another user.
+- QUERY: if the API supports the [`QUERY` method](../06-Configuration_and_Deployment_Management/05-HTTP_Methods.md#query), send a request whose content asks for objects that belong to other users. `QUERY` carries its criteria in the request body, so checks written for `GET` query parameters may not cover it.
 
 ### Test BOLA in GraphQL APIs
 
