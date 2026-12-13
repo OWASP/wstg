@@ -11,19 +11,19 @@ The list contains only tools that are freely available to download and use (alth
 ### Web Proxies
 
 - [ZAP](https://www.zaproxy.org)
-    - The Zed Attack Proxy (ZAP) is an easy to use integrated penetration testing tool for finding vulnerabilities in web applications. It is designed to be used by people with a wide range of security experience and as such is ideal for developers and functional testers who are new to penetration testing.
+    - The Zed Attack Proxy (ZAP) is an easy-to-use integrated penetration testing tool for finding vulnerabilities in web applications. It is designed to be used by people with a wide range of security experience and as such is ideal for developers and functional testers who are new to penetration testing.
         - ZAP provides automated scanners as well as a set of tools that allow you to find security vulnerabilities manually.
         - The [Automation Framework](https://www.zaproxy.org/docs/automate/automation-framework/) runs ZAP from a YAML plan, which suits repeatable scans in CI/CD pipelines.
 - [Caido](https://caido.io/)
     - Caido is an intercepting proxy with a free Basic plan. Its core tools include HTTP history, Replay, Automate, and the HTTPQL query language for filtering traffic.
 - [Burp Suite Community Edition](https://portswigger.net/burp/communitydownload)
-    - Burp Suite is an intercepting proxy for security testing. It allows intercepting and modifying all HTTP(S) traffic passing in both directions, it can work with custom TLS certificates and non-proxy-aware clients.
+    - Burp Suite is an intercepting proxy for security testing. It allows intercepting and modifying all HTTP(S) traffic passing in both directions, and it can work with custom TLS certificates and non-proxy-aware clients.
 - [Telerik Fiddler](https://www.telerik.com/fiddler)
     - Fiddler is an intercepting web proxy that is primarily aimed at developers rather than penetration testers, but still provides useful functionality. It also hooks directly into the Windows HTTP APIs, allowing it to intercept traffic from some software that doesn't allow custom proxies to be set.
 - [Gori](https://github.com/hahwul/gori)
     - Gori is an intercepting proxy driven from a terminal user interface (TUI), with tabs for history, repeater and fuzzer, access control replay, JWT, session token analysis, and out-of-band testing. The same project is scriptable through `gori run` and reachable by AI tools through a Model Context Protocol server.
 - [mitmproxy](https://mitmproxy.org/)
-    - mitmproxy is an open source intercepting proxy with a console interface, a web interface (`mitmweb`), and a Python API for scripting changes to requests and responses.
+    - mitmproxy is an open-source intercepting proxy with a console interface, a web interface (`mitmweb`), and a Python API for scripting changes to requests and responses.
 
 ### Firefox Extensions
 
@@ -41,7 +41,7 @@ The list contains only tools that are freely available to download and use (alth
 - [Chrome Web Developer](https://chromewebstore.google.com/detail/bfbameneiokkgbdmiekhjnmfkcnldhhm)
     - The Web Developer extension adds a toolbar button to the browser with various web developer tools. This is the official port of the Web Developer extension for Chrome.
 - [Cookie Editor](https://chromewebstore.google.com/detail/cookie-editor/hlkenndednhfkekhgcdicdfddnkalmdm)
-    - A powerful and easy to use browser extension that allows you to quickly create, edit and delete cookies for the current tab. Useful for developing, testing, or manually managing cookies.
+    - A powerful and easy-to-use browser extension that allows you to quickly create, edit, and delete cookies for the current tab. Useful for developing, testing, or manually managing cookies.
 - [Spoof Me](https://chromewebstore.google.com/detail/spoof-me/onbjkmhileedchimkcmieeiomipdljki)
     - Applies a consistent device and locale profile (User-Agent and Client Hints, Accept-Language, navigator, screen, timezone and hardware values) to both HTTP headers and JavaScript, across all tabs and before page scripts run. Includes ready-made presets, shows which fingerprinting APIs a page reads, and can be scripted from Puppeteer/Playwright. Useful for testing device-, locale- and fingerprint-based controls.
 
@@ -102,7 +102,7 @@ The list contains only tools that are freely available to download and use (alth
     - Katana is a web crawler that can run a headless browser to find endpoints in JavaScript-heavy applications.
 - [Waybackurls](https://github.com/tomnomnom/waybackurls)
     - Waybackurls fetches all URLs known to the Wayback Machine for a given domain, useful for reconnaissance.
-    - **Usage:**
+    - Usage:
 
 ```bash
 waybackurls example.com
@@ -110,7 +110,7 @@ waybackurls example.com
 
 - [GAU (Get All URLs)](https://github.com/lc/gau)
     - GAU collects URLs from multiple public archives, including the Wayback Machine and Common Crawl.
-    - **Usage:**
+    - Usage:
 
 ```bash
 gau example.com
@@ -118,7 +118,7 @@ gau example.com
 
 - [Unfurl](https://github.com/tomnomnom/unfurl)
     - Unfurl extracts subdomains, paths, and parameters from URLs for deeper analysis.
-    - **Usage:**
+    - Usage:
 
 ```bash
 unfurl "https://example.com/page?query=123"
@@ -177,7 +177,7 @@ unfurl "https://example.com/page?query=123"
 
 ## Browser Automation Tools
 
-Browser Automation tools are used to validate the functionality of web applications. Some follow a scripted approach and typically make use of a Unit Testing framework to construct test suites and test cases. Most, if not all, can be adapted to perform security specific tests in addition to functional tests.
+Browser automation tools are used to validate the functionality of web applications. Some follow a scripted approach and typically make use of a unit testing framework to construct test suites and test cases. Most, if not all, can be adapted to perform security-specific tests in addition to functional tests.
 
 ### Open Source Tools
 
@@ -192,14 +192,14 @@ Browser Automation tools are used to validate the functionality of web applicati
 
 ## Online Resources for Security Testing Tool Comparison
 
-In addition to individual tools listed in this appendix, practitioners often need resources that help compare and evaluate security testing tools across categories such as SAST, DAST, SCA, and API security.
+In addition to individual tools listed in this appendix, practitioners often need resources that help compare and evaluate security testing tools across categories such as static application security testing (SAST), dynamic application security testing (DAST), software composition analysis (SCA), and API security.
 
 The following freely available resources provide curated comparisons and evaluation guidance.
 
 ### AppSec Santa Tool Comparison
 
 - [AppSec Santa](https://appsecsanta.com)
-    - A curated comparison of more than 160 application security tools across categories such as SAST, DAST, SCA, API Security, container security, and more.
+    - A curated comparison of more than 160 application security tools across categories such as SAST, DAST, SCA, API security, and container security.
 
 ### Security Headers Analyzer
 
