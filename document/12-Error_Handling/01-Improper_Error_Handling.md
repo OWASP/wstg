@@ -6,7 +6,7 @@
 
 ## Summary
 
-All types of applications, including web applications, web servers, databases, and Application Programming Interfaces (APIs), generate errors for various reasons. Developers often neglect error handling or assume users will not deliberately trigger errors (e.g. sending a string where an integer is expected). When the developer only considers the happy path, they forget all other possible user input the code can receive but cannot handle.
+All types of applications, including web applications, web servers, databases, and Application Programming Interfaces (APIs), generate errors for various reasons. Developers often neglect error handling or assume users will not deliberately trigger errors (e.g., sending a string where an integer is expected). When the developer only considers the happy path, they forget all other possible user input the code can receive but cannot handle.
 
 Examples of error output and related symptoms include the following:
 
@@ -22,9 +22,9 @@ Improper error handling can allow attackers to:
 - Identify the APIs the application uses internally.
 - Map service integrations by identifying internal systems and frameworks, which can help attackers chain attacks.
 - Identify application types and versions.
-- Identify filesystem paths, internal hostnames, and secrets (e.g. connection strings, API keys, or prompts) embedded in error output.
+- Identify filesystem paths, internal hostnames, and secrets (e.g., connection strings, API keys, or prompts) embedded in error output.
 - Cause a denial of service by forcing the system into a deadlock or an unhandled exception that crashes the process running it.
-- Bypass controls where a certain exception is not restricted by the logic set around the happy path, or where a failed check fails open (e.g. an authorization check that allows access when it throws an exception, see [CWE-636](https://cwe.mitre.org/data/definitions/636.html)).
+- Bypass controls where a certain exception is not restricted by the logic set around the happy path, or where a failed check fails open (e.g., an authorization check that allows access when it throws an exception, see [CWE-636](https://cwe.mitre.org/data/definitions/636.html)).
 
 ## Test Objectives
 
@@ -40,7 +40,7 @@ Send unexpected data or test edge cases to reveal internal details. The applicat
 
 ### Web Servers
 
-Web applications run on web servers, whether integrated or standalone. Web servers are part of the stack because web applications must handle and parse Hypertext Transfer Protocol (HTTP) requests. Some of the most common web servers and proxies are Nginx, Apache, Internet Information Services (IIS), Caddy, and Envoy. A Content Delivery Network (CDN), Web Application Firewall (WAF), load balancer, or API gateway often sits in front of these components (e.g. Cloudflare, CloudFront, Azure Front Door) that has its own error pages.
+Web applications run on web servers, whether integrated or standalone. Web servers are part of the stack because web applications must handle and parse Hypertext Transfer Protocol (HTTP) requests. Some of the most common web servers and proxies are Nginx, Apache, Internet Information Services (IIS), Caddy, and Envoy. A Content Delivery Network (CDN), Web Application Firewall (WAF), load balancer, or API gateway often sits in front of these components (e.g., Cloudflare, CloudFront, Azure Front Door) that has its own error pages.
 
 Web servers have known error messages and formats. Find examples online, consult the server documentation, or set up a local server and examine its error pages.
 
@@ -63,7 +63,7 @@ To trigger application errors:
 2. Analyze expected input types, such as strings, integers, JavaScript Object Notation (JSON), and Extensible Markup Language (XML).
 3. Fuzz every input point based on the previous steps to have a more focused test scenario.
    - Fuzzing every input with all possible injections is not the best solution unless you have unlimited testing time and the application can handle that much input.
-   - If fuzzing is not an option, select inputs most likely to cause parser errors (e.g. a closing bracket for a JSON body, a large text where only a couple of characters are expected, Carriage Return Line Feed (CRLF) injection with parameters that might be parsed by servers and input validation controls, characters that are invalid in filenames).
+   - If fuzzing is not an option, select inputs most likely to cause parser errors (e.g., a closing bracket for a JSON body, a large text where only a couple of characters are expected, Carriage Return Line Feed (CRLF) injection with parameters that might be parsed by servers and input validation controls, characters that are invalid in filenames).
    - Fuzz each input type with malformed or junk data because interpreter errors may occur outside the developer's exception handling.
 4. Identify the service returning the error, such as a database or standalone service, and refine the fuzzing input list to obtain more information about that service.
 
@@ -93,10 +93,10 @@ APIs often return structured errors that expose more than intended:
 - For GraphQL, review the `errors` array, in particular `extensions` (which may contain stack traces) and field suggestions ("Did you mean ...?") that reveal schema details even when introspection is disabled.
 - Compare error responses for valid and invalid resources or users to find differences that allow enumeration (see [Account Enumeration and Guessable User Account](../07-Identity_Management/04-Account_Enumeration_and_Guessable_User_Account.md)).
 
-### Cloud Services and Artificial Intelligence-Enabled Applications
+### Cloud Services and AI-Enabled Applications
 
 - Requests that hit cloud storage, serverless functions, or API gateways directly can return provider-specific XML or JSON errors that reveal bucket names, regions, account identifiers, or function names.
-- Applications that call Large Language Model (LLM) services or other Artificial Intelligence (AI) services may return raw provider errors, tool-call failures, or prompt template details when the upstream call fails or the input is malformed. Look for leaked system prompts, API keys, model or provider names, and internal endpoints.
+- Applications that call Large Language Model (LLM) services or other artificial intelligence (AI) services may return raw provider errors, tool-call failures, or prompt template details when the upstream call fails or the input is malformed. Look for leaked system prompts, API keys, model or provider names, and internal endpoints.
 
 ### Fail-Open Behavior
 
