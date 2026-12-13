@@ -1,6 +1,6 @@
 # G. Penetration Testing Methodologies
 
-This appendix documents established penetration testing methodologies and frameworks. These standards provide detailed guidance on testing procedures, phases, and reporting. The [OWASP Testing Framework](../03-The_OWASP_Testing_Framework/README.md) (Section 3) describes *when* to test and what techniques to apply. This appendix catalogs the *how* - structured methodologies that practitioners can reference when conducting formal penetration testing engagements.
+This appendix documents established penetration testing methodologies and frameworks. These standards provide detailed guidance on testing procedures, phases, and reporting. The [OWASP Testing Framework](../03-The_OWASP_Testing_Framework/README.md) (Section 3) describes when to test and what techniques to apply. This appendix catalogs how to test: structured methodologies that practitioners can reference when conducting formal penetration testing engagements.
 
 ## Summary
 
@@ -15,10 +15,10 @@ This appendix documents established penetration testing methodologies and framew
 
 The OWASP project maintains testing guides for different application types:
 
-- [OWASP Web Security Testing Guide](https://wstg.owasp.org/) - web applications and web services
-- [OWASP Mobile Security Testing Guide](https://mas.owasp.org/) - iOS and Android applications
-- [OWASP Firmware Security Testing Methodology](https://github.com/scriptingxss/owasp-fstm) - embedded systems and firmware
-- [OWASP AI Testing Guide](https://owasp.org/projects/ai-testing-guide) - AI and Large Language Model (LLM) applications
+- [OWASP Web Security Testing Guide](https://wstg.owasp.org/): web applications and web services
+- [OWASP Mobile Security Testing Guide](https://mas.owasp.org/): iOS and Android applications
+- [OWASP Firmware Security Testing Methodology](https://github.com/scriptingxss/owasp-fstm): embedded systems and firmware
+- [OWASP AI Testing Guide](https://owasp.org/projects/ai-testing-guide): AI and Large Language Model (LLM) applications
 
 ## PCI Penetration Testing Guide
 
@@ -40,7 +40,7 @@ The Penetration Testing Framework (PTF) was a comprehensive resource for hands-o
 [NIST SP 800-115](https://csrc.nist.gov/publications/detail/sp/800-115/final) provides a technical reference for security testing and assessment, covering:
 
 - Review Techniques (document review, code review, security testing)
-- Target Identification and Analysis Techniques (active/passive reconnaissance)
+- Target Identification and Analysis Techniques (active and passive reconnaissance)
 - Target Vulnerability Validation Techniques (dynamic and static analysis)
 - Security Assessment Planning and Execution
 - Post-Testing Activities (analysis and reporting)
