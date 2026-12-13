@@ -851,12 +851,12 @@
           "id": "WSTG-INJT-20",
           "reference": "https://wstg.owasp.org/latest/11-Injection/20-HTTP_Request_Smuggling",
           "objectives": [
-            "Identify request boundary inconsistencies between frontend and backend components",
+            "Identify request boundary inconsistencies between front-end and back-end components",
             "Detect classic CL/TE desynchronization vulnerabilities",
             "Evaluate protocol translation logic (HTTP/2 → HTTP/1.1)",
             "Assess H2C upgrade handling and downgrade safety",
             "Identify endpoints that ignore the request body (CL.0) and whether a browser can be made to desynchronize its own connection",
-            "Confirm backend request queue poisoning"
+            "Confirm back-end request queue poisoning"
           ]
         },
         {
