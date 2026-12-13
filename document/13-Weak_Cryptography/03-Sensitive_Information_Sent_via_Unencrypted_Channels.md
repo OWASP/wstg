@@ -6,18 +6,18 @@
 
 ## Summary
 
-Sensitive data must be protected when it is transmitted through the network. If data is transmitted over HTTPS or encrypted in another way the protection mechanism must not have limitations or vulnerabilities, as explained in the broader article [Weak Transport Layer Security](01-Weak_Transport_Layer_Security.md) and in other OWASP documentation:
+Sensitive data must be protected when it is transmitted through the network. If data is transmitted over HTTPS or encrypted in another way, the protection mechanism must not have limitations or vulnerabilities, as explained in the broader article [Weak Transport Layer Security](01-Weak_Transport_Layer_Security.md) and in other OWASP documentation:
 
 - [A04:2025 Cryptographic Failures](https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/).
 - [OWASP ASVS - Verification V9](https://github.com/OWASP/ASVS/blob/master/4.0/en/0x17-V9-Communications.md).
 - [Transport Layer Protection Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Protection_Cheat_Sheet.html).
 
-As a rule of thumb if data must be protected when it is stored, this data must also be protected during transmission. Some examples for sensitive data are:
+As a rule of thumb, if data must be protected when it is stored, this data must also be protected during transmission. Some examples for sensitive data are:
 
-- Information used in authentication (e.g. credentials, PINs, session identifiers, tokens, cookies, etc.)
-- Information protected by laws, regulations or specific organizational policy (e.g. credit cards, medical records, personal data, etc.)
+- Information used in authentication, such as credentials, PINs, session identifiers, tokens, and cookies
+- Information protected by laws, regulations, or specific organizational policy, such as credit cards, medical records, and personal data
 
-If the application transmits sensitive information via unencrypted channels such as HTTP it is considered a security risk. Attackers can take over accounts by [sniffing network traffic](https://owasp.org/www-community/attacks/Manipulator-in-the-middle_attack). Some examples are Basic authentication which sends authentication credentials in plain-text over HTTP, form based authentication credentials sent via HTTP, or plain-text transmission of any other information considered sensitive due to regulations, laws, organizational policy or application business logic.
+If the application transmits sensitive information via unencrypted channels such as HTTP, it is considered a security risk. Attackers can take over accounts by [sniffing network traffic](https://owasp.org/www-community/attacks/Manipulator-in-the-middle_attack). Some examples are Basic authentication which sends authentication credentials in plain-text over HTTP, form based authentication credentials sent via HTTP, or plain-text transmission of any other information considered sensitive due to regulations, laws, organizational policy or application business logic.
 
 Examples for Personal Identifying Information (PII) are:
 
@@ -37,11 +37,11 @@ Examples for Personal Identifying Information (PII) are:
 
 ## How to Test
 
-Various types of information that must be protected, could be transmitted by the application in clear text. To check if this information is transmitted over HTTP instead of HTTPS, capture traffic between a client and web application server that needs credentials. For any message containing sensitive data, verify the exchange occurred using HTTPS. See more information about insecure transmission of credentials [A04:2025 Cryptographic Failures](https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/) or [Transport Layer Protection Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Protection_Cheat_Sheet.html).
+Various types of information that must be protected could be transmitted by the application in clear text. To check if this information is transmitted over HTTP instead of HTTPS, capture traffic between a client and web application server that needs credentials. For any message containing sensitive data, verify the exchange occurred using HTTPS. See more information about insecure transmission of credentials [A04:2025 Cryptographic Failures](https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/) or [Transport Layer Protection Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Protection_Cheat_Sheet.html).
 
 ### Basic Authentication over HTTP
 
-A typical example is the usage of Basic Authentication over HTTP. When using Basic Authentication, user credentials are encoded rather than encrypted, and are sent as HTTP headers. In the example below the tester uses [curl](https://curl.se/) to test for this issue. Note how the application uses Basic authentication, and HTTP rather than HTTPS.
+A typical example is the usage of Basic Authentication over HTTP. When using Basic Authentication, user credentials are encoded rather than encrypted, and are sent as HTTP headers. The example below uses [curl](https://curl.se/) to test for this issue. Note how the application uses Basic authentication, and HTTP rather than HTTPS.
 
 ```bash
 $ curl -kis http://example.com/restricted/
@@ -58,7 +58,7 @@ Content-Type: text/html
 
 ### Form-Based Authentication Performed over HTTP
 
-Another typical example is authentication forms which transmit user authentication credentials over HTTP. In the example below one can see HTTP being used in the `action` attribute of the form. It is also possible to see this issue by examining the HTTP traffic with an intercepting proxy.
+Another typical example is authentication forms which transmit user authentication credentials over HTTP. In the example below, the `action` attribute of the form uses HTTP. It is also possible to see this issue by examining the HTTP traffic with an intercepting proxy.
 
 ```html
 <form action="http://example.com/login">
@@ -123,11 +123,11 @@ If the web application has features that allow a user to change an account or ca
 
 Use one of the following techniques to search for sensitive information.
 
-Checking if password or encryption key is hardcoded in the source code or configuration files.
+Check if a password or encryption key is hardcoded in the source code or configuration files.
 
 `grep -r -E "Pass | password | pwd |user | guest| admin | encry | key | decrypt | sharekey " ./PathToSearch/`
 
-Checking if logs or source code may contain phone number, email address, ID or any other PII. Change the regular expression based on the format of the PII.
+Check if logs or source code contain phone number, email address, ID or any other PII. Change the regular expression based on the format of the PII.
 
 `grep -r " {2\}[0-9]\{6\} "  ./PathToSearch/`
 
@@ -140,7 +140,7 @@ Use HTTPS for the whole web site and redirect any HTTP requests to HTTPS.
 - [curl](https://curl.se/)
 - [grep](https://man7.org/linux/man-pages/man1/egrep.1.html)
 - [Wireshark](https://www.wireshark.org/)
-- [TCPDUMP](https://www.tcpdump.org/)
+- [tcpdump](https://www.tcpdump.org/)
 
 ## References
 

@@ -29,7 +29,7 @@ There are a large number of protocol versions, ciphers, and extensions supported
 - [TLSv1.0 (BEAST)](https://www.acunetix.com/blog/web-security-zone/what-is-beast-attack/)
 - [TLSv1.1 (Deprecated by RFC 8996)](https://datatracker.ietf.org/doc/html/rfc8996)
 - [EXPORT ciphers suites (FREAK)](https://en.wikipedia.org/wiki/FREAK)
-- NULL ciphers ([they only provide authentication](https://datatracker.ietf.org/doc/html/rfc4785)).
+- NULL ciphers ([they only provide authentication](https://datatracker.ietf.org/doc/html/rfc4785))
 - Anonymous ciphers (these may be supported on SMTP servers, as discussed in [RFC 7672](https://datatracker.ietf.org/doc/html/rfc7672#section-8.2))
 - [RC4 ciphers (NOMORE)](https://www.rc4nomore.com/)
 - CBC mode ciphers (BEAST, [Lucky 13](https://en.wikipedia.org/wiki/Lucky_Thirteen_attack))
@@ -42,7 +42,7 @@ Because of its compatibility with post-quantum ciphers, TLS 1.3 should be prefer
 
 #### Exploitability
 
-It should be emphasised that while many of these attacks have been demonstrated in a lab environment, they are not generally considered practical to exploit in the real world, as they require a (usually active) MitM attack, and significant resources. As such, they are unlikely to be exploited by anyone other than nation states.
+While many of these attacks have been demonstrated in a lab environment, they are not generally considered practical to exploit in the real world, as they require a (usually active) manipulator-in-the-middle (MitM) attack and significant resources. As such, they are unlikely to be exploited by anyone other than nation states.
 
 ### Digital Certificates
 
@@ -69,10 +69,10 @@ As well as being cryptographically secure, the certificate must also be consider
     - The maximum lifespan drops to 100 days in March 2027 and to [47 days in March 2029](https://github.com/cabforum/servercert/blob/main/docs/BR.md#11-overview).
 - Be signed by a trusted certificate authority (CA).
     - This should either be a trusted public CA for externally facing applications, or an internal CA for internal applications.
-    - Don't flag internal applications as having untrusted certificates just because *your* system doesn't trust the CA.
+    - Don't flag internal applications as having untrusted certificates just because your system doesn't trust the CA.
 - Have a Subject Alternate Name (SAN) that matches the hostname of the system.
     - The Common Name (CN) field is ignored by modern browsers, which only look at the SAN.
-    - Make sure that you're accessing the system with the correct name (for example, if you access the host by IP then any certificate will be appear untrusted).
+    - Make sure that you're accessing the system with the correct name (for example, if you access the host by IP then any certificate will appear untrusted).
 
 Some certificates may be issued for wildcard domains (such as `*.example.org`), meaning that they can be valid for multiple subdomains. Although convenient, there are a number of security concerns around this that should be considered. These are discussed in the [OWASP Transport Layer Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Protection_Cheat_Sheet.html#carefully-consider-the-use-of-wildcard-certificates).
 
@@ -98,7 +98,7 @@ As well as the underlying TLS configuration being securely configured, the appli
 
 #### Mixed Active Content
 
-Mixed active content is when active resources (such as scripts to CSS) are loaded over unencrypted HTTP and included into a secure (HTTPS) page. This is dangerous because it would allow an attacker to modify these files (as they are sent unencrypted), which could allow them to execute arbitrary code (JavaScript or CSS) in the page. Passive content (such as images) loaded over an insecure connection can also leak information or allow an attacker to deface the page, although it is less likely to lead to a full compromise.
+Mixed active content is when active resources (such as scripts or CSS) are loaded over unencrypted HTTP and included into a secure (HTTPS) page. This is dangerous because it would allow an attacker to modify these files (as they are sent unencrypted), which could allow them to execute arbitrary code (JavaScript or CSS) in the page. Passive content (such as images) loaded over an insecure connection can also leak information or allow an attacker to deface the page, although it is less likely to lead to a full compromise.
 
 > Note: modern browsers will block active content being loaded from insecure sources into secure pages.
 
@@ -112,7 +112,7 @@ In order to defend against this type of attack, the site must be added to the [p
 
 ## Automated Testing
 
-There are a large number of scanning tools that can be used to identify weaknesses in the SSL/TLS configuration of a service, including both dedicated tools and general purpose vulnerability scanners. Some of the more popular ones are:
+There are a large number of scanning tools that can be used to identify weaknesses in the SSL/TLS configuration of a service, including both dedicated tools and general-purpose vulnerability scanners. Some of the more popular ones are:
 
 - [Nmap](https://nmap.org) (various scripts)
 - [OWASP O-Saft](https://owasp.org/www-project-o-saft/)
