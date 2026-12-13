@@ -6,7 +6,7 @@
 
 ## Summary
 
-Content Security Policy (CSP) is a declarative allow-list policy enforced through `Content-Security-Policy` response header or equivalent `<meta>` element. It allows developers to restrict the sources from which resources such as JavaScript, CSS, images, files etc. are loaded. CSP is an effective defense in depth technique to mitigate the risk of vulnerabilities such as Cross Site Scripting (XSS) and Clickjacking.
+Content Security Policy (CSP) is a declarative allow-list policy enforced through `Content-Security-Policy` response header or equivalent `<meta>` element. It allows developers to restrict the sources from which resources such as JavaScript, CSS, images, and files are loaded. CSP is an effective defense in depth technique to mitigate the risk of vulnerabilities such as Cross Site Scripting (XSS) and Clickjacking.
 
 Content Security Policy supports directives which allow granular control to the flow of policies. (See [References](#references) for further details.)
 
@@ -16,7 +16,7 @@ Content Security Policy supports directives which allow granular control to the 
 
 ## How to Test
 
-Identifying Content Security Policy (CSP) weaknesses requires more than verifying the presence of the header. The tester should evaluate whether the policy meaningfully reduces the attack surface and is properly enforced.
+Identifying Content Security Policy (CSP) weaknesses requires more than verifying the presence of the header. Evaluate whether the policy meaningfully reduces the attack surface and is properly enforced.
 
 ### Identify and Confirm CSP Enforcement
 
@@ -63,7 +63,7 @@ If `strict-dynamic` is used:
 
 ### Review Trusted Types Interaction
 
-[Trusted Types](https://w3c.github.io/trusted-types/dist/spec/) is a browser API, enforced via CSP (`require-trusted-types-for 'script'` and `trusted-types <policy-names>`), that mitigates DOM-based XSS by requiring dangerous DOM sinks (`innerHTML`, `document.write`, `Function()`, `eval()`, etc.) to receive a `TrustedHTML`/`TrustedScript`/`TrustedScriptURL` object rather than a raw string.
+[Trusted Types](https://w3c.github.io/trusted-types/dist/spec/) is a browser API, enforced via CSP (`require-trusted-types-for 'script'` and `trusted-types <policy-names>`), that mitigates DOM-based XSS by requiring dangerous DOM sinks (`innerHTML`, `document.write`, `Function()`, and `eval()`) to receive a `TrustedHTML`/`TrustedScript`/`TrustedScriptURL` object rather than a raw string.
 
 - Confirm whether `require-trusted-types-for 'script'` is present. Without it, Trusted Types is not enforced even if `trusted-types` policy names are declared.
 - Enumerate the named policies allowed by `trusted-types` (e.g. `trusted-types policyA policyB;`). Review each policy's `createHTML`/`createScript`/`createScriptURL` implementation (typically in application JavaScript) for sanitization gaps - a permissive or pass-through policy defeats the protection.
@@ -161,7 +161,7 @@ Organizations should implement a strong, well-scoped Content Security Policy tha
     - `base-uri 'none'`
     - `frame-ancestors`
 - Minimize the number of allowlisted third-party domains.
-- Regularly review CSP policies when introducing new frontend dependencies.
+- Regularly review CSP policies when introducing new front-end dependencies.
 
 ### Deployment Best Practices
 
@@ -169,7 +169,7 @@ Organizations should implement a strong, well-scoped Content Security Policy tha
 - Monitor violation reports for legitimate breakage and potential attack attempts.
 - Prefer `report-to` (CSP Level 3) while maintaining `report-uri` for backward compatibility where required.
 - Ensure nonces are cryptographically random and regenerated per response.
-- Review policies during major frontend refactoring or framework changes.
+- Review policies during major front-end refactoring or framework changes.
 
 ### Strict Policy Guidance
 

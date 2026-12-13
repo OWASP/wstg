@@ -43,7 +43,7 @@ or in a cookie:
 
 `Cookie: session_cookie; useradmin=0`
 
-Once an administrative interface has been discovered, a combination of the above techniques may be used to attempt to bypass authentication. If this fails, the tester may wish to attempt a brute force attack. In such an instance, the tester should be aware of the potential for administrative account lockout if such functionality is present.
+Once an administrative interface has been discovered, a combination of the above techniques may be used to attempt to bypass authentication. If this fails, you may want to attempt a brute force attack. In that case, be aware of the potential for administrative account lockout if such functionality is present.
 
 ### Gray-Box Testing
 

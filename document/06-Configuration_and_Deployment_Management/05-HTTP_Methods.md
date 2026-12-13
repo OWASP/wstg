@@ -33,7 +33,7 @@ HTTP offers a number of methods (or verbs) that can be used to perform actions o
 
 ### Discover the Supported Methods
 
-To perform this test, the tester needs a way to identify which HTTP methods are supported by the web server that is being examined. The simplest way to do this is to make an `OPTIONS` request to the server:
+To perform this test, you need a way to identify which HTTP methods are supported by the web server that is being examined. The simplest way to do this is to make an `OPTIONS` request to the server:
 
 ```http
 OPTIONS / HTTP/1.1
@@ -71,7 +71,7 @@ There are also a variety of automated tools that can attempt to determine suppor
 When the application sits behind a reverse proxy, load balancer, CDN, or WAF, method handling at the edge can differ from the origin, and results should be compared:
 
 - Many CDNs cache and forward only a limited set of methods by default (typically `GET`/`HEAD`, sometimes `OPTIONS`), and may reject or strip others (`TRACE`, `CONNECT`, sometimes `PUT`/`DELETE`) before they reach the origin. An `Allow` header or `OPTIONS` response observed at the edge therefore does not necessarily reflect what the origin itself supports.
-- Where feasible (e.g. in a gray-box test with origin access, or via a `Host` header/IP-based direct connection), test the origin directly as well as through the edge, since a method blocked at the edge but supported at the origin is exploitable if the origin is ever reachable directly (misconfigured firewall rules, SSRF, other virtual hosts sharing the origin, etc.).
+- Where feasible (e.g. in a gray-box test with origin access, or via a `Host` header/IP-based direct connection), test the origin directly as well as through the edge, since a method blocked at the edge but supported at the origin is exploitable if the origin is ever reachable directly (misconfigured firewall rules, SSRF, or other virtual hosts sharing the origin).
 - Some proxies/WAFs normalize or case-fold the method token before matching against a blocklist; testing mixed-case (`DeLeTe`) or non-standard whitespace can reveal inconsistent enforcement between the proxy and the origin.
 
 ### PUT and DELETE
@@ -98,7 +98,7 @@ curl https://example.org --upload-file test.html
 
 This allows an attacker to upload arbitrary files to the webserver, which could potentially result in a full system compromise if they are allowed to upload executable code such as PHP files. However, this configuration is extremely rare, and is unlikely to be seen on modern systems.
 
-Similarly, the `DELETE` method can be used to delete files from the webserver. Please note that this is a **destructive action**; therefore, extreme care should be exercised when testing this method.
+Similarly, the `DELETE` method can be used to delete files from the webserver. This is a destructive action, so take extreme care when testing this method.
 
 ```http
 DELETE /test.html HTTP/1.1
@@ -132,7 +132,7 @@ DELETE /api/users/foo HTTP/1.1
 Host: example.org
 ```
 
-Although it may be reported by automated scanning tools, the presence of these methods on a RESTful API **is not a security issue**. However, this functionality may have other vulnerabilities (such as weak access control), and should be thoroughly tested.
+Although it may be reported by automated scanning tools, the presence of these methods on a RESTful API is not a security issue. However, this functionality may have other vulnerabilities (such as weak access control), and should be thoroughly tested.
 
 ### TRACE
 
@@ -151,7 +151,7 @@ Host: example.org
 
 The `PATCH` method is defined in [RFC 5789](https://datatracker.ietf.org/doc/html/rfc5789), and is used to provide instructions on how an object should be modified. The RFC itself does not define what format these instructions should be in, but various methods are defined in other standards, such as the [RFC 6902 - JavaScript Object Notation (JSON) Patch](https://datatracker.ietf.org/doc/html/rfc6902).
 
-For example, if we have a user called "foo" with the following properties:
+For example, take a user called "foo" with the following properties:
 
 ```json
 {
@@ -200,7 +200,7 @@ If WebDAV is present but not required, recommend disabling it; if required, ensu
 
 ### QUERY
 
-The `QUERY` method is a newer HTTP method defined in [RFC 10008](https://datatracker.ietf.org/doc/html/rfc10008), designed for safe retrieval operations that require a request body. Like `POST`, it accepts structured data in the request body; unlike `POST`, it is safe and idempotent, meaning it does not modify server state and can be cached. This makes it semantically similar to `GET` but allows the expressiveness of complex filter parameters etc that would be unwieldy in a URL.
+The `QUERY` method is a newer HTTP method defined in [RFC 10008](https://datatracker.ietf.org/doc/html/rfc10008), designed for safe retrieval operations that require a request body. Like `POST`, it accepts structured data in the request body; unlike `POST`, it is safe and idempotent, meaning it does not modify server state and can be cached. This makes it semantically similar to `GET` but allows the expressiveness of complex filter parameters that would be unwieldy in a URL.
 
 For example, the `QUERY` method could be used to submit a complex search query with multiple filter criteria:
 
@@ -265,7 +265,7 @@ Some web frameworks provide a way to override the actual HTTP method in the requ
 - `X-HTTP-Method-Override`
 - `X-Method-Override`
 
-To test this, consider scenarios where restricted verbs like `PUT` or `DELETE` return a `405 Method not allowed`. In such cases, replay the same request, but add the alternative headers for HTTP method overriding. Then, observe the system's response. The application should respond with a different status code (*e.g.* `200 OK`) in cases where method overriding is supported.
+To test this, consider scenarios where restricted verbs like `PUT` or `DELETE` return a `405 Method not allowed`. In such cases, replay the same request, but add the alternative headers for HTTP method overriding. Then, observe the system's response. The application should respond with a different status code (for example, `200 OK`) in cases where method overriding is supported.
 
 Several frameworks also support method overriding via a request parameter instead of (or in addition to) a header, commonly `_method` in the query string or form body (e.g. `POST /resource.html?_method=DELETE`) - test this alongside the header-based variants, since a filter that only inspects headers may miss it.
 

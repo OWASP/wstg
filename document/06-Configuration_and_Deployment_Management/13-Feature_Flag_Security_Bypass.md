@@ -10,21 +10,21 @@ Feature flags are commonly used to control application functionality and enable 
 
 When security controls depend on feature flags, inconsistent flag states can introduce vulnerabilities. A control may be enabled in one service while disabled in another, or a rollback may restore application code without restoring the corresponding security configuration. Client-side flags may also be manipulated to reveal functionality that should remain protected.
 
-A common failure pattern occurs when a kill-switch disables enforcement logic but leaves a trusted assertion behind. For example, a fraud-prevention control may be disabled due to performance issues, yet a backend service continues to trust a `fraud_checked=true` parameter that the (now-disabled) control would previously have set. An attacker can replay a previously captured request containing that parameter to make the backend treat an unchecked request as though it had passed the fraud check.
+A common failure pattern occurs when a kill-switch disables enforcement logic but leaves a trusted assertion behind. For example, a fraud-prevention control may be disabled due to performance issues, yet a back-end service continues to trust a `fraud_checked=true` parameter that the (now-disabled) control would previously have set. An attacker can replay a previously captured request containing that parameter to make the back end treat an unchecked request as though it had passed the fraud check.
 
 This test evaluates whether security controls remain consistently enforced across all feature flag states, including enablement, disablement, rollback, partial rollout, canary deployment, and feature-flag-service failure.
 
 ## Test Objectives
 
 - Identify feature flags and kill-switches that control security-relevant functionality.
-- Determine whether feature flag states can be manipulated by an unauthorized client, and verify that backend security controls remain enforced independently of client-side flag state.
+- Determine whether feature flag states can be manipulated by an unauthorized client, and verify that back-end security controls remain enforced independently of client-side flag state.
 - Verify that security controls remain consistently enforced across flag transitions, rollbacks, staged deployments, and services or instances, including whether stale security assertions or session state can be reused after a transition.
 - Evaluate fail-safe behavior when the feature flag service is unavailable.
 - Identify sensitive information exposed through feature flag configurations, and stale flags that may expose deprecated or unpatched code paths.
 
 ## How to Test
 
-Feature flag testing can be performed as **black-box testing**, inferring flag-gated behavior through response diffing across rollout stages, replaying captured requests, and timing analysis; or as **gray-box testing**, where the tester has visibility into the flag management system and can directly toggle states to assess enforcement consistency. Where possible, combine both approaches: black-box testing confirms what an external attacker can actually exploit, while gray-box testing confirms whether the backend enforces controls independently of the flag state itself.
+Feature flag testing can be performed as black-box testing, inferring flag-gated behavior through response diffing across rollout stages, replaying captured requests, and timing analysis; or as gray-box testing, where the tester has visibility into the flag management system and can directly toggle states to assess enforcement consistency. Where possible, combine both approaches: black-box testing confirms what an external attacker can actually exploit, while gray-box testing confirms whether the back end enforces controls independently of the flag state itself.
 
 ### Identify Security-Relevant Feature Flags
 
@@ -61,12 +61,12 @@ Content-Type: application/json
 {"flags": {"betaAdminPanel": true}}
 ```
 
-- **Vulnerable:** The application exposes hidden functionality, or the modified flag value is trusted without a corresponding server-side check.
-- **Secure:** The client-side value has no effect on what the server will authorize; the server re-evaluates the flag independently.
+- Vulnerable: The application exposes hidden functionality, or the modified flag value is trusted without a corresponding server-side check.
+- Secure: The client-side value has no effect on what the server will authorize; the server re-evaluates the flag independently.
 
 ### Verify Backend Authorization Independence
 
-For every security-relevant flag identified, confirm that hiding functionality in the UI is matched by an equivalent restriction wherever that functionality is actually implemented (an API endpoint, a backend service call, a message handler, and so on). Attempt to invoke the underlying functionality directly while the flag is disabled for the current user, for example:
+For every security-relevant flag identified, confirm that hiding functionality in the UI is matched by an equivalent restriction wherever that functionality is actually implemented (an API endpoint, a back-end service call, a message handler, and so on). Attempt to invoke the underlying functionality directly while the flag is disabled for the current user, for example:
 
 ```http
 GET /api/admin/reports HTTP/1.1
@@ -74,21 +74,21 @@ Host: example.com
 Authorization: Bearer {low-privilege-token}
 ```
 
-**Expected result:** The server must enforce authorization independently of client-side flag state - an unauthorized user must be denied access (for example, `401 Unauthorized` or `403 Forbidden`) even if the flag is manipulated client-side. If the feature is disabled globally by design, the functionality should remain inaccessible to all users, rather than the flag only hiding the UI element while the underlying functionality remains reachable.
+Expected result: The server must enforce authorization independently of client-side flag state - an unauthorized user must be denied access (for example, `401 Unauthorized` or `403 Forbidden`) even if the flag is manipulated client-side. If the feature is disabled globally by design, the functionality should remain inaccessible to all users, rather than the flag only hiding the UI element while the underlying functionality remains reachable.
 
 ### Test Behavior During Flag Transitions and Rollbacks
 
-- **Kill-switch bypass:** Disable a security-relevant flag (fraud check, rate limit, step-up authentication) and replay a request captured *before* the flag was disabled, which contains a parameter, token, or session claim previously set by that control (e.g. `fraud_checked=true`). Confirm the backend does not still trust that stale assertion.
-- **Rollback:** Simulate or observe an application rollback and confirm that any security configuration tied to the rolled-back version is also restored - not left in its prior (potentially disabled) state.
-- **Partial rollout / canary:** Where multiple instances or services may be running different flag states simultaneously, send repeated requests and compare responses across instances to detect inconsistent enforcement.
-- **Second scenario - MFA kill-switch:** Disable step-up/MFA verification for a subset of users via a kill-switch. Confirm that a downstream service does not continue trusting an existing session claim (e.g. `mfa_verified=true`) that was only valid because MFA was previously enforced. If the claim is trusted after the control is disabled, an attacker with a stale session can bypass step-up verification entirely.
+- Kill-switch bypass: Disable a security-relevant flag (fraud check, rate limit, step-up authentication) and replay a request captured before the flag was disabled, which contains a parameter, token, or session claim previously set by that control (e.g. `fraud_checked=true`). Confirm the back end does not still trust that stale assertion.
+- Rollback: Simulate or observe an application rollback and confirm that any security configuration tied to the rolled-back version is also restored - not left in its prior (potentially disabled) state.
+- Partial rollout / canary: Where multiple instances or services may be running different flag states simultaneously, send repeated requests and compare responses across instances to detect inconsistent enforcement.
+- Second scenario - MFA kill-switch: Disable step-up/MFA verification for a subset of users via a kill-switch. Confirm that a downstream service does not continue trusting an existing session claim (e.g. `mfa_verified=true`) that was only valid because MFA was previously enforced. If the claim is trusted after the control is disabled, an attacker with a stale session can bypass step-up verification entirely.
 
 ### Evaluate Fail-Safe Behavior When the Flag Service Is Unavailable
 
 Block or throttle access to the feature flag service (for example, via proxy rules or DNS blackholing in a test environment) and observe how the application behaves when it cannot retrieve flag state.
 
-- **Vulnerable:** The application fails open, defaulting security-relevant flags to an enabled/permissive state.
-- **Expected Result:** Security-relevant controls remain enforced or fall back to a documented secure configuration when the feature flag service is unavailable.
+- Vulnerable: The application fails open, defaulting security-relevant flags to an enabled/permissive state.
+- Expected Result: Security-relevant controls remain enforced or fall back to a documented secure configuration when the feature flag service is unavailable.
 
 ### Analyze Feature Flag Configurations for Information Disclosure
 
@@ -104,7 +104,7 @@ Search the codebase (where accessible) or ask for a list of flags no longer acti
 
 ## Remediation
 
-- Enforce all security-relevant authorization checks on the backend, independent of any client-supplied or client-visible flag state.
+- Enforce all security-relevant authorization checks on the back end, independent of any client-supplied or client-visible flag state.
 - Ensure kill-switches remove trust in any parameter, token, or session claim that was only valid because the associated control was active.
 - Tie security configuration to the same deployment/version control as application code so rollbacks restore both together.
 - Ensure feature flag services use a documented secure fallback for security-relevant flags when unavailable.

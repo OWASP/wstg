@@ -46,7 +46,7 @@ The tester has identified the existence of a file named `connection.inc`. Trying
 ?>
 ```
 
-The tester determines the existence of a MySQL DBMS backend and the weak credentials used by the web application to access it.
+The tester determines the existence of a MySQL DBMS back end and the weak credentials used by the web application to access it.
 
 The extensions and paths worth checking for fall into different categories, which matter because they carry different levels of risk and require different handling once found. A hit in any category is a candidate finding only - confirm the response actually returns the file's content (not a custom 404 or an access-denied page), and read enough of that content to confirm it is genuinely sensitive, before reporting it. This is especially important for the "may be legitimately served" and "sensitivity depends on content" categories below, where the mere presence of the extension is not itself a finding.
 
@@ -139,7 +139,7 @@ Depending upon the server, GET may be replaced with HEAD for faster results. The
 The basic guessing attack should be run against the webroot, and also against all directories that have been identified through other enumeration techniques. More advanced/effective guessing attacks can be performed as follows:
 
 - Identify the file extensions in use within known areas of the application (e.g. JSP, ASPX, HTML), and use a basic wordlist appended with each of these extensions (or use a longer list of common extensions if resources permit).
-- For each file identified through other enumeration techniques, create a custom wordlist derived from that filename. Get a list of common file extensions (including `~`, `bak`, `txt`, `src`, `dev`, `old`, `inc`, `orig`, `copy`, `tmp`, `swp`, `env`, `save`, etc.) and use each extension before, after, and instead of, the extension of the actual filename.
+- For each file identified through other enumeration techniques, create a custom wordlist derived from that filename. Get a list of common file extensions (including `~`, `bak`, `txt`, `src`, `dev`, `old`, `inc`, `orig`, `copy`, `tmp`, `swp`, `env`, and `save`) and use each extension before, after, and instead of, the extension of the actual filename.
 
 > Note: Windows file copying operations generate filenames prefixed with "Copy of " or localized versions of this phrase, hence they do not change file extensions. While "Copy of " files typically do not disclose source code when accessed, they might yield valuable information in case they cause errors when invoked.
 
@@ -163,7 +163,7 @@ Pages and functionality in internet-facing web applications that are not referen
 
 #### Filename Filter Bypass
 
-Because deny list filters are based on regular expressions, one can sometimes take advantage of obscure OS filename expansion features which work in ways the developer didn't expect. The tester can sometimes exploit differences in ways that filenames are parsed by the application, web server, and underlying OS and its filename conventions.
+Because deny list filters are based on regular expressions, you can sometimes take advantage of obscure OS filename expansion features which work in ways the developer didn't expect. You can sometimes exploit differences in ways that filenames are parsed by the application, web server, and underlying OS and its filename conventions.
 
 Example: Windows 8.3 filename expansion `c:\program files` becomes `C:\PROGRA~1`
 
@@ -200,7 +200,7 @@ For an effective protection strategy, testing should be combined with a security
 - Editing files in-place on the web server or application server file systems. This is a particularly bad habit, since it is likely to generate backup or temporary files by the editors. If you absolutely need to edit files on a production system, ensure that you don't leave behind anything that is not explicitly intended, and keep in mind that you are doing it at your own risk.
 - Carefully check any other activity performed on file systems exposed by the web server, such as ad hoc administration activities (for example, zipping directories for a quick backup and leaving the archive behind).
 - Adopt configuration management policies that prevent obsolete and unreferenced files from accumulating in served directories.
-- Design applications so they do not create or rely on files stored under the web directory trees served by the web server. Data files, log files, configuration files, etc. should be stored in directories not accessible by the web server, to prevent both information disclosure and, where permissions allow writing, data modification.
+- Design applications so they do not create or rely on files stored under the web directory trees served by the web server. Store data files, log files, and configuration files in directories not accessible by the web server, to prevent both information disclosure and, where permissions allow writing, data modification.
 - Ensure file system snapshots are not accessible via the web if the document root is on a file system using this technology. For example, under Apache, a location directive like this should be used:
 
 ```xml
@@ -214,7 +214,7 @@ For an effective protection strategy, testing should be combined with a security
 
 ## Tools
 
-Vulnerability assessment tools tend to include checks to spot web directories having standard names (such as "admin", "test", "backup", etc.), and to report any web directory which allows indexing. If the tester is unable to find directory listing, they should try to check for probable backup extensions. Some tools that can help with this include:
+Vulnerability assessment tools tend to include checks to spot web directories having standard names (such as "admin", "test", and "backup"), and to report any web directory which allows indexing. If you can't find a directory listing, check for probable backup extensions. Some tools that can help with this include:
 
 - [Nessus](https://www.tenable.com/products/nessus)
 - [Nikto](https://github.com/sullo/nikto)
