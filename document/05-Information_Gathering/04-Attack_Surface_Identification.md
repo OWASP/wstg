@@ -12,9 +12,9 @@ With the proliferation of virtual hosting and shared infrastructure, the traditi
 
 Security professionals are sometimes given a set of IP addresses as a target to test. It is arguable that this scenario is more akin to a penetration test-type engagement, but in any case it is expected that such an assignment would test all web applications accessible through this target. The problem is that the given IP address hosts an HTTP service on port 80, but if a tester should access it by specifying the IP address (which is all they know) it reports "No web server configured at this address" or a similar message. But that system could "hide" a number of web applications, associated to unrelated symbolic (DNS) names. Obviously, the extent of the analysis is deeply affected depending on whether the tester tests all the applications or only tests the applications that they are aware of.
 
-Sometimes, the target specification is richer. The tester may be given a list of IP addresses and their corresponding symbolic names. Nevertheless, this list might convey partial information, i.e., it could omit some symbolic names and the client may not even be aware of that (this is more likely to happen in large organizations).
+Sometimes, the target specification is richer. The tester may be given a list of IP addresses and their corresponding symbolic names. Nevertheless, this list might convey partial information. It could omit some symbolic names and the client may not even be aware of that (this is more likely to happen in large organizations).
 
-Other issues affecting the scope of the assessment are represented by web applications published at non-obvious URLs (e.g., `https://www.example.com/some-strange-URL`), which are not referenced elsewhere. This may happen either by error (due to misconfigurations), or intentionally (for example, unadvertised administrative interfaces).
+Other issues affecting the scope of the assessment are represented by web applications published at non-obvious URLs (for example, `https://www.example.com/some-strange-URL`), which are not referenced elsewhere. This may happen either by error (due to misconfigurations), or intentionally (for example, unadvertised administrative interfaces).
 
 To address these issues, a comprehensive attack surface identification process must be performed.
 
@@ -27,27 +27,27 @@ To address these issues, a comprehensive attack surface identification process m
 
 ## How to Test
 
-Web application discovery is a process that aims to identify web applications on a given infrastructure. The latter is usually specified as a set of IP addresses (maybe a net block), but may consist of a set of DNS symbolic names or a mix of the two. This information is handed out prior to the execution of an assessment, be it a classic-style penetration test or an application-focused assessment. In both cases, unless the rules of engagement specify otherwise (e.g., test only the application located at the URL `https://www.example.com/`), the assessment should strive to be the most comprehensive in scope, i.e. it should identify all the applications accessible through the given target. The following examples examine a few techniques that can be employed to achieve this goal.
+Web application discovery is a process that aims to identify web applications on a given infrastructure. The latter is usually specified as a set of IP addresses (maybe a net block), but may consist of a set of DNS symbolic names or a mix of the two. This information is handed out prior to the execution of an assessment, be it a classic-style penetration test or an application-focused assessment. In both cases, unless the rules of engagement specify otherwise (for example, test only the application located at the URL `https://www.example.com/`), the assessment should strive to be the most comprehensive in scope, meaning it should identify all the applications accessible through the given target. The following examples examine a few techniques that can be employed to achieve this goal.
 
 > Some of the following techniques apply to Internet-facing web servers, namely DNS and reverse-IP web-based search services and the use of search engines. Examples make use of private IP addresses (such as `192.168.1.100`), which, unless indicated otherwise, represent *generic* IP addresses and are used only for anonymity purposes.
 
 There are three factors influencing how many applications are related to a given DNS name (or an IP address):
 
-1. **Different Base URL**
+1. Different Base URL
 
-    The obvious entry point for a web application is `www.example.com`, i.e., with this shorthand notation we think of the web application originating at `https://www.example.com/` (the same applies for HTTPS). However, even though this is the most common situation, there is nothing forcing the application to start at `/`.
+    The obvious entry point for a web application is `www.example.com`. With this shorthand notation, you think of the web application originating at `https://www.example.com/` (the same applies for HTTPS). However, even though this is the most common situation, there is nothing forcing the application to start at `/`.
 
     For example, the same symbolic name may be associated to three web applications such as: `https://www.example.com/app1` `https://www.example.com/app2` `https://www.example.com/app3`
 
-    In this case, the URL `https://www.example.com/` would not be associated with a meaningful page. The three applications would remain **hidden** unless the tester explicitly knows how to access them, i.e., the tester knows *app1*, *app2* or *app3*. There is usually no need to publish web applications in this way, unless the owner doesn’t want them to be accessible in a standard way, and is prepared to inform the users about their exact location. This doesn’t mean that these applications are secret, just that their existence and location is not explicitly advertised.
+    In this case, the URL `https://www.example.com/` would not be associated with a meaningful page. The three applications would remain hidden unless you explicitly know how to access them, meaning you know *app1*, *app2*, or *app3*. There is usually no need to publish web applications in this way, unless the owner doesn’t want them to be accessible in a standard way, and is prepared to inform the users about their exact location. This doesn’t mean that these applications are secret, just that their existence and location is not explicitly advertised.
 
-2. **Non-standard Ports**
+2. Non-standard Ports
 
     While web applications usually live on port 80 (HTTP) and 443 (HTTPS), there is nothing fixed or mandatory about these port numbers. In fact, web applications may be associated with arbitrary TCP ports, and can be referenced by specifying the port number as follows: `http[s]://www.example.com:port/`. For example, `https://www.example.com:20000/`.
 
-3. **Virtual Hosts**
+3. Virtual Hosts
 
-    DNS allows a single IP address to be associated with one or more symbolic names. For example, the IP address `192.168.1.100` might be associated to DNS names `www.example.com`, `helpdesk.example.com`, `webmail.example.com`. It is not necessary that all the names belong to the same DNS domain. This 1-to-N relationship may be reflected to serve different content by using so called virtual hosts. The information specifying the virtual host we are referring to is embedded in the HTTP 1.1 [Host header](https://datatracker.ietf.org/doc/html/rfc9110#section-7.2).
+    DNS allows a single IP address to be associated with one or more symbolic names. For example, the IP address `192.168.1.100` might be associated to DNS names `www.example.com`, `helpdesk.example.com`, `webmail.example.com`. It is not necessary that all the names belong to the same DNS domain. This 1-to-N relationship may be reflected to serve different content by using so called virtual hosts. The information specifying the virtual host being referred to is embedded in the HTTP 1.1 [Host header](https://datatracker.ietf.org/doc/html/rfc9110#section-7.2).
 
     One would not suspect the existence of other web applications in addition to the obvious `www.example.com`, unless they know of `helpdesk.example.com` and `webmail.example.com`.
 
@@ -59,7 +59,7 @@ First, if the web server is mis-configured and allows directory browsing, it may
 
 Second, these applications may be referenced by other web pages and there is a chance that they have been spidered and indexed by web search engines. If testers suspect the existence of such **hidden** applications on `www.example.com` they could search using the *site* operator and examining the result of a query for `site: www.example.com`. Among the returned URLs there could be one pointing to such a non-obvious application.
 
-Another option is to probe for URLs which might be likely candidates for non-published applications. For example, a web mail frontend might be accessible from URLs such as `https://www.example.com/webmail`, `https://webmail.example.com/`, or `https://mail.example.com/`. The same holds for administrative interfaces, which may be published at hidden URLs (for example, a Tomcat administrative interface), and yet not referenced anywhere. So doing a bit of dictionary-style searching (or "intelligent guessing") could yield some results. Vulnerability scanners may help in this respect.
+Another option is to probe for URLs which might be likely candidates for non-published applications. For example, a web mail front end might be accessible from URLs such as `https://www.example.com/webmail`, `https://webmail.example.com/`, or `https://mail.example.com/`. The same holds for administrative interfaces, which may be published at hidden URLs (for example, a Tomcat administrative interface), and yet not referenced anywhere. So doing a bit of dictionary-style searching (or "intelligent guessing") could yield some results. Vulnerability scanners may help in this respect.
 
 ### Approaches to Address Issue 2 - Non-standard Ports
 
@@ -92,7 +92,7 @@ From this example, one can see that:
 - On port 901 there is a Samba SWAT web interface.
 - The service on port 1241 is not HTTPS, but is the TLS-wrapped Nessus daemon.
 - Port 3690 features an unspecified service (Nmap gives back its *fingerprint* - here omitted for clarity - together with instructions to submit it for incorporation in the Nmap fingerprint database, provided you know which service it represents).
-- Another unspecified service on port 8000; this might possibly be HTTP, since it is not uncommon to find HTTP servers on this port. Let's examine this issue:
+- Another unspecified service on port 8000; this might possibly be HTTP, since it is not uncommon to find HTTP servers on this port. Examine this issue:
 
 ```bash
 $ ncat 192.168.10.100 8000
@@ -196,7 +196,7 @@ api.example.com
 
 #### Subdomain Permutation
 
-After an initial set of subdomains has been collected, permutation (or alteration) techniques can generate additional candidates by combining known labels with common prefixes/suffixes or by applying mutations (e.g. `dev-` → `staging-`, inserting numbers, etc.). Tools such as [altdns](https://github.com/infosec-au/altdns), [dnsgen](https://github.com/ProjectAnte/dnsgen), or [gotator](https://github.com/Josue87/gotator) are commonly used for this purpose. Generated candidates should then be resolved (`dnsx` / [MassDNS](https://github.com/blechschmidt/massdns)) and probed (`httpx`).
+After an initial set of subdomains has been collected, permutation (or alteration) techniques can generate additional candidates by combining known labels with common prefixes/suffixes or by applying mutations (for example, `dev-` → `staging-`, or inserting numbers). Tools such as [altdns](https://github.com/infosec-au/altdns), [dnsgen](https://github.com/ProjectAnte/dnsgen), or [gotator](https://github.com/Josue87/gotator) are commonly used for this purpose. Generated candidates should then be resolved (`dnsx` / [MassDNS](https://github.com/blechschmidt/massdns)) and probed (`httpx`).
 
 MassDNS is a high-speed DNS resolver, useful for quickly resolving the large candidate lists produced by permutation tools or wordlist-based brute forcing.
 
