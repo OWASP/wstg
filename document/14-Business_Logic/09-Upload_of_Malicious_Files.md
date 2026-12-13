@@ -43,7 +43,7 @@ Uploading this kind of shell onto an internet facing server is dangerous, becaus
 - Password protecting the shell.
 - Implementing IP based restrictions on the shell.
 
-**Remember to remove the shell when you are done.**
+> Note: Remember to remove the shell when you are done.
 
 The example below shows a simple PHP based shell, that executes operating system commands passed to it in a GET parameter, and can only be accessed from a specific IP address:
 
@@ -173,8 +173,9 @@ dd if=/dev/zero bs=1M count=1024 | zip -9 > bomb.zip
 
 There are a number of methods that can be used to achieve much higher compression ratios, including multiple levels of compression, [abusing the ZIP format](https://www.bamsoftware.com/hacks/zipbomb/) and [quines](https://research.swtch.com/zip) (which are archives that contain a copy of themselves, causing infinite recursion).
 
-A successful ZIP bomb attack will result in a denial of service, and can also lead to increased costs if an auto-scaling cloud platform is used. **Do not carry out this kind of attack unless you have considered these risks and have written approval to do so.**
+A successful ZIP bomb attack will result in a denial of service, and can also lead to increased costs if an auto-scaling cloud platform is used.
 
+> Note: Do not carry out this kind of attack unless you have considered these risks and have written approval to do so.
 #### XML Files
 
 XML files have a number of potential vulnerabilities such as XML eXternal Entities (XXE) and denial of service attacks such as the [billion laughs attack](https://en.wikipedia.org/wiki/Billion_laughs_attack).
