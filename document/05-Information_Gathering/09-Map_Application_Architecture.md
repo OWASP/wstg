@@ -16,7 +16,7 @@ Modern web applications can vary significantly in complexity, from a simple scri
 
 ## How to Test
 
-When testing from a black box perspective, it is important to try and build a clear picture of how the application works, and which technologies and components are in place. In some cases, it is possible to test for specific components such as a web application firewall, while other components can be identified by inspecting the behavior of the application.
+When testing from a black-box perspective, it is important to try and build a clear picture of how the application works, and which technologies and components are in place. In some cases, it is possible to test for specific components such as a web application firewall, while other components can be identified by inspecting the behavior of the application.
 
 The sections below provide a high-level overview of common architectural components, along with details on how they can be identified.
 
@@ -80,7 +80,7 @@ These are not hard rules, but can certainly give you a reasonable starting point
 
 #### Authentication Backends
 
-Most applications have user authentication. There are multiple authentication backends that can be used, such as:
+Most applications have user authentication. There are multiple authentication back ends that can be used, such as:
 
 - Web server configuration (including `.htaccess` files) or hard-coding passwords in scripts
     - Usually shows up as HTTP Basic authentication, indicated by a pop-up in the browser and a `WWW-Authenticate: Basic` HTTP header
@@ -112,23 +112,23 @@ These resources are requested directly by the user's browser, making them easier
 
 #### Reverse Proxy
 
-A reverse proxy sits in front of one or more backend servers and redirects requests to the appropriate destination. They can be used to implement various functionality, such as:
+A reverse proxy sits in front of one or more back-end servers and redirects requests to the appropriate destination. They can be used to implement various functionality, such as:
 
 - Acting as a [load balancer](#load-balancer) or [web application firewall](#web-application-firewall-waf)
 - Allowing multiple applications to be hosted on a single IP address or domain (in subfolders)
 - Implementing IP filtering or other restrictions
-- Caching content from the backend to improve performance
+- Caching content from the back end to improve performance
 
 It is not always possible to detect a reverse proxy (especially if there is only a single application behind it), but you can sometimes identify it by:
 
-- A mismatch between the frontend server and the backend application (such as a `Server: nginx` header with an ASP.NET application)
+- A mismatch between the front-end server and the back-end application (such as a `Server: nginx` header with an ASP.NET application)
     - This can sometimes lead to [request smuggling vulnerabilities](https://portswigger.net/web-security/request-smuggling)
 - Duplicate headers (especially the `Server` header)
 - Multiple applications hosted on the same IP address or domain (especially if they use different languages)
 
 #### Load Balancer
 
-A load balancer sits in front of multiple backend servers and allocates requests between them in order to provide greater redundancy and processing capacity for the application.
+A load balancer sits in front of multiple back-end servers and allocates requests between them in order to provide greater redundancy and processing capacity for the application.
 
 Load balancers can be difficult to detect, but can sometimes be identified by making multiple requests and examining the responses for differences, such as:
 
@@ -142,7 +142,7 @@ They may also be indicated by the presence of specific cookies (for example, F5 
 
 A Content Delivery Network (CDN) is a geographically distributed set of caching proxy servers designed to improve site performance.
 
-It is typically configured by pointing the publicly facing domain to the CDN's servers, and then configuring the CDN to connect to the correct backend servers (sometimes known as the "origin").
+It is typically configured by pointing the publicly facing domain to the CDN's servers, and then configuring the CDN to connect to the correct back-end servers (sometimes known as the "origin").
 
 The easiest way to detect a CDN is to perform a WHOIS lookup for the IP addresses that the domain resolves to. If they belong to a CDN company (such as Akamai, Cloudflare or Fastly - see [Wikipedia](https://en.wikipedia.org/wiki/Content_delivery_network#Notable_content_delivery_service_providers) for a more complete list), it is then likely that a CDN is in use.
 
@@ -150,13 +150,13 @@ When testing a site behind a CDN, you should bear in mind the following points:
 
 - The IP addresses and servers belong to the CDN provider, and are likely to be out-of-scope for infrastructure testing
 - Many CDNs also include features such as bot detection, rate limiting, and web application firewalls
-- CDNs usually cache content. Therefore, changes made in the backend may not appear immediately on the site.
+- CDNs usually cache content. Therefore, changes made on the back end may not appear immediately on the site.
 
-If the site is behind a CDN, it could be useful to identify the backend servers. If proper access control is not enforced, the tester may be able to bypass the CDN (and any protections it offers) by directly accessing the backend servers. There are a variety of different methods that may allow one to identify the backend system:
+If the site is behind a CDN, it could be useful to identify the back-end servers. If proper access control is not enforced, the tester may be able to bypass the CDN (and any protections it offers) by directly accessing the back-end servers. There are a variety of different methods that may allow one to identify the back-end system:
 
-- Emails sent by the application may come direct from the backend server, which could reveal it's IP address
+- Emails sent by the application may come direct from the back-end server, which could reveal its IP address
 - DNS grinding, zone transfers or certificate transparency lists for a domain may reveal it on a subdomain
-- Scanning the IP ranges known to be used by the company may help identify the backend server
+- Scanning the IP ranges known to be used by the company may help identify the back-end server
 - Exploiting [Server-Side Request Forgery (SSRF)](../11-Injection/23-Server-Side_Request_Forgery.md) may reveal the IP address
 - Detailed error messages from the application may expose IP addresses or hostnames
 
@@ -168,7 +168,7 @@ Most web servers will be protected by a packet filtering or stateful inspection 
 
 If the majority of the ports are shown as "closed" (i.e, they return a `RST` packet in response to the initial `SYN` packet), this suggests that the server may not be protected by a firewall. If the ports are shown as "filtered" (i.e, no response is received when sending a `SYN` packet to an unused port), then a firewall is most likely to be in place.
 
-Additionally, if inappropriate services are exposed to the world (such as SMTP, IMAP, MySQL, etc), this suggests that either there is no firewall in place, or that the firewall is badly configured.
+Additionally, if inappropriate services are exposed to the world (such as SMTP, IMAP, or MySQL), this suggests that either there is no firewall in place, or that the firewall is badly configured.
 
 #### Network Intrusion Detection and Prevention System
 
@@ -184,8 +184,8 @@ A WAF can be deployed in multiple locations, including:
 
 - On the web server itself
 - On a separate virtual machine or hardware appliance
-- In the cloud, in front of the backend server
+- In the cloud, in front of the back-end server
 
 Because a WAF blocks malicious requests, it can be detected by adding common attack strings to parameters and observing whether or not they are blocked. For example, try adding a parameter called `foo` with a value such as `' UNION SELECT 1` or `><script>alert(1)</script>`. If these requests are blocked, it is likely that there may be a WAF in place. Additionally, the contents of the block pages may provide information about the specific technology that is in use. Finally, some WAFs may add cookies or HTTP headers to responses that can reveal their presence.
 
-If a cloud-based WAF is in use, then it may be possible to bypass it by directly accessing the backend server, using the same methods discussed in the [Content Delivery Network](#content-delivery-network-cdn) section.
+If a cloud-based WAF is in use, then it may be possible to bypass it by directly accessing the back-end server, using the same methods discussed in the [Content Delivery Network](#content-delivery-network-cdn) section.
