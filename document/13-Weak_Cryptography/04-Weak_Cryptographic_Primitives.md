@@ -12,7 +12,7 @@ In addition to the right choices of secure encryption or hash algorithms, the ri
 
 ## Test Objectives
 
-- Provide a guideline for the identification weak encryption or hashing uses and implementations.
+- Provide a guideline for the identification of weak encryption or hashing uses and implementations.
 - Identify weak digital signature algorithms and missing or incorrect signature verification.
 
 ## How to Test
@@ -77,7 +77,7 @@ RSA/ECB/OAEPWithSHA-256AndMGF1Padding (2048)
 
 - Search for `ECB`. ECB is a block cipher mode, not a padding, and it should not be used for symmetric encryption such as `AES/ECB/PKCS5Padding`. Also flag transformations that name only the algorithm, such as `Cipher.getInstance("AES")`: when the mode and padding are omitted, the SunJCE provider uses ECB and PKCS5Padding by default (see [Cipher Transformations](https://docs.oracle.com/en/java/javase/21/security/oracle-providers.html#GUID-BC92B7F1-D15C-432A-B725-9BBA9FEF61DB)).
 - The `ECB` in RSA transformations such as `RSA/ECB/OAEPWithSHA-256AndMGF1Padding` above is not a finding. The RSA cipher encrypts a single block per operation, so there is no chaining for a mode to control, and the SunJCE provider lists `ECB` as the only mode for RSA.
-- Review if different IV (initial Vector) is used.
+- Review whether a different initialization vector (IV) is used.
 
 ```java
 // Use a different IV value for every encryption
@@ -106,9 +106,9 @@ cipher.init(..., s);
 
 - Search for `Signature.getInstance` and check that received data is checked with `verify()`, not only signed with `sign()`, and that the result of `verify()` is acted on.
 
-- Search for `PBKDF2`. To generate the hash value of password, `PBKDF2` is suggested to be used. Review the parameters to generate the `PBKDF2` has value.
+- Search for `PBKDF2`. To generate the hash value of password, `PBKDF2` is suggested to be used. Review the parameters used to generate the `PBKDF2` hash value.
 
-The iterations should follow the [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) (600,000 for PBKDF2-HMAC-SHA256), and the **salt** value should be generated as **random value**.
+The iterations should follow the [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) (600,000 for PBKDF2-HMAC-SHA256), and the salt value should be generated as a random value.
 
 ```java
 private static byte[] pbkdf2(char[] password, byte[] salt, int iterations, int bytes)
