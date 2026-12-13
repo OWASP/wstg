@@ -144,7 +144,7 @@ Further questions or considerations would go in the following direction:
 
 ### Access to Resources Assigned to a Different Role
 
-Various applications setup resource controls based on user roles. Let's take an example resumes or CVs (curriculum vitae) uploaded on a careers form to an S3 bucket.
+Various applications setup resource controls based on user roles. For example, take resumes or CVs (curriculum vitae) uploaded on a careers form to an S3 bucket.
 
 As a normal user, try accessing the location of those files. If you are able to retrieve them, modify them, or delete them, then the application is vulnerable.
 
@@ -186,7 +186,7 @@ X-Rewrite-URL: /donotexist2
 
 If the response for either request contains markers that the resource was not found, this indicates that the application supports the special request headers. These markers may include the HTTP response status code 404, or a "resource not found" message in the response body.
 
-Once the support for the header `X-Original-URL` or `X-Rewrite-URL` was validated then the tentative of bypass against the access control restriction can be leveraged by sending the expected request to the application but specifying a URL "allowed" by the frontend component as the main request URL and specifying the real target URL in the `X-Original-URL` or `X-Rewrite-URL` header depending on the one supported. If both are supported then try one after the other to verify for which header the bypass is effective.
+Once the support for the header `X-Original-URL` or `X-Rewrite-URL` was validated then the tentative of bypass against the access control restriction can be leveraged by sending the expected request to the application but specifying a URL "allowed" by the front-end component as the main request URL and specifying the real target URL in the `X-Original-URL` or `X-Rewrite-URL` header depending on the one supported. If both are supported then try one after the other to verify for which header the bypass is effective.
 
 #### 4. Other Headers to Consider
 
@@ -211,7 +211,7 @@ Often admin panels or administrative related bits of functionality are only acce
     - IPv4-mapped IPv6 addresses (`::ffff:0:0/96`), in dotted or hex form, for example `::ffff:127.0.0.1` or `::ffff:7f00:1` (both equal to `127.0.0.1`)
     - Less commonly, the NAT64 prefix `64:ff9b::/96`, for example `64:ff9b::7f00:1` (`127.0.0.1`), if the application extracts the embedded IPv4 address
 
-> Note: Including a port element along with the address or hostname may also help bypass edge protections such as web application firewalls, etc.
+> Note: Including a port element along with the address or hostname may also help bypass edge protections such as web application firewalls.
 For example: `127.0.0.4:80`, `127.0.0.4:443`, `127.0.0.4:43982`
 
 ## Remediation
