@@ -75,7 +75,7 @@ Test Procedure:
 2. Intercept the authentication response.
 3. Record all authentication artifact (e.g., cookie, header, or bearer token) issued by the application or SSO domain.
 
-For example: `auth-cookie=XYZ123`, `session_meta=ABC456`, `tracking_id=DEF789`...
+For example: `auth-cookie=XYZ123`, `session_meta=ABC456`, `tracking_id=DEF789`.
 
 - Step 2 - Identify Authentication-Critical Artifact(s)
 
@@ -124,7 +124,7 @@ then:
 - Theft of that single-value authentication artifact may immediately compromise active sessions.
 - MFA protections are effectively bypassed after initial login.
 - Logout may not provide global session termination.
-- Access may persist for the entire artifact lifetime (e.g., auth-cookie=XYZ123; max-age=28800, 8 hours).
+- Access may persist for the entire artifact lifetime (e.g., auth-cookie=XYZ123; max-age=28800, eight hours).
 
 Implementations should avoid architectures where a single-value authentication artifact represents the entire authenticated state without additional validation controls.
 
