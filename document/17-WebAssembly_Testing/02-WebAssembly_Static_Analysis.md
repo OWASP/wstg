@@ -168,7 +168,7 @@ Static inspection may reveal that a Wasm function determines whether a user inte
    wasm2wat module.wasm -o module.wat
    ```
 
-3. Make one minimal change: Edit only the instruction or data relevant to the hypothesis (e.g., changing `i32.const 0` to `i32.const 1` in a client-side check). Preserve the function's result types, stack typing, and module invariants.
+3. Make one minimal change: Edit only the instruction or data relevant to the hypothesis (for example, changing `i32.const 0` to `i32.const 1` in a client-side check). Preserve the function's result types, stack typing, and module invariants.
 4. Rebuild and validate the copy:
 
    ```sh

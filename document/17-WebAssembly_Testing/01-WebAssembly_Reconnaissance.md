@@ -10,14 +10,14 @@ WebAssembly (Wasm) is a binary instruction format delivered to the browser as a 
 
 Reconnaissance is the first step in WebAssembly security testing. This phase focuses on locating Wasm modules within the web application, identifying the toolchain that produced them, checking for exposed debugging artifacts such as source maps, DWARF (Debugging With Attributed Record Formats), and the `name` section, and mapping the infrastructure attack surface (URLs, API endpoints, hosts) that the modules reveal.
 
-This phase only **collects information** about the target. It deliberately stops before decompiling the code, reading its logic, or running the module under a debugger. Successfully gathering this intelligence provides the foundational map required for the subsequent testing phases.
+This phase only collects information about the target. It deliberately stops before decompiling the code, reading its logic, or running the module under a debugger. Successfully gathering this intelligence provides the foundational map required for the subsequent testing phases.
 
-This chapter focuses on **browser-delivered** Wasm modules. Reconnaissance of Wasm running outside the browser (WASI runtimes, edge or serverless platforms) differs, because modules are usually not served to the client and must be obtained through other means. See the [WebAssembly Testing Overview](00-WebAssembly_Testing_Overview.md) for the distinction.
+This chapter focuses on browser-delivered Wasm modules. Reconnaissance of Wasm running outside the browser (WASI runtimes, edge or serverless platforms) differs, because modules are usually not served to the client and must be obtained through other means. See the [WebAssembly Testing Overview](00-WebAssembly_Testing_Overview.md) for the distinction.
 
 ## Test Objectives
 
 - Find all WebAssembly modules loaded by the target application, including those not named `.wasm`, compressed, lazy-loaded, loaded through `fetch`, and manual instantiation, or embedded in JavaScript.
-- Identify the compiler toolchain and source language (e.g., C/C++, Rust, Go, .NET) from section metadata, imports, exports, and glue code.
+- Identify the compiler toolchain and source language (such as C/C++, Rust, Go, or .NET) from section metadata, imports, exports, and glue code.
 - Detect exposed debugging artifacts: source maps, DWARF information, and the `name` custom section.
 - Map the infrastructure attack surface by extracting embedded URLs, API endpoints, and internal hostnames or IP addresses.
 
@@ -142,12 +142,12 @@ wasm-objdump -s -j producers module.wasm
 
 The `producers` section is optional and is often missing from optimized or hardened builds. In that case, examine the module's imports, exports, runtime strings, associated JavaScript glue code, and surrounding build artifacts. Imports and exports can be listed with `wasm-objdump -x -j Import module.wasm` and `wasm-objdump -x -j Export module.wasm`. Treat individual indicators as hints and, where possible, confirm the identification using a second independent indicator:
 
-- **Emscripten (C/C++):** Imports such as `emscripten_resize_heap`, `__syscall_*`, or `invoke_*`. A generic `env` import module is **not** sufficient evidence because other toolchains use it as well. Release builds usually minify import names (for example, a module named `a`), which hides these patterns.
-- **WASI:** An import module such as `wasi_snapshot_preview1` or `wasi_unstable` indicates a core module built against WASI Preview 1 (WASI 0.1), a flat set of functions. WASI Preview 2 (0.2) and 0.3 binaries are instead components that import typed WIT interfaces such as `wasi:filesystem` or `wasi:http`, and `wasm-tools component wit` prints their interface. Neither form identifies the source language, and Emscripten modules import `wasi_snapshot_preview1` too, so additional markers must be checked.
-- **Rust (wasm-bindgen):** Imports or exports starting with `__wbindgen_` or `__wbg_`, an import module named `wbg`, and a generated `*_bg.wasm` file next to a `*_bg.js` glue file. The `producers` section typically lists `rustc` and `wasm-bindgen`.
-- **Go:** The `wasm_exec.js` glue file, an import module named `gojs` (Go 1.21 and later) or `go` (older releases), and strings such as `runtime.wasmExit`, `runtime.gopanic`, or `Go build ID`. Recent Go versions also add a custom section named `go:buildid`.
-- **.NET (Blazor WebAssembly):** A `dotnet.wasm` or `dotnet.native.wasm` file loaded from a `_framework/` path. Before .NET 10, a `blazor.boot.json` manifest is also present. From .NET 10 the boot configuration is inlined into `dotnet.js`.
-- **AssemblyScript:** Release builds have almost no markers: typically a single `env.abort` import and a `memory` export. Debug builds keep paths such as `~lib/rt/` in the `name` section, and modules built with `--exportRuntime` export functions like `__new` and `__pin`.
+- Emscripten (C/C++): Imports such as `emscripten_resize_heap`, `__syscall_*`, or `invoke_*`. A generic `env` import module is not sufficient evidence because other toolchains use it as well. Release builds usually minify import names (for example, a module named `a`), which hides these patterns.
+- WASI: An import module such as `wasi_snapshot_preview1` or `wasi_unstable` indicates a core module built against WASI Preview 1 (WASI 0.1), a flat set of functions. WASI Preview 2 (0.2) and 0.3 binaries are instead components that import typed WIT interfaces such as `wasi:filesystem` or `wasi:http`, and `wasm-tools component wit` prints their interface. Neither form identifies the source language, and Emscripten modules import `wasi_snapshot_preview1` too, so additional markers must be checked.
+- Rust (wasm-bindgen): Imports or exports starting with `__wbindgen_` or `__wbg_`, an import module named `wbg`, and a generated `*_bg.wasm` file next to a `*_bg.js` glue file. The `producers` section typically lists `rustc` and `wasm-bindgen`.
+- Go: The `wasm_exec.js` glue file, an import module named `gojs` (Go 1.21 and later) or `go` (older releases), and strings such as `runtime.wasmExit`, `runtime.gopanic`, or `Go build ID`. Recent Go versions also add a custom section named `go:buildid`.
+- .NET (Blazor WebAssembly): A `dotnet.wasm` or `dotnet.native.wasm` file loaded from a `_framework/` path. Before .NET 10, a `blazor.boot.json` manifest is also present. From .NET 10 the boot configuration is inlined into `dotnet.js`.
+- AssemblyScript: Release builds have almost no markers: typically a single `env.abort` import and a `memory` export. Debug builds keep paths such as `~lib/rt/` in the `name` section, and modules built with `--exportRuntime` export functions like `__new` and `__pin`.
 
 No single marker should be considered conclusive. The strongest identification comes from combining multiple independent indicators, such as `producers` metadata, runtime symbols, imports/exports, glue code, and deployment artifacts.
 
@@ -186,13 +186,13 @@ Names from Rust and C++ are usually mangled. Recovered names such as `check_lice
 
 WebAssembly modules often contain hardcoded infrastructure details. Typical examples include:
 
-- Backend API base URLs and paths (`https://api.example.com/v2/`, `/internal/admin/`).
+- Back-end API base URLs and paths (`https://api.example.com/v2/`, `/internal/admin/`).
 - WebSocket and other non-HTTP endpoints (`wss://realtime.example.com`).
 - Staging, development, or internal hostnames (`build-server.corp.local`, `staging-api.example.com`).
 - Private IP addresses and ports (`10.x.x.x`, `172.16-31.x.x`, `192.168.x.x`).
 - Third-party service URLs, such as analytics, license-check, or update servers.
 
-Extracting this routing information maps the application's backend architecture and can reveal endpoints that are not referenced anywhere in the visible JavaScript.
+Extracting this routing information maps the application's back-end architecture and can reveal endpoints that are not referenced anywhere in the visible JavaScript.
 
 #### Automated Extraction
 

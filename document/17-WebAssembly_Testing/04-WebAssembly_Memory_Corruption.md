@@ -33,7 +33,7 @@ Note: This test case assumes familiarity with the static inspection and runtime 
 
 ### Testing for Stack Buffer Overflows and Host Sink Escalation
 
-When local arrays and variables have their addresses taken in C/C++, compilers allocate them on the unmanaged shadow stack inside linear memory. However, C and C++ do not guarantee the relative ordering, adjacency, or placement direction of local variables, and compiler optimizations or stack-slot coloring can reorder variables across frames. When an overflowed input buffer happens to reside at a lower linear-memory address than a sensitive local variable or pointer, an unbounded write (e.g., via `strcpy`, `sprintf`, or `strncpy` where the length parameter is derived from `strlen(source)` rather than the destination capacity) overflows upward into adjacent stack variables or corrupts writable `.data` segments.
+When local arrays and variables have their addresses taken in C/C++, compilers allocate them on the unmanaged shadow stack inside linear memory. However, C and C++ do not guarantee the relative ordering, adjacency, or placement direction of local variables, and compiler optimizations or stack-slot coloring can reorder variables across frames. When an overflowed input buffer happens to reside at a lower linear-memory address than a sensitive local variable or pointer, an unbounded write (for example, via `strcpy`, `sprintf`, or `strncpy` where the length parameter is derived from `strlen(source)` rather than the destination capacity) overflows upward into adjacent stack variables or corrupts writable `.data` segments.
 
 Memory corruption inside the Wasm sandbox escalates into a critical host vulnerability when corrupted memory is passed back to JavaScript glue code, such as Document Object Model (DOM) sinks, or evaluated via toolchain macros such as Emscripten's `EM_ASM`.
 
@@ -78,7 +78,7 @@ To test and exploit this condition:
 
 In raw `wasm-ld` invocations and legacy or custom toolchain builds compiled without `--stack-first`, the shadow stack is placed after the writable `.data` and `.bss` sections and grows downward toward them. Unbounded recursion or large dynamic stack frames (`alloca`, oversized local arrays) in such builds do not crash the module: once the stack pointer descends past the bottom of the stack region, each new frame silently overwrites globals and static data.
 
-When evaluating or constructing recursion test cases, note that optimizing compilers can eliminate unused stack buffers via dead-store elimination or collapse recursive calls via tail-call optimization. To reliably accumulate shadow-stack frames, the buffer must be preserved in linear memory (e.g., via `volatile` stores) and read after the recursive call so the frame remains live across recursion:
+When evaluating or constructing recursion test cases, note that optimizing compilers can eliminate unused stack buffers via dead-store elimination or collapse recursive calls via tail-call optimization. To reliably accumulate shadow-stack frames, the buffer must be preserved in linear memory (for example, via `volatile` stores) and read after the recursive call so the frame remains live across recursion:
 
 ```c
 int is_admin = 0; // Zero-initialized global stored in .bss, below the shadow stack
@@ -108,7 +108,7 @@ int handle_request(int depth, const char* note) {
 To test for shadow-stack exhaustion:
 
 1. Check whether the module places the shadow stack above `.data` and `.bss` by inspecting the initial value of the stack pointer (`global[0]`) relative to data segment offsets, and disassemble the target recursive function (`wasm2wat` or `wasm-objdump -d`) to inspect its stack-pointer decrement (`global.get 0` / `i32.sub` / `global.set 0`) and establish the exact per-frame stack consumption in the compiled Wasm binary rather than relying on source-level estimates.
-2. Drive the recursion depth or allocation size from user input until the cumulative frame size crosses the bottom of the stack region (e.g., submit `depth` values in increasing steps).
+2. Drive the recursion depth or allocation size from user input until the cumulative frame size crosses the bottom of the stack region (for example, submit `depth` values in increasing steps).
 3. Verify whether the global (`is_admin`) now holds attacker-influenced frame contents instead of the module trapping (a clean crash indicates the depth bound remained within the stack region or hit address `0`, not that the recursion flaw is absent).
 4. Confirm that the corruption is silent in uninstrumented builds: builds compiled with `-sSTACK_OVERFLOW_CHECK` or `-sASSERTIONS` abort with `Stack overflow!` when Emscripten's stack cookies are clobbered, whereas uninstrumented builds without `--stack-first` corrupt `.data` and `.bss` without any error.
 5. Contrast against a `--stack-first` build, where downward overflow immediately passes below address `0` and traps with `RuntimeError: memory access out of bounds`.
@@ -184,7 +184,7 @@ void store_note(int size, char* note) {
 
 To test for Heap UAF:
 
-1. Identify workflows where an object or structure is freed (`close_session`), but references to the pointer remain accessible to validation routines (e.g., an authorization check reading `active_session->role`).
+1. Identify workflows where an object or structure is freed (`close_session`), but references to the pointer remain accessible to validation routines (for example, an authorization check reading `active_session->role`).
 2. Trigger the deallocation function to place the target chunk into the allocator's freelist, minimizing intervening allocations that could consume or split the freed chunk.
 3. Trigger a user-controlled allocation (`store_note`) requesting a byte size matching the freed structure's size class (`40` bytes), and verify the pointer address returned by `malloc` (via runtime inspection, memory hooks, or observing overlapping reads/writes) to confirm that the allocator reassigned the freed chunk's linear memory address rather than assuming immediate reuse.
 4. Populate the new allocation with padding aligned to the target struct's layout (`32` bytes of `'A'` followed by `"admin"`).
@@ -197,7 +197,7 @@ A closely related condition is the double free (`free()` invoked twice on the sa
 
 ### Testing for Format String Vulnerabilities in Linear Memory
 
-When C/C++ functions pass user-controlled strings directly as the format argument to `printf`, `sprintf`, or `snprintf` (e.g., `printf(user_input)`), the WebAssembly module can be vulnerable to format string attacks, though reachability differs from traditional native architectures.
+When C/C++ functions pass user-controlled strings directly as the format argument to `printf`, `sprintf`, or `snprintf` (for example, `printf(user_input)`), the WebAssembly module can be vulnerable to format string attacks, though reachability differs from traditional native architectures.
 
 Under the LLVM WebAssembly C ABI, fixed function parameters are passed in virtual locals (inaccessible to `va_arg`), while variadic arguments (`...`) are written by the caller into a linear-memory buffer (typically on the shadow stack) and passed to the callee via a hidden pointer (`va_list`). Consequently, `va_arg` traverses linear memory starting from that caller-provided buffer pointer rather than unconditionally walking up the shadow stack. When a vulnerable call passes no variadic arguments at all (such as `printf(user_input)`), the compiler typically passes `0` as the variadic pointer—causing `va_arg` to read upward from linear memory address `0` (which is readable in standard Wasm unless guarded) rather than from the caller's stack frame. (Emscripten's musl-based `libc` supports `%n` unconditionally and single-digit positional parameters such as `%2$n`, so write specifiers remain available in default builds.)
 
@@ -227,7 +227,7 @@ To test for cross-boundary integer truncation and internal overflows:
     - In JavaScript: `4294967297 == 1` evaluates to `false`, and `4294967297 >= 0` evaluates to `true`, bypassing the filter.
     - Across the Wasm boundary: The `i32` parameter truncates the upper bits, converting `4294967297` directly into `1` inside the C function and returning the restricted array element (`records[1]`).
 
-2. Allocation size wrap-around: When an exported Wasm function calculates buffer sizes internally (e.g., `malloc(len + 1)` or `malloc(count * 4)`), pass boundary values such as `0xFFFFFFFF` (`-1` / `4294967295`) or `0x40000001` (`1073741825`) to wrap 32-bit multiplication or addition, resulting in an undersized heap allocation followed by an out-of-bounds heap write.
+2. Allocation size wrap-around: When an exported Wasm function calculates buffer sizes internally (for example, `malloc(len + 1)` or `malloc(count * 4)`), pass boundary values such as `0xFFFFFFFF` (`-1` / `4294967295`) or `0x40000001` (`1073741825`) to wrap 32-bit multiplication or addition, resulting in an undersized heap allocation followed by an out-of-bounds heap write.
 
 ### Analysis Notes and Limitations
 
