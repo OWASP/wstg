@@ -51,7 +51,7 @@ To trigger error messages:
 - Try sending a request that breaks the HTTP specifications ([RFC 9110](https://www.rfc-editor.org/rfc/rfc9110) for semantics, [RFC 9112](https://www.rfc-editor.org/rfc/rfc9112) for HTTP/1.1 message syntax). Examples include a very large path (414), oversized headers or cookies (431), an oversized body (413), a broken header format, an invalid method, or a changed HTTP version.
     - Even if the application handles errors, malformed HTTP requests may reveal the integrated web server if it handles the request and developers have not overridden its error responses.
     - Compare the error pages returned by each layer (CDN, WAF, proxy, application server) to identify the components in the stack and, in some cases, the origin server behind them.
-    - Malformed requests over HTTP/2 and HTTP/3 (e.g. invalid pseudo-headers) and request smuggling or desync probes can also cause a front-end or back-end component to return its own error page.
+    - Malformed requests over HTTP/2 and HTTP/3 (e.g., invalid pseudo-headers) and request smuggling or desync probes can also cause a front-end or back-end component to return its own error page.
 
 ### Applications
 
@@ -81,7 +81,7 @@ Frameworks and runtimes often ship with detailed error pages, interactive debugg
 - Spring Boot Actuator endpoints and default error pages that include `trace` or `message` fields.
 - Ruby on Rails development error pages.
 - ASP.NET developer exception pages.
-- Node.js frameworks (e.g. Express, Next.js) running in development mode, which return stack traces by default.
+- Node.js frameworks (e.g., Express, Next.js) running in development mode, which return stack traces by default.
 
 See also [Enumerate Infrastructure and Application Admin Interfaces](../06-Configuration_and_Deployment_Management/04-Enumerate_Infrastructure_and_Application_Admin_Interfaces.md) and [Review Web Page Content for Information Leakage](../05-Information_Gathering/05-Review_Web_Page_Content_for_Information_Leakage.md).
 
@@ -100,7 +100,7 @@ APIs often return structured errors that expose more than intended:
 
 ### Fail-Open Behavior
 
-Trigger an error and observe whether security controls still apply. Check whether an authentication, authorization, rate limiting, or validation step is skipped when an exception occurs (e.g. a malformed token, an unavailable backing service, or a timeout), and the request is then processed as if the check had passed.
+Trigger an error and observe whether security controls still apply. Check whether an authentication, authorization, rate limiting, or validation step is skipped when an exception occurs (e.g., a malformed token, an unavailable backing service, or a timeout), and the request is then processed as if the check had passed.
 
 ### Tools
 
