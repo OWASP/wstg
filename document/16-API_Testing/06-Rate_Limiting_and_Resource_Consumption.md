@@ -255,7 +255,7 @@ curl -s -o /dev/null -w "%{http_code} Size:%{size_upload} Time:%{time_total}\n" 
 
 Also test:
 
-- Rapid successive uploads of small files (100 requests in 10 seconds).
+- Rapid successive uploads of small files (100 requests in ten seconds).
 - A `Content-Length` header larger than the data actually sent, which keeps the connection waiting for the remaining bytes. Observe how long the server holds the connection open before timing out.
 
 ### Test Response Size Limits

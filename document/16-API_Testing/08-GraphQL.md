@@ -260,7 +260,7 @@ Knowing which server implementation is behind the endpoint tells you which defau
 
 #### Introspection Conclusion
 
-Introspection is a useful tool that allows users to gain more information about the GraphQL deployment. However, this will also allow malicious users to gain access to the same information. The best practice is to limit access to the introspection queries, since some tools or requests might fail if this feature is disabled altogether. As GraphQL usually bridges to the backend APIs of the system, it's better to enforce strict access control.
+Introspection is a useful tool that allows users to gain more information about the GraphQL deployment. However, this will also allow malicious users to gain access to the same information. The best practice is to limit access to the introspection queries, since some tools or requests might fail if this feature is disabled altogether. As GraphQL usually bridges to the back end APIs of the system, it's better to enforce strict access control.
 
 Disabling introspection alone is not sufficient. Disable field suggestions in production as well, since they independently allow schema enumeration.
 
@@ -268,7 +268,7 @@ Disabling introspection alone is not sufficient. Disable field suggestions in pr
 
 Introspection is the first place to look for authorization problems. As noted, access to introspection should be restricted as it allows for data extraction and data gathering. Once a tester has access to the schema and knowledge of the sensitive information there is to extract, they should then send queries that will not be blocked due to insufficient privileges. GraphQL does not enforce permissions by default, and so it is up to the application to perform authorization enforcement.
 
-In the earlier examples, the output of the introspection query shows there is a query called `auth`. This seems like a good place to extract sensitive information such as API tokens, passwords, etc. Calling it without any authentication returns a token:
+In the earlier examples, the output of the introspection query shows there is a query called `auth`. This seems like a good place to extract sensitive information such as API tokens or passwords. Calling it without any authentication returns a token:
 
 ```graphql
 query getAccessToken {
@@ -331,7 +331,7 @@ All of the Dogs in the list belong to Benoit, and not to the auth token owner. I
 
 ### Injection
 
-GraphQL is the implementation of the API layer of an application, and as such, it usually forwards the requests to a backend API or the database directly. This allows you to utilize any underlying vulnerability such as SQL injection, command injection, cross-site scripting, etc. Using GraphQL just changes the entry point of the malicious payload.
+GraphQL is the implementation of the API layer of an application, and as such, it usually forwards the requests to a back-end API or the database directly. This allows you to utilize any underlying vulnerability such as SQL injection, command injection, or cross-site scripting. Using GraphQL just changes the entry point of the malicious payload.
 
 You can refer to other scenarios within the OWASP testing guide to get some ideas.
 
