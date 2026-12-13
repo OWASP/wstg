@@ -262,8 +262,9 @@ Finally, note that you may need to combine different special characters and OS c
 ## Blind Command Injection
 
 Sometimes the output of the injected command does not appear in the web server's HTTP response. In that case, confirm whether the injection succeeded in another way, such as with `HTTP`, `DNS`, or `SMTP` remote servers under your control.  
-You can also use time delay system commands like `sleep` (Linux), `timeout` (Windows), or network utility like `ping`.  
-For instance, execute `;sleep(5)`. If the web server waits five seconds before sending a response, it is vulnerable to blind command injection.  
+You can also use time delay commands. On Linux, use `sleep`. On Windows, use `ping`, because `timeout` exits immediately when its input is redirected, which is common for processes started by a server.
+
+For instance, inject `;sleep 5` on Linux or `& ping -n 6 127.0.0.1` on Windows (about five seconds). If the web server waits about five seconds before sending a response, it is vulnerable to blind command injection.  
 You can also redirect the output of the injected command to the web server's web root. `;whoami>/var/www/html/poc.txt;`  
 Then execute `curl http://website.com/poc.txt`. If you can retrieve the file, the web server is vulnerable to blind command injection.
 
