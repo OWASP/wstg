@@ -1,22 +1,22 @@
 # F. Leveraging Dev Tools {#leveraging-dev-tools}
 
-This appendix outlines various details for use of in browser Developer Tool functionality to aid in security testing activities.
+This appendix outlines various details for using in-browser Developer Tools functionality to aid in security testing activities.
 
-Obviously in browser functionality is not a substitute for: DAST (Dynamic Application Security Testing) tools, SAST (Static Application Security Testing) tools, or a tester's experience, however, it can be leveraged for some testing activities and report production related tasks.
+In-browser functionality is not a substitute for Dynamic Application Security Testing (DAST) tools, Static Application Security Testing (SAST) tools, or a tester's experience. However, it can be leveraged for some testing activities and report production related tasks.
 
 ## Accessing Dev Tools
 
-Opening Dev Tools can be accomplished in a number of ways.
+You can open Dev Tools in several ways.
 
 1. Via the keyboard shortcut `F12`.
 2. Via the keyboard shortcut `ctrl` + `shift` + `i` on Windows.
-3. Via the keyboard short cut `cmd` + `option` + `i` on Mac.
+3. Via the keyboard shortcut `cmd` + `option` + `i` on Mac.
 4. Via the web page right-click context menu and then selecting `Inspect` in Google Chrome.
 5. Via the web page right-click context menu and then selecting `Inspect Element` in Mozilla Firefox.
 6. Via the triple dot 'kabob' menu in Google Chrome then selecting `More Tools` and then `Developer Tools`.
 7. Via the triple line 'hamburger' (or 'pancake') menu in Mozilla Firefox then selecting `Web Developer` and then `Toggle Tools`.
 
-> NOTE: The majority of the instructions below assume that Dev Tools is already open or active.
+> Note: The majority of the instructions below assume that Dev Tools is already open or active.
 
 ## Capabilities
 
@@ -34,7 +34,7 @@ Opening Dev Tools can be accomplished in a number of ways.
 | Encoding and Decoding | Y       | Y       | Y      |
 | Responsive Design Mode| Y       | Y       | Y      |
 
-`*` Anything that applies to Google Chrome should be applicable to all Chromium based applications. (Which includes Microsoft rebadging Edge around 2019/2020.)
+`*` Anything that applies to Google Chrome should be applicable to all Chromium-based applications. This includes Microsoft Edge, which moved to Chromium around 2019 and 2020.
 
 ## User-Agent Switching
 
@@ -45,8 +45,8 @@ Opening Dev Tools can be accomplished in a number of ways.
 ### Google Chrome
 
 1. Click on triple dot 'kabob' menu on the right side of the Developer Tools pane, select `More tools` then select `Network conditions`.
-2. Un-check the "Select automatically" checkbox.
-3. Select the user agent from dropdown menu or enter a custom user agent
+2. Clear the "Select automatically" checkbox.
+3. Select the user agent from dropdown menu or enter a custom user agent.
 
 ![User-Agent selection dropdown menu in Google Chrome](images/f-chrome_devtools_ua_switch.png)\
 *Figure 19.F-1: Google Chrome Dev Tools User-Agent Switching Functionality*
@@ -55,7 +55,7 @@ Opening Dev Tools can be accomplished in a number of ways.
 
 1. Navigate to Firefox’s `about:config` page and click `I accept the risk!`.
 2. Enter `general.useragent.override` into the search field.
-3. Look for `general.useragent.override`, if you can't see this preference, look for one that show a set of radio buttons `Boolean, Number, String` select `String` then click the plus sign `Add` button on the `about:config` page.
+3. Look for `general.useragent.override`, if you can't see this preference, look for one that shows a set of radio buttons `Boolean, Number, String` select `String` then click the plus sign `Add` button on the `about:config` page.
 4. Set the value of `general.useragent.override` to whatever [User-Agent](https://developers.whatismybrowser.com/useragents/explore/) you might need.
 
 ![User-Agent configuration preference in Mozilla Firefox](images/f-firefox_ua_switch.png)\
@@ -103,7 +103,7 @@ Later click on the garbage can `Delete` button to the right of the `general.user
 1. Click the `Application` tab.
 2. Expand `Cookies` under the `Storage` heading.
 3. Select the relevant domain name.
-4. Double click in the `Value` column to edit any cookie value.
+4. Double-click in the `Value` column to edit any cookie value.
 
 > Note: Cookies can be deleted once selected by pressing the `delete` key, or from the right-click context menu.
 
@@ -112,7 +112,7 @@ Later click on the garbage can `Delete` button to the right of the `general.user
 1. Click the `Storage` tab.
 2. Expand the `Cookies` section.
 3. Select the relevant domain name.
-4. Double click in the `Value` column to edit any cookie value.
+4. Double-click in the `Value` column to edit any cookie value.
 
 > Note: Cookies can be deleted once selected by pressing the `delete` key, or with various options from the right-click context menu.
 
@@ -130,8 +130,8 @@ Later click on the garbage can `Delete` button to the right of the `general.user
 1. Click the `Application` tab.
 2. Expand `Local Storage` under the `Storage` heading.
 3. Select the relevant domain name.
-4. Double click in the `Value` column to edit any cookie value.
-5. Double click in the applicable Cell to edit the `Key` or `Value`.
+4. Double-click in the `Value` column to edit any cookie value.
+5. Double-click in the applicable Cell to edit the `Key` or `Value`.
 
 > Note: Editing `Session Storage` or `Index DB` follows essentially the same steps.
 >
@@ -142,7 +142,7 @@ Later click on the garbage can `Delete` button to the right of the `general.user
 1. Click the `Storage` tab.
 2. Expand the `Local Storage` section.
 3. Select the relevant domain name.
-4. Double click in the applicable Cell to edit the `Key` or `Value`.
+4. Double-click in the applicable Cell to edit the `Key` or `Value`.
 
 > Note: Editing `Session Storage` or `Index DB` follows essentially the same steps.
 >
@@ -184,7 +184,7 @@ All major browsers support manipulating CSS leveraging the Dev Tools Console and
 ### Google Chrome
 
 1. On the `Networking` tab in Dev Tools select any URL or request.
-2. In the lower right hand pane select the `Headers` tab.
+2. In the lower right-hand pane select the `Headers` tab.
 
 ![Headers View in Google Chrome](images/f-chrome_devtools_headers.png)\
 *Figure 19.F-4: Google Chrome Headers View*
@@ -192,7 +192,7 @@ All major browsers support manipulating CSS leveraging the Dev Tools Console and
 ### Mozilla Firefox
 
 1. On the `Networking` tab in Dev Tools select any URL or request.
-2. In the lower right hand pane select the `Headers` tab.
+2. In the lower right-hand pane select the `Headers` tab.
 
 ![Headers View in Mozilla Firefox](images/f-firefox_devtools_headers.png)\
 *Figure 19.F-5: Mozilla Firefox Headers View*
