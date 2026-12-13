@@ -10,7 +10,7 @@ Session fixation is enabled by the insecure practice of preserving the same valu
 
 In the generic exploit of session fixation vulnerabilities, an attacker can obtain a set of session cookies from the target site without first authenticating. The attacker can then force these cookies into the victim's browser using different techniques. If the victim later authenticates at the target site and the cookies are not refreshed upon login, the victim will be identified by the session cookies chosen by the attacker. The attacker is then able to impersonate the victim with these known cookies.
 
-This issue can be fixed by refreshing the session cookies after the authentication process. Alternatively, the attack can be prevented by ensuring the integrity of session cookies. When considering network attackers, i.e., attackers who control the network used by the victim, use full [HSTS](https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security) or add the`__Host-` / `__Secure-` prefix to the cookie name.
+This issue can be fixed by refreshing the session cookies after the authentication process. Alternatively, the attack can be prevented by ensuring the integrity of session cookies. When considering network attackers, i.e., attackers who control the network used by the victim, use full [HSTS](https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security) or add the `__Host-` / `__Secure-` prefix to the cookie name.
 
 Full HSTS adoption occurs when a host activates HSTS for itself and all its sub-domains. This is described in a paper called *Testing for Integrity Flaws in Web Sessions* by Stefano Calzavara, Alvise Rabitti, Alessio Ragazzo, and Michele Bugliesi.
 
@@ -32,56 +32,53 @@ Host: www.example.com
 
 They will obtain the following response:
 
-```html
+```http
 HTTP/1.1 200 OK
-Date: Wed, 14 Aug 2008 08:45:11 GMT
-Server: IBM_HTTP_Server
-Set-Cookie: JSESSIONID=0000d8eyYq3L0z2fgq10m4v-rt4:-1; Path=/; secure
-Cache-Control: no-cache="set-cookie,set-cookie2"
-Expires: Thu, 01 Dec 1994 16:00:00 GMT
-Keep-Alive: timeout=5, max=100
-Connection: Keep-Alive
-Content-Type: text/html;charset=Cp1254
-Content-Language: en-US
+Content-Type: text/html; charset=UTF-8
+Cache-Control: no-store
+Set-Cookie: JSESSIONID=6F1C3A0B9E2D47A58C0F2B7D4E91A3C6; Path=/; Secure; HttpOnly; SameSite=Lax
 ```
 
-The application sets a new session identifier, `JSESSIONID=0000d8eyYq3L0z2fgq10m4v-rt4:-1`, for the client.
+The application sets a new session identifier, `JSESSIONID=6F1C3A0B9E2D47A58C0F2B7D4E91A3C6`, for the client.
 
-Next, if the tester successfully authenticates to the application with the following POST to `https://www.example.com/authentication.php`:
+Next, if the tester successfully authenticates to the application with the following POST to `https://www.example.com/login`:
 
 ```http
-POST /authentication.php HTTP/1.1
+POST /login HTTP/1.1
 Host: www.example.com
 [...]
-Referer: https://www.example.com
-Cookie: JSESSIONID=0000d8eyYq3L0z2fgq10m4v-rt4:-1
+Referer: https://www.example.com/login
+Cookie: JSESSIONID=6F1C3A0B9E2D47A58C0F2B7D4E91A3C6
 Content-Type: application/x-www-form-urlencoded
-Content-length: 57
+Content-Length: 34
 
-Name=Meucci&wpPassword=secret!&wpLoginattempt=Log+in
+username=victim&password=Secret123
 ```
 
 The tester observes the following response from the server:
 
 ```http
-HTTP/1.1 200 OK
-Date: Thu, 14 Aug 2008 14:52:58 GMT
-Server: Apache/2.2.2 (Fedora)
-X-Powered-By: PHP/5.1.6
-Content-language: en
-Cache-Control: private, must-revalidate, max-age=0
-X-Content-Encoding: gzip
-Content-length: 4090
-Connection: close
-Content-Type: text/html; charset=UTF-8
-...
-HTML data
-...
+HTTP/1.1 302 Found
+Location: /account
+Cache-Control: no-store
+Content-Length: 0
 ```
 
 As no new cookie has been issued upon a successful authentication, the tester knows that it is possible to perform session hijacking unless the integrity of the session cookie is ensured.
 
 The tester can send a valid session identifier to a user (possibly using a social engineering trick), wait for them to authenticate, and subsequently verify that privileges have been assigned to this cookie.
+
+By contrast, an application that is not vulnerable issues a new session identifier in the response to a successful login:
+
+```http
+HTTP/1.1 302 Found
+Location: /account
+Cache-Control: no-store
+Set-Cookie: JSESSIONID=A84E02D7C51B4F3996E2B0C7D18F5A21; Path=/; Secure; HttpOnly; SameSite=Lax
+Content-Length: 0
+```
+
+In this case, the tester should also confirm that the pre-login identifier is no longer accepted, for example by replaying a request to an authenticated page with `JSESSIONID=6F1C3A0B9E2D47A58C0F2B7D4E91A3C6`.
 
 ### Test with Forced Cookies
 
