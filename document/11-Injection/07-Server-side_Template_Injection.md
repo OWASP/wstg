@@ -6,7 +6,7 @@
 
 ## Summary
 
-Web applications commonly use server-side templating technologies (Jinja2, Twig, FreeMaker, etc.) to generate dynamic HTML responses. Server-side Template Injection vulnerabilities (SSTI) occur when user input is embedded in a template in an unsafe manner and results in remote code execution on the server. Any features that support advanced user-supplied markup may be vulnerable to SSTI including wiki-pages, reviews, marketing applications, CMS systems etc. Some template engines employ various mechanisms (eg. sandbox, allow listing, etc.) to protect against SSTI.
+Web applications commonly use server-side templating technologies (such as Jinja2, Twig, and FreeMarker) to generate dynamic HTML responses. Server-side Template Injection vulnerabilities (SSTI) occur when user input is embedded in a template in an unsafe manner and results in remote code execution on the server. Any features that support advanced user-supplied markup may be vulnerable to SSTI including wiki pages, reviews, marketing applications, and content management systems (CMS). Some template engines employ protection mechanisms against SSTI, such as sandboxing or allowlisting.
 
 ### Example - Twig
 
@@ -71,7 +71,7 @@ a{{7*7}}
 {var} ${var} {{var}} <%var%> [% var %]
 ```
 
-Expression syntax is not the only reachable surface. Apache Velocity and FreeMarker also evaluate *directive* syntax, which none of the probes above will trigger. An assignment directive stores its result instead of printing it, so pair it with an interpolation to make the value observable:
+Expression syntax is not the only reachable surface. Apache Velocity and FreeMarker also evaluate directive syntax, which none of the probes above will trigger. An assignment directive stores its result instead of printing it, so pair it with an interpolation to make the value observable:
 
 ```text
 #set($x=7*7)$x
@@ -111,12 +111,12 @@ Based on the information from the previous step now the tester has to identify w
 
 The main goal in this step is to identify to gain further control on the server with an RCE exploit by studying the template documentation and research. Key areas of interest are:
 
-- **For template authors** sections covering basic syntax.
-- **Security considerations** sections.
+- "For template authors" sections covering basic syntax.
+- "Security considerations" sections.
 - Lists of built-in methods, functions, filters, and variables.
 - Lists of extensions/plugins.
 
-The tester can also identify what other objects, methods and properties can be exposed by focusing on the `self` object. If the `self` object is not available and the documentation does not reveal the technical details, a brute force of the variable name is recommended. Once the object is identified the next step is to loop through the object to identify all the methods, properties and attributes that are accessible through the template engine. This could lead to other kinds of security findings including privilege escalations, information disclosure about application passwords, API keys, configurations and environment variables, etc.
+The tester can also identify what other objects, methods and properties can be exposed by focusing on the `self` object. If the `self` object is not available and the documentation does not reveal the technical details, a brute force of the variable name is recommended. Once the object is identified the next step is to loop through the object to identify all the methods, properties and attributes that are accessible through the template engine. This could lead to other kinds of security findings including privilege escalations, information disclosure about application passwords, API keys, configurations, and environment variables.
 
 ## Tools
 

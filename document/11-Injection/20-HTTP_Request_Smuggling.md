@@ -6,7 +6,7 @@
 
 ## Summary
 
-HTTP Request Smuggling is a class of vulnerabilities caused by inconsistencies in how HTTP requests are parsed by frontend and backend components. When intermediaries such as reverse proxies, load balancers, or API gateways interpret request boundaries differently from backend servers, attackers may inject or "smuggle" hidden requests that are processed out of sequence.
+HTTP Request Smuggling is a class of vulnerabilities caused by inconsistencies in how HTTP requests are parsed by front-end and back-end components. When intermediaries such as reverse proxies, load balancers, or API gateways interpret request boundaries differently from back-end servers, attackers may inject or "smuggle" hidden requests that are processed out of sequence.
 
 Modern infrastructures significantly expand the attack surface by introducing HTTP/2, protocol downgrades (HTTP/2 → HTTP/1.1), and cleartext upgrades (H2C), where request normalization and translation logic frequently diverges from RFC expectations.
 
@@ -24,12 +24,12 @@ These behaviors can lead to persistent desynchronization, cache poisoning, crede
 
 ## Test Objectives
 
-- Identify request boundary inconsistencies between frontend and backend components
+- Identify request boundary inconsistencies between front-end and back-end components
 - Detect classic CL/TE desynchronization vulnerabilities
 - Evaluate protocol translation logic (HTTP/2 → HTTP/1.1)
 - Assess H2C upgrade handling and downgrade safety
 - Identify endpoints that ignore the request body (CL.0) and whether a browser can be made to desynchronize its own connection
-- Confirm backend request queue poisoning
+- Confirm back-end request queue poisoning
 
 ## How to Test
 
@@ -37,7 +37,7 @@ These behaviors can lead to persistent desynchronization, cache poisoning, crede
 
 #### CL.TE Desynchronization
 
-In a CL.TE scenario, the frontend uses `Content-Length` to determine request size, while the backend honors `Transfer-Encoding`.
+In a CL.TE scenario, the front end uses `Content-Length` to determine request size, while the back end honors `Transfer-Encoding`.
 
 ```http
 POST / HTTP/1.1
@@ -53,13 +53,13 @@ Foo: x
 
 Expected Result:
 
-- Backend stops parsing at the `0` chunk
+- The back end stops parsing at the `0` chunk
 - Smuggled request remains buffered
 - Subsequent legitimate requests are corrupted or return unexpected responses (e.g., 404)
 
 #### TE.CL Desynchronization
 
-In a TE.CL scenario, the frontend processes chunked encoding correctly, but the backend relies on `Content-Length`.
+In a TE.CL scenario, the front end processes chunked encoding correctly, but the back end relies on `Content-Length`.
 
 ```http
 POST / HTTP/1.1
@@ -76,7 +76,7 @@ Content-Length: 0
 
 Expected Result:
 
-- Backend stops early
+- The back end stops early
 - Remaining payload is interpreted as a new request
 - Unauthorized endpoint access or request poisoning may occur
 
@@ -107,28 +107,28 @@ Foo: bar
 
 #### HTTP/2 to HTTP/1.1 Desynchronization
 
-In many deployments, clients communicate with edge servers using HTTP/2, while backend services still operate over HTTP/1.1. During protocol translation, intermediaries must reconstruct HTTP/1.1 requests from HTTP/2 frames.
+In many deployments, clients communicate with edge servers using HTTP/2, while back-end services still operate over HTTP/1.1. During protocol translation, intermediaries must reconstruct HTTP/1.1 requests from HTTP/2 frames.
 
 Common failure points include:
 
 - Incorrect reconstruction of `Content-Length`
 - Reintroduction of hop-by-hop headers
-- Multiple logical requests collapsed into a single backend request
+- Multiple logical requests collapsed into a single back-end request
 
 > Note: HTTP/2 downgrading is not inherently vulnerable by itself.  
-> Exploitation becomes possible when protocol translation reconstructs an HTTP/1.1 request that violates backend parsing assumptions, leading to request boundary desynchronization.
+> Exploitation becomes possible when protocol translation reconstructs an HTTP/1.1 request that violates back-end parsing assumptions, leading to request boundary desynchronization.
 
 Testing Approach:
 
 - Send multiple HTTP/2 DATA frames with conflicting length semantics
-- Observe backend behavior via timing discrepancies or response splitting
+- Observe back-end behavior via timing discrepancies or response splitting
 - Monitor for request queue poisoning
 
 ##### Example: HTTP/2 Downgrade Smuggling via Request Reconstruction
 
-In this scenario, the client communicates with the frontend over HTTP/2, while the backend only supports HTTP/1.1. The intermediary reconstructs an HTTP/1.1 request from multiple HTTP/2 DATA frames.
+In this scenario, the client communicates with the front end over HTTP/2, while the back end only supports HTTP/1.1. The intermediary reconstructs an HTTP/1.1 request from multiple HTTP/2 DATA frames.
 
-**HTTP/2 (Conceptual Representation):**
+HTTP/2 request (conceptual representation):
 
 - DATA frame 1:
 
@@ -143,7 +143,7 @@ GET /admin HTTP/1.1
 Host: internal
 ```
 
-**Reconstructed HTTP/1.1 Request (Backend View):**
+HTTP/1.1 request as reconstructed by the back end:
 
 ```http
 POST / HTTP/1.1
@@ -154,16 +154,16 @@ GET /admin HTTP/1.1
 Host: internal
 ```
 
-If the frontend treats the request as complete while the backend continues parsing buffered data, the second request may be processed out of sequence, resulting in request smuggling.
+If the front end treats the request as complete while the back end continues parsing buffered data, the second request may be processed out of sequence, resulting in request smuggling.
 
 > Implicit Downgrades:
-> Even in the absence of an explicit `Upgrade: h2c` mechanism, many CDNs and reverse proxies silently downgrade HTTP/2 client connections to HTTP/1.1 when forwarding requests to backend services.  
+> Even in the absence of an explicit `Upgrade: h2c` mechanism, many CDNs and reverse proxies silently downgrade HTTP/2 client connections to HTTP/1.1 when forwarding requests to back-end services.  
 > These implicit downgrades expand the smuggling attack surface, especially when combined with connection reuse and insufficient request normalization.
 
 #### H2C Smuggling (Cleartext HTTP/2 Upgrade)
 
 H2C allows upgrading an HTTP/1.1 connection to HTTP/2 using the `Upgrade: h2c` mechanism.  
-Unlike protocol downgrades, H2C smuggling occurs during an in-place protocol transition, where frontend and backend components may temporarily disagree on the active parsing state of the same connection, potentially leaving residual bytes in the backend buffer.
+Unlike protocol downgrades, H2C smuggling occurs during an in-place protocol transition, where front-end and back-end components may temporarily disagree on the active parsing state of the same connection, potentially leaving residual bytes in the back-end buffer.
 
 ```http
 POST / HTTP/1.1
@@ -181,7 +181,7 @@ Host: internal
 Risk Factors:
 
 - Partial upgrade acceptance
-- Backend continues parsing as HTTP/1.1
+- The back end continues parsing as HTTP/1.1
 - Smuggled request processed post-upgrade
 
 #### Request Queue Poisoning via Protocol Downgrade
@@ -192,11 +192,11 @@ Some proxies downgrade HTTP/2 requests to HTTP/1.1 but fail to fully sanitize:
 - Duplicated headers
 - Invalid pseudo-header ordering
 
-Attackers can exploit this to poison persistent backend connections, impacting multiple users.
+Attackers can exploit this to poison persistent back-end connections, impacting multiple users.
 
 #### CL.0 Desynchronization
 
-Some backends ignore `Content-Length` on endpoints that don't expect a body, such as static files, redirects or health checks. They answer the request right away and treat its body as the start of the next request on the same connection, even when the frontend parsed the request correctly.
+Some back ends ignore `Content-Length` on endpoints that don't expect a body, such as static files, redirects or health checks. They answer the request right away and treat its body as the start of the next request on the same connection, even when the front end parsed the request correctly.
 
 Send a request with a body to such an endpoint, followed by a normal request on the same connection. In Burp Suite Repeater, put both in a group and use "Send group in sequence (single connection)":
 
@@ -258,7 +258,7 @@ If it works, the attacker controls a response in the victim's browser for the ta
 - Normalize request handling across all intermediaries
 - Disable H2C where not required
 - Avoid protocol downgrades on untrusted connections
-- Terminate and revalidate backend connections upon parsing errors
+- Terminate and revalidate back-end connections upon parsing errors
 - Make every endpoint either read or reject a request body it doesn't use, and close the connection when in doubt
 - Use HTTP/2 end-to-end where possible, which removes most length ambiguity
 

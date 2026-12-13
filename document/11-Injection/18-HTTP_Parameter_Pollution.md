@@ -111,9 +111,9 @@ Whether or not this default behavior reveals a potential vulnerability depends o
 
 A more in-depth analysis would require three HTTP requests for each HTTP parameter:
 
-1. Submit an HTTP request containing the standard parameter name and value, and record the HTTP response. E.g. `page?par1=val1`
-2. Replace the parameter value with a tampered value, submit and record the HTTP response. E.g. `page?par1=HPP_TEST1`
-3. Send a new request combining step (1) and (2). Again, save the HTTP response. E.g. `page?par1=val1&par1=HPP_TEST1`
+1. Submit an HTTP request containing the standard parameter name and value, and record the HTTP response. For example: `page?par1=val1`
+2. Replace the parameter value with a tampered value, submit, and record the HTTP response. For example: `page?par1=HPP_TEST1`
+3. Send a new request combining step (1) and (2). Again, save the HTTP response. For example: `page?par1=val1&par1=HPP_TEST1`
 4. Compare the responses obtained during all previous steps. If the response from (3) is different from (1) and the response from (3) is also different from (2), there is an impedance mismatch that may be eventually abused to trigger HPP vulnerabilities.
 
 #### Query String and Body Parameters
@@ -150,11 +150,10 @@ Similarly to server-side HPP, manual testing is the only reliable technique to a
 
 To test for HPP client-side vulnerabilities, identify any form or action that allows user input and shows a result of that input back to the user. A search page is ideal, but a login box might not work (as it might not show an invalid username back to the user).
 
-Similarly to server-side HPP, pollute each HTTP parameter with `%26HPP_TEST` and look for *URL-decoded* occurrences of the user-supplied payload:
+Similarly to server-side HPP, pollute each HTTP parameter with `%26HPP_TEST` and look for URL-decoded occurrences of the user-supplied payload, such as:
 
 - `&HPP_TEST`
 - `&amp;HPP_TEST`
-- etc.
 
 In particular, pay attention to responses having HPP vectors within `data`, `src`, `href` attributes or form actions. Again, whether or not this default behavior reveals a potential vulnerability depends on the specific input validation, filtering, and application business logic. This can also affect query string parameters used in `XMLHttpRequest` (XHR), `fetch`, and runtime attribute creation.
 

@@ -60,7 +60,7 @@ If the parameter is used as a file path rather than a URL, see [File Inclusion](
 
 All of the payloads above can apply to any type of HTTP request, and could also be injected into header and cookie values as well.
 
-One important note on SSRF with POST requests is that the SSRF may also manifest in a blind manner, because the application may not return anything immediately. Instead, the injected data may be used in other functionality such as PDF reports, invoice or order handling, etc., which may be visible to employees or staff but not necessarily to the end user or tester.
+One important note on SSRF with POST requests is that the SSRF may also manifest in a blind manner, because the application may not return anything immediately. Instead, the injected data may be used in other functionality such as PDF reports or invoice and order handling, which may be visible to employees or staff but not necessarily to the end user or tester.
 
 You can find more on Blind SSRF [here](https://portswigger.net/web-security/ssrf/blind), or in the [references section](#references).
 

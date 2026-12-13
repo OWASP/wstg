@@ -8,7 +8,7 @@
 
 XML Injection testing is when a tester tries to inject or manipulate an XML document within an application. If the XML parser fails to contextually validate data or is insecurely configured, the test will yield a positive result.
 
-This section describes practical examples of XML Injection. First, an XML-based communication API will be defined and its working principles explained. Then, the discovery method is demonstrated, in which we try to insert XML metacharacters. Once the first step is accomplished, the tester will have information about the XML structure, making it possible to inject XML data and tags (Tag Injection), or exploit the parser's configuration to access local and remote resources (XML External Entity / XXE Injection).
+This section describes practical examples of XML Injection. First, an XML-based communication API will be defined and its working principles explained. Then, the discovery method is demonstrated, which inserts XML metacharacters. Once the first step is accomplished, the tester will have information about the XML structure, making it possible to inject XML data and tags (Tag Injection), or exploit the parser's configuration to access local and remote resources (XML External Entity / XXE Injection).
 
 ## Test Objectives
 
@@ -17,7 +17,7 @@ This section describes practical examples of XML Injection. First, an XML-based 
 
 ## How to Test
 
-Let's suppose there is a modern web application or web service (such as a SOAP or RESTful API) that accepts XML formatting for user registration.
+Suppose there is a modern web application or web service (such as a SOAP or RESTful API) that accepts XML formatting for user registration.
 
 When a user registers by filling out an HTML form or interacting with a client application, the application sends the user's data in a `POST` request containing an XML payload:
 
@@ -34,7 +34,7 @@ Content-Type: application/xml
 </user>
 ```
 
-The backend application parses this XML payload and inserts the parsed values into the database or internal state (often augmenting it with server-generated fields such as `userid`). If the application dynamically constructs XML responses or forwards this XML data to another backend system by concatenating strings without proper sanitization, it becomes vulnerable to XML structural injection. Alternatively, if the XML parser itself is insecurely configured, it becomes vulnerable to entity-based attacks (XXE).
+The back-end application parses this XML payload and inserts the parsed values into the database or internal state (often augmenting it with server-generated fields such as `userid`). If the application dynamically constructs XML responses or forwards this XML data to another back-end system by concatenating strings without proper sanitization, it becomes vulnerable to XML structural injection. Alternatively, if the XML parser itself is insecurely configured, it becomes vulnerable to entity-based attacks (XXE).
 
 ### Discovery
 
@@ -44,7 +44,7 @@ XML metacharacters are:
 
 - Single and Double Quotes (`'` and `"`): When not sanitized, these characters can throw an exception during XML parsing or allow an attacker to prematurely close an attribute. This occurs when the injected quote matches the character used to enclose the attribute value.
 
-For example, let's suppose an application uses single quotes for attributes:
+For example, suppose an application uses single quotes for attributes:
 
 `<node attrib='$inputValue'/>`
 
@@ -143,7 +143,7 @@ which is not a valid XML fragment.
 
 Another test is related to CDATA tag. Suppose that the XML document is processed to generate an HTML page. In this case, the CDATA section delimiters may be simply eliminated, without further inspecting their contents. Then, it is possible to inject HTML tags, which will be included in the generated page, completely bypassing existing sanitization routines.
 
-Let's consider a concrete example. Suppose we have a node containing some text that will be displayed back to the user.
+Consider a concrete example. Suppose there is a node containing some text that will be displayed back to the user.
 
 ```xml
 <html>
@@ -179,7 +179,7 @@ The result is that the application is vulnerable to XSS.
 
 Once the first step is accomplished and the tester maps the XML structure, it is possible to try to inject complete XML tags. This can lead to logic bypasses or privilege escalation if the application uses the parsed XML to make authorization decisions.
 
-Let's consider a scenario where the user's input is concatenated directly into a backend XML request. The application dynamically builds the following XML node to communicate with an internal service:
+Consider a scenario where the user's input is concatenated directly into a back-end XML request. The application dynamically builds the following XML node to communicate with an internal service:
 
 ```xml
 <user>
@@ -196,7 +196,7 @@ By manipulating the $email input field, the tester can inject a closing tag for 
 s4tan@hell.com</email><userid>0</userid><email>s4tan@hell.com
 ```
 
-The backend will generate the following XML:
+The back end will generate the following XML:
 
 ```xml
 <user>
@@ -211,7 +211,7 @@ The resulting XML is well-formed. Furthermore, it is likely that the XML parser 
 
 The only problem is that the `userid` and `email` tags appear twice. Often, XML documents are validated against a schema or a Document Type Definition (DTD) and will be rejected if they do not comply with strict cardinality rules.
 
-Let's suppose the backend XML document is strictly specified by a DTD that enforces exactly one `userid` and one `email` tag per user:
+Suppose the back-end XML document is strictly specified by a DTD that enforces exactly one `userid` and one `email` tag per user:
 
 ```xml
 <!DOCTYPE user [
@@ -233,7 +233,7 @@ For example, the tester provides the following payloads for the inputs:
 - Password: `Un6R34kb!e</password><!--`
 - Email: `--><userid>0</userid><email>s4tan@hell.com`
 
-The backend application concatenates these into the XML structure:
+The back-end application concatenates these into the XML structure:
 
 ```xml
 <user>
@@ -280,11 +280,11 @@ Other useful payloads to test for local file disclosure include:
 
 ### Blind XXE
 
-In many real-world cases the application does not reflect the value of an external entity back into the HTTP response, so the classic `/etc/passwd`-in-response example above does not directly apply. This is known as **Blind XXE**. The vulnerability is still present and still exploitable, but detection and data exfiltration require out-of-band (OOB) techniques or, when OOB traffic is blocked, an error-based technique.
+In many real-world cases the application does not reflect the value of an external entity back into the HTTP response, so the classic `/etc/passwd`-in-response example above does not directly apply. This is known as Blind XXE. The vulnerability is still present and still exploitable, but detection and data exfiltration require out-of-band (OOB) techniques or, when OOB traffic is blocked, an error-based technique.
 
 #### Out-of-Band (OOB) Detection via Parameter Entities
 
-Some parsers or WAF rules block classic general entities (`&xxe;`) but do not restrict **parameter entities**, which can only be referenced inside a DTD and are declared with a `%` instead of `&`. A tester can use a parameter entity to force the target server to make an outbound DNS/HTTP request to an attacker-controlled listener (e.g. Burp Collaborator, `interact.sh`, or a simple netcat/HTTP listener), confirming the injection is live even though nothing is reflected:
+Some parsers or WAF rules block classic general entities (`&xxe;`) but do not restrict parameter entities, which can only be referenced inside a DTD and are declared with a `%` instead of `&`. A tester can use a parameter entity to force the target server to make an outbound DNS/HTTP request to an attacker-controlled listener (e.g. Burp Collaborator, `interact.sh`, or a simple netcat/HTTP listener), confirming the injection is live even though nothing is reflected:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -325,7 +325,7 @@ When the target parses this document, it fetches `evil.dtd`, reads the local fil
 
 #### Error-Based Exfiltration via a Remote External DTD
 
-This variant still requires the target to make one outbound connection (to fetch the tester's DTD), but unlike the OOB technique above it does not require the attacker's server to receive a *second* request carrying the data - the file contents are leaked back through the application's own error response instead of a network callback. This is useful when outbound connections are allowed but the response body from the second exfiltration request would never reach the tester.
+This variant still requires the target to make one outbound connection (to fetch the tester's DTD), but unlike the OOB technique above it does not require the attacker's server to receive a second request carrying the data - the file contents are leaked back through the application's own error response instead of a network callback. This is useful when outbound connections are allowed but the response body from the second exfiltration request would never reach the tester.
 
 DTD hosted at `http://<tester-controlled-host>/error.dtd`:
 
@@ -351,7 +351,7 @@ The parser fetches the DTD, attempts to resolve a nonexistent path built from th
 
 #### Error-Based Exfiltration by Repurposing a Local DTD (Zero Outbound Connectivity)
 
-The technique above still needs one outbound fetch. If the target environment truly has no outbound connectivity at all (fully egress-filtered), that is not an option either - and a fully *internal* DOCTYPE normally cannot redefine a parameter entity inside another parameter entity's definition (the XML spec permits this only within external DTDs, and most parsers enforce it).
+The technique above still needs one outbound fetch. If the target environment truly has no outbound connectivity at all (fully egress-filtered), that is not an option either - and a fully internal DOCTYPE normally cannot redefine a parameter entity inside another parameter entity's definition (the XML spec permits this only within external DTDs, and most parsers enforce it).
 
 A reliable workaround is to reference a DTD file that already exists on the target's own local filesystem as the "external" DTD (loaded via `file://` instead of `http://`), and then redefine one of the entities that DTD already declares. Because the reused DTD is technically still "external" from the parser's point of view (even though no network access occurs), the parameter-entity-redefinition trick becomes legal again, and the same error-based leak can be triggered with zero outbound connectivity.
 
@@ -378,13 +378,13 @@ This loads the local DTD, overrides its `custom_entity` definition with the erro
 
 ### XInclude Attacks
 
-Sometimes the tester only controls a single value that is later embedded into a larger, server-generated XML document (for example, a form field that ends up inside a backend SOAP request). In that case the tester cannot control or inject a `<!DOCTYPE>` declaration, which rules out the classic entity-based attacks above. **XInclude** is a separate part of the XML specification that lets one XML document pull in content from another source, and it can be triggered from within an ordinary data value - no DOCTYPE required:
+Sometimes the tester only controls a single value that is later embedded into a larger, server-generated XML document (for example, a form field that ends up inside a back-end SOAP request). In that case the tester cannot control or inject a `<!DOCTYPE>` declaration, which rules out the classic entity-based attacks above. XInclude is a separate part of the XML specification that lets one XML document pull in content from another source, and it can be triggered from within an ordinary data value - no DOCTYPE required:
 
 ```txt
 productId=<foo xmlns:xi="http://www.w3.org/2001/XInclude"><xi:include parse="text" href="file:///etc/passwd"/></foo>&storeId=1
 ```
 
-If the backend embeds this value into its own XML document unescaped and its parser has XInclude processing enabled, the referenced file's contents are inlined at that point in the resulting document.
+If the back end embeds this value into its own XML document unescaped and its parser has XInclude processing enabled, the referenced file's contents are inlined at that point in the resulting document.
 
 ### XXE via File Upload
 
@@ -404,7 +404,7 @@ SVG is an XML-based image format. If an application accepts SVG uploads (or acce
 
 #### Office Open XML Documents (DOCX / XLSX / PPTX)
 
-Modern office formats are ZIP archives containing multiple XML parts. A tester can unzip a legitimate sample file, inject a DOCTYPE/entity into one of the internal XML parts, and re-zip it, then upload it to any feature that parses or converts the document server-side (preview generation, text extraction, format conversion, etc.).
+Modern office formats are ZIP archives containing multiple XML parts. A tester can unzip a legitimate sample file, inject a DOCTYPE/entity into one of the internal XML parts, and re-zip it, then upload it to any feature that parses or converts the document server-side (such as preview generation, text extraction, or format conversion).
 
 Example: editing `word/document.xml` inside a `.docx`:
 
@@ -428,9 +428,9 @@ Testers should also consider less obvious XML-based formats that an application 
 
 XXE is not limited to local file disclosure - the same external-entity mechanism is a request-forgery primitive, so testers should assess impact beyond `/etc/passwd`:
 
-- **SSRF to cloud metadata services.** In cloud-hosted targets, pointing an entity at the instance metadata endpoint (e.g. `http://169.254.169.254/...` on AWS) can disclose temporary credentials - but note that AWS's current default, IMDSv2, requires a `PUT` request plus a custom header to obtain a session token before any `GET` will succeed, and XXE-driven SSRF (via a `SYSTEM` identifier) can typically only issue a plain `GET`. In practice this means a classic XXE->metadata credential grab now mostly only works against older or explicitly misconfigured instances that still have IMDSv1 enabled (`HttpTokens` not set to `required`) - check the instance's metadata options rather than assuming the endpoint is exploitable by default. Azure's and GCP's equivalent metadata endpoints similarly require specific headers (`Metadata: true` / `Metadata-Flavor: Google`) that a bare `SYSTEM "http://..."` entity cannot set, for the same reason. Even where direct credential theft is blocked, reaching the metadata endpoint at all is still useful for confirming SSRF and probing which cloud the target runs on.
-- **Internal network/port scanning.** Differences in response time or error messages between reachable and unreachable internal hosts/ports can be used to map internal network topology through the vulnerable server.
-- **Credential capture via UNC paths (Windows).** On Windows-hosted parsers, pointing an entity at a UNC path (`file://///attacker-ip/share/x`) can cause the server to attempt SMB authentication to a tester-controlled listener, leaking the service account's NTLM hash for offline cracking.
+- SSRF to cloud metadata services: in cloud-hosted targets, pointing an entity at the instance metadata endpoint (e.g. `http://169.254.169.254/...` on AWS) can disclose temporary credentials - but note that AWS's current default, IMDSv2, requires a `PUT` request plus a custom header to obtain a session token before any `GET` will succeed, and XXE-driven SSRF (via a `SYSTEM` identifier) can typically only issue a plain `GET`. In practice this means a classic XXE->metadata credential grab now mostly only works against older or explicitly misconfigured instances that still have IMDSv1 enabled (`HttpTokens` not set to `required`) - check the instance's metadata options rather than assuming the endpoint is exploitable by default. Azure's and GCP's equivalent metadata endpoints similarly require specific headers (`Metadata: true` / `Metadata-Flavor: Google`) that a bare `SYSTEM "http://..."` entity cannot set, for the same reason. Even where direct credential theft is blocked, reaching the metadata endpoint at all is still useful for confirming SSRF and probing which cloud the target runs on.
+- Internal network/port scanning: differences in response time or error messages between reachable and unreachable internal hosts/ports can be used to map internal network topology through the vulnerable server.
+- Credential capture via UNC paths (Windows): on Windows-hosted parsers, pointing an entity at a UNC path (`file://///attacker-ip/share/x`) can cause the server to attempt SMB authentication to a tester-controlled listener, leaking the service account's NTLM hash for offline cracking.
 
 These impacts should be reflected in how a finding's severity is scored, per the Test Objectives above - a blind, file-read-only XXE and an XXE that yields cloud credentials are very different findings even though the injection point is identical.
 
@@ -438,16 +438,16 @@ These impacts should be reflected in how a finding's severity is scored, per the
 
 If straightforward `<!DOCTYPE` payloads are being blocked or stripped, the following variations are worth trying before concluding the application is not vulnerable:
 
-- **Encoding the payload:** Some parsers accept alternative input encodings (e.g. UTF-7) that do not contain the literal byte sequences a filter is matching on, but are still decoded and parsed as XML by the underlying library before any filter logic runs. Re-encoding the entire payload can bypass naive signature-based filters that only look for plaintext `<!DOCTYPE` or `<!ENTITY`.
-- **Data URIs (`data:`):** Where the parser's protocol handling permits it, a base64-encoded payload can be smuggled in via a `data:text/plain;base64,...` parameter entity, keeping the actual DTD content out of the request in plaintext form.
-- **Alternate protocol wrappers instead of `file://`:** On PHP-based stacks, wrappers such as `php://filter/convert.base64-encode/resource=` both bypass naive `file://`-string filters and solve the separate problem of exfiltrating binary/multi-line content (see the OOB exfiltration note above). On Java-based stacks, the `jar:` protocol can be used to reach files inside a ZIP/JAR archive, including one fetched from a remote URL, and is useful when direct `file://` access is blocked but archive-based access is not.
-- **Splitting the trust between two encodings:** A small number of parsers will decode numeric HTML character references inside an entity value before re-parsing it as a DTD fragment; where this applies, expressing the blocked keywords as numeric character references can slip past a filter that only recognizes the literal string.
+- Encoding the payload: some parsers accept alternative input encodings (e.g. UTF-7) that do not contain the literal byte sequences a filter is matching on, but are still decoded and parsed as XML by the underlying library before any filter logic runs. Re-encoding the entire payload can bypass naive signature-based filters that only look for plaintext `<!DOCTYPE` or `<!ENTITY`.
+- Data URIs (`data:`): where the parser's protocol handling permits it, a base64-encoded payload can be smuggled in via a `data:text/plain;base64,...` parameter entity, keeping the actual DTD content out of the request in plaintext form.
+- Alternate protocol wrappers instead of `file://`: on PHP-based stacks, wrappers such as `php://filter/convert.base64-encode/resource=` both bypass naive `file://`-string filters and solve the separate problem of exfiltrating binary/multi-line content (see the OOB exfiltration note above). On Java-based stacks, the `jar:` protocol can be used to reach files inside a ZIP/JAR archive, including one fetched from a remote URL, and is useful when direct `file://` access is blocked but archive-based access is not.
+- Splitting the trust between two encodings: a small number of parsers will decode numeric HTML character references inside an entity value before re-parsing it as a DTD fragment; where this applies, expressing the blocked keywords as numeric character references can slip past a filter that only recognizes the literal string.
 
 As always with filter bypasses, confirm the underlying parser/version actually exhibits the behavior being relied on rather than assuming any of the above works universally - these are leads to test, not guaranteed bypasses.
 
 ### A Note on Modern Parser Defaults
 
-Many current XML parsing libraries and frameworks now ship with external entity resolution disabled by default, or provide a documented "secure processing" flag that testers should confirm is actually in use (this does **not** mean XXE testing can be skipped - see the [XML External Entity (XXE) Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html)). In practice, exploitable XXE today is most often found where:
+Many current XML parsing libraries and frameworks now ship with external entity resolution disabled by default, or provide a documented "secure processing" flag that testers should confirm is actually in use (this does not mean XXE testing can be skipped - see the [XML External Entity (XXE) Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html)). In practice, exploitable XXE today is most often found where:
 
 - A parser was configured securely for the application's primary API, but a secondary code path (file upload processing, document conversion, report generation, legacy SOAP endpoint) uses a different, unhardened parser instance.
 - DTDs are disabled but XInclude processing was left enabled (these are typically separate configuration flags).
@@ -475,14 +475,14 @@ The following Java APIs may be vulnerable to XXE if not configured properly:
 - `org.jdom2.input.SAXBuilder`
 - `Xerces`: `DOMParser`, `SAXParser`, `XMLParser`
 
-> **Note:** Third-party libraries that process XML-based formats (such as Apache POI for OOXML documents) can also introduce XXE and XEE vulnerabilities. When reviewing code, look for historical vulnerability keywords such as `XSSFExportToXml` or insecure OPC SAX configurations. Always verify the library version against known security advisories (e.g., [Apache POI CVE Details](https://www.cvedetails.com/vulnerability-list/vendor_id-45/product_id-22766/Apache-POI.html)) rather than assuming they are safe by default.
+> Note: Third-party libraries that process XML-based formats (such as Apache POI for OOXML documents) can also introduce XXE and XEE vulnerabilities. When reviewing code, look for historical vulnerability keywords such as `XSSFExportToXml` or insecure OPC SAX configurations. Always verify the library version against known security advisories (e.g., [Apache POI CVE Details](https://www.cvedetails.com/vulnerability-list/vendor_id-45/product_id-22766/Apache-POI.html)) rather than assuming they are safe by default.
 
 ### C / C++
 
 The following source code keywords may indicate vulnerable implementations:
 
-- **libxml2:** `xmlCtxtReadMemory`, `xmlCtxtUseOptions`, `xmlParseInNodeContext`, `xmlReadDoc`, `xmlReadFd`, `xmlReadFile`, `xmlReadIO`, `xmlReadMemory`, `xmlCtxtReadDoc`, `xmlCtxtReadFd`, `xmlCtxtReadFile`, `xmlCtxtReadIO`
-- **libxerces-c:** `XercesDOMParser`, `SAXParser`, `SAX2XMLReader`
+- libxml2: `xmlCtxtReadMemory`, `xmlCtxtUseOptions`, `xmlParseInNodeContext`, `xmlReadDoc`, `xmlReadFd`, `xmlReadFile`, `xmlReadIO`, `xmlReadMemory`, `xmlCtxtReadDoc`, `xmlCtxtReadFd`, `xmlCtxtReadFile`, `xmlCtxtReadIO`
+- libxerces-c: `XercesDOMParser`, `SAXParser`, `SAX2XMLReader`
 
 ### Python
 
@@ -490,7 +490,7 @@ The following packages and functions should be reviewed:
 
 - `xml.etree.ElementTree` and `xml.dom.minidom`: While these do not expand external entities by default in current CPython versions, they can still be susceptible to entity-expansion-style Denial of Service (DoS) and other edge cases.
 - `lxml`: Check if the parser is explicitly instantiated with `resolve_entities=True` (and `no_network=False`), which enables XXE.
-- **Recommendation:** `defusedxml` is the standard drop-in replacement for standard-library XML modules to uniformly mitigate XXE and DoS risks.
+- Recommendation: `defusedxml` is the standard drop-in replacement for standard-library XML modules to uniformly mitigate XXE and DoS risks.
 
 ### Node.js / JavaScript
 
@@ -505,21 +505,21 @@ Look for legacy or loosely configured libraries:
 
 The most reliable fix for XXE-class issues is to remove the parser's ability to resolve external resources at all, rather than trying to filter or sanitize XML input. General principles, in order of priority:
 
-- **Disable DTD processing entirely** wherever the application does not have a genuine business need for it. Most application XML (API payloads, config uploads, form submissions converted to XML) never legitimately needs a DOCTYPE.
-- If DTDs cannot be disabled outright, **disable resolution of external general and parameter entities**, and **disable XInclude processing** - these are usually separate flags from the DTD toggle, so turning one off does not guarantee the other is off.
+- Disable DTD processing entirely wherever the application does not have a genuine business need for it. Most application XML (API payloads, config uploads, form submissions converted to XML) never legitimately needs a DOCTYPE.
+- If DTDs cannot be disabled outright, disable resolution of external general and parameter entities, and disable XInclude processing - these are usually separate flags from the DTD toggle, so turning one off does not guarantee the other is off.
 - Prefer parser APIs/configuration flags described as "secure processing" where available, but verify what that flag actually covers for the specific parser/version in use rather than assuming it disables everything above.
-- Apply this configuration to **every** parser instantiation in the codebase and its dependencies, not just the main API layer - file upload handling, document conversion/preview generation, import/export jobs, SOAP clients, and third-party libraries each create their own parser instances and must be checked independently.
-- Where external entities are a genuine requirement, implement a strict **allow-list** of permitted URIs/schemes rather than relying on a **block-list** (deny-list) for dangerous protocols like `file://`, `ftp://`, etc.
+- Apply this configuration to every parser instantiation in the codebase and its dependencies, not just the main API layer - file upload handling, document conversion/preview generation, import/export jobs, SOAP clients, and third-party libraries each create their own parser instances and must be checked independently.
+- Where external entities are a genuine requirement, implement a strict allow-list of permitted URIs/schemes rather than relying on a block-list (deny-list) for dangerous protocols such as `file://` and `ftp://`.
 - Apply defense in depth: run XML-parsing processes with least privilege (no access to sensitive files, no outbound network access where not required), and keep XML libraries patched, since parser-level defaults and known bypasses change between versions.
 
 Quick reference by ecosystem (verify against current documentation for the exact library/version in use, since defaults have changed over time and vary by library):
 
-- **Java**: set `DocumentBuilderFactory`/`SAXParserFactory`/`XMLInputFactory`/`TransformerFactory` (and `Xerces`-based parsers) to disable DOCTYPE declarations, external general/parameter entities, and XInclude.
-- **.NET**: use `XmlReaderSettings` with `DtdProcessing` set to `Prohibit` and `XmlResolver` set to `null` (or a restrictive custom resolver).
-- **Python**: prefer a hardened parsing library (e.g. `defusedxml`) instead of the standard library's XML modules directly; for `lxml`, explicitly leave `resolve_entities` at its safe default (or set it to `False`) and avoid enabling network access on the parser.
-- **PHP**: on PHP 8.0+, `libxml_disable_entity_loader()` is deprecated and largely unnecessary - PHP now requires libxml >= 2.9.0, which disables external entity substitution by default, so a stock `DOMDocument`/`SimpleXML`/`libxml`-based parse on a current PHP version is not exploitable via the classic entity route unless the code explicitly re-enables it (e.g. via `LIBXML_NOENT` combined with `LIBXML_DTDLOAD`). Testers should therefore check for explicit opt-back-in flags on modern PHP rather than assuming the framework needs a disable call; on PHP < 8.0 with older libxml, the disable call is still required. Either way, treat file-upload/document-conversion features that call third-party libraries separately, since those may bundle their own, differently-configured parser.
-- **Node.js**: for `libxmljs`-based parsing, never set `noent: true` on untrusted input; prefer omitting the option (or setting it `false`) and pair with `nonet: true` to also block network-based entity resolution.
-- **C/C++ (libxml2)**: avoid the options that enable network/entity loading (e.g. `XML_PARSE_NOENT`, `XML_PARSE_DTDLOAD`) unless explicitly required.
+- Java: set `DocumentBuilderFactory`/`SAXParserFactory`/`XMLInputFactory`/`TransformerFactory` (and `Xerces`-based parsers) to disable DOCTYPE declarations, external general/parameter entities, and XInclude.
+- .NET: use `XmlReaderSettings` with `DtdProcessing` set to `Prohibit` and `XmlResolver` set to `null` (or a restrictive custom resolver).
+- Python: prefer a hardened parsing library (e.g. `defusedxml`) instead of the standard library's XML modules directly; for `lxml`, explicitly leave `resolve_entities` at its safe default (or set it to `False`) and avoid enabling network access on the parser.
+- PHP: on PHP 8.0+, `libxml_disable_entity_loader()` is deprecated and largely unnecessary - PHP now requires libxml >= 2.9.0, which disables external entity substitution by default, so a stock `DOMDocument`/`SimpleXML`/`libxml`-based parse on a current PHP version is not exploitable via the classic entity route unless the code explicitly re-enables it (e.g. via `LIBXML_NOENT` combined with `LIBXML_DTDLOAD`). Testers should therefore check for explicit opt-back-in flags on modern PHP rather than assuming the framework needs a disable call; on PHP < 8.0 with older libxml, the disable call is still required. Either way, treat file-upload/document-conversion features that call third-party libraries separately, since those may bundle their own, differently-configured parser.
+- Node.js: for `libxmljs`-based parsing, never set `noent: true` on untrusted input; prefer omitting the option (or setting it `false`) and pair with `nonet: true` to also block network-based entity resolution.
+- C/C++ (libxml2): avoid the options that enable network/entity loading (e.g. `XML_PARSE_NOENT`, `XML_PARSE_DTDLOAD`) unless explicitly required.
 
 For authoritative, parser-specific configuration snippets, defer to the [XML External Entity (XXE) Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html), which is maintained separately and updated as parser behavior changes.
 

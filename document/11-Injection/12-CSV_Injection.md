@@ -6,7 +6,7 @@
 
 ## Summary
 
-CSV Injection (also known as Formula Injection) occurs when an application embeds untrusted, user-controlled input into CSV (or other spreadsheet-compatible) exports and the resulting file is opened in a spreadsheet program (e.g., Microsoft Excel, LibreOffice Calc). Spreadsheet applications may interpret certain cell values as formulas, which can lead to security issues such as user deception (phishing-style workflows), manipulation of spreadsheet output, or data exfiltration. In some environments, formula injection can be escalated to higher impact via spreadsheet “gadgets” and legacy features (e.g., DDE / Dynamic Data Exchange behaviors), potentially reaching command execution on the workstation that opens the file-typically dependent on client configuration and/or user interaction.
+CSV Injection (also known as Formula Injection) occurs when an application embeds untrusted, user-controlled input into CSV (or other spreadsheet-compatible) exports and the resulting file is opened in a spreadsheet program (e.g., Microsoft Excel, LibreOffice Calc). Spreadsheet applications may interpret certain cell values as formulas, which can lead to security issues such as user deception (phishing-style workflows), manipulation of spreadsheet output, or data exfiltration. In some environments, formula injection can be escalated to higher impact via spreadsheet “gadgets” and legacy features (e.g., DDE / Dynamic Data Exchange behaviors), potentially reaching command execution on the workstation that opens the file-typically dependent on client configuration, user interaction, or both.
 
 A key characteristic of this issue is that the vulnerability often manifests only when the exported file is opened by a user (e.g., an administrator, finance, or support) in a spreadsheet application.
 
@@ -35,7 +35,7 @@ Cells beginning with the following characters may be interpreted as formulas by 
 
 > Important (Excel behavior): Microsoft Excel may remove quotes or escape characters from CSV cells when a file is saved and re-opened. As a result, some commonly suggested mitigations can fail after save/reopen and previously escaped formulas may become active again.
 
-Also note that it is not sufficient to ensure the *overall* untrusted input does not start with a dangerous character. Attackers may inject separators and quoting to start a new cell, placing the dangerous character at the beginning of a cell.
+Also note that it is not sufficient to ensure the overall untrusted input does not start with a dangerous character. Attackers may inject separators and quoting to start a new cell, placing the dangerous character at the beginning of a cell.
 
 ### Identify CSV Export Functionality and Data Sources
 
@@ -83,7 +83,7 @@ Because CSV is cell-based, test whether you can inject content that starts a new
 - Quoting rules and escaping
 - Application-side CSV generation and encoding
 
-Example *benign* test patterns (adjust separator to the actual export format):
+Example benign test patterns (adjust separator to the actual export format):
 
 - A value containing a quote and separator intended to create a new cell, then `=1+1`
 - A value containing a separator directly (if not quoted by the exporter), then `=1+1`
@@ -93,9 +93,9 @@ Your objective is to see whether the resulting CSV contains any cell whose first
 ### Export and Verify in Spreadsheet Applications
 
 - Export/download the CSV.
-- Open it in at least one spreadsheet application used in the target environment (Excel and/or LibreOffice, etc.).
+- Open it in at least one spreadsheet application used in the target environment (such as Excel or LibreOffice).
 - Confirm whether the cell is interpreted as a formula:
-    - The spreadsheet displays the computed result (e.g., `2`) instead of the literal string (e.g., `=1+1`), and/or
+    - The spreadsheet displays the computed result (e.g., `2`) instead of the literal string (e.g., `=1+1`), or
     - The formula bar shows a formula rather than plain text.
 
 Record:
