@@ -39,7 +39,7 @@ Access-Control-Allow-Credentials: true
 
 ### Input Validation
 
-CORS allows cross-domain requests to be made with the `fetch()` and XHR APIs, which can introduce security vulnerabilities that did not exist when requests were limited to the same origin. Interesting points of the code to exploit would be URLs that are passed to `fetch()` or `XMLHttpRequest` without validation, specially if absolute URLs are allowed because that could lead to code injection. Likewise, other part of the application that can be exploited is if the response data is not escaped and we can control it by providing user-supplied input.
+CORS allows cross-domain requests to be made with the `fetch()` and XHR APIs, which can introduce security vulnerabilities that did not exist when requests were limited to the same origin. Interesting points of the code to exploit would be URLs that are passed to `fetch()` or `XMLHttpRequest` without validation, specially if absolute URLs are allowed because that could lead to code injection. Likewise, other part of the application that can be exploited is if the response data is not escaped and the tester can control it by providing user-supplied input.
 
 ### Other Headers
 
@@ -212,7 +212,7 @@ Content-Type: text/html
 [Response Body]
 ```
 
-Now, as there is no URL validation we can inject a remote script, that will be injected and executed in the context of the `example.foo` domain, with a URL like this:
+Now, as there is no URL validation, the tester can inject a remote script, that will be injected and executed in the context of the `example.foo` domain, with a URL like this:
 
 ```text
 https://example.foo/main.php#https://attacker.bar/file.php
