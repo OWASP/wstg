@@ -25,7 +25,7 @@ The application is monitoring for misuse and responds after the 5th event with e
 - Disables critical functionality
 - Enables additional authentication steps to the remaining functionality
 - Adds time-delays into every request-response cycle
-- Begins to record additional data about the user's interactions (e.g. sanitized HTTP request headers, bodies and response bodies)
+- Begins to record additional data about the user's interactions (e.g., sanitized HTTP request headers, bodies and response bodies)
 
 If the application does not respond in any way and the attacker can continue to abuse functionality and submit clearly malicious content at the application, the application has failed this test case. In practice the discrete example actions in the example above are unlikely to occur like that. It is much more probable that a fuzzing tool is used to identify weaknesses in each parameter in turn. This is what a security tester will have undertaken too.
 
@@ -55,13 +55,13 @@ Localized security controls are not sufficient. There are often no defenses agai
 - Multiple access control errors
 - Additional, duplicated or missing parameter names
 - Multiple input validation or business logic verification failures with values that cannot be the result of user mistakes or typos
-- Structured data (e.g. JSON, XML) of an invalid format is received
+- Structured data (e.g., JSON, XML) of an invalid format is received
 - Blatant cross-site scripting or SQL injection payloads are received
 - Utilizing the application faster than would be possible without automation tools
 - Change in continental geo-location of a user
 - Change of user agent
 - Accessing a multi-stage business process in the wrong order
-- Large number of, or high rate of use of, application-specific functionality (e.g. voucher code submission, failed credit card payments, file uploads, file downloads, log outs, etc).
+- Large number of, or high rate of use of, application-specific functionality (e.g., voucher code submission, failed credit card payments, file uploads, file downloads, log outs).
 
 ### UI Misrepresentation / Content Spoofing
 
@@ -86,9 +86,9 @@ During testing, assess whether:
 - Injected text can mimic system messages, workflow states, or trusted labels
 - UI presentation could influence user decisions or business processes despite no technical exploit occurring
 
-These defenses work best in authenticated parts of the application, although rate of creation of new accounts or accessing content (e.g. to scrape information) can be of use in public areas.
+These defenses work best in authenticated parts of the application, although rate of creation of new accounts or accessing content (e.g., to scrape information) can be of use in public areas.
 
-Not all the above need to be monitored by the application, but there is a problem if none of them are. By testing the web application, doing the above type of actions, was any response taken against the tester? If not, the tester should report that the application appears to have no application-wide active defenses against misuse. Note it is sometimes possible that all responses to attack detection are silent to the user (e.g. logging changes, increased monitoring, alerts to administrators and request proxying), so confidence in this finding cannot be guaranteed. In practice, very few applications (or related infrastructure such as a web application firewall) are detecting these types of misuse.
+Not all the above need to be monitored by the application, but there is a problem if none of them are. By testing the web application, doing the above type of actions, was any response taken against the tester? If not, the tester should report that the application appears to have no application-wide active defenses against misuse. Note it is sometimes possible that all responses to attack detection are silent to the user (e.g., logging changes, increased monitoring, alerts to administrators and request proxying), so confidence in this finding cannot be guaranteed. In practice, very few applications (or related infrastructure such as a web application firewall) are detecting these types of misuse.
 
 ## Related Test Cases
 

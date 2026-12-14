@@ -18,7 +18,7 @@ The applications business process must have checks to ensure that the user's tra
 
 ### Example 1
 
-Many of us receive some type of "club/loyalty points" for purchases from grocery stores and gas stations. Suppose a user was able to start a transaction linked to their account and then after points have been added to their club/loyalty account cancel out of the transaction or remove items from their "basket" and tender. In this case the system either should not apply points/credits to the account until it is tendered or points/credits should be "rolled back" if the point/credit increment does not match the final tender. With this in mind, an attacker may start transactions and cancel them to build their point levels without actually buying anything.
+Many users receive some type of "club/loyalty points" for purchases from grocery stores and gas stations. Suppose a user was able to start a transaction linked to their account and then after points have been added to their club/loyalty account cancel out of the transaction or remove items from their "basket" and tender. In this case the system either should not apply points/credits to the account until it is tendered or points/credits should be "rolled back" if the point/credit increment does not match the final tender. With this in mind, an attacker may start transactions and cancel them to build their point levels without actually buying anything.
 
 ### Example 2
 
@@ -43,7 +43,7 @@ An electronic bulletin board system may be designed to ensure that initial posts
 
 ### Method 3: Multi-Step Workflow and State Transition Abuse
 
-Modern applications often implement workflows that span multiple requests, APIs, or backend services.
+Modern applications often implement workflows that span multiple requests, APIs, or back-end services.
 In such cases, workflow state may be inferred from client-controlled parameters or distributed system state rather than being strictly enforced server-side.
 
 Attackers may attempt to abuse these workflows by skipping required steps, reordering requests, or manipulating state transitions to reach unauthorized or unintended application states.
@@ -72,7 +72,7 @@ Examples include:
 
 ### Method 4: Bypassing Workflows Through AI Assistants and Tool Calls
 
-Applications increasingly expose backend operations (such as issuing refunds, canceling orders, modifying subscriptions, or approving requests) as callable tools for Artificial Intelligence (AI) support bots and copilots. While standard web forms enforce multi-step validation, approval gates, or prerequisite checks in the UI and dedicated endpoints, AI tool integrations sometimes invoke backend state-changing functions directly and rely on natural-language system prompts rather than server-side workflow enforcement.
+Applications increasingly expose back-end operations (such as issuing refunds, canceling orders, modifying subscriptions, or approving requests) as callable tools for Artificial Intelligence (AI) support bots and copilots. While standard web forms enforce multi-step validation, approval gates, or prerequisite checks in the UI and dedicated endpoints, AI tool integrations sometimes invoke back end state-changing functions directly and rely on natural-language system prompts rather than server-side workflow enforcement.
 
 Common AI-assisted workflow bypass patterns include:
 
@@ -82,10 +82,10 @@ Common AI-assisted workflow bypass patterns include:
 
 To test for this condition:
 
-- Identify all state-changing actions and backend tools accessible to the AI assistant (for example, customer support bots or workflow copilots).
+- Identify all state-changing actions and back-end tools accessible to the AI assistant (for example, customer support bots or workflow copilots).
 - Map the prerequisites and business rules enforced when performing those same actions through the standard web UI.
 - Attempt to instruct the assistant to execute the final state transition directly without satisfying prerequisites (for example, requesting an immediate full refund on an ineligible order or bypassing a manager approval step).
-- Verify whether the backend enforces workflow state, eligibility rules, and role checks server-side regardless of whether the request originates from the web UI or an AI tool call.
+- Verify whether the back end enforces workflow state, eligibility rules, and role checks server-side regardless of whether the request originates from the web UI or an AI tool call.
 
 ## Related Test Cases
 

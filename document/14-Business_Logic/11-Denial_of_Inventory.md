@@ -20,7 +20,7 @@ This test provides practical guidance for testing [OAT-021: Denial of Inventory]
 
 ## How to Test
 
-Use designated test inventory and agree limits on the number and duration of holds with the application owner. Demonstrate the impact using a small sample and extrapolate the potential effect on the wider inventory unless the owner explicitly authorizes broader testing. Use a separate account or session to verify whether the test affects other users.
+Use designated test inventory and agree on limits on the number and duration of holds with the application owner. Demonstrate the impact using a small sample and extrapolate the potential effect on the wider inventory unless the owner explicitly authorizes broader testing. Use a separate account or session to verify whether the test affects other users.
 
 ### Identify the Allocation Functions
 
@@ -31,7 +31,7 @@ Follow the normal booking or reservation flow and identify the functions that:
 - Confirm the allocation.
 - Cancel or release it.
 
-Determine at which point the resource becomes unavailable and whether this happens before verification, payment, or confirmation.
+Determine when the resource becomes unavailable and whether this happens before verification, payment, or confirmation.
 
 ### Understand the Allocation Rules
 

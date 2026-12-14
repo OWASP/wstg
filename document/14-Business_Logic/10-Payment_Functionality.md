@@ -24,7 +24,7 @@ There are several different ways that applications can integrate payment functio
 - Redirecting the user to a third-party payment gateway.
 - Loading a third-party payment gateway in an IFRAME on the application.
 - Having an HTML form that makes a cross-domain POST request to a third-party payment gateway.
-- Accepting the card details directly, and then making a POST from the application backend to the payment gateway's API.
+- Accepting the card details directly, and then making a POST from the application back end to the payment gateway's API.
 
 ### PCI DSS
 
@@ -37,7 +37,7 @@ The most common misconception about PCI DSS is that it only applies to systems t
 | Redirect | SAQ A |
 | IFRAME | SAQ A |
 | Cross-domain POST | SAQ A-EP |
-| Backend API | SAQ D |
+| Back-end API | SAQ D |
 
 The current versions of these questionnaires are available from the [PCI SSC Document Library](https://www.pcisecuritystandards.org/document_library/?category=saqs).
 
@@ -52,7 +52,7 @@ When testing a checkout page that embeds a payment form:
 
 ### Quantity Tampering
 
-Most e-commerce sites allow users to add items to a basket before they start the checkout process. This basket should keep track of which items that have been added, and the quantity of each item. The quantity should normally be a positive integer, but if the site does not properly validate this then it may be possible to specify a decimal quantity of an item (such as `0.1`), or a negative quantity (such as `-1`). Depending on the backend processing, adding negative quantities of an item may result in a negative value, reducing the overall cost of the basket.
+Most e-commerce sites allow users to add items to a basket before they start the checkout process. This basket should keep track of which items that have been added, and the quantity of each item. The quantity should normally be a positive integer, but if the site does not properly validate this then it may be possible to specify a decimal quantity of an item (such as `0.1`), or a negative quantity (such as `-1`). Depending on the back-end processing, adding negative quantities of an item may result in a negative value, reducing the overall cost of the basket.
 
 There are usually multiple ways to modify the contents of the basket that should be tested, such as:
 
@@ -191,7 +191,7 @@ Many card payments are protected with 3-D Secure and, in some regions, Strong Cu
 
 ### Digital Wallets
 
-Wallets such as Google Pay and Apple Pay return a payment token to the website, which the application passes to its backend and on to the payment service provider (see the [Google Pay web overview](https://developers.google.com/pay/api/web/overview)). Test whether the application:
+Wallets such as Google Pay and Apple Pay return a payment token to the website, which the application passes to its back end and on to the payment service provider (see the [Google Pay web overview](https://developers.google.com/pay/api/web/overview)). Test whether the application:
 
 - Takes the amount and currency from the server-side basket rather than from values sent by the client in the wallet payment request.
 - Rejects a payment token that has been replayed, or that was generated for a different amount or merchant.
@@ -203,7 +203,7 @@ Wallet flows often bypass the application's own card entry form and its validati
 
 If the application supports discount codes, then there are various checks that should be carried out:
 
-- Are the codes easily guessable (TEST, TEST10, SORRY, SORRY10, company name, etc)?
+- Are the codes easily guessable (TEST, TEST10, SORRY, SORRY10, company name)?
     - If a code has a number in, can more codes be found by increasing the number?
 - Is there any brute-force protection?
 - Can multiple discount codes be applied at once?
@@ -367,7 +367,7 @@ Common test scenarios include:
   Initiate multiple confirmation requests (e.g., `POST /confirm-payment`) simultaneously for the same order. This may result in the same order being processed multiple times.
 
 - Callback Replay or Flooding:
-  Intercept the gateway's callback request (e.g., to `success.php` or `/payment/callback`) and replay it rapidly in parallel. If the backend lacks proper idempotency checks, this can:
+  Intercept the gateway's callback request (e.g., to `success.php` or `/payment/callback`) and replay it rapidly in parallel. If the back end lacks proper idempotency checks, this can:
     - Trigger multiple order fulfillment events (e.g., shipping, credits).
     - Mark the same order as "paid" multiple times.
     - Cause balance inflation or inventory errors.
