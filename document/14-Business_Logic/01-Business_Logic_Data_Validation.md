@@ -22,11 +22,11 @@ What happens if an attacker is able to continue a valid in-stock transaction and
 
 ### Example 2
 
-Many credit card systems are now downloading account balances nightly so the customers can check out more quickly for amounts under a certain value. The inverse is also true. If I pay my credit card off in the morning I may not be able to use the available credit in the evening. Another example may be if I use my credit card at multiple locations very quickly it may be possible to exceed my limit if the systems are basing decisions on last night’s data.
+Many credit card systems are now downloading account balances nightly so the customers can check out more quickly for amounts under a certain value. The inverse is also true. If a user pays off their credit card in the morning, they may not be able to use the available credit that evening. Another example is when a user uses their credit card at multiple locations very quickly it may be possible to exceed their limit if the systems are basing decisions on last night’s data.
 
 ### Example 3
 
-**[Distributed Denial of Dollar (DDo$)](https://www.zdnet.com/article/pirate-bay-defendant-urges-ddo-attack-on-lawyer/):**
+[Distributed Denial of Dollar (DDo$)](https://www.zdnet.com/article/pirate-bay-defendant-urges-ddo-attack-on-lawyer/):
 This was a campaign that was proposed by the founder of the site "The Pirate Bay" against the law firm who brought prosecutions against "The Pirate Bay". The goal was to take advantage of errors in the design of business features and in the process of credit transfer validation.
 
 This attack was performed by sending very small amounts of money of 1 SEK ($0.13 USD) to the law firm.
