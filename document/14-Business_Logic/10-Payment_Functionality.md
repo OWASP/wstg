@@ -37,7 +37,7 @@ The most common misconception about PCI DSS is that it only applies to systems t
 | Redirect | SAQ A |
 | IFRAME | SAQ A |
 | Cross-domain POST | SAQ A-EP |
-| Backend API | SAQ D |
+| Back-end API | SAQ D |
 
 The current versions of these questionnaires are available from the [PCI SSC Document Library](https://www.pcisecuritystandards.org/document_library/?category=saqs).
 
@@ -203,7 +203,7 @@ Wallet flows often bypass the application's own card entry form and its validati
 
 If the application supports discount codes, then there are various checks that should be carried out:
 
-- Are the codes easily guessable (TEST, TEST10, SORRY, SORRY10, company name, etc)?
+- Are the codes easily guessable (TEST, TEST10, SORRY, SORRY10, company name)?
     - If a code has a number in, can more codes be found by increasing the number?
 - Is there any brute-force protection?
 - Can multiple discount codes be applied at once?
