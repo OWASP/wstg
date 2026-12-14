@@ -61,7 +61,7 @@ Localized security controls are not sufficient. There are often no defenses agai
 - Change in continental geo-location of a user
 - Change of user agent
 - Accessing a multi-stage business process in the wrong order
-- Large number of, or high rate of use of, application-specific functionality (e.g., voucher code submission, failed credit card payments, file uploads, file downloads, log outs, etc).
+- Large number of, or high rate of use of, application-specific functionality (e.g., voucher code submission, failed credit card payments, file uploads, file downloads, log outs).
 
 ### UI Misrepresentation / Content Spoofing
 
