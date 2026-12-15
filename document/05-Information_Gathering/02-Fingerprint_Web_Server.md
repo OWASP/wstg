@@ -73,15 +73,14 @@ Server: lighttpd/1.4.85
 ...
 ```
 
-In these examples, the server type and version is clearly exposed. However, security-conscious applications may obfuscate their server information by modifying the header. For example, here is an excerpt from the response to a request for a site with a modified header:
+In these examples, the `Server` header reports a server type and version. However, applications and intermediaries can modify or remove this header. The following illustrative response from a local Python HTTP server uses a custom `Server` value:
 
-```sh
+```http
 HTTP/1.1 200 OK
-Server: Website.com
-Date: Thu, 05 Sep 2019 17:57:06 GMT
-Content-Type: text/html; charset=utf-8
-Status: 200 OK
-...
+Server: ExampleServer
+Date: Sat, 05 Sep 2026 18:00:00 GMT
+Content-Type: text/html
+Content-Length: 0
 ```
 
 In cases where the server information is obscured, testers may guess the type of server based on the ordering of the header fields. Notice that in the Apache example above, the fields follow this order:
@@ -101,7 +100,7 @@ However, in both the Nginx and obscured server examples, the fields in common fo
 - Date
 - Content-Type
 
-Testers can use this information to guess that the obscured server is Nginx. However, considering that a number of different web servers may share the same field ordering and fields can be modified or removed, this method is not definite.
+Despite the matching order, the illustrative response came from Python, not Nginx. [RFC 9110, Section 5.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-5.3) explains that the relative order of fields with different names does not affect HTTP semantics. Treat header order as a weak fingerprinting signal and corroborate it with other evidence, since server configuration and intermediaries can change the order.
 
 ### Sending Malformed Requests
 
