@@ -63,55 +63,56 @@ Another option is to probe for URLs which might be likely candidates for non-pub
 
 ### Approaches to Address Issue 2 - Non-standard Ports
 
-It is easy to check for the existence of web applications on non-standard ports. A port scanner such as Nmap is capable of performing service recognition by means of the `-sV` option, and will identify http[s] services on arbitrary ports. What is required is a full scan of the whole 64k TCP port address space.
+Web applications may listen on non-standard ports. Nmap can use the `-sV` option to identify services regardless of their conventional port assignments.
 
-For example, the following command will look up, with a TCP connect scan, all the open ports on IP `192.168.1.100` and will try to determine what services are bound to them (only *essential* switches are shown - Nmap features a broad set of options, whose discussion is out of scope):
-
-`nmap -Pn -sT -sV -p0-65535 192.168.1.100`
-
-It is sufficient to examine the output and look for HTTP or the indication of TLS-wrapped services (which should be probed to confirm that they are HTTPS). For example, the output of the previous command could look like:
+To perform a TCP connect scan with service detection on ports 1 through 65535 of an authorized target, use:
 
 ```bash
-Interesting ports on 192.168.1.100:
-(The 65527 ports scanned but not shown below are in state: closed)
-PORT      STATE SERVICE     VERSION
-22/tcp    open  ssh         OpenSSH 3.5p1 (protocol 1.99)
-80/tcp    open  http        Apache httpd 2.0.40 ((Red Hat Linux))
-443/tcp   open  ssl         OpenSSL
-901/tcp   open  http        Samba SWAT administration server
-1241/tcp  open  ssl         Nessus security scanner
-3690/tcp  open  unknown
-8000/tcp  open  http-alt?
-8080/tcp  open  http        Apache Tomcat/Coyote JSP engine 1.1
+nmap -Pn -sT -sV -p- 192.168.1.100
 ```
 
-From this example, one can see that:
-
-- There is an Apache HTTP server running on port 80.
-- It looks like there is an HTTPS server on port 443 (but this needs to be confirmed, for example, by visiting `https://192.168.1.100` with a browser).
-- On port 901 there is a Samba SWAT web interface.
-- The service on port 1241 is not HTTPS, but is the TLS-wrapped Nessus daemon.
-- Port 3690 features an unspecified service (Nmap gives back its *fingerprint* - here omitted for clarity - together with instructions to submit it for incorporation in the Nmap fingerprint database, provided you know which service it represents).
-- Another unspecified service on port 8000; this might possibly be HTTP, since it is not uncommon to find HTTP servers on this port. Examine this issue:
+To reproduce service detection in a local test environment, start a Python HTTP server from an empty directory and bind it to the loopback interface:
 
 ```bash
-$ ncat 192.168.10.100 8000
-GET / HTTP/1.0
+python -m http.server 8000 --bind 127.0.0.1
+```
 
+In another terminal, scan two selected ports:
+
+```bash
+nmap -n -Pn -sT -sV -p 8000,8001 127.0.0.1
+```
+
+Example output (excerpt):
+
+```text
+PORT     STATE  SERVICE     VERSION
+8000/tcp open   http        SimpleHTTPServer 0.6 (Python 3.11.15)
+8001/tcp closed vcom-tunnel
+```
+
+- Port 8000 is open and Nmap identifies an HTTP service.
+- Port 8001 is closed. Its service name is a port-based label, not evidence of a running service.
+
+Confirm the HTTP service by requesting its response headers:
+
+```bash
+curl -I http://127.0.0.1:8000
+```
+
+Example response (excerpt):
+
+```http
 HTTP/1.0 200 OK
-pragma: no-cache
-Content-Type: text/html
-Server: MX4J-HTTPD/1.0
-expires: now
-Cache-Control: no-cache
-
-<html>
-...
+Server: SimpleHTTP/0.6 Python/3.11.15
+Content-type: text/html; charset=utf-8
 ```
 
-This confirms that in fact it is an HTTP server. Alternatively, testers could have visited the URL with a web browser; or used the GET or HEAD Perl commands, which mimic HTTP interactions such as the one given above (however HEAD requests may not be honored by all servers).
+On Windows PowerShell, use `curl.exe` if necessary. If the server does not support HEAD requests, use a GET request instead.
 
-- Apache Tomcat running on port 8080.
+TLS-wrapped services should also be checked to determine whether they actually serve HTTPS. TLS alone does not establish that a service is a web application.
+
+The local example scans only two ports for demonstration purposes. Stop the local server with Ctrl+C after testing.
 
 The same task may be performed by vulnerability scanners, but first check that the scanner of choice is able to identify HTTP[S] services running on non-standard ports. For example, Nessus is capable of identifying them on arbitrary ports (provided it is instructed to scan all the ports), and will provide, with respect to Nmap, a number of tests on known web server vulnerabilities, as well as on the TLS/SSL configuration of HTTPS services. As hinted before, Nessus is also able to spot popular applications or web interfaces which could otherwise go unnoticed (for example, a Tomcat administrative interface).
 
