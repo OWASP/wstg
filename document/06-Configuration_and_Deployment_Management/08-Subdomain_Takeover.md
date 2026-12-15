@@ -65,7 +65,7 @@ HTTP/1.1 404 Not Found
 <p>There isn't a GitHub Pages site here.</p>
 ```
 
-This specific string is listed in can-i-take-over-xyz as the GitHub Pages fingerprint. When subzy or nuclei matches this response, it flags the subdomain as potentially vulnerable.
+This specific string is listed in can-i-take-over-xyz as the GitHub Pages fingerprint. When subzy or nuclei matches this response, it flags the subdomain as potentially vulnerable. can-i-take-over-xyz marks GitHub Pages as an edge case, because GitHub lets owners verify their custom domains and block others from claiming them, so a match on its own does not prove that the subdomain can be taken over.
 
 #### Manual Validation
 

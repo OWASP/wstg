@@ -40,10 +40,8 @@ If the web application architecture is load-balanced or otherwise heterogeneous 
 The tester has identified the existence of a file named `connection.inc`. Trying to access it directly gives back its contents, which are:
 
 ```php
-<?
-    mysql_connect("127.0.0.1", "root", "password")
-        or die("Could not connect");
-?>
+<?php
+$pdo = new PDO("mysql:host=127.0.0.1;dbname=shop", "root", "password");
 ```
 
 The tester determines the existence of a MySQL DBMS back end and the weak credentials used by the web application to access it.
@@ -77,7 +75,7 @@ Testing should focus on whether legacy filename handling allows access to sensit
 
 #### Inference from the Naming Scheme Used for Published Content
 
-Enumerate all of the application's pages and functionality, manually or with a spidering tool. Most applications use a recognizable naming scheme and organize resources into pages and directories using words that describe their function, so it is often possible to infer the name and location of unreferenced pages from the naming scheme used for published content. For example, if a page titled `viewuser.asp` is found, one should also look for `edituser.asp`, `adduser.asp`, and `deleteuser.asp`. Similarly, if a directory `/app/user` is discovered, one should also search for `/app/admin` and `/app/manager`.
+Enumerate all of the application's pages and functionality, manually or with a spidering tool. Most applications use a recognizable naming scheme and organize resources into pages and directories using words that describe their function, so it is often possible to infer the name and location of unreferenced pages from the naming scheme used for published content. For example, if a page at `/user/view` is found, one should also look for `/user/edit`, `/user/add`, and `/user/delete`. Similarly, if a directory `/app/user` is discovered, one should also search for `/app/admin` and `/app/manager`.
 
 #### Other Clues in Published Content
 
@@ -86,21 +84,21 @@ Many web applications leave clues in published content that can lead to the disc
 Programmers' comments and commented-out sections of source code may refer to hidden content:
 
 ```html
-<!-- <A HREF="uploadfile.jsp">Upload a document to the server</A> -->
-<!-- Link removed while bugs in uploadfile.jsp are fixed          -->
+<!-- <a href="/documents/upload">Upload a document to the server</a> -->
+<!-- Link removed while bugs in /documents/upload are fixed      -->
 ```
 
 JavaScript may contain page links that are only rendered within the user's GUI under certain circumstances:
 
 ```javascript
 var adminUser=false;
-if (adminUser) menu.add (new menuItem ("Maintain users", "/admin/useradmin.jsp"));
+if (adminUser) menu.add(new MenuItem("Maintain users", "/admin/users"));
 ```
 
 HTML pages may contain FORMs that have been hidden by disabling the SUBMIT element:
 
 ```html
-<form action="forgotPassword.jsp" method="post">
+<form action="/forgot-password" method="post">
     <input type="hidden" name="userID" value="123">
     <!-- <input type="submit" value="Forgot Password"> -->
 </form>
