@@ -34,8 +34,19 @@ How to Test section.
 
 When a web application does not properly enforce access control mechanisms, sensitive resources become exposed, allowing unauthenticated users to view them. For example, if a user directly requests a different page via forced browsing, that page may not check the authorization of the anonymous user before granting access. Attempt to directly access a protected page through the address bar in your browser to test using this method.
 
-![Direct Request to Protected Page](images/09-basm-directreq.jpg)\
-*Figure 9.2-1: Direct Request to Protected Page*
+In the following example, opening `https://www.example.com/users/administrator` without signing in returns the administrator's account record, including the password hash:
+
+```http
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Tue, 15 Dec 2026 16:32:48 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-Powered-By: PHP/8.3.6
+
+{"id":1,"username":"administrator","password_hash":"$2y$10$WnBjPegVqHRe6L7wTaNL1.c0ImVNUjLRYLP1dL4OmaNOLsFPBV68.","role":"admin","last_login":"2026-12-15T15:32:48Z","locale":"en"}
+```
 
 #### Using Automation
 
