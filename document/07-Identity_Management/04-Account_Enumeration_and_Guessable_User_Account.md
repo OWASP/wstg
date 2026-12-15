@@ -40,12 +40,11 @@ Next, try to insert a valid user ID and a wrong password, and record the error m
 
 > The browser should display a message similar to the following one:
 >
-> ![Authentication Failed](images/07-authenticationfailed.png)\
-> *Figure 7.4-1: Authentication Failed*
+> `Authentication failed.`
 >
-> Unlike any message that reveals the existence of the user like the following:
+> Unlike any message that reveals the existence of the user, such as the one WordPress returns:
 >
-> `Login for User foo: invalid password`
+> `Error: The password you entered for the username admin is incorrect.`
 >
 > Using a web proxy, notice the information retrieved from this unsuccessful authentication attempt (HTTP 200 Response, length of the response).
 
@@ -55,12 +54,11 @@ Next, try to insert an invalid user ID and a wrong password, and record the serv
 
 > If you enter a nonexistent user ID, you can receive a message similar to:
 >
-> ![This User is Not Active](images/07-userisnotactive.png)\
-> *Figure 7.4-2: This User is Not Active*
+> `This user is not active. Contact your system administrator.`
 >
-> or a message like the following one:
+> or, from WordPress:
 >
-> `Login failed for User foo: invalid Account`
+> `Error: The username nobody is not registered on this site. If you are unsure of your username, try your email address instead.`
 >
 > Generally the application should respond with the same error message and length to the different incorrect requests. If the responses are not the same, investigate and find out the key that creates a difference between the two responses. For example:
 >
@@ -85,8 +83,8 @@ Some web applications release a specific error code or message that you can anal
 
 For example:
 
-- `https://www.foo.com/err.jsp?User=baduser&Error=0`
-- `https://www.foo.com/err.jsp?User=gooduser&Error=2`
+- `https://www.example.com/login/error?user=baduser&error=0`
+- `https://www.example.com/login/error?user=gooduser&error=2`
 
 As shown above, when you provide a user ID and password to the web application, the URL indicates that an error has occurred. In the first case, the request used a bad user ID and a bad password. In the second, a good user ID and a bad password, so you can identify a valid user ID.
 
@@ -101,8 +99,8 @@ Some of the common errors received from web servers are:
 
 For example:
 
-- `https://www.foo.com/account1`: the web server returns 403 Forbidden.
-- `https://www.foo.com/account2`: the web server returns 404 File Not Found.
+- `https://www.example.com/account1`: the web server returns 403 Forbidden.
+- `https://www.example.com/account2`: the web server returns 404 Not Found.
 
 In the first case the user exists, but you cannot view the web page. In the second case the user "account2" does not exist. By collecting this information, you can enumerate the users.
 
@@ -160,7 +158,7 @@ Sometimes usernames are created with a REALM alias followed by a sequential numb
 - R1001 - user 001 for REALM1
 - R2001 - user 001 for REALM2
 
-In the example above, you can create simple shell scripts that compose user IDs and submit requests with a tool like wget to automate the web queries and discern valid user IDs. You can also write the script with Perl and curl.
+In the example above, you can write a short script that composes user IDs and submits them with curl, or use a fuzzer such as ffuf, and compare the responses to discern valid user IDs.
 
 Other possibilities include:
 
@@ -234,7 +232,7 @@ Canonicalize usernames and email addresses in one shared function that is idempo
 
 - [Zed Attack Proxy (ZAP)](https://www.zaproxy.org)
 - [curl](https://curl.se/)
-- [Perl](https://www.perl.org)
+- [ffuf](https://github.com/ffuf/ffuf)
 
 ## References
 
