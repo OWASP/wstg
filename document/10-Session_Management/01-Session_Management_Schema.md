@@ -86,6 +86,14 @@ Having identified the type of obfuscation, it may be possible to decode back to 
 
 Hybrid tokens may include information such as IP address or User ID together with an encoded portion, such as `owaspuser:192.168.100.1:a7656fafe94dae72b1e1487670148412`.
 
+Signed tokens can leak information in the same way. For example, the default session cookie of Flask, a Python web framework, is signed but not encrypted:
+
+```text
+Set-Cookie: session=eyJyb2xlIjoidXNlciIsInVzZXIiOiJvd2FzcHVzZXIifQ.ayFswg.72ASuzTFYJTrc4wuHua3K1LGBJE; HttpOnly; Path=/
+```
+
+The part before the first dot is Base64url-encoded JSON that decodes to `{"role":"user","user":"owaspuser"}`. The signature stops the client from changing the data, but not from reading it. JSON Web Tokens work the same way, as described in [Testing JSON Web Tokens](10-JSON_Web_Tokens.md).
+
 Having analyzed a single session token, the representative sample should be examined. A simple analysis of the tokens should immediately reveal any obvious patterns. For example, a 32 bit token may include 16 bits of static data and 16 bits of variable data. This may indicate that the first 16 bits represent a fixed attribute of the user - e.g. the username or IP address. If the second 16 bit chunk is incrementing at a regular rate, it may indicate a sequential or even time-based element to the token generation. See examples.
 
 If static elements to the Tokens are identified, further samples should be gathered, varying one potential input element at a time. For example, log in attempts through a different user account or from a different IP address may yield a variance in the previously static portion of the session token.
