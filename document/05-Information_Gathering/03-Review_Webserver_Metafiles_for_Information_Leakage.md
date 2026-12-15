@@ -129,14 +129,12 @@ Organizations often embed informational META tags in web content to support vari
 
 A sitemap is a file where a developer or organization can provide information about the pages, videos, and other files offered by the site or application, and the relationship between them. Search engines can use this file to navigate your site more efficiently. Likewise, testers can utilize 'sitemap.xml' files to gain deeper insights into the site or application under investigation.
 
-The following excerpt is from Google's primary sitemap retrieved 2020 May 05.
+The following excerpt is from Google's primary sitemap retrieved 2026 Dec 15.
 
 ```bash
-$ wget --no-verbose https://www.google.com/sitemap.xml && head -n8 sitemap.xml
-2020-05-05 12:23:30 URL:https://www.google.com/sitemap.xml [2049] -> "sitemap.xml" [1]
-
+$ curl -s https://www.google.com/sitemap.xml | head -n 8
 <?xml version="1.0" encoding="UTF-8"?>
-<sitemapindex xmlns="https://www.google.com/schemas/sitemap/0.84">
+<sitemapindex xmlns="http://www.google.com/schemas/sitemap/0.84">
   <sitemap>
     <loc>https://www.google.com/gmail/sitemap.xml</loc>
   </sitemap>
@@ -150,7 +148,7 @@ Exploring from there a tester may wish to retrieve the gmail sitemap `https://ww
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="https://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.google.com/intl/am/gmail/about/</loc>
     <xhtml:link href="https://www.google.com/gmail/about/" hreflang="x-default" rel="alternate"/>
@@ -203,11 +201,10 @@ OpenPGP Public Keys contain some metadata that can provide information about the
 
 `humans.txt` is an initiative for knowing the people behind a site. It takes the form of a text file that contains information about the different people who have contributed to building the site. This file often (but not always) contains information related to career or job sites/paths.
 
-The following example was retrieved from Google 2020 May 05:
+The following example was retrieved from Google 2026 Dec 15:
 
 ```bash
-$ wget --no-verbose  https://www.google.com/humans.txt && cat humans.txt
-2020-05-07 12:57:52 URL:https://www.google.com/humans.txt [286/286] -> "humans.txt" [1]
+$ curl -s https://www.google.com/humans.txt
 Google is built by a large team of engineers, designers, researchers, robots, and others in many different sites across the globe. It is updated continuously, and built with more tools and technologies than we can shake a stick at. If you'd like to help us out, see careers.google.com.
 ```
 

@@ -45,7 +45,7 @@ The tester may even find something like this:
 <!-- Use the DB administrator password for testing:  f@keP@a$$w0rD -->
 ```
 
-Check HTML version information for valid version numbers and Data Type Definition (DTD) URLs
+Check the document type declaration. Current pages use `<!DOCTYPE html>`, which carries no version. An older declaration with a version number and a Document Type Definition (DTD) URL, such as the following, points to legacy pages or templates that may deserve a closer look:
 
 ```html
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "https://www.w3.org/TR/html4/strict.dtd">
@@ -107,7 +107,7 @@ For example, if testers find a Google Map API Key, they can check if this API Ke
 ```html
 <script type="application/json">
 ...
-{"GOOGLE_MAP_API_KEY":"AIzaSyDUEBnKgwiqMNpDplT6ozE4Z0XxuAbqDi4", "RECAPTCHA_KEY":"6LcPscEUiAAAAHOwwM3fGvIx9rsPYUq62uRhGjJ0"}
+{"GOOGLE_MAP_API_KEY":"AIzaSyEXAMPLE-NOT-A-REAL-KEY-0000000000", "RECAPTCHA_KEY":"6LcEXAMPLE-NOT-A-REAL-SITE-KEY-000000000"}
 ...
 </script>
 ```
