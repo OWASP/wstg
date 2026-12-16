@@ -8,7 +8,7 @@
 
 This section describes how a tester can check if it is possible to enter code as input on a web page and have it executed by the web server.
 
-In [Code Injection](https://owasp.org/www-community/attacks/Code_Injection) testing, a tester submits input that is processed by the web server as dynamic code or as an included file. These tests can target various server-side scripting engines, e.g., ASP or PHP. Proper input validation and secure coding practices need to be employed to protect against these attacks.
+In [Code Injection](https://owasp.org/www-community/attacks/Code_Injection) testing, a tester submits input that is processed by the web server as dynamic code or as an included file. These tests can target any server-side language that can evaluate a string as code, such as PHP, Python, or JavaScript. Proper input validation and secure coding practices need to be employed to protect against these attacks.
 
 ## Test Objectives
 
@@ -18,6 +18,21 @@ In [Code Injection](https://owasp.org/www-community/attacks/Code_Injection) test
 ## How to Test
 
 ### Black-Box Testing
+
+#### Evaluated Input
+
+Look for parameters whose values look like expressions, templates, filters, or calculations, and send a value that changes when it is evaluated. If the application returns the result of the expression instead of the text that was sent, the input is being run as code. A follow-up value that calls a function confirms it, and an incomplete expression often causes a parse error.
+
+For example, a calculator page passes the `expr` parameter to PHP's `eval()`. Sending these values to `https://www.example.com/calc.php?expr=` (URL-encoded) gives the following responses:
+
+|Value of `expr`|Response|
+|---------------|--------|
+|`7*6`|`Result: 42`|
+|`phpversion()`|`Result: 8.3.6`|
+|`system('id')`|`uid=33(www-data) gid=33(www-data) groups=33(www-data)`|
+|`7*`|`500 Internal Server Error`|
+
+The first value shows that the input is evaluated, the second confirms that it runs as PHP, and the third shows that code injection gives operating system command execution as the web server user.
 
 #### PHP Injection Vulnerabilities
 
@@ -29,36 +44,26 @@ Using the querystring, the tester can inject code (in this example, a malicious 
 
 ### Gray-Box Testing
 
-#### ASP Code Injection Vulnerabilities
+#### Code Evaluation Functions
 
-Examine ASP code for user input used in execution functions. Can the user enter commands into the Data input field? Here, the ASP code will save the input to a file and then execute it:
+Examine the code for user input that reaches a function that runs a string as code:
 
-```asp
-<%
-If not isEmpty(Request( "Data" ) ) Then
-Dim fso, f
-'User input Data is written to a file named data.txt
-Set fso = CreateObject("Scripting.FileSystemObject")
-Set f = fso.OpenTextFile(Server.MapPath( "data.txt" ), 8, True)
-f.Write Request("Data") & vbCrLf
-f.close
-Set f = nothing
-Set fso = Nothing
+- PHP: `eval()`, and in older versions `assert()` with a string argument (removed in PHP 8.0), `create_function()` (removed in PHP 8.0), and `preg_replace()` with the `/e` modifier (removed in PHP 7.0)
+- Python: `eval()`, `exec()`, and `compile()`
+- JavaScript and Node.js: `eval()`, `new Function()`, `setTimeout()` and `setInterval()` with a string argument, and the `vm` module
+- Ruby: `eval()`, `instance_eval()`, and `class_eval()`
+- Java: `ScriptEngine.eval()` and expression language evaluators
 
-'Data.txt is executed
-Server.Execute( "data.txt" )
+The calculator in the previous example builds its code from the request:
 
-Else
-%>
-
-<form>
-<input name="Data" /><input type="submit" name="Enter Data" />
-
-</form>
-<%
-End If
-%>)))
+```php
+<?php
+$expr = $_GET['expr'] ?? '0';
+eval('$result = ' . $expr . ';');
+echo "Result: " . $result . "\n";
 ```
+
+Any PHP code in `expr` runs with the privileges of the web server. Input that only needs to be calculated or filtered should be handled by a parser that accepts a fixed set of operations, never by passing it to an evaluation function.
 
 ### References
 
