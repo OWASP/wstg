@@ -379,6 +379,7 @@ If Service B trusts the IdP signature but omits `aud` validation, an attacker wi
 - [jwt_tool](https://github.com/ticarpi/jwt_tool)
 - [Gori](https://github.com/hahwul/gori)
     - The JWT tab decodes tokens and generates signature attack payloads, and is scriptable as `gori run jwt`.
+- [OWASP DecodeBox](https://owasp.org/projects/decodebox) - decodes the header and payload of a signed JWT without verifying its signature.
 
 ## References
 
