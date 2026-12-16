@@ -150,12 +150,14 @@ Once you have this key, you can then try and create an encrypted request (based 
 Other payment gateways use a secure hash (or a HMAC) of the transaction details to prevent tampering. The exact details of how this is done will vary between providers (for example, [Peach Payments](https://developer.peachpayments.com/docs/checkout-authentication) uses HMAC-SHA256), but it will normally include the details of the transaction and a secret value. For example, a hash may be calculated as:
 
 ```php
-$secure_hash = hash_hmac('sha256', $merchant_id . $transaction_id . $items . $total_value, $secret);
+$secure_hash = hash_hmac('sha256', json_encode([$merchant_id, $transaction_id, $items, $total_value]), $secret);
 ```
 
 Older integrations may instead use a plain hash with the secret appended, such as `md5($merchant_id . $transaction_id . $items . $total_value . $secret)`, which is weaker and easier to brute-force.
 
 This value is then added to the POST request that is sent to the payment gateway, and verified to ensure that the transaction hasn't been tampered with.
+
+The fields need an unambiguous encoding, such as a structured serialization or length-prefixed values. If they're simply concatenated, different values can produce the same input (for example, `merchant_id=12` and `transaction_id=3` versus `merchant_id=1` and `transaction_id=23`), so check whether the gateway lets you move characters between fields without invalidating the hash.
 
 The first thing to try is removing the secure hash, as some payment gateways allow insecure transactions unless a specific configuration option has been set.
 
