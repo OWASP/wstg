@@ -193,6 +193,7 @@ More information here: [cookies attributes](02-Cookies_Attributes.md)
 - [Zed Attack Proxy Project (ZAP)](https://www.zaproxy.org) - features a session token analysis mechanism.
 - [Burp Sequencer](https://portswigger.net/burp/documentation/desktop/tools/sequencer)
 - [Gori](https://github.com/hahwul/gori) - includes a Sequencer for analyzing session token randomness.
+- [OWASP DecodeBox](https://owasp.org/projects/decodebox) - suggests possible encodings for a session identifier and shows the result of each decoding step.
 
 ## References
 

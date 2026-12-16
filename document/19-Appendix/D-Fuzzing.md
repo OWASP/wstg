@@ -8,6 +8,18 @@ Fuzzing is the process or technique of sending a number of requests to a target 
 
 Testing for vulnerabilities by feeding input one by one manually can be chaotic. In the present era where people have less time and low patience levels, the idea of manually feeding input for finding bugs/vulnerabilities can be overwhelming. To reduce this perception and to save time, fuzzing can be a big plus point. Fuzzing is an automated process where much of the hard work is handled by a fuzzing tool. All an analyst has to do is analyze the various characteristics after the process is done. Consider a site with many input fields to test for cross-site scripting (XSS). In a manual approach, you feed each input field with XSS payloads one by one, which would be much too hectic. In contrast, for an automated approach, all you need is to provide the XSS payload list to the fuzzer, and the fuzzer handles all the requests.
 
+## Layered Encoding
+
+When you compare a fuzzing test case with application logs, the same input may appear in several forms. For example, a query parameter may contain the Base64 representation of `blue` with its padding characters percent-encoded.
+
+| Stage | Value |
+|-------|-------|
+| As sent in the query string | `Ymx1ZQ%3D%3D` |
+| After percent-decoding | `Ymx1ZQ==` |
+| After Base64 decoding | `blue` |
+
+Keep the original value with the test case. Record which form appears in each log so that another tester can match the entries to the same request. [Encoding and decoding tools](B-Testing_Tools_Resource.md#encoding-and-decoding) such as CyberChef and OWASP DecodeBox can show the intermediate values.
+
 ## Tools to Use for Fuzzing
 
 There are hundreds of tools available in the industry for doing fuzzing. But some of the top rated, popular fuzzing tools are listed below.

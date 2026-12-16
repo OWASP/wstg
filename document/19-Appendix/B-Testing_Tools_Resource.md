@@ -45,6 +45,13 @@ The list contains only tools that are freely available to download and use (alth
 - [Spoof Me](https://chromewebstore.google.com/detail/spoof-me/onbjkmhileedchimkcmieeiomipdljki)
     - Applies a consistent device and locale profile (User-Agent and Client Hints, Accept-Language, navigator, screen, timezone and hardware values) to both HTTP headers and JavaScript, across all tabs and before page scripts run. Includes ready-made presets, shows which fingerprinting APIs a page reads, and can be scripted from Puppeteer/Playwright. Useful for testing device-, locale- and fingerprint-based controls.
 
+### Encoding and Decoding
+
+- [CyberChef](https://gchq.github.io/CyberChef/)
+    - Combine encoding and decoding operations into a reusable recipe.
+- [OWASP DecodeBox](https://owasp.org/projects/decodebox)
+    - Identify possible encodings and compare the output of each decoding step.
+
 ### Specific Vulnerabilities
 
 #### SQL Injection
