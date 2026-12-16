@@ -131,7 +131,7 @@ If the payment gateway uses an IFRAME instead, it may be possible to perform a s
 
 #### Encrypted Transaction Details
 
-In order to prevent the transaction being tampered with, some payment gateways will encrypt the details of the request that is made to them. For example, [PayPal](https://developer.paypal.com/api/nvp-soap/paypal-payments-standard/integration-guide/encryptedwebpayments/#link-usingewptoprotectmanuallycreatedpaymentbuttons) does this using public key cryptography.
+In order to prevent the transaction being tampered with, some older payment gateway integrations encrypt the details of the request that is made to them, for example the legacy [PayPal Encrypted Website Payments](https://developer.paypal.com/api/nvp-soap/paypal-payments-standard/integration-guide/encryptedwebpayments/#link-usingewptoprotectmanuallycreatedpaymentbuttons) buttons, which use public key cryptography. Most current gateways avoid the problem by having the application create the payment or checkout session with a server-to-server API call, so the amount never passes through the browser. In that case, test whether any amount, currency or item value sent from the browser to the application is used when it creates the session.
 
 The first thing to try is making an unencrypted request, as some payment gateways allow insecure transactions unless they have been specifically configured to reject them.
 
@@ -150,8 +150,10 @@ Once you have this key, you can then try and create an encrypted request (based 
 Other payment gateways use a secure hash (or a HMAC) of the transaction details to prevent tampering. The exact details of how this is done will vary between providers (for example, [Peach Payments](https://developer.peachpayments.com/docs/checkout-authentication) uses HMAC-SHA256), but it will normally include the details of the transaction and a secret value. For example, a hash may be calculated as:
 
 ```php
-$secure_hash = md5($merchant_id . $transaction_id . $items . $total_value . $secret)
+$secure_hash = hash_hmac('sha256', $merchant_id . $transaction_id . $items . $total_value, $secret);
 ```
+
+Older integrations may instead use a plain hash with the secret appended, such as `md5($merchant_id . $transaction_id . $items . $total_value . $secret)`, which is weaker and easier to brute-force.
 
 This value is then added to the POST request that is sent to the payment gateway, and verified to ensure that the transaction hasn't been tampered with.
 
@@ -172,9 +174,11 @@ If the value of items on the site changes over time (for example on a currency e
 - View the current price of gold on the site.
 - Initiate a buy request for 1oz of gold.
 - Intercept and freeze the request.
-- Wait one minutes to check the price of gold again:
-    - If it increases, allow the transaction to complete, and buy the gold for less than it's current value.
+- Wait one minute to check the price of gold again:
+    - If it increases, allow the transaction to complete, and buy the gold for less than its current value.
     - If it decreases, drop the request.
+
+Applications that show a locked price or quote should tie it to a server-side quote ID with a short expiry, and reject the order once that quote has expired. Test whether an expired quote ID, or an old price sent in the request, is still accepted.
 
 If the site allows the user to make payments using cryptocurrencies (which are usually far more volatile), it may be possible to exploit this by obtaining a fixed price in that cryptocurrency, and then waiting to see if the value rises or falls compared to the main currency used by the site.
 
