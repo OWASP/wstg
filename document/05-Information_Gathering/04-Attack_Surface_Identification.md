@@ -63,55 +63,62 @@ Another option is to probe for URLs which might be likely candidates for non-pub
 
 ### Approaches to Address Issue 2 - Non-standard Ports
 
-It is easy to check for the existence of web applications on non-standard ports. A port scanner such as Nmap is capable of performing service recognition by means of the `-sV` option, and will identify http[s] services on arbitrary ports. What is required is a full scan of the whole 64k TCP port address space.
+It is easy to check for the existence of web applications on non-standard ports. A port scanner such as Nmap can perform service detection with the `-sV` option and identifies HTTP and HTTPS services on arbitrary ports. What is required is a full scan of all 65,535 TCP ports.
 
-For example, the following command will look up, with a TCP connect scan, all the open ports on IP `192.168.1.100` and will try to determine what services are bound to them (only *essential* switches are shown - Nmap features a broad set of options, whose discussion is out of scope):
-
-`nmap -Pn -sT -sV -p0-65535 192.168.1.100`
-
-It is sufficient to examine the output and look for HTTP or the indication of TLS-wrapped services (which should be probed to confirm that they are HTTPS). For example, the output of the previous command could look like:
+For example, the following command runs a TCP connect scan of every port on `192.168.1.100` and tries to determine which services are bound to them. Only the essential options are shown; Nmap has many more, which are out of scope here:
 
 ```bash
-Interesting ports on 192.168.1.100:
-(The 65527 ports scanned but not shown below are in state: closed)
-PORT      STATE SERVICE     VERSION
-22/tcp    open  ssh         OpenSSH 3.5p1 (protocol 1.99)
-80/tcp    open  http        Apache httpd 2.0.40 ((Red Hat Linux))
-443/tcp   open  ssl         OpenSSL
-901/tcp   open  http        Samba SWAT administration server
-1241/tcp  open  ssl         Nessus security scanner
-3690/tcp  open  unknown
-8000/tcp  open  http-alt?
-8080/tcp  open  http        Apache Tomcat/Coyote JSP engine 1.1
+nmap -Pn -sT -sV -p- 192.168.1.100
+```
+
+Examine the output for HTTP services and for TLS-wrapped services, which need to be checked to confirm whether they are HTTPS. For example, the output of the previous command could look like:
+
+```text
+Nmap scan report for 192.168.1.100
+Host is up (0.00052s latency).
+Not shown: 65526 closed tcp ports (conn-refused)
+PORT     STATE SERVICE    VERSION
+22/tcp   open  ssh        OpenSSH 9.6p1 Ubuntu 3ubuntu13.5 (Ubuntu Linux; protocol 2.0)
+80/tcp   open  http       nginx 1.24.0 (Ubuntu)
+443/tcp  open  ssl/http   nginx 1.24.0 (Ubuntu)
+993/tcp  open  ssl/imap   Dovecot imapd (Ubuntu)
+2375/tcp open  docker     Docker remote API 27.3.1 (API 1.47)
+3000/tcp open  ppp?
+8080/tcp open  http       Apache Tomcat 10.1.33
+9200/tcp open  http       Elasticsearch REST API 7.10.2 (name: es-node-1; cluster: logging; Lucene 8.7.0)
+9999/tcp open  abyss?
+2 services unrecognized despite returning data. [...]
 ```
 
 From this example, one can see that:
 
-- There is an Apache HTTP server running on port 80.
-- It looks like there is an HTTPS server on port 443 (but this needs to be confirmed, for example, by visiting `https://192.168.1.100` with a browser).
-- On port 901 there is a Samba SWAT web interface.
-- The service on port 1241 is not HTTPS, but is the TLS-wrapped Nessus daemon.
-- Port 3690 features an unspecified service (Nmap gives back its *fingerprint* - here omitted for clarity - together with instructions to submit it for incorporation in the Nmap fingerprint database, provided you know which service it represents).
-- Another unspecified service on port 8000; this might possibly be HTTP, since it is not uncommon to find HTTP servers on this port. Examine this issue:
+- There is an Nginx web server on port 80, and on port 443 behind TLS. `ssl/http` means Nmap completed the TLS handshake and found HTTP inside, so this is HTTPS.
+- Port 993 is also TLS-wrapped, but it is a Dovecot IMAP mail server, not a web application. TLS alone does not mean HTTPS.
+- Port 2375 is the Docker Engine API without TLS. It is an HTTP API, and unauthenticated access to it usually gives full control over the containers on the host.
+- Nmap does not recognize the service on port 3000. `ppp?` is only a guess based on the port number, and Nmap prints a fingerprint (omitted here) with instructions to submit it to the Nmap fingerprint database if you know which service it is. The fingerprint contains HTTP responses, so examine the service directly:
 
 ```bash
-$ ncat 192.168.10.100 8000
-GET / HTTP/1.0
+$ curl -i http://192.168.1.100:3000/
+HTTP/1.1 302 Found
+Cache-Control: no-store
+Content-Type: text/html; charset=utf-8
+Location: /login
+X-Content-Type-Options: nosniff
+X-Frame-Options: deny
+X-Xss-Protection: 1; mode=block
+Date: Tue, 15 Dec 2026 15:08:27 GMT
+Content-Length: 29
 
-HTTP/1.0 200 OK
-pragma: no-cache
-Content-Type: text/html
-Server: MX4J-HTTPD/1.0
-expires: now
-Cache-Control: no-cache
-
-<html>
-...
+<a href="/login">Found</a>.
 ```
 
-This confirms that in fact it is an HTTP server. Alternatively, testers could have visited the URL with a web browser; or used the GET or HEAD Perl commands, which mimic HTTP interactions such as the one given above (however HEAD requests may not be honored by all servers).
+This confirms that it is a web application with a login page. Open `http://192.168.1.100:3000/login` in a browser to identify it. In this example, the login page belongs to Grafana.
 
-- Apache Tomcat running on port 8080.
+- There is an Apache Tomcat server on port 8080.
+- Port 9200 is the Elasticsearch REST API. Nmap could read the cluster details without credentials, which suggests that the API does not require authentication.
+- Port 9999 returns the same binary data to every probe, so it is not HTTP. Note it for further investigation.
+
+On Windows, use `curl.exe` instead of `curl` in PowerShell.
 
 The same task may be performed by vulnerability scanners, but first check that the scanner of choice is able to identify HTTP[S] services running on non-standard ports. For example, Nessus is capable of identifying them on arbitrary ports (provided it is instructed to scan all the ports), and will provide, with respect to Nmap, a number of tests on known web server vulnerabilities, as well as on the TLS/SSL configuration of HTTPS services. As hinted before, Nessus is also able to spot popular applications or web interfaces which could otherwise go unnoticed (for example, a Tomcat administrative interface).
 
