@@ -41,19 +41,25 @@ Various types of information that must be protected could be transmitted by the 
 
 ### Basic Authentication over HTTP
 
-A typical example is the usage of Basic Authentication over HTTP. When using Basic Authentication, user credentials are encoded rather than encrypted, and are sent as HTTP headers. The example below uses [curl](https://curl.se/) to test for this issue. Note how the application uses Basic authentication, and HTTP rather than HTTPS.
+A typical example is the usage of Basic Authentication over HTTP. When using Basic Authentication, user credentials are encoded rather than encrypted, and are sent as HTTP headers. The example below uses [curl](https://curl.se/) to test for this issue. Note how the application asks for Basic authentication over HTTP rather than HTTPS, so the `Authorization` header the browser sends next carries the Base64-encoded username and password in clear text.
 
 ```bash
-$ curl -kis http://example.com/restricted/
-HTTP/1.1 401 Authorization Required
-Date: Fri, 01 Aug 2013 00:00:00 GMT
-WWW-Authenticate: Basic realm="Restricted Area"
-Accept-Ranges: bytes Vary:
-Accept-Encoding Content-Length: 162
+$ curl -is http://example.com/restricted/
+HTTP/1.1 401 Unauthorized
+Server: nginx
+Date: Tue, 15 Dec 2026 10:00:00 GMT
 Content-Type: text/html
+Content-Length: 172
+Connection: keep-alive
+WWW-Authenticate: Basic realm="Restricted Area"
 
-<html><head><title>401 Authorization Required</title></head>
-<body bgcolor=white> <h1>401 Authorization Required</h1>  Invalid login credentials!  </body></html>
+<html>
+<head><title>401 Authorization Required</title></head>
+<body>
+<center><h1>401 Authorization Required</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
 ```
 
 ### Form-Based Authentication Performed over HTTP
@@ -93,8 +99,8 @@ Content-Type: application/x-www-form-urlencoded
 Content-Length: 188
 
 HTTP/1.1 302 Found
-Server: Apache
-Set-Cookie: JSESSIONID=BD99F321233AF69593EDF52B123B5BDA; expires=Fri, 01-Jan-2014 00:00:00 GMT; path=/; domain=example.com; httponly
+Location: https://secure.example.com/home
+Set-Cookie: JSESSIONID=BD99F321233AF69593EDF52B123B5BDA; Path=/; Domain=example.com; HttpOnly; SameSite=Lax
 [...]
 ```
 
