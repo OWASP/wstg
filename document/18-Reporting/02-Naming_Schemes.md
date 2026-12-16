@@ -53,7 +53,7 @@ Each SWID tag uses a standardized Extensible Markup Language (XML) format. A SWI
 
 ## Common Platform Enumeration
 
-Common Platform Enumeration (CPE) is a structured naming scheme for IT systems, software, and packages maintained by NVD. Security tools commonly use CPE alongside Common Vulnerabilities and Exposures (CVE) identifiers (for example, `CVE-2017-0147`). NVD uses CPE to record which products and versions a CVE applies to, and security solutions widely adopt it. For packages in software ecosystems, PURL is often a better fit (see [Package URL](#package-url)).
+Common Platform Enumeration (CPE) is a structured naming scheme for IT systems, software, and packages maintained by NVD. Security tools commonly use CPE alongside Common Vulnerabilities and Exposures (CVE) identifiers (for example, `CVE-2021-44228`). NVD uses CPE to record which products and versions a CVE applies to, and security solutions widely adopt it. For packages in software ecosystems, PURL is often a better fit (see [Package URL](#package-url)).
 
 NVD maintains CPE as a dictionary of registered values. You can express each CPE identifier as a well-formatted name or as a URL. Each value must follow this structure:
 
@@ -86,8 +86,14 @@ LANGTAG = cf. [RFC5646]
 
 ### Examples
 
-- Microsoft Internet Explorer 8.0.6001 Beta (any edition): `wfn:[part="a",vendor="microsoft",product="internet_explorer", version="8\.0\.6001",update="beta",edition=ANY]`, which binds to the following URL: `cpe:/a:microsoft:internet_explorer:8.0.6001:beta`.
-- Foo\Bar Big$Money Manager 2010 Special Edition for iPod Touch 80GB: `wfn:[part="a",vendor="foo\\bar",product="big\$money_manager_2010", sw_edition="special",target_sw="ipod_touch",target_hw="80gb"]`, which binds to the following URL:`cpe:/a:foo%5cbar:big%24money_manager_2010:::~~special~ipod_touch~80gb~`.
+The grammar above is the URI binding from CPE 2.2. CPE 2.3 keeps it for compatibility, but adds a formatted string binding with four more attributes, which is the form NVD uses today:
+
+`cpe:2.3:part:vendor:product:version:update:edition:language:sw_edition:target_sw:target_hw:other`
+
+An `*` means any value and a `-` means not applicable.
+
+- Apache Log4j 2.14.1: `wfn:[part="a",vendor="apache",product="log4j",version="2\.14\.1"]`, which binds to the formatted string `cpe:2.3:a:apache:log4j:2.14.1:*:*:*:*:*:*:*` and the URI `cpe:/a:apache:log4j:2.14.1`.
+- OpenSSL 3.0.7: `cpe:2.3:a:openssl:openssl:3.0.7:*:*:*:*:*:*:*`.
 
 ## Package URL
 
@@ -109,8 +115,10 @@ The definition for each component is:
 
 ### Examples
 
-- The curl tool, packaged as a `.deb` package for Debian Jessie on the i386 architecture: `pkg:deb/debian/curl@7.50.3-1?arch=i386&distro=jessie`
-- Docker image of Apache Cassandra signed with the SHA-256 hash `244fd47e07d1004f0aed9c`: `pkg:docker/cassandra@sha256:244fd47e07d1004f0aed9c`
+- The curl tool, packaged as a `.deb` package for Debian 12 (bookworm) on the amd64 architecture: `pkg:deb/debian/curl@7.88.1-10?arch=amd64&distro=bookworm`
+- Docker image of Apache Cassandra identified by the SHA-256 hash `244fd47e07d1004f0aed9c`: `pkg:docker/cassandra@sha256:244fd47e07d1004f0aed9c`
+- Django 5.0.4 from PyPI: `pkg:pypi/django@5.0.4`
+- The npm package `@angular/core` version 17.3.0, where the `@` of the scope is percent-encoded in the namespace: `pkg:npm/%40angular/core@17.3.0`
 
 ## Recommended Uses
 
@@ -129,10 +137,11 @@ The definition for each component is:
 ## References
 
 - [NISTIR 8060 - Guidelines for the Creation of Interoperable Software Identification (SWID) Tags (PDF)](https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8060.pdf)
-- [NISTIR 8085 - Forming Common Platform Enumeration (CPE) Names from Software Identification (SWID) Tags](https://csrc.nist.gov/CSRC/media/Publications/nistir/8085/draft/documents/nistir_8085_draft.pdf)
+- [NISTIR 8085 (Draft) - Forming Common Platform Enumeration (CPE) Names from Software Identification (SWID) Tags](https://csrc.nist.gov/pubs/ir/8085/ipd)
 - [ISO/IEC 19770-2:2015 - Information technology - Software asset management - Part 2: Software identification tag](https://www.iso.org/standard/65666.html)
 - [Official Common Platform Enumeration (CPE) Dictionary](https://nvd.nist.gov/products/cpe)
-- [Common Platform Enumeration: Dictionary Specification Version 2.3](https://csrc.nist.gov/publications/detail/nistir/7697/final)
+- [Common Platform Enumeration: Naming Specification Version 2.3](https://csrc.nist.gov/pubs/ir/7695/final)
+- [Common Platform Enumeration: Dictionary Specification Version 2.3](https://csrc.nist.gov/pubs/ir/7697/final)
 - [PURL Specification](https://github.com/package-url/purl-spec)
 
 ### Known Implementations
