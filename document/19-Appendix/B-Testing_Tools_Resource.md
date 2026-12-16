@@ -51,6 +51,8 @@ The list contains only tools that are freely available to download and use (alth
     - Combine encoding and decoding operations into a reusable recipe.
 - [OWASP DecodeBox](https://owasp.org/projects/decodebox)
     - Identify possible encodings and compare the output of each decoding step.
+- [Hackvertor](https://hackvertor.co.uk/)
+    - Apply tagged encoding, decoding, and obfuscation conversions to input, nested in any order. Also available as a [Burp Suite extension](https://portswigger.net/bappstore/65033cbd2c344fbabe57ac060b5dd100).
 
 ### Specific Vulnerabilities
 
