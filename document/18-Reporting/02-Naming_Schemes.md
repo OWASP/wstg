@@ -1,22 +1,22 @@
 # Vulnerability Naming Schemes
 
-With a constantly growing number of IT assets to administer, security practitioners require new and more powerful tools to perform automated and large scale analysis. Thanks to software attention can be focused on the more creative and intellectually challenging problems. Unfortunately, having vulnerability assessment tools, antivirus software, and intrusion detection systems communicate its not an easy job. It has resulted in several technical complications, requiring a standardized way to identify each software flaw, vulnerability, or configuration issues identified. The lack of this interoperability capabilities can cause inconsistencies during the security assessment, confusing reporting, and extra correlation efforts among other problems that will produce an important waste of resources and time.
+With a growing number of Information Technology (IT) assets to administer, security practitioners require more powerful tools to perform automated, large-scale analysis. Automation allows you to focus on more creative and intellectually challenging problems. Unfortunately, getting vulnerability assessment tools, antivirus software, and intrusion detection systems to communicate is difficult. These technical complications require a standardized way to identify each software flaw, vulnerability, or configuration issue. Without this interoperability, security assessments can suffer from inconsistent results, confusing reports, and extra correlation effort, wasting time and resources.
 
-A naming scheme is a systematic methodology used to identify each one of those vulnerabilities in order to facilitate clear identification and information sharing. This goal is achieved by the definition of a unique, structured, and software-efficient name for each vulnerability. There are multiple schemes used to facilitate this effort, the most common are:
+A naming scheme is a systematic methodology for identifying vulnerabilities to support clear identification and information sharing. Naming schemes achieve this goal by defining a unique, structured, and machine-readable name for each vulnerability. Several schemes support this effort. The most common are:
 
-- Common Platform Enumeration (`CPE`)
-- Software Identification Tag (`SWID`)
-- Package URL (`PURL`)
+- Common Platform Enumeration (CPE)
+- Software Identification (SWID) Tag
+- Package URL (PURL)
 
 ## Software Identification Tag
 
-Software Identification Tag (`SWID`) is an International Organization for Standardization's standard defined by the ISO/IEC 19770-2:2015. The `SWID` tags are used to identify each software clearly as part of comprehensive software asset management lifecycles. This information schema is recommended to be used by the National Institute of Standards and Technology (NIST) as the primary identification for any developed or installed software. From `SWID` it's possible to generate other schemas such as the `CPE` used by the National Vulnerability Database (NVD) whereas the reverse process is not possible.
+Software Identification (SWID) Tag is an International Organization for Standardization (ISO) standard defined by ISO/IEC 19770-2:2015. SWID tags clearly identify software as part of a comprehensive software asset management lifecycle. The National Institute of Standards and Technology (NIST) recommends this schema as the primary identification format for developed or installed software. You can generate other schemas from SWID, such as the CPE format used by the National Vulnerability Database (NVD), but you cannot perform the reverse conversion.
 
-Each `SWID` tag is represented as a standardized XML format. A `SWID` tag is composed for three groups of elements. The first block composed by 7 predefined elements required to be considered a valid tag. Followed by an optional block which provides a set of 30 possible predefined elements that the tag creator can use to provide reliable and detailed information. Finally, the `Extended` group of elements provides the opportunity for the tag creator to define any non predefined elements required to accurately define the described software. The high level of granularity provided by `SWID`, not only provides the capability to describe a given product of software, but also it's specific status on the software lifecycle.
+Each SWID tag uses a standardized Extensible Markup Language (XML) format. A SWID tag consists of three groups of elements. The first block consists of seven predefined elements required for a valid tag. An optional second block provides 30 predefined elements that the tag creator can use to add detailed information. Finally, the `Extended` group of elements allows the tag creator to define custom elements needed to describe the software accurately. This high level of granularity allows SWID to describe both a software product and its specific status in the software lifecycle.
 
 ### Examples
 
-- _ACME Roadrunner Service Pack 1_ patch created by the ACME Corporation for the already installed product identified with the `@tagId`: _com.acme.rms-ce-v4-1-5-0_:
+- ACME Roadrunner Service Pack 1 patch created by the ACME Corporation for the installed product identified with the `@tagId` value `com.acme.rms-ce-v4-1-5-0`:
 
 ```xml
 <SoftwareIdentity
@@ -31,8 +31,7 @@ Each `SWID` tag is represented as a standardized XML format. A `SWID` tag is com
           role="tagCreator softwareCreator"/>
   <Link
         rel="patches"
-        href="swid:com.acme.rms-ce-v4-1-5-0">
-    ...
+        href="swid:com.acme.rms-ce-v4-1-5-0"/>
 </SoftwareIdentity>
 ```
 
@@ -49,87 +48,89 @@ Each `SWID` tag is represented as a standardized XML format. A `SWID` tag is com
                   tagVersion="1"
                   version="8"
                   versionScheme="multipartnumeric"
-                  media="(OS:linux)">
+                  media="(OS:linux)"/>
 ```
 
 ## Common Platform Enumeration
 
-The Common Platform Enumeration scheme (`CPE`) is a structured naming scheme for information technology systems, software, and packages maintained by `NVD`. Commonly used in conjunction with the Common Vulnerabilities and Exposures identification codes (e.g. `CVE-2017-0147`). `NVD` uses `CPE` to record which products and versions a CVE applies to, and `CPE` is widely used by security solutions. For packages in software ecosystems, `PURL` is often a better fit (see below).
+Common Platform Enumeration (CPE) is a structured naming scheme for IT systems, software, and packages maintained by NVD. Security tools commonly use CPE alongside Common Vulnerabilities and Exposures (CVE) identifiers (for example, `CVE-2017-0147`). NVD uses CPE to record which products and versions a CVE applies to, and security solutions widely adopt it. For packages in software ecosystems, PURL is often a better fit (see [Package URL](#package-url)).
 
-Defined as a Dictionary of registered values provided by `NVD`. Each `CPE` code can be defined as a well-formatted name or as a URL. Each value MUST follow this structure:
+NVD maintains CPE as a dictionary of registered values. You can express each CPE identifier as a well-formatted name or as a URL. Each value must follow this structure:
 
-- _cpe-name_ = "cpe:" component-list
-- _component-list_ = part ":" vendor ":" product ":" version ":" update ":" edition ":" lang
-- _component-list_ = part ":" vendor ":" product ":" version ":" update ":" edition
-- _component-list_ = part ":" vendor ":" product ":" version ":" update
-- _component-list_ = part ":" vendor ":" product ":" version
-- _component-list_ = part ":" vendor ":" product
-- _component-list_ = part ":" vendor
-- _component-list_ = part
-- _component-list_ = empty
-- _part_ = "h" / "o" / "a" = string
-- _vendor_ = string
-- _product_ = string
-- _version_ = string
-- _update_ = string
-- _edition_ = string
-- _lang_ LANGTAG / empty
-- _string_ = *( unreserved / pct-encoded )
-- _empty_ = ""
-- _unreserved_ = ALPHA / DIGIT / "-" / "." / "_" / " ̃"
-- _pct-encoded_ = "%" HEXDIG HEXDIG
-- _ALPHA_ = %x41-5a / %x61-7a ; A-Z or a-z
-- _DIGIT_ = %x30-39 ; 0-9
-- _HEXDIG_ = DIGIT / "a" / "b" / "c" / "d" / "e" / "f"
-- _LANGTAG_ = cf. [RFC5646]
+```abnf
+cpe-name = "cpe:" component-list
+component-list = part ":" vendor ":" product ":" version ":" update ":" edition ":" lang
+component-list = part ":" vendor ":" product ":" version ":" update ":" edition
+component-list = part ":" vendor ":" product ":" version ":" update
+component-list = part ":" vendor ":" product ":" version
+component-list = part ":" vendor ":" product
+component-list = part ":" vendor
+component-list = part
+component-list = empty
+part = "h" / "o" / "a"
+vendor = string
+product = string
+version = string
+update = string
+edition = string
+lang = LANGTAG / empty
+string = *( unreserved / pct-encoded )
+empty = ""
+unreserved = ALPHA / DIGIT / "-" / "." / "_" / "~"
+pct-encoded = "%" HEXDIG HEXDIG
+ALPHA = %x41-5a / %x61-7a ; A-Z or a-z
+DIGIT = %x30-39 ; 0-9
+HEXDIG = DIGIT / "a" / "b" / "c" / "d" / "e" / "f"
+LANGTAG = cf. [RFC5646]
+```
 
 ### Examples
 
-- Microsoft Internet Explorer 8.0.6001 Beta (any edition): `wfn:[part="a",vendor="microsoft",product="internet_explorer", version="8\.0\.6001",update="beta",edition=ANY]` which binds to the following URL: `cpe:/a:microsoft:internet_explorer:8.0.6001:beta`.
+- Microsoft Internet Explorer 8.0.6001 Beta (any edition): `wfn:[part="a",vendor="microsoft",product="internet_explorer", version="8\.0\.6001",update="beta",edition=ANY]`, which binds to the following URL: `cpe:/a:microsoft:internet_explorer:8.0.6001:beta`.
 - Foo\Bar Big$Money Manager 2010 Special Edition for iPod Touch 80GB: `wfn:[part="a",vendor="foo\\bar",product="big\$money_manager_2010", sw_edition="special",target_sw="ipod_touch",target_hw="80gb"]`, which binds to the following URL:`cpe:/a:foo%5cbar:big%24money_manager_2010:::~~special~ipod_touch~80gb~`.
 
 ## Package URL
 
-Package URL standardizes how software package metadata is represented so that packages can be universally located regardless of what vendor, project, or ecosystem the packages belongs.
+Package URL (PURL) standardizes how software package metadata is represented so that tools can locate packages universally, regardless of the vendor, project, or ecosystem.
 
-A PURL is a valid `RFC3986` ASCII string defined URL composed of seven elements. Each of them is separated by a defined character in order to make it easily manipulated by software.
+A PURL is a valid RFC 3986 ASCII URL composed of seven elements. A specific delimiter separates each element so software can parse it easily.
 
 `scheme:type/namespace/name@version?qualifiers#subpath`
 
 The definition for each component is:
 
-- _scheme_: URL scheme compliant constant value of "pkg". (**Required**).
-- _type_: package type or package protocol such as maven, npm, nuget, gem, pypi, etc. (**Required**).
-- _namespace_: type-specific value to a package prefix such as it's owner name, groupid, etc. (Optional).
-- _name_: name of the package. (**Required**).
-- _version_: package version. (Optional).
-- _qualifiers_: extra qualifying data for a package such as an OS, architecture, a distro, etc. (Optional).
-- _subpath_: extra subpath within a package, relative to the package root. (Optional).
+- Scheme (required): URL scheme with the constant value `pkg`.
+- Type (required): package type or package protocol, such as Maven, npm, NuGet, Gem, or PyPI.
+- Namespace (optional): type-specific package prefix, such as an owner name or group ID.
+- Name (required): name of the package.
+- Version (optional): package version.
+- Qualifiers (optional): extra qualifying data for a package, such as an operating system, architecture, or distribution.
+- Subpath (optional): extra subpath within a package, relative to the package root.
 
 ### Examples
 
-- Curl software, packaged as a `.deb` package for Debian Jessie meant for an i386 architecture: `pkg:deb/debian/curl@7.50.3-1?arch=i386&distro=jessie`
-- Docker image of Apache Casandra signed with the SHA256 hash 244fd47e07d1004f0aed9c: `pkg:docker/cassandra@sha256:244fd47e07d1004f0aed9c`
+- The curl tool, packaged as a `.deb` package for Debian Jessie on the i386 architecture: `pkg:deb/debian/curl@7.50.3-1?arch=i386&distro=jessie`
+- Docker image of Apache Cassandra signed with the SHA-256 hash `244fd47e07d1004f0aed9c`: `pkg:docker/cassandra@sha256:244fd47e07d1004f0aed9c`
 
-## Recommendation Uses
+## Recommended Uses
 
-| USE  | RECOMMENDATION  |
+| Use | Recommendation |
 |---|---|
 | Client or Server Application | CPE or SWID |
 | Container | PURL or SWID |
-| Firmware | CPE or SWID* |
+| Firmware | CPE or SWID |
 | Library or Framework (package) | PURL |
 | Library or Framework (non-package) | SWID |
 | Operating System | CPE or SWID |
 | Operating System Package | PURL or SWID |
 
-> Note: `CPE` remains the scheme `NVD` uses to match vulnerabilities to products, so it is the practical choice when findings need to be correlated with CVE data. `SWID` is more commonly seen in software asset management, and adoption outside that area is limited.
+> Note: CPE remains the scheme NVD uses to match vulnerabilities to products, so it is the practical choice when findings need to be correlated with CVE data. SWID is more commonly seen in software asset management, and adoption outside that area is limited.
 
 ## References
 
 - [NISTIR 8060 - Guidelines for the Creation of Interoperable Software Identification (SWID) Tags (PDF)](https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8060.pdf)
 - [NISTIR 8085 - Forming Common Platform Enumeration (CPE) Names from Software Identification (SWID) Tags](https://csrc.nist.gov/CSRC/media/Publications/nistir/8085/draft/documents/nistir_8085_draft.pdf)
-- [ISO/IEC 19770-2:2015 - Information technology- Software asset management-Part2:Software identification tag](https://www.iso.org/standard/65666.html)
+- [ISO/IEC 19770-2:2015 - Information technology - Software asset management - Part 2: Software identification tag](https://www.iso.org/standard/65666.html)
 - [Official Common Platform Enumeration (CPE) Dictionary](https://nvd.nist.gov/products/cpe)
 - [Common Platform Enumeration: Dictionary Specification Version 2.3](https://csrc.nist.gov/publications/detail/nistir/7697/final)
 - [PURL Specification](https://github.com/package-url/purl-spec)
