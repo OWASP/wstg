@@ -213,7 +213,7 @@ Content-Type: application/json
     "filters": {
         "role": "admin",
         "status": "active",
-        "lastLogin": {"after": "2024-01-01"}
+        "lastLogin": {"after": "2026-01-01"}
     }
 }
 ```

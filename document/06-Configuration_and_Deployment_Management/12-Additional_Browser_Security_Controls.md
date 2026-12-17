@@ -56,7 +56,7 @@ To inspect the security headers used by an application, employ the following met
 - Command-line Tools: Execute a curl command to retrieve HTTP response headers: `curl -I https://example.com`
     - Sometimes the web application will redirect to a new page, in order to follow redirect use the following command:`curl -L -I https://example.com`
     - Some Firewalls may block curl's default User-Agent and some TLS/SSL errors will also prevent it from returning the correct information, in this case you could try to use the following command:
-    `curl -I -L -k --user-agent "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.81 Safari/537.36" https://example.com`
+    `curl -I -L -k --user-agent "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36" https://example.com`
 - Browser Developer Tools: Open developer tools (F12), navigate to the **Network** tab, select a request, and view the **Headers** section.
 
 ### Check Individual Headers Against Recommended Values
@@ -166,8 +166,8 @@ Most applications load some scripts and style sheets from servers they do not co
 [Subresource Integrity (SRI)](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) lets a page declare the cryptographic hash of the file it expects. The browser fetches the file, compares its hash, and refuses to run or apply it if the hash does not match:
 
 ```html
-<script src="https://cdn.example.com/lib/1.2.3/lib.min.js"
-        integrity="sha384-oqVuAfXRKap7fdgcCY5uykM6+R9GqQ8K/uxy9rx7HNQlGYl1kPzQho1wx4JwY8wC"
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js"
+        integrity="sha384-0wW2WsM7JTc/TTsxe+kNSzU+dvZH64ADzDeTAofsegjyZ0zHFqR13c2PNlRYidAV"
         crossorigin="anonymous"></script>
 ```
 
@@ -201,7 +201,7 @@ For each external resource that has an `integrity` attribute, check that:
 - The hash matches the file. To compute it, download the file and run:
 
 ```bash
-curl -s https://cdn.example.com/lib/1.2.3/lib.min.js | openssl dgst -sha384 -binary | openssl base64 -A
+curl -s https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js | openssl dgst -sha384 -binary | openssl base64 -A
 ```
 
 Compare the result, with the `sha384-` prefix, to the attribute value. A mismatch makes the browser block the resource, which shows as a console error such as `Failed to find a valid digest in the 'integrity' attribute`.
