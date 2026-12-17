@@ -31,15 +31,12 @@ Validate the registration process:
 
 ### Example
 
-In the WordPress example below, the only identification requirement is an email address that is accessible to the registrant.
+In the WordPress example below, registration asks only for a username and an email address. The password is set through a link sent to that address, so the only identification requirement is access to the mailbox.
 
-![WordPress Registration Page](images/07-wordpress_registration_page.jpg)\
+![WordPress Registration Page](images/07-wordpress_registration_page.png)\
 *Figure 7.2-1: WordPress Registration Page*
 
-In contrast, in the Google example below the identification requirements include name, date of birth, country, mobile phone number, email address, and CAPTCHA response. While only two of these can be verified (email address and mobile number), the identification requirements are stricter than WordPress.
-
-![Google Registration Page](images/07-google_registration_page.jpg)\
-*Figure 7.2-2: Google Registration Page*
+In contrast, [creating a Google Account](https://support.google.com/accounts/answer/27441) requires a name, birthday, gender, username, and password, and offers to add and verify a phone number. The username can be a new Gmail address or an existing email address. Only the phone number and an existing email address can be verified, but the identification requirements are still stricter than WordPress.
 
 Some applications may also automatically grant privileged roles to users when they register an account with an email address from a trusted domain. If ownership of the email address is not validated as part of the registration process, this could allow an attacker to gain access to a privileged account by registering a new user on that domain.
 

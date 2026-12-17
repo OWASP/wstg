@@ -25,15 +25,15 @@ Determine which roles are able to provision users and what sort of accounts they
 
 ### Example
 
-In WordPress, only a user's name and email address are required to provision the user, as shown below:
+In WordPress, only a username and an email address are required to provision a user, as shown below:
 
 ![WordPress User Add](images/07-wordpress_useradd.png)\
 *Figure 7.3-1: WordPress User Add*
 
-De-provisioning of users requires the administrator to select the users to be de-provisioned, select **Delete** from the dropdown menu (circled), and then apply this action. The administrator is then presented with a dialog box asking what to do with the user's posts (delete or transfer them).
+De-provisioning of users requires the administrator to select the users to be de-provisioned, select **Delete** from the **Bulk actions** menu, and then apply this action. WordPress then asks what to do with the content owned by each user: delete it, or attribute it to another user.
 
-![WordPress Auth and Users](images/07-wordpress_authandusers.png)\
-*Figure 7.3-2: WordPress Auth and Users*
+![WordPress Delete Users](images/07-wordpress_delete_users.png)\
+*Figure 7.3-2: WordPress Delete Users*
 
 ## Tools
 
