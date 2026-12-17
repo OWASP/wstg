@@ -14,7 +14,7 @@ You can open Dev Tools in several ways.
 4. Via the web page right-click context menu and then selecting `Inspect` in Google Chrome.
 5. Via the web page right-click context menu and then selecting `Inspect Element` in Mozilla Firefox.
 6. Via the triple dot 'kabob' menu in Google Chrome then selecting `More Tools` and then `Developer Tools`.
-7. Via the triple line 'hamburger' (or 'pancake') menu in Mozilla Firefox then selecting `Web Developer` and then `Toggle Tools`.
+7. Via the triple line 'hamburger' (or 'pancake') menu in Mozilla Firefox then selecting `More tools` and then `Web Developer Tools`.
 
 > Note: The majority of the instructions below assume that Dev Tools is already open or active.
 
@@ -45,23 +45,24 @@ You can open Dev Tools in several ways.
 ### Google Chrome
 
 1. Click on triple dot 'kabob' menu on the right side of the Developer Tools pane, select `More tools` then select `Network conditions`.
-2. Clear the "Select automatically" checkbox.
+2. In the `User agent` section, clear the `Use browser default` checkbox.
 3. Select the user agent from dropdown menu or enter a custom user agent.
 
-![User-Agent selection dropdown menu in Google Chrome](images/f-chrome_devtools_ua_switch.png)\
-*Figure 19.F-1: Google Chrome Dev Tools User-Agent Switching Functionality*
+The override only applies while Dev Tools is open in that tab.
 
 ### Mozilla Firefox
 
-1. Navigate to Firefox’s `about:config` page and click `I accept the risk!`.
+1. Open `Responsive Design Mode` (see [Responsive Design Mode](#responsive-design-mode)).
+2. Enter the [User-Agent](https://developers.whatismybrowser.com/useragents/explore/) you need in the user agent field of the toolbar at the top of the page.
+
+To change it for the whole browser instead:
+
+1. Navigate to Firefox’s `about:config` page and click `Accept the Risk and Continue`.
 2. Enter `general.useragent.override` into the search field.
-3. Look for `general.useragent.override`, if you can't see this preference, look for one that shows a set of radio buttons `Boolean, Number, String` select `String` then click the plus sign `Add` button on the `about:config` page.
-4. Set the value of `general.useragent.override` to whatever [User-Agent](https://developers.whatismybrowser.com/useragents/explore/) you might need.
+3. If the preference doesn't exist, select `String` and click the `+` (Add) button.
+4. Set the value to the user agent you need.
 
-![User-Agent configuration preference in Mozilla Firefox](images/f-firefox_ua_switch.png)\
-*Figure 19.F-2: Mozilla Firefox User-Agent Switching Functionality*
-
-Later click on the garbage can `Delete` button to the right of the `general.useragent.override` preference to remove the override and switch back to the default user agent.
+Later click the `Delete` button to the right of the `general.useragent.override` preference to switch back to the default user agent.
 
 ## Edit/Resend Requests
 
@@ -116,9 +117,6 @@ Later click on the garbage can `Delete` button to the right of the `general.user
 
 > Note: Cookies can be deleted once selected by pressing the `delete` key, or with various options from the right-click context menu.
 
-![Cookie Editing functionality in Mozilla Firefox](images/f-firefox_cookie_edit.png)\
-*Figure 19.F-3: Mozilla Firefox Cookie Editing Functionality*
-
 ## Local Storage Editing
 
 ### Related Testing
@@ -130,10 +128,9 @@ Later click on the garbage can `Delete` button to the right of the `general.user
 1. Click the `Application` tab.
 2. Expand `Local Storage` under the `Storage` heading.
 3. Select the relevant domain name.
-4. Double-click in the `Value` column to edit any cookie value.
-5. Double-click in the applicable Cell to edit the `Key` or `Value`.
+4. Double-click in the applicable Cell to edit the `Key` or `Value`.
 
-> Note: Editing `Session Storage` or `Index DB` follows essentially the same steps.
+> Note: Editing `Session Storage` or `IndexedDB` follows essentially the same steps.
 >
 > Note: Items can be added or deleted via the right-click context menu.
 
@@ -144,7 +141,7 @@ Later click on the garbage can `Delete` button to the right of the `general.user
 3. Select the relevant domain name.
 4. Double-click in the applicable Cell to edit the `Key` or `Value`.
 
-> Note: Editing `Session Storage` or `Index DB` follows essentially the same steps.
+> Note: Editing `Session Storage` or `IndexedDB` follows essentially the same steps.
 >
 > Note: Items can be added or deleted via the right-click context menu.
 
@@ -156,12 +153,16 @@ Later click on the garbage can `Delete` button to the right of the `general.user
 
 ### General
 
-All major browsers support manipulating CSS leveraging the Dev Tools Console and JavaScript functionality:
+All major browsers support manipulating CSS leveraging the Dev Tools Console and JavaScript functionality. In the Console, `$` is a shortcut for `document.querySelector()` and only returns the first match unless the page loads jQuery, so these use `document.querySelectorAll()`:
 
-- To remove all external style sheets: `$('style,link[rel="stylesheet"]').remove();`
-- To remove all internal style sheets: `$('style').remove();`
-- To remove all in-line styles: `Array.prototype.forEach.call(document.querySelectorAll('*'),function(el){el.removeAttribute('style');});`
-- To remove everything from head tag: `$('head').remove();`
+- To remove all external style sheets: `document.querySelectorAll('link[rel="stylesheet"]').forEach(el => el.remove());`
+- To remove all internal style sheets: `document.querySelectorAll('style').forEach(el => el.remove());`
+- To remove all in-line styles: `document.querySelectorAll('[style]').forEach(el => el.removeAttribute('style'));`
+- To remove everything from head tag: `document.head.remove();`
+
+### Mozilla Firefox
+
+Firefox can also turn off all page styles without the Console: press `alt` to show the menu bar, then select `View`, `Page Style` and `No Style`.
 
 ## Disable JavaScript
 
@@ -169,6 +170,8 @@ All major browsers support manipulating CSS leveraging the Dev Tools Console and
 
 1. Click on triple dot 'kabob' menu on the right side of the web developer toolbar and click on `Settings`.
 2. On the `Preferences` tab, under the `Debugger` section, check the `Disable JavaScript` checkbox.
+
+Alternatively, open the Command Menu with `ctrl` + `shift` + `p` (`cmd` + `shift` + `p` on Mac), type `Disable JavaScript` and press enter.
 
 ### Mozilla Firefox
 
@@ -183,19 +186,13 @@ All major browsers support manipulating CSS leveraging the Dev Tools Console and
 
 ### Google Chrome
 
-1. On the `Networking` tab in Dev Tools select any URL or request.
-2. In the lower right-hand pane select the `Headers` tab.
-
-![Headers View in Google Chrome](images/f-chrome_devtools_headers.png)\
-*Figure 19.F-4: Google Chrome Headers View*
+1. On the `Network` tab in Dev Tools select any URL or request.
+2. In the pane that opens next to the request list, select the `Headers` tab.
 
 ### Mozilla Firefox
 
-1. On the `Networking` tab in Dev Tools select any URL or request.
-2. In the lower right-hand pane select the `Headers` tab.
-
-![Headers View in Mozilla Firefox](images/f-firefox_devtools_headers.png)\
-*Figure 19.F-5: Mozilla Firefox Headers View*
+1. On the `Network` tab in Dev Tools select any URL or request.
+2. In the pane that opens next to the request list, select the `Headers` tab. Turn on the `Raw` toggle to see the headers as they were sent.
 
 ## Screenshots
 
@@ -209,28 +206,23 @@ All major browsers support manipulating CSS leveraging the Dev Tools Console and
 2. Click the triple dot 'kabob' menu in the Device Toolbar.
 3. Select `Capture screenshot` or `Capture full size screenshot`.
 
+The same commands are available from the Command Menu (`ctrl` + `shift` + `p`) without the Device Toolbar.
+
 ### Mozilla Firefox
 
-1. Press the triple dot `ellipsis` button in the address bar.
-2. Select `Take a Screenshot`.
-3. Select either the `Save full page` or `Save visible` option.
+1. Press `ctrl` + `shift` + `s` (`cmd` + `shift` + `s` on Mac), or right-click the page and select `Take Screenshot`.
+2. Select either the `Save full page` or `Save visible` option, or drag to select an area.
 
 ## Offline Mode
 
 ### Google Chrome
 
 1. Navigate to `Network` tab.
-2. In the `Throttle` dropdown select `Offline`.
-
-![Offline Option in Google Chrome](images/f-chrome_devtools_offline.png)\
-*Figure 19.F-6: Google Chrome Offline Option*
+2. In the throttling dropdown (`No throttling` by default) select `Offline`.
 
 ### Mozilla Firefox
 
-1. From the triple line 'hamburger' (or 'pancake') menu select `Web Developer` and then `Work Offline`.
-
-![Offline Option in Mozilla Firefox](images/f-firefox_devtools_offline.png)\
-*Figure 19.F-7: Mozilla Firefox Offline Option*
+1. Press `alt` to show the menu bar, then select `File` and `Work Offline`.
 
 ## Encoding and Decoding
 
@@ -260,15 +252,9 @@ For an example that combines percent-encoding and Base64, see [Layered Encoding]
 
 1. Click the `Toggle device toolbar` button or press `ctrl` + `shift` + `m`.
 
-![Responsive Design Mode in Google Chrome](images/f-chrome_responsive_design_mode.png)\
-*Figure 19.F-8: Google Chrome Responsive Design Mode*
-
 ### Mozilla Firefox
 
 1. Click the `Responsive Design Mode` button or press `ctrl` + `shift` + `m`.
-
-![Responsive Design Mode in Mozilla Firefox](images/f-firefox_responsive_design_mode.png)\
-*Figure 19.F-9: Mozilla Firefox Responsive Design Mode*
 
 ## References
 
