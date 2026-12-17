@@ -158,6 +158,8 @@ In this example, using the `___` columns as injection points and inserting JavaS
 </html>
 ```
 
+This exact technique no longer works. Since ECMAScript 5, array and object literals don't call a redefined global `Array` or `Object` constructor, and a JSON response served with `X-Content-Type-Options: nosniff` is refused as a script. It's kept here for background: the same idea still applies when a cross-origin script calls a function or method the attacker can override, as in the prototype chaining case below.
+
 ### 4. Sensitive Data Leakage via Prototype Chaining Using `this`
 
 In JavaScript, the `this` keyword is dynamically scoped. This means if a function is called upon an object, `this` will point to this object even though the called function might not belong to the object itself. This behavior can be used to leak data. In the following example from [Sebastian Lekies' demonstration page](https://web.archive.org/web/20210107144812/http://sebastian-lekies.de/leak/), the sensitive data is stored in an Array. An attacker can override `Array.prototype.forEach` with an attacker-controlled function. If some code calls the `forEach` function on an array instance that contains sensitive values, the attacker-controlled function will be invoked with `this` pointing to the object that contains the sensitive data.

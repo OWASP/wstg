@@ -72,17 +72,17 @@ To test revocation on a live subscription, keep A's socket subscribed to `c_a`, 
 
 #### Intercepting With ZAP
 
-Once you have identified that the application is using WebSockets (as described above), use the [Zed Attack Proxy (ZAP)](https://www.zaproxy.org) to intercept the WebSocket request and responses. ZAP can then be used to replay and fuzz the WebSocket request/responses.
-
-![ZAP WebSockets](images/15-owasp_zap_websockets.png)\
-*Figure 15.9-1: ZAP WebSockets*
+Once you have identified that the application is using WebSockets (as described above), use the [Zed Attack Proxy (ZAP)](https://www.zaproxy.org) to intercept the WebSocket request and responses. ZAP can then be used to replay and fuzz the WebSocket request/responses. Messages show up in the WebSockets tab, where right-clicking one gives "Open/Resend with Message Editor" to change and resend it, and "Fuzz..." to fuzz it.
 
 #### Cross-Origin Handshake Client
 
 A standalone WebSocket client (one can be found in the Tools section below) is useful for manual protocol testing, such as replaying intercepted handshakes and messages and trying different `Origin` values. It can set any `Origin` header, so a successful connection from it cannot establish Cross-Site WebSocket Hijacking. Use the browser-based cross-origin test in the Origin step above to confirm it.
 
-![WebSocket Client](images/15-websocket_client.png)\
-*Figure 15.9-2: WebSocket Client*
+For example, with [wscat](https://github.com/websockets/wscat), connect with a chosen `Origin` and the user's session cookie, then type messages to send them:
+
+```bash
+wscat -c wss://example.com/ws -o https://attacker.example -H "Cookie: session=SESSION_ID"
+```
 
 ### Gray-Box Testing
 
@@ -101,5 +101,5 @@ Gray-box testing is similar to black-box testing. In gray-box testing, the pente
 - [IETF - The WebSocket Protocol](https://datatracker.ietf.org/doc/html/rfc6455)
 - [CWE-1385: Missing Origin Validation in WebSockets](https://cwe.mitre.org/data/definitions/1385.html)
 - [Christian Schneider - Cross-Site WebSocket Hijacking (CSWSH)](https://www.christian-schneider.net/blog/cross-site-websocket-hijacking/)
-- [Robert Koch- On WebSockets in Penetration Testing](https://repositum.tuwien.at/retrieve/21955)
+- [Robert Koch- On WebSockets in Penetration Testing](https://repositum.tuwien.at/handle/20.500.12708/10981)
 - [DigiNinja - ZAP and Web Sockets](https://digi.ninja/blog/zap_web_sockets.php)
