@@ -165,6 +165,8 @@ The POST request should contain all of the values required to calculate this has
 
 If you can obtain this secret, you can then tamper the transaction details, and then generate your own secure hash which will be accepted by the payment gateway.
 
+Webhook signatures are a separate mechanism that works in the other direction: the payment gateway signs the notification it sends back to the application, such as a "payment succeeded" event. For example, [Stripe](https://docs.stripe.com/webhooks) signs the timestamp and the raw JSON payload with HMAC-SHA256. Check that the application verifies this signature and rejects old timestamps, otherwise you may be able to forge or replay a notification and have an unpaid order marked as paid.
+
 #### Currency Tampering
 
 If it's not possible to tamper with the actual prices, it may be possible to change the currency that is used, especially where applications support multiple currencies. For example, the application may validate that the price is 10, but if you can change the currency so that you pay 10 USD rather than 10 GBP, this would allow you to purchase items more cheaply.
