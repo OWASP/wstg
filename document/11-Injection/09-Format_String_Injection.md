@@ -124,4 +124,4 @@ alice                   [Status: 200, Size: 11, Words: 2, Lines: 1, Duration: 2m
 %7Bevent.__init__.__globals__%5BCONFIG%5D%5BSECRET_KEY%5D%7D [Status: 200, Size: 54, Words: 2, Lines: 1, Duration: 3ms]
 ```
 
-The above result validates the application's weakness to the injection of C-like conversion specifiers `%s` and `%p`. PHP throws an `ArgumentCountError` because the format string asks for more arguments than `printf()` was given. If the application shows errors, the response may instead have status 200 and contain the error message, so also compare the response sizes.
+The above result validates the application's weakness to the injection of C-like conversion specifiers `%s` and `%p`. The vulnerable code passes no arguments to `printf()`, so PHP raises an `ArgumentCountError` for both payloads: it checks the argument count before validating the specifiers, so even the unsupported `%p` fails this way rather than with the `ValueError` that PHP raises for an unknown specifier when an argument is supplied. If the application shows errors, the response may instead have status 200 and contain the error message, so also compare the response sizes.

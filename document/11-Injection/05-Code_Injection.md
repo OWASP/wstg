@@ -49,7 +49,7 @@ Using the querystring, the tester can inject code (in this example, a malicious 
 Examine the code for user input that reaches a function that runs a string as code:
 
 - PHP: `eval()`, and in older versions `assert()` with a string argument (removed in PHP 8.0), `create_function()` (removed in PHP 8.0), and `preg_replace()` with the `/e` modifier (removed in PHP 7.0)
-- Python: `eval()`, `exec()`, and `compile()`
+- Python: `eval()` and `exec()` (and `compile()`, which only produces a code object that `exec()` or `eval()` then runs, so compilation alone is not execution)
 - JavaScript and Node.js: `eval()`, `new Function()`, `setTimeout()` and `setInterval()` with a string argument, and the `vm` module
 - Ruby: `eval()`, `instance_eval()`, and `class_eval()`
 - Java: `ScriptEngine.eval()` and expression language evaluators
