@@ -101,7 +101,7 @@ Common patterns include:
 To test for this condition:
 
 - Identify workflows that span multiple services, APIs, or asynchronous jobs (for example order, payment, fulfillment, and refund).
-- For each state-changing step, resend the identical request several times and verify that the action takes effect only once.
+- For each state-changing step, resend the identical request several times and verify that duplicate execution does not violate the business rules (for example, an order is charged or fulfilled only once). Some operations are intentionally repeatable and should not be flagged.
 - Where possible, submit dependent requests concurrently or in reverse order and verify that the application rejects them or holds them until prerequisites complete.
 - Cancel or abort the workflow after an intermediate side effect (such as a reservation or credit) but before the final step, and verify that the side effect is rolled back or compensated.
 - Repeat skipped-step and replay attempts against older versions or alternate endpoints that provide the same function.
@@ -124,7 +124,7 @@ To test for this condition:
 
 The application must be self-aware and have checks in place ensuring that the users complete each step in the work flow process in the correct order and prevent attackers from circumventing/skipping/or repeating any steps/processes in the workflow. Test for workflow vulnerabilities involves developing business logic abuse/misuse cases with the goal of successfully completing the business process while not completing the correct steps in the correct order.
 
-Maintain workflow state on the server and base the validity of each action on that stored state, never on client-supplied status or step parameters. Define the permitted state transitions explicitly and reject any request that does not match the current state. Make state-changing operations idempotent and design asynchronous handlers to tolerate duplicate, delayed, or out-of-order messages. Use transactions or compensating actions so that partial failures do not leave exploitable intermediate states. Re-check authorization and eligibility at every step, and apply the same rules to every entry point, including the web interface, all API versions, and AI tool calls.
+Maintain workflow state on the server and base the validity of each action on that stored state, never on client-supplied status or step parameters. Define the permitted state transitions explicitly and reject any request that does not match the current state. Where duplicate execution would violate the business rules, make state-changing operations idempotent by using idempotency keys or an equivalent deduplication mechanism, and design asynchronous handlers to tolerate duplicate, delayed, or out-of-order messages. Some operations are intentionally repeatable and do not need this. Use transactions or compensating actions so that partial failures do not leave exploitable intermediate states. Re-check authorization and eligibility at every step, and apply the same rules to every entry point, including the web interface, all API versions, and AI tool calls.
 
 ## References
 
