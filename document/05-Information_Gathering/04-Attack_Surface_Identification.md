@@ -180,11 +180,13 @@ dig +noall +answer example.com A example.com MX example.com NS example.com TXT
 ```
 
 ```text
-example.com.            86400   IN      A       93.184.216.34
-example.com.            86400   IN      MX      10 mail.example.com.
-example.com.            86400   IN      NS      ns1.secure.net.
-example.com.            86400   IN      NS      ns2.secure.net.
-example.com.            86400   IN      TXT     "v=spf1 -all"
+example.com.            300     IN      A       172.66.147.243
+example.com.            300     IN      A       104.20.23.154
+example.com.            300     IN      MX      0 .
+example.com.            21600   IN      NS      elliott.ns.cloudflare.com.
+example.com.            21600   IN      NS      hera.ns.cloudflare.com.
+example.com.            300     IN      TXT     "_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9"
+example.com.            300     IN      TXT     "v=spf1 -all"
 ```
 
 Example using `subfinder`:
@@ -213,13 +215,12 @@ This technique has limited use nowadays, given the fact that zone transfers are 
 
 If no symbolic names are known for `x.y.z.t`, but the target definition contains at least a symbolic name, testers may try to apply the same process and query the name server of that name (hoping that `x.y.z.t` will be served as well by that name server). For example, if the target consists of the IP address `x.y.z.t` and the name `mail.example.com`, determine the name servers for domain `example.com`.
 
-The following example shows how to identify the name servers for `www.owasp.org` by using the `host` command:
+The following example shows how to identify the name servers for `owasp.org` by using the `host` command:
 
 ```bash
-$ host -t ns www.owasp.org
-www.owasp.org is an alias for owasp.org.
-owasp.org name server ns1.secure.net.
-owasp.org name server ns2.secure.net.
+$ host -t ns owasp.org
+owasp.org name server fay.ns.cloudflare.com.
+owasp.org name server west.ns.cloudflare.com.
 ```
 
 A zone transfer can now be requested to the name servers for the domain `example.com`. If the tester is fortunate, they may receive a list of the DNS entries for this domain in response. This will include the obvious `www.example.com` and the not-so-obvious `helpdesk.example.com` and `webmail.example.com` (and possibly others). Check all the names returned by the zone transfer and consider all of those which are related to the target being evaluated.
@@ -227,13 +228,13 @@ A zone transfer can now be requested to the name servers for the domain `example
 Trying to request a zone transfer for `owasp.org` from one of its name servers:
 
 ```bash
-$ host -l www.owasp.org ns1.secure.net
+$ host -l owasp.org fay.ns.cloudflare.com
 Using domain server:
-Name: ns1.secure.net
-Address: 192.220.124.10#53
+Name: fay.ns.cloudflare.com
+Address: 173.245.58.115#53
 Aliases:
 
-Host www.owasp.org not found: 5(REFUSED)
+Host owasp.org not found: 5(REFUSED)
 ; Transfer failed.
 ```
 

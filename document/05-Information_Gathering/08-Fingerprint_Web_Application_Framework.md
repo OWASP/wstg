@@ -37,39 +37,43 @@ $ nc 127.0.0.1 80
 HEAD / HTTP/1.0
 
 HTTP/1.1 200 OK
-Server: nginx/1.0.14
-[...]
-X-Powered-By: Mono
+Server: nginx/1.24.0 (Ubuntu)
+Date: Tue, 15 Dec 2026 15:35:59 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 11
+Connection: close
+X-Powered-By: Express
+ETag: W/"b-HWKQFo1/OMey37IhsAowLyr8OZM"
 ```
 
-From the `X-Powered-By` field, you can tell that the web application framework is likely to be `Mono`. However, although this approach is simple and quick, this methodology doesn't work in all cases. It is possible to easily disable `X-Powered-By` header by a proper configuration. There are also several techniques that allow a site to obfuscate HTTP headers (see an example in the [Remediation](#remediation) section). In the example above, you can also note that a specific version of `nginx` is being used to serve the content.
+From the `X-Powered-By` field, you can tell that the web application framework is likely to be `Express`, running on Node.js behind an Nginx reverse proxy. However, although this approach is simple and quick, this methodology doesn't work in all cases. It is possible to easily disable `X-Powered-By` header by a proper configuration. There are also several techniques that allow a site to obfuscate HTTP headers (see an example in the [Remediation](#remediation) section). In the example above, you can also note that a specific version of `nginx` is being used to serve the content.
 
 In the same example, the tester could either miss the `X-Powered-By` header or obtain an answer like the following:
 
 ```html
 HTTP/1.1 200 OK
-Server: nginx/1.0.14
-Date: Sat, 07 Sep 2013 08:19:15 GMT
-Content-Type: text/html;charset=ISO-8859-1
+Server: nginx/1.24.0 (Ubuntu)
+Date: Tue, 15 Dec 2026 15:35:59 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 11
 Connection: close
-Vary: Accept-Encoding
 X-Powered-By: Blood, sweat and tears
+ETag: W/"b-HWKQFo1/OMey37IhsAowLyr8OZM"
 ```
 
-Sometimes there are more HTTP headers that point at a certain framework. In the following example, according to the information from HTTP request, one can see that `X-Powered-By` header contains PHP version. However, the `X-Generator` header points out the used framework is actually `Swiftlet`, which helps a penetration tester to expand their attack vectors. When performing fingerprinting, carefully inspect every HTTP header for such leaks.
+Sometimes there are more HTTP headers that point at a certain framework. In the following example, the `X-Powered-By` header discloses the exact PHP version, and the `PHPSESSID` cookie and the 1981 `Expires` date, which PHP sends by default on pages that start a session, confirm it. Some frameworks also add a header of their own. For example, Drupal sends `X-Generator: Drupal 11 (https://www.drupal.org)`, which names the framework itself and helps a penetration tester expand their attack vectors. When performing fingerprinting, carefully inspect every HTTP header for such leaks.
 
 ```html
 HTTP/1.1 200 OK
-Server: nginx/1.4.1
-Date: Sat, 07 Sep 2013 09:22:52 GMT
-Content-Type: text/html
-Connection: keep-alive
-Vary: Accept-Encoding
-X-Powered-By: PHP/5.4.16-1~dotdeb.1
+Server: nginx/1.24.0 (Ubuntu)
+Date: Tue, 15 Dec 2026 15:36:21 GMT
+Content-Type: text/html; charset=UTF-8
+Connection: close
+X-Powered-By: PHP/8.3.6
+Set-Cookie: PHPSESSID=eejui040l6kn0a7rq72jsened3; path=/
 Expires: Thu, 19 Nov 1981 08:52:00 GMT
-Cache-Control: no-store, no-cache, must-revalidate, post-check=0, pre-check=0
+Cache-Control: no-store, no-cache, must-revalidate
 Pragma: no-cache
-X-Generator: Swiftlet
 ```
 
 #### Cookies

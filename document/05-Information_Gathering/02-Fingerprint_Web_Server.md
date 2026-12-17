@@ -32,30 +32,28 @@ For example, here is the response to a request sent to an Apache server.
 
 ```http
 HTTP/1.1 200 OK
-Date: Sat, 05 Sep 2026 17:42:39 GMT
-Server: Apache/2.4.43 (Unix)
-Last-Modified: Sat, 05 Sep 2026 17:40:42 GMT
-ETag: "75-591d1d21b6167"
+Date: Tue, 15 Dec 2026 15:33:14 GMT
+Server: Apache/2.4.58 (Ubuntu)
+Last-Modified: Tue, 15 Dec 2026 15:33:13 GMT
+ETag: "7d-662ade0604e48"
 Accept-Ranges: bytes
-Content-Length: 117
-Connection: close
+Content-Length: 125
+Vary: Accept-Encoding
 Content-Type: text/html
-...
 ```
 
 Here is another response, this time sent by Nginx.
 
 ```http
 HTTP/1.1 200 OK
-Server: nginx/1.31.5
-Date: Sat, 05 Sep 2026 17:50:24 GMT
+Server: nginx/1.24.0 (Ubuntu)
+Date: Tue, 15 Dec 2026 15:33:14 GMT
 Content-Type: text/html
-Content-Length: 117
-Last-Modified: Sat, 05 Sep 2026 17:40:42 GMT
-Connection: close
-ETag: "5d71489a-75"
+Content-Length: 125
+Last-Modified: Tue, 15 Dec 2026 15:33:13 GMT
+Connection: keep-alive
+ETag: "6b215db9-7d"
 Accept-Ranges: bytes
-...
 ```
 
 Here's what a response sent by lighttpd looks like.
@@ -63,14 +61,12 @@ Here's what a response sent by lighttpd looks like.
 ```http
 HTTP/1.1 200 OK
 Content-Type: text/html
+ETag: "2894584996"
+Last-Modified: Tue, 15 Dec 2026 15:33:13 GMT
+Content-Length: 125
 Accept-Ranges: bytes
-ETag: "4192788355"
-Last-Modified: Sat, 05 Sep 2026 17:40:42 GMT
-Content-Length: 117
-Connection: close
-Date: Sat, 05 Sep 2026 17:57:57 GMT
-Server: lighttpd/1.4.85
-...
+Date: Tue, 15 Dec 2026 15:33:14 GMT
+Server: lighttpd/1.4.74
 ```
 
 In these examples, the `Server` header reports a server type and version. However, applications and intermediaries can modify or remove this header. The following illustrative response from a local Python HTTP server uses a custom `Server` value:
@@ -91,7 +87,7 @@ In cases where the server information is obscured, testers may guess the type of
 - ETag
 - Accept-Ranges
 - Content-Length
-- Connection
+- Vary
 - Content-Type
 
 However, in both the Nginx and obscured server examples, the fields in common follow this order:
@@ -113,9 +109,9 @@ GET / SANTA CLAUS/1.1
 
 
 HTTP/1.1 400 Bad Request
-Date: Fri, 06 Sep 2019 19:21:01 GMT
-Server: Apache/2.4.41 (Unix)
-Content-Length: 226
+Date: Tue, 15 Dec 2026 15:33:20 GMT
+Server: Apache/2.4.58 (Ubuntu)
+Content-Length: 303
 Connection: close
 Content-Type: text/html; charset=iso-8859-1
 
@@ -126,6 +122,8 @@ Content-Type: text/html; charset=iso-8859-1
 <h1>Bad Request</h1>
 <p>Your browser sent a request that this server could not understand.<br />
 </p>
+<hr>
+<address>Apache/2.4.58 (Ubuntu) Server at 127.0.0.1 Port 8081</address>
 </body></html>
 ```
 
@@ -135,11 +133,18 @@ Here is the response to the same request from Nginx.
 GET / SANTA CLAUS/1.1
 
 
+HTTP/1.1 400 Bad Request
+Server: nginx/1.24.0 (Ubuntu)
+Date: Tue, 15 Dec 2026 15:33:20 GMT
+Content-Type: text/html
+Content-Length: 166
+Connection: close
+
 <html>
-<head><title>404 Not Found</title></head>
+<head><title>400 Bad Request</title></head>
 <body>
-<center><h1>404 Not Found</h1></center>
-<hr><center>nginx/1.17.3</center>
+<center><h1>400 Bad Request</h1></center>
+<hr><center>nginx/1.24.0 (Ubuntu)</center>
 </body>
 </html>
 ```
@@ -152,16 +157,15 @@ GET / SANTA CLAUS/1.1
 
 HTTP/1.0 400 Bad Request
 Content-Type: text/html
-Content-Length: 345
+Content-Length: 162
 Connection: close
-Date: Sun, 08 Sep 2019 21:56:17 GMT
-Server: lighttpd/1.4.54
+Date: Tue, 15 Dec 2026 15:33:19 GMT
+Server: lighttpd/1.4.74
 
-<?xml version="1.0" encoding="iso-8859-1"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-         "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="https://www.w3.org/1999/xhtml/" xml:lang="en" lang="en">
+<!DOCTYPE html>
+<html lang="en">
  <head>
+  <meta charset="UTF-8" />
   <title>400 Bad Request</title>
  </head>
  <body>
