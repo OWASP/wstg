@@ -29,9 +29,9 @@ For instance, assume a user is asked to choose between a standard or advanced in
 If the parameter `interface` has the value `advanced`, the application may respond with:
 
 ```http
-HTTP/1.1 302 Moved Temporarily
-Date: Sun, 03 Dec 2005 16:22:19 GMT
-Location: https://victim.com/main.jsp?interface=advanced
+HTTP/1.1 302 Found
+Date: Wed, 16 Dec 2026 07:42:14 GMT
+Location: https://www.example.com/main?interface=advanced
 ```
 
 When the browser receives this response, it follows the URL specified in the `Location` header. However, if the application does not properly validate or sanitize user input, an attacker may inject the sequence `%0d%0a`, representing CRLF characters used to separate HTTP header lines.
@@ -40,28 +40,30 @@ By injecting CRLF sequences, a tester may cause the response to be interpreted a
 
 For example, the tester supplies the following value for the `interface` parameter:
 
-`advanced%0d%0aContent-Length:%200%0d%0a%0d%0aHTTP/1.1%20200%20OK%0d%0aContent-Type:%20text/html%0d%0aContent-Length:%2035%0d%0a%0d%0a<html>Sorry,%20System%20Down</html>`
+`advanced%0d%0aContent-Length:%200%0d%0a%0d%0aHTTP/1.1%20200%20OK%0d%0aContent-Type:%20text/html%0d%0aContent-Length:%2031%0d%0a%0d%0a<html>Sorry,%20System%20Down</html>`
 
 The resulting response from the vulnerable application may be:
 
 ```http
-HTTP/1.1 302 Moved Temporarily
-Date: Sun, 03 Dec 2005 16:22:19 GMT
-Location: https://victim.com/main.jsp?interface=advanced
+HTTP/1.1 302 Found
+Date: Wed, 16 Dec 2026 07:42:14 GMT
+Location: https://www.example.com/main?interface=advanced
 Content-Length: 0
 
 HTTP/1.1 200 OK
 Content-Type: text/html
-Content-Length: 35
+Content-Length: 31
 
-<html>Sorry,%20System%20Down</html>
+<html>Sorry, System Down</html>
 ```
 
-A web cache processing this response may interpret it as two distinct responses. If the attacker immediately issues a subsequent request for `/index.html`, the cache may associate that request with the second response and store it. As a result, all subsequent users accessing `victim.com/index.html` through that cache may receive the attacker-controlled content.
+A web cache processing this response may interpret it as two distinct responses. If the attacker immediately issues a subsequent request for `/index.html`, the cache may associate that request with the second response and store it. As a result, all subsequent users accessing `www.example.com/index.html` through that cache may receive the attacker-controlled content.
 
 Alternatively, the attacker may inject a JavaScript payload to perform a cross-site scripting attack against users served by the poisoned cache. Although the vulnerability resides in the application, the primary targets are its users.
 
 To identify this issue, testers should locate all user-controlled input that influences HTTP response headers and verify whether CRLF sequences can be injected.
+
+Most current frameworks refuse header values that contain CR or LF. For example, PHP's `header()` does not send such a header, and Node.js `setHeader()` throws an `ERR_INVALID_CHAR` error. The issue is therefore most likely where responses are written by hand, such as in custom servers, proxies, and middleware, or where an encoded line break is decoded after the value has been validated.
 
 The response headers most commonly associated with HTTP Response Splitting include:
 

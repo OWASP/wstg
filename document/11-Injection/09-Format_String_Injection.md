@@ -92,7 +92,7 @@ Depending on the C implementation, the process may crash completely with `Segmen
 
 #### Tool Assisted Fuzzing
 
-Fuzzing tools including [wfuzz](https://github.com/xmendez/wfuzz) can automate injection tests. For wfuzz, start with a text file (fuzz.txt in this example) with one input per line:
+Fuzzing tools including [ffuf](https://github.com/ffuf/ffuf) can automate injection tests. Start with a text file (fuzz.txt in this example) with one input per line:
 
 fuzz.txt:
 
@@ -111,20 +111,17 @@ The `fuzz.txt` file contains the following:
 
 To send the fuzzing input file to the web application under test, use the following command:
 
-`wfuzz -c -z file,fuzz.txt,urlencode https://vulnerable_host/userinfo?username=FUZZ`
+`ffuf -u "https://vulnerable_host/userinfo?username=FUZZ" -w fuzz.txt -enc "FUZZ:urlencode" -mc all`
 
-In the above call, the `urlencode` argument enables the appropriate escaping for the strings and `FUZZ` (with the capital letters) tells the tool where to introduce the inputs.
+In the above call, `-enc "FUZZ:urlencode"` enables the appropriate escaping for the strings, `-mc all` shows responses with any status code, and `FUZZ` (with the capital letters) tells the tool where to introduce the inputs.
 
-An example output is as follows
+An example output, from a PHP application that passes `username` to `printf()` as the format string, is as follows:
 
 ```text
-ID           Response   Lines    Word     Chars       Payload
-===================================================================
-
-000000002:   500        0 L      5 W      142 Ch      "%25s%25s%25s%25n"
-000000003:   500        0 L      5 W      137 Ch      "%25p%25p%25p%25p%25p"
-000000004:   200        0 L      1 W      48 Ch       "%7Bevent.__init__.__globals__%5BCONFIG%5D%5BSECRET_KEY%5D%7D"
-000000001:   200        0 L      1 W      5 Ch        "alice"
+%25p%25p%25p%25p%25p    [Status: 500, Size: 0, Words: 1, Lines: 1, Duration: 0ms]
+alice                   [Status: 200, Size: 11, Words: 2, Lines: 1, Duration: 2ms]
+%25s%25s%25s%25n        [Status: 500, Size: 0, Words: 1, Lines: 1, Duration: 2ms]
+%7Bevent.__init__.__globals__%5BCONFIG%5D%5BSECRET_KEY%5D%7D [Status: 200, Size: 54, Words: 2, Lines: 1, Duration: 3ms]
 ```
 
-The above result validates the application's weakness to the injection of C-like conversion specifiers `%s` and `%p`.
+The above result validates the application's weakness to the injection of C-like conversion specifiers `%s` and `%p`. The vulnerable code passes no arguments to `printf()`, so PHP raises an `ArgumentCountError` for both payloads: it checks the argument count before validating the specifiers, so even the unsupported `%p` fails this way rather than with the `ValueError` that PHP raises for an unknown specifier when an argument is supplied. If the application shows errors, the response may instead have status 200 and contain the error message, so also compare the response sizes.
