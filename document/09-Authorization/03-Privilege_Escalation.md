@@ -31,7 +31,7 @@ For example:
 The following HTTP POST allows the user that belongs to `grp001` to access order #0001:
 
 ```http
-POST /user/viewOrder.jsp HTTP/1.1
+POST /orders/view HTTP/1.1
 Host: www.example.com
 ...
 
@@ -45,25 +45,26 @@ Verify if a user that does not belong to `grp001` can modify the value of the pa
 For example:
 The following server's answer shows a hidden field in the HTML returned to the user after a successful authentication.
 
-```html
+```http
 HTTP/1.1 200 OK
-Server: Netscape-Enterprise/6.0
-Date: Wed, 1 Apr 2006 13:51:20 GMT
-Set-Cookie: USER=aW78ryrGrTWs4MnOd32Fs51yDqp; path=/; domain=www.example.com
-Set-Cookie: SESSION=k+KmKeHXTgDi1J5fT7Zz; path=/; domain= www.example.com
-Cache-Control: no-cache
-Pragma: No-cache
-Content-length: 247
-Content-Type: text/html
-Expires: Thu, 01 Jan 1970 00:00:00 GMT
-Connection: close
+Server: nginx/1.24.0 (Ubuntu)
+Date: Tue, 15 Dec 2026 16:32:44 GMT
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-Powered-By: PHP/8.3.6
+Set-Cookie: USER=aW78ryrGrTWs4MnOd32Fs51yDqp; path=/; secure; HttpOnly; SameSite=Lax
+Set-Cookie: SESSION=2c3579eb039e6ffb44bfccf371c59857; path=/; secure; HttpOnly; SameSite=Lax
+Cache-Control: no-store
 
-<form  name="autoriz" method="POST" action = "visual.jsp">
-<input type="hidden" name="profile" value="SysGuest">\
-
+<!DOCTYPE html>
+<html>
 <body onload="document.forms.autoriz.submit()">
-</td>
-</tr>
+<form name="autoriz" method="POST" action="/dashboard">
+<input type="hidden" name="profile" value="SysGuest">
+</form>
+</body>
+</html>
 ```
 
 What if the tester modifies the value of the variable `profile` to `SysAdmin`? Is it possible to become administrator?
