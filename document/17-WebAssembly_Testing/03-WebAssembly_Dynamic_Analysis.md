@@ -153,6 +153,8 @@ In this trace:
 1. `_emscripten_stack_alloc(6)` allocates 6 bytes (5 ASCII characters + null terminator `\0`) and returns memory pointer `65520`.
 2. `greetings(65520)` takes the pointer as its argument.
 
+The pointer value itself isn't meaningful. It depends on the compiler version, the configured stack size and what the module has already allocated, so expect a different number on each target. What matters is matching the value an allocator returns with the argument a later export receives.
+
 Dereference this pointer and read the underlying value directly from linear memory via the browser console:
 
 ```javascript
