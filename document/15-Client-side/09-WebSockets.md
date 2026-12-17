@@ -101,5 +101,5 @@ Gray-box testing is similar to black-box testing. In gray-box testing, the pente
 - [IETF - The WebSocket Protocol](https://datatracker.ietf.org/doc/html/rfc6455)
 - [CWE-1385: Missing Origin Validation in WebSockets](https://cwe.mitre.org/data/definitions/1385.html)
 - [Christian Schneider - Cross-Site WebSocket Hijacking (CSWSH)](https://www.christian-schneider.net/blog/cross-site-websocket-hijacking/)
-- [Robert Koch- On WebSockets in Penetration Testing](https://repositum.tuwien.at/retrieve/21955)
+- [Robert Koch- On WebSockets in Penetration Testing](https://repositum.tuwien.at/handle/20.500.12708/10981)
 - [DigiNinja - ZAP and Web Sockets](https://digi.ninja/blog/zap_web_sockets.php)
