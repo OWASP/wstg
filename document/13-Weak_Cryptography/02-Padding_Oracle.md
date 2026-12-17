@@ -56,9 +56,15 @@ Compare the responses carefully. Search especially for exceptions and messages w
 
 ##### Example 3
 
-- ASP.NET throws `System.Security.Cryptography.CryptographicException: Padding is invalid and cannot be removed.` if padding of a decrypted cipher text is broken.
-- In Java a `javax.crypto.BadPaddingException` is thrown in this case.
-- Decryption errors or similar can be possible padding oracles.
+Common messages when the padding of a decrypted cipher text is broken:
+
+- .NET throws `System.Security.Cryptography.CryptographicException: Padding is invalid and cannot be removed.`
+- Java throws `javax.crypto.BadPaddingException: Given final block not properly padded. Such issues can arise if a bad key is used during decryption.`
+- Node.js with OpenSSL 3 throws `Error: error:1C800064:Provider routines::bad decrypt`.
+- Python's `cryptography` package raises `ValueError: Invalid padding bytes.` from its PKCS7 unpadder.
+- PHP's `openssl_decrypt()` returns `false`, and `openssl_error_string()` reports `bad decrypt`.
+
+Other decryption errors, or any difference in status code, response body or timing between these cases, can also point to a padding oracle.
 
 > A secure implementation will check for integrity and cause only two responses: `ok` and `failed`. There are no side channels which can be used to determine internal error states.
 
