@@ -1461,6 +1461,17 @@
             "Assess whether authentication and authorization are enforced for every method, call type, and entry point.",
             "Assess how the service handles unexpected message content, sizes, and errors."
           ]
+        },
+        {
+          "name": "Unsafe Consumption of APIs",
+          "id": "WSTG-APIT-11",
+          "reference": "https://wstg.owasp.org/latest/16-API_Testing/11-Unsafe_Consumption_of_APIs",
+          "objectives": [
+            "Identify the third-party services that the API consumes, the data it exchanges with them, and who can influence what they return.",
+            "Assess whether the API validates data from third parties and handles their redirects and errors safely.",
+            "Assess whether the API encrypts its calls to third parties, verifies the server certificate, and applies timeouts and size limits.",
+            "Determine whether the API sends credentials or unneeded data to third parties."
+          ]
         }
       ]
     },
