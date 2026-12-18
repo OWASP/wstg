@@ -43,7 +43,7 @@ The current versions of these questionnaires are available from the [PCI SSC Doc
 
 In addition to the differences in the attack surface and risk profile of each approach, there is also a significant difference in the number of requirements between SAQ A and SAQ D that the organization needs to meet. As such, it's worth highlighting applications that are not using an redirect or IFRAME, as they represent increased technical and compliance risks.
 
-PCI DSS v4.0.1 is the current version of the standard at the time of writing. For SAQ A, the PCI SSC [FAQ 1588](https://www.pcisecuritystandards.org/faqs/1588) explains that e-commerce merchants whose pages embed a third-party payment page or form (such as an IFRAME) must confirm that their site is not susceptible to attacks from scripts that could affect the merchant's e-commerce system. This can be met by implementing the PCI DSS payment page script management and change and tamper detection requirements (6.4.3 and 11.6.1), or by obtaining confirmation from the compliant third-party service provider. The criterion does not apply to pure redirects or fully outsourced payment pages.
+PCI DSS v4.0.1, published in June 2024, is the current version of the standard at the time of writing, and v4.0 was retired on 31 December 2024. The requirements that v4.x introduced as future-dated, including the payment page script requirements 6.4.3 and 11.6.1, have applied since 31 March 2025 (see the [PCI SSC announcement of v4.0.1](https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1) and the [e-commerce guidance post](https://blog.pcisecuritystandards.org/new-guidance-coming-for-e-commerce-security-requirements-in-pci-dss-v-4-x)). For SAQ A, the PCI SSC [FAQ 1588](https://www.pcisecuritystandards.org/faqs/1588) explains that e-commerce merchants whose pages embed a third-party payment page or form (such as an IFRAME) must confirm that their site is not susceptible to attacks from scripts that could affect the merchant's e-commerce system. This can be met by implementing the PCI DSS payment page script management and change and tamper detection requirements (6.4.3 and 11.6.1), or by obtaining confirmation from the compliant third-party service provider. The criterion does not apply to pure redirects or fully outsourced payment pages. The PCI SSC information supplement [Payment Page Security and Preventing E-Skimming](https://blog.pcisecuritystandards.org/new-information-supplement-payment-page-security-and-preventing-e-skimming) explains how 6.4.3 and 11.6.1 can be met.
 
 When testing a checkout page that embeds a payment form:
 
@@ -180,7 +180,7 @@ If the site allows the user to make payments using cryptocurrencies (which are u
 
 ### 3-D Secure and Strong Customer Authentication
 
-Many card payments are protected with 3-D Secure and, in some regions, Strong Customer Authentication (SCA) requirements. The application must verify the outcome of the authentication with the payment provider on the server, rather than trusting what the browser returns. Test whether:
+Many card payments are protected with 3-D Secure and, in some regions, Strong Customer Authentication (SCA) requirements. Major card brands no longer support 3-D Secure 1, so current integrations use EMV 3-D Secure (version 2.x). The version used for a transaction is sent in the `messageVersion` field, for example `2.2.0`. [EMVCo](https://www.emvco.com/emv-technologies/3-d-secure/) recommends version 2.2 or later, and a version 2.4.0 specification is in draft at the time of writing. The application must verify the outcome of the authentication with the payment provider on the server, rather than trusting what the browser returns. Test whether:
 
 - Tampering with, replaying or omitting the authentication result passed back to the application allows the order to complete.
 - Completing authentication for a low-value order, and then changing the amount, currency or basket contents before the payment is captured, is still accepted.
@@ -193,12 +193,12 @@ Some applications receive the 3-D Secure result themselves and forward it to the
 
 | Field | Meaning |
 |-------|---------|
-| `transStatus` | Result of the authentication, such as `Y` (authenticated), `N` (not authenticated), `C` (challenge required) or `R` (rejected by the issuer) |
+| `transStatus` | Result of the authentication, such as `Y` (authenticated), `A` (authentication attempted), `N` (not authenticated), `U` (authentication could not be performed), `C` (challenge required) or `R` (rejected by the issuer) |
 | `authenticationValue` (often called `cavv` or `cryptogram`) | Cryptographic proof of the authentication |
 | `eci` | Electronic Commerce Indicator, a code for the authentication result that differs between card schemes |
 | `dsTransID` | Transaction identifier assigned by the card scheme's Directory Server |
 
-Change `transStatus` from `N` to `Y`, and replace the other values with ones captured from an earlier successful payment. The order should not complete in either case.
+Change `transStatus` from `N` to `Y` or `A`, and replace the other values with ones captured from an earlier successful payment. The order should not complete in either case.
 
 In the European Union, [Commission Delegated Regulation (EU) 2018/389](https://eur-lex.europa.eu/eli/reg_del/2018/389/oj/eng) defines the SCA rules. Article 5 requires the authentication code to be specific to the amount and the payee, so a change to either one must invalidate it. The regulation also allows payment service providers to skip SCA for some payments, including:
 
@@ -497,6 +497,8 @@ A single unexpected response is not proof of a race. Repeat the burst several ti
 - [Apple Pay on the Web: Setting up your server](https://developer.apple.com/documentation/applepayontheweb/setting-up-your-server)
 - [Commission Delegated Regulation (EU) 2018/389 on strong customer authentication](https://eur-lex.europa.eu/eli/reg_del/2018/389/oj/eng)
 - [Adyen: 3D Secure 2 API reference](https://docs.adyen.com/online-payments/3d-secure/api-reference)
+- [EMVCo: EMV 3-D Secure](https://www.emvco.com/emv-technologies/3-d-secure/)
+- [PCI SSC: Payment Page Security and Preventing E-Skimming](https://blog.pcisecuritystandards.org/new-information-supplement-payment-page-security-and-preventing-e-skimming)
 - [Stripe: Receive Stripe events in your webhook endpoint](https://docs.stripe.com/webhooks)
 - [Visa Processing E-Commerce Payments guidance](https://web.archive.org/web/2023/https://www.visa.co.uk/dam/VCOM/regional/ve/unitedkingdom/PDF/risk/processing-e-commerce-payments-guide-73-17337.pdf)
 - [PortSwigger Research: Smashing the state machine: the true potential of web race conditions](https://portswigger.net/research/smashing-the-state-machine)
