@@ -107,10 +107,10 @@ All other products and company names may be trademarks of their respective owner
 
 ## Contacting OWASP
 
-Contact details for the [OWASP Foundation](https://owasp.org/) are available [online](https://owasp.org/contact/). If you have a question concerning a particular project, we strongly recommend using the [Google Group](https://groups.google.com/a/owasp.org/forum/) for that project. Many questions can also be answered by searching the [OWASP](https://owasp.org/) site, so please check there first.
+Contact details for the [OWASP Foundation](https://owasp.org/) are available [online](https://owasp.org/contact/). If you have a question concerning a particular project, we strongly recommend joining the [OWASP Slack](https://owasp.org/slack/invite) and asking in that project's channel. Many questions can also be answered by searching the [OWASP](https://owasp.org/) site, so please check there first.
 
 ### Follow Us
 
 [![Follow OWASP on LinkedIn](images/follow_badge.png)](https://www.linkedin.com/company/owasp/)
 
-[![Follow OWASP WSTG on X](https://img.shields.io/twitter/follow/owasp_wstg?style=social)](https://x.com/owasp_wstg)
+[![Follow OWASP WSTG on X](https://img.shields.io/badge/Follow%20%40owasp__wstg-black?logo=x&style=social)](https://x.com/owasp_wstg)
