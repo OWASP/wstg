@@ -152,7 +152,25 @@ Passive techniques do not directly interact with the target infrastructure and i
 
 Passive techniques are preferred during early reconnaissance phases to avoid detection.
 
-[Chaos](https://chaos.projectdiscovery.io/) and its [chaos-client](https://github.com/projectdiscovery/chaos-client) provide access to a curated dataset of subdomains that ProjectDiscovery has already crawled, primarily sourced from public bug bounty program scopes. It can be a useful, fast supplement to passive DNS enumeration for domains it has already indexed, but it requires an API key, only covers domains within its dataset, and should not be relied on as a substitute for active tools such as `subfinder` or `amass` against arbitrary engagement targets.
+[Chaos](https://chaos.projectdiscovery.io/) is a continuously updated DNS dataset maintained by ProjectDiscovery. It collects information through various methods, including monitoring live certificate streams, performing DNS PTR lookups, and collecting TLS information. The [chaos-client](https://github.com/projectdiscovery/chaos-client) provides access to the Chaos API, allowing users to retrieve subdomain information from the dataset. Using `chaos-client` requires an API key, which can be obtained free of charge from [ProjectDiscovery Cloud](https://cloud.projectdiscovery.io/).
+
+Chaos also provides [Public Bug Bounty Data](https://chaos.projectdiscovery.io/), which organizes passive subdomain data from the Chaos DNS dataset by company and bug bounty program.
+
+ProjectDiscovery also develops [Subfinder](https://github.com/projectdiscovery/subfinder), a passive subdomain enumeration tool that aggregates information from a wide range of online sources, including Certificate Transparency logs, passive DNS databases, and Chaos itself. Combining information from multiple sources can provide broader coverage than relying on a single dataset. Some of these sources require API keys. For more information, see the [official documentation](https://docs.projectdiscovery.io/opensource/subfinder/install).
+
+Example using `subfinder`:
+
+```bash
+subfinder -d example.com -silent
+```
+
+```text
+www.example.com
+dev.example.com
+staging.example.com
+mail.example.com
+api.example.com
+```
 
 #### Active DNS Enumeration
 
@@ -165,7 +183,6 @@ Active techniques directly query the target's DNS infrastructure and may generat
 Common tools used for DNS enumeration include:
 
 - `amass`
-- `subfinder`
 - `dnsrecon`
 - `fierce`
 - `dig`
@@ -187,20 +204,6 @@ example.com.            21600   IN      NS      elliott.ns.cloudflare.com.
 example.com.            21600   IN      NS      hera.ns.cloudflare.com.
 example.com.            300     IN      TXT     "_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9"
 example.com.            300     IN      TXT     "v=spf1 -all"
-```
-
-Example using `subfinder`:
-
-```bash
-subfinder -d example.com -silent
-```
-
-```text
-www.example.com
-dev.example.com
-staging.example.com
-mail.example.com
-api.example.com
 ```
 
 #### Subdomain Permutation
