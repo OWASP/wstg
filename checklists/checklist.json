@@ -9,7 +9,8 @@
           "reference": "https://wstg.owasp.org/latest/05-Information_Gathering/01-Conduct_Search_Engine_Reconnaissance_for_Information_Leakage",
           "objectives": [
             "Identify what sensitive design and configuration information of the application, system, or organization is exposed directly (on the organization's site) or indirectly (via third-party services)."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Fingerprint Web Server",
@@ -17,7 +18,8 @@
           "reference": "https://wstg.owasp.org/latest/05-Information_Gathering/02-Fingerprint_Web_Server",
           "objectives": [
             "Determine the version and type of a running web server to enable further discovery of any known vulnerabilities."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Review Webserver Metafiles for Information Leakage",
@@ -26,7 +28,8 @@
           "objectives": [
             "Identify hidden or obfuscated paths and functionality through the analysis of metadata files.",
             "Extract and map other information that could lead to a better understanding of the systems at hand."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Attack Surface Identification",
@@ -37,7 +40,8 @@
             "Identify DNS names, domains, and virtual hosts associated with the target.",
             "Discover additional domains and subdomains using passive and active DNS techniques.",
             "Analyze digital certificates and Certificate Transparency logs for additional hostnames."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Review Web Page Content for Information Leakage",
@@ -47,7 +51,8 @@
             "Review web page comments, metadata, and redirect bodies to find any information leakage.",
             "Gather JavaScript files and review the JS code to better understand the application and to find any information leakage.",
             "Identify if source map files or other front-end debug files exist."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Identify Application Entry Points",
@@ -55,7 +60,8 @@
           "reference": "https://wstg.owasp.org/latest/05-Information_Gathering/06-Identify_Application_Entry_Points",
           "objectives": [
             "Identify possible entry and injection points through request and response analysis."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Map Execution Paths Through Application",
@@ -63,7 +69,8 @@
           "reference": "https://wstg.owasp.org/latest/05-Information_Gathering/07-Map_Execution_Paths_Through_Application",
           "objectives": [
             "Map the target application and understand the principal workflows."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Fingerprint Web Application Framework",
@@ -72,7 +79,8 @@
           "objectives": [
             "Fingerprint the components used by the web applications.",
             "Identify the versions of those components and determine whether any are outdated, unsupported, or affected by known vulnerabilities."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Map Application Architecture",
@@ -80,7 +88,8 @@
           "reference": "https://wstg.owasp.org/latest/05-Information_Gathering/09-Map_Application_Architecture",
           "objectives": [
             "Understand the architecture of the application and the technologies in use."
-          ]
+          ],
+          "cre_ids": []
         }
       ]
     },
@@ -95,7 +104,8 @@
             "Review the applications' configurations set across the network and validate that they are not vulnerable.",
             "Validate that used frameworks and systems are secure and not susceptible to known vulnerabilities due to unmaintained software or default settings and credentials.",
             "Where the infrastructure is cloud-hosted or containerized, review network isolation controls (security groups/NSGs, VPC/subnet layout, load balancer/CDN configuration, service mesh policies, Kubernetes `NetworkPolicy`) for unintended exposure or overly permissive rules."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Application Platform Configuration",
@@ -107,10 +117,7 @@
             "Review the logging mechanisms set in place for the application, including what sensitive data may be captured and who/what can access or retain it.",
             "Confirm framework-, container-, and serverless-specific production hardening settings are applied rather than left at insecure defaults."
           ],
-          "cre_ids": [
-            "843-841",
-            "402-706"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Review Old Backup and Unreferenced Files for Sensitive Information",
@@ -120,9 +127,7 @@
             "Find and analyze old, backup, and unreferenced files - including files exposed only through their extension, and objects left in cloud storage - that might contain sensitive information.",
             "Validate that no system or framework bypasses exist for any rules put in place to prevent these files from being served."
           ],
-          "cre_ids": [
-            "615-744"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Enumerate Infrastructure and Application Admin Interfaces",
@@ -132,9 +137,7 @@
             "Identify hidden administrator interfaces and functionality, including cloud, container-orchestration, API-management, and CI/CD management consoles.",
             "Check any discovered interface for default, weak, or reused credentials, and for exposure to networks/users beyond those intended."
           ],
-          "cre_ids": [
-            "462-245"
-          ]
+          "cre_ids": []
         },
         {
           "name": "HTTP Methods",
@@ -144,7 +147,8 @@
             "Enumerate supported HTTP methods.",
             "Test for access control bypass.",
             "Test HTTP method overriding techniques."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "HTTP Strict Transport Security",
@@ -155,9 +159,7 @@
             "Confirm the site is protected against the first-request trust gap, either via preload or an otherwise hardened HTTP-to-HTTPS path.",
             "Confirm HSTS is applied consistently across the domain and relevant subdomains, and does not mask mixed-content issues."
           ],
-          "cre_ids": [
-            "483-715"
-          ]
+          "cre_ids": []
         },
         {
           "name": "File Permissions",
@@ -168,9 +170,7 @@
             "Assess whether Kubernetes volume mounts and `securityContext` settings enforce least-privilege access to files and secrets.",
             "Identify secrets stored with overly broad permissions, wherever they are held (filesystem, container image, orchestration secret store, cloud secrets manager export, CI artifacts)."
           ],
-          "cre_ids": [
-            "036-147"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Subdomain Takeover",
@@ -181,7 +181,8 @@
             "Identify any forgotten or misconfigured domains, and any dangling-service signature not covered by a known response fingerprint.",
             "Identify links and resources that point to external domains, buckets, or accounts that no longer exist and could be claimed.",
             "Where a takeover is confirmed feasible, assess whether the parent application's cookies, CORS policy, OAuth redirect validation, or CSP allowlist extend trust to the claimed subdomain."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Cloud Storage",
@@ -191,7 +192,8 @@
             "Assess that the access control configuration for the storage services (bucket/container-level public access, and object/principal-level ACLs or IAM policies) is properly in place.",
             "Assess whether signed/presigned URLs are scoped, time-limited, and handled appropriately.",
             "Assess whether object versioning and lifecycle configuration could expose old or supposedly-removed sensitive data."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Content Security Policy",
@@ -200,9 +202,7 @@
           "objectives": [
             "Review the Content-Security-Policy header or meta element to identify misconfigurations."
           ],
-          "cre_ids": [
-            "336-512"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Path Confusion",
@@ -211,7 +211,8 @@
           "objectives": [
             "Make sure application paths are configured and normalized consistently across all components (application, proxy, cache, CDN, WAF) that make decisions based on the path.",
             "Identify cases where trailing slashes, case sensitivity, or encoding differences cause a security control (auth/access rules, routing, cache keying) to be bypassed or behave inconsistently."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Additional Browser Security Controls",
@@ -222,7 +223,8 @@
             "Assess the impact of misconfigured security headers.",
             "Validate the correct implementation of required security headers.",
             "Identify third-party scripts and style sheets and determine whether they are pinned with Subresource Integrity."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Feature Flag Security Bypass",
@@ -234,7 +236,8 @@
             "Verify that security controls remain consistently enforced across flag transitions, rollbacks, staged deployments, and services or instances, including whether stale security assertions or session state can be reused after a transition.",
             "Evaluate fail-safe behavior when the feature flag service is unavailable.",
             "Identify sensitive information exposed through feature flag configurations, and stale flags that may expose deprecated or unpatched code paths."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Web Cache Poisoning",
@@ -245,7 +248,8 @@
             "Find unkeyed headers, cookies, query parameters, or method-override inputs that change the origin response.",
             "Confirm that a clean request without the unkeyed input receives the poisoned or incorrect cached response.",
             "Verify that authenticated or personalized responses are not stored under keys reachable by other users."
-          ]
+          ],
+          "cre_ids": []
         }
       ]
     },
@@ -261,10 +265,7 @@
             "Attempt to switch, change, or access another role.",
             "Review the granularity of the roles and the needs behind the permissions given."
           ],
-          "cre_ids": [
-            "817-808",
-            "368-633"
-          ]
+          "cre_ids": []
         },
         {
           "name": "User Registration Process",
@@ -273,7 +274,8 @@
           "objectives": [
             "Verify that the identity requirements for user registration are aligned with business and security requirements.",
             "Validate the registration process."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Account Provisioning Process",
@@ -281,7 +283,8 @@
           "reference": "https://wstg.owasp.org/latest/07-Identity_Management/03-Account_Provisioning_Process",
           "objectives": [
             "Verify which accounts may provision other accounts and of what type."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Account Enumeration and Guessable User Account",
@@ -291,7 +294,8 @@
             "Review processes that pertain to user identification, such as registration and login.",
             "Enumerate users where possible through response analysis.",
             "Determine whether look-alike or differently normalized identifiers can impersonate, duplicate, or take over an existing account."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Email Address Verification",
@@ -302,7 +306,8 @@
             "Assess whether verification and email change flows bind the proof of ownership to the right address and account.",
             "Determine whether an attacker can pre-create or keep access to an account that will belong to the victim.",
             "Identify email address syntax that is read differently by the application and by the mail infrastructure, and whether it grants domain-based access."
-          ]
+          ],
+          "cre_ids": []
         }
       ]
     },
@@ -317,9 +322,7 @@
             "Determine whether the application has any user accounts with default passwords.",
             "Review whether new user accounts are created with weak or predictable passwords."
           ],
-          "cre_ids": [
-            "270-634"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Weak Lock Out Mechanism",
@@ -329,9 +332,7 @@
             "Evaluate the account lockout mechanism's ability to mitigate brute force password guessing.",
             "Evaluate the unlock mechanism's resistance to unauthorized account unlocking."
           ],
-          "cre_ids": [
-            "235-658"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Bypassing Authentication Schema",
@@ -340,9 +341,7 @@
           "objectives": [
             "Ensure that authentication is applied across all services that require it."
           ],
-          "cre_ids": [
-            "802-056"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Vulnerable Remember Password",
@@ -350,7 +349,8 @@
           "reference": "https://wstg.owasp.org/latest/08-Authentication/04-Vulnerable_Remember_Password",
           "objectives": [
             "Validate that the generated session is managed securely and do not put the user's credentials in danger."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Browser Cache Weaknesses",
@@ -359,7 +359,8 @@
           "objectives": [
             "Review if the application stores sensitive information on the client-side.",
             "Review if access can occur without authorization."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Weak Authentication Methods",
@@ -368,9 +369,7 @@
           "objectives": [
             "Determine the resistance of the application against brute force password guessing using available password dictionaries by evaluating the length, complexity, reuse, and aging requirements of passwords."
           ],
-          "cre_ids": [
-            "473-758"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Weak Security Question Answer",
@@ -382,13 +381,7 @@
             "Identify whether security questions are used at all (as an authenticator, as a recovery step, or as step-up verification) and whether they can be the sole factor for account recovery.",
             "Determine whether answers can be discovered through open source intelligence (OSINT) or previously breached data."
           ],
-          "cre_ids": [
-            "630-577",
-            "487-305",
-            "455-885",
-            "327-505",
-            "751-176"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Weak Password Change or Reset Functionalities",
@@ -397,9 +390,7 @@
           "objectives": [
             "Determine whether the password change and reset functionality allows accounts to be compromised."
           ],
-          "cre_ids": [
-            "772-358"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Weaker Authentication in Alternative Channel",
@@ -409,9 +400,7 @@
             "Identify alternative authentication channels.",
             "Assess the security measures used and if any bypasses exists on the alternative channels."
           ],
-          "cre_ids": [
-            "581-525"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Multi-Factor Authentication (MFA)",
@@ -421,7 +410,8 @@
             "Identify the type of MFA used by the application.",
             "Determine whether the MFA implementation is robust and secure.",
             "Attempt to bypass the MFA."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "SAML Authentication",
@@ -432,7 +422,8 @@
             "Determine whether the SP validates the signature, and that the signature covers the data the SP uses.",
             "Determine whether the SP enforces the conditions in the assertion (audience, validity period, recipient, and request binding).",
             "Assess whether assertions can be replayed or accepted from an untrusted source."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Passkeys and WebAuthn",
@@ -443,7 +434,8 @@
             "Assess whether recovery and fallback paths weaken the protection that passkeys provide.",
             "Determine whether adding, listing and removing credentials is protected.",
             "Assess how the RP handles user identification and the data it stores for credentials."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "OpenID Connect Relying Party",
@@ -455,7 +447,8 @@
             "Confirm account-linking and recovery flows cannot attach an attacker-controlled identity to another user's account.",
             "Confirm mix-up defenses when the RP can use more than one OP.",
             "Confirm the RP enforces requested authentication strength claims when it asks for MFA or recent authentication."
-          ]
+          ],
+          "cre_ids": []
         }
       ]
     },
@@ -470,11 +463,7 @@
             "Identify injection points that pertain to path traversal.",
             "Assess bypassing techniques and identify the extent of path traversal."
           ],
-          "cre_ids": [
-            "737-086",
-            "742-056",
-            "675-168"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Bypassing Authorization Schema",
@@ -483,11 +472,7 @@
           "objectives": [
             "Assess if unauthenticated, horizontal, or vertical access is possible."
           ],
-          "cre_ids": [
-            "152-725",
-            "524-603",
-            "650-560"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Privilege Escalation",
@@ -497,9 +482,7 @@
             "Identify injection points related to privilege manipulation.",
             "Fuzz or otherwise attempt to bypass security measures."
           ],
-          "cre_ids": [
-            "713-683"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Insecure Direct Object References",
@@ -509,9 +492,7 @@
             "Identify points where object references may occur.",
             "Assess the access control measures and if they're vulnerable to IDOR."
           ],
-          "cre_ids": [
-            "304-667"
-          ]
+          "cre_ids": []
         },
         {
           "name": "OAuth Weaknesses",
@@ -519,7 +500,8 @@
           "reference": "https://wstg.owasp.org/latest/09-Authorization/05-OAuth_Weaknesses",
           "objectives": [
             "Determine if OAuth2 implementation is vulnerable or using a deprecated or custom implementation."
-          ]
+          ],
+          "cre_ids": []
         }
       ]
     },
@@ -535,13 +517,7 @@
             "Analyze and ensure that enough randomness exists to stop session forging attacks.",
             "Modify cookies that are not signed and contain information that can be manipulated."
           ],
-          "cre_ids": [
-            "582-541",
-            "618-403",
-            "551-054",
-            "704-530",
-            "727-043"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Cookies Attributes",
@@ -550,14 +526,7 @@
           "objectives": [
             "Ensure that the proper security configuration is set for cookies."
           ],
-          "cre_ids": [
-            "232-034",
-            "342-055",
-            "688-081",
-            "804-220",
-            "705-182",
-            "455-358"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Session Fixation",
@@ -567,9 +536,7 @@
             "Analyze the authentication mechanism and its flow.",
             "Force cookies and assess the impact."
           ],
-          "cre_ids": [
-            "002-630"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Exposed Session Variables",
@@ -580,10 +547,7 @@
             "Review the caching configuration.",
             "Assess the channel and methods' security."
           ],
-          "cre_ids": [
-            "333-888",
-            "402-133"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Cross Site Request Forgery",
@@ -592,10 +556,7 @@
           "objectives": [
             "Determine whether it is possible to initiate requests on a user's behalf that are not initiated by the user."
           ],
-          "cre_ids": [
-            "464-084",
-            "060-472"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Logout Functionality",
@@ -605,11 +566,7 @@
             "Assess the logout UI.",
             "Verify that the session is properly terminated server-side after logout."
           ],
-          "cre_ids": [
-            "673-736",
-            "238-346",
-            "457-165"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Session Timeout",
@@ -619,9 +576,7 @@
             "Validate that an idle timeout exists and is enforced server-side.",
             "Validate that an absolute timeout limits the total lifetime of a session."
           ],
-          "cre_ids": [
-            "065-782"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Session Puzzling",
@@ -630,7 +585,8 @@
           "objectives": [
             "Identify all session variables.",
             "Break the logical flow of session generation."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Session Hijacking",
@@ -639,7 +595,8 @@
           "objectives": [
             "Identify vulnerable session cookies.",
             "Hijack vulnerable cookies and assess the risk level."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "JSON Web Tokens",
@@ -648,7 +605,8 @@
           "objectives": [
             "Determine whether the JWTs expose sensitive information.",
             "Determine whether the JWTs can be tampered with or modified."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Concurrent Sessions",
@@ -656,7 +614,8 @@
           "reference": "https://wstg.owasp.org/latest/10-Session_Management/11-Concurrent_Sessions",
           "objectives": [
             "Evaluate the application's session management by assessing the handling of multiple active sessions for a single user account."
-          ]
+          ],
+          "cre_ids": []
         }
       ]
     },
@@ -670,7 +629,8 @@
           "objectives": [
             "Identify SQL injection points.",
             "Assess the severity of the injection and the level of access that can be achieved through it."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "NoSQL Injection",
@@ -680,7 +640,8 @@
             "Identify NoSQL injection points.",
             "Assess whether query operators or server-side JavaScript can be injected.",
             "Assess the severity of the injection and the level of access that can be achieved through it."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "LDAP Injection",
@@ -689,7 +650,8 @@
           "objectives": [
             "Identify LDAP injection points.",
             "Assess the severity of the injection."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "XPath Injection",
@@ -697,7 +659,8 @@
           "reference": "https://wstg.owasp.org/latest/11-Injection/04-XPath_Injection",
           "objectives": [
             "Identify XPATH injection points."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Code Injection",
@@ -706,7 +669,8 @@
           "objectives": [
             "Identify injection points where you can inject code into the application.",
             "Assess the injection severity."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Command Injection",
@@ -715,7 +679,8 @@
           "objectives": [
             "Identify and assess command injection points.",
             "Bypass special characters and OS commands filter."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Server-side Template Injection",
@@ -725,7 +690,8 @@
             "Detect template injection vulnerability points.",
             "Identify the templating engine.",
             "Build the exploit."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "SSI Injection",
@@ -734,7 +700,8 @@
           "objectives": [
             "Identify SSI injection points.",
             "Assess the severity of the injection."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Format String Injection",
@@ -742,7 +709,8 @@
           "reference": "https://wstg.owasp.org/latest/11-Injection/09-Format_String_Injection",
           "objectives": [
             "Assess whether injecting format string conversion specifiers into user-controlled fields causes undesired behavior from the application."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "XML Injection",
@@ -751,7 +719,8 @@
           "objectives": [
             "Identify XML injection points.",
             "Assess the types of exploits that can be attained and their severities."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "JSON Parser Differentials",
@@ -761,7 +730,8 @@
             "Identify places where the same JSON document is parsed by more than one component.",
             "Determine whether those components disagree on duplicate keys, key matching, invalid characters, non-standard syntax, numbers or trailing data.",
             "Assess whether a disagreement lets a request pass a check with one value and be processed with another."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "CSV Injection",
@@ -773,7 +743,8 @@
             "Check whether separator/quote injection can move a dangerous prefix to the start of a cell.",
             "Validate whether mitigations remain effective in Microsoft Excel after saving and re-opening the CSV.",
             "Assess practical impact based on who opens the export and how it is used."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Insecure Deserialization",
@@ -786,7 +757,8 @@
             "Assess whether serialized input is validated or restricted prior to deserialization.",
             "Evaluate whether manipulation of serialized data leads to unsafe behavior or security",
             "pact."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Server-side Document Rendering Injection",
@@ -796,7 +768,8 @@
             "Identify features that render user-controlled content into documents or images on the server.",
             "Identify the rendering engine and determine whether it processes HTML, CSS, JavaScript, external resources or style sheets supplied by the user.",
             "Assess whether the renderer can be used to read local files, reach internal services or run code."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Prototype Pollution",
@@ -806,7 +779,8 @@
             "Identify functions and libraries that recursively merge, clone, or assign user-controlled properties.",
             "Determine whether user input can reach and modify `Object.prototype`.",
             "Identify gadgets that turn prototype pollution into a concrete impact."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Mass Assignment",
@@ -815,7 +789,8 @@
           "objectives": [
             "Identify requests that modify objects",
             "Assess if it is possible to modify fields never intended to be modified from outside"
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Unicode Normalization and Case Mapping",
@@ -825,7 +800,8 @@
             "Identify where the application normalizes or changes the case of input.",
             "Determine whether validation, filtering or length checks run before that transformation.",
             "Assess whether the transformation can be used to bypass filters for injection, path traversal or length limits."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "HTTP Parameter Pollution",
@@ -834,7 +810,8 @@
           "objectives": [
             "Identify the back end and the parsing method used.",
             "Assess injection points and try bypassing input filters using HPP."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "HTTP Response Splitting",
@@ -844,7 +821,8 @@
             "Identify user-controlled input that is reflected into HTTP response headers.",
             "Assess whether CR (`\\r`) and LF (`\\n`) characters can be injected into response headers.",
             "Determine the potential impact of successful HTTP Response Splitting attacks, such as cache poisoning or client-side exploitation."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "HTTP Request Smuggling",
@@ -857,7 +835,8 @@
             "Assess H2C upgrade handling and downgrade safety",
             "Identify endpoints that ignore the request body (CL.0) and whether a browser can be made to desynchronize its own connection",
             "Confirm back-end request queue poisoning"
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Host Header Injection",
@@ -866,7 +845,8 @@
           "objectives": [
             "Assess if the Host header is being parsed dynamically in the application.",
             "Bypass security controls that rely on the header."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "IMAP SMTP Injection",
@@ -876,7 +856,8 @@
             "Identify IMAP/SMTP injection points.",
             "Understand the data flow and deployment structure of the system.",
             "Assess the injection impacts."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Server-Side Request Forgery",
@@ -886,7 +867,8 @@
             "Identify SSRF injection points.",
             "Test if the injection points are exploitable.",
             "Asses the severity of the vulnerability."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Server-side URL Redirect",
@@ -896,7 +878,8 @@
             "Identify request parameters, path segments and headers that control a redirect or forward.",
             "Assess whether the validation of redirect targets can be bypassed to reach an external site.",
             "Assess whether a redirect can be used to run script, or chained with OAuth, SSO or SSRF."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Regular Expression Denial of Service",
@@ -906,7 +889,8 @@
             "Identify inputs that are validated or processed with regular expressions.",
             "Determine whether any of those regular expressions take super-linear time on crafted input.",
             "Determine whether users can supply their own regular expressions and whether those are run with any limits."
-          ]
+          ],
+          "cre_ids": []
         }
       ]
     },
@@ -922,9 +906,7 @@
             "Analyze the different types of error output.",
             "Determine whether errors expose sensitive information or cause the application to fail open."
           ],
-          "cre_ids": [
-            "166-151"
-          ]
+          "cre_ids": []
         }
       ]
     },
@@ -940,11 +922,7 @@
             "Review the digital certificate's cryptographic strength and validity.",
             "Ensure that the TLS security is not bypassable and is properly implemented across the application."
           ],
-          "cre_ids": [
-            "248-646",
-            "745-045",
-            "767-701"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Padding Oracle",
@@ -954,9 +932,7 @@
             "Identify encrypted messages that rely on padding.",
             "Attempt to break the padding of the encrypted messages and analyze the returned error messages for further analysis."
           ],
-          "cre_ids": [
-            "036-810"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Sensitive Information Sent via Unencrypted Channels",
@@ -966,9 +942,7 @@
             "Identify sensitive information transmitted through the various channels.",
             "Assess the privacy and security of the channels used."
           ],
-          "cre_ids": [
-            "186-540"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Weak Cryptographic Primitives",
@@ -978,21 +952,7 @@
             "Provide a guideline for the identification of weak encryption or hashing uses and implementations.",
             "Identify weak digital signature algorithms and missing or incorrect signature verification."
           ],
-          "cre_ids": [
-            "170-772",
-            "786-224",
-            "742-431",
-            "433-122",
-            "674-425",
-            "441-132",
-            "267-468",
-            "224-321",
-            "482-866",
-            "027-210",
-            "664-571",
-            "542-488",
-            "483-883"
-          ]
+          "cre_ids": []
         }
       ]
     },
@@ -1008,7 +968,8 @@
             "Validate that all checks are occurring on the back end and can't be bypassed.",
             "Attempt to break the format of the expected data and analyze how the application is handling it.",
             "Determine whether parameters that the front end restricts (type, range, set of allowed values, or relationship to other fields) are restricted again on the server."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Ability to Forge Requests",
@@ -1017,7 +978,8 @@
           "objectives": [
             "Review the project documentation looking for guessable, predictable, or hidden functionality of fields.",
             "Insert logically valid data in order to bypass normal business logic workflow."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Integrity Checks",
@@ -1029,9 +991,7 @@
             "Determine who should be allowed to modify or read that data in each component.",
             "Attempt to insert, update, or delete data values used by each component that should not be allowed per the business logic workflow."
           ],
-          "cre_ids": [
-            "048-612"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Process Timing",
@@ -1040,7 +1000,8 @@
           "objectives": [
             "Review the project documentation for system functionality that may be impacted by time.",
             "Develop and execute misuse cases."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Number of Times a Function Can Be Used Limits",
@@ -1049,7 +1010,8 @@
           "objectives": [
             "Identify functions that must set limits to the times they can be called.",
             "Assess if there is a logical limit set on the functions and if it is properly validated."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Circumvention of Work Flows",
@@ -1058,7 +1020,8 @@
           "objectives": [
             "Review the project documentation for methods to skip or go through steps in the application process in a different order from the intended business logic flow.",
             "Develop a misuse case and try to circumvent every logic flow identified."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Defenses Against Application Misuse",
@@ -1068,7 +1031,8 @@
             "Generate notes from all tests conducted against the system.",
             "Review which tests had a different functionality based on aggressive input.",
             "Understand the defenses in place and verify if they are enough to protect the system against bypassing techniques."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Upload of Unexpected File Types",
@@ -1083,9 +1047,7 @@
             "Verify that the unwelcomed file types are rejected and handled safely.",
             "Verify that file batch uploads are secure and do not allow any bypass against the set security measures."
           ],
-          "cre_ids": [
-            "314-701"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Upload of Malicious Files",
@@ -1099,13 +1061,7 @@
             "Obtain or create a set of malicious files for testing.",
             "Try to upload the malicious files to the application and determine whether it is accepted and processed."
           ],
-          "cre_ids": [
-            "814-322",
-            "545-243",
-            "307-111",
-            "112-273",
-            "660-052"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Payment Functionality",
@@ -1116,7 +1072,8 @@
             "Understand how the payment functionality works.",
             "Determine whether the payment functionality is secure.",
             "Determine whether concurrent requests can bypass limits, reuse single-use values or reach states the workflow should not allow."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Denial of Inventory",
@@ -1126,7 +1083,8 @@
             "Identify which actions remove business resources from availability.",
             "Verify eligibility and aggregate allocation limits across reservation states and booking paths.",
             "Demonstrate the effect on another eligible customer and verify recovery."
-          ]
+          ],
+          "cre_ids": []
         }
       ]
     },
@@ -1142,11 +1100,7 @@
             "Assess the input accepted and the encoding or sanitization applied for each output context.",
             "Identify DOM sinks and build payloads that pertain to each sink type."
           ],
-          "cre_ids": [
-            "257-668",
-            "065-388",
-            "607-671"
-          ]
+          "cre_ids": []
         },
         {
           "name": "JavaScript Execution",
@@ -1155,10 +1109,7 @@
           "objectives": [
             "Identify sinks and possible JavaScript injection points."
           ],
-          "cre_ids": [
-            "387-848",
-            "317-743"
-          ]
+          "cre_ids": []
         },
         {
           "name": "HTML Injection",
@@ -1170,9 +1121,7 @@
             "Determine whether same-origin HTML Injection can undermine CSRF defenses that rely exclusively on HTTP Origin validation.",
             "Assess whether XSS can initiate authenticated state-changing requests without additional interaction after script execution."
           ],
-          "cre_ids": [
-            "542-445"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Client-side URL Redirect",
@@ -1182,9 +1131,7 @@
             "Identify injection points that handle URLs or paths.",
             "Assess the locations that the system could redirect to."
           ],
-          "cre_ids": [
-            "232-217"
-          ]
+          "cre_ids": []
         },
         {
           "name": "CSS Injection",
@@ -1194,9 +1141,7 @@
             "Identify CSS injection points.",
             "Assess the impact of the injection."
           ],
-          "cre_ids": [
-            "646-462"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Client-side Resource Manipulation",
@@ -1205,7 +1150,8 @@
           "objectives": [
             "Identify sinks with weak input validation.",
             "Assess the impact of the resource manipulation."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Cross Origin Resource Sharing",
@@ -1215,9 +1161,7 @@
             "Identify endpoints that implement CORS.",
             "Ensure that the CORS configuration is secure or harmless."
           ],
-          "cre_ids": [
-            "316-272"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Clickjacking",
@@ -1225,7 +1169,8 @@
           "reference": "https://wstg.owasp.org/latest/15-Client-side/08-Clickjacking",
           "objectives": [
             "Assess application vulnerability to clickjacking attacks."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "WebSockets",
@@ -1237,9 +1182,7 @@
             "Verify that authentication and authorization are enforced for the handshake and for every subsequent frame, subscription, and pushed event.",
             "Verify that Origin allowlisting uses exact scheme, host, and port comparison."
           ],
-          "cre_ids": [
-            "480-071"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Web Messaging",
@@ -1248,7 +1191,8 @@
           "objectives": [
             "Assess the security of the message's origin.",
             "Validate that it's using safe methods and validating its input."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Browser Storage",
@@ -1257,7 +1201,8 @@
           "objectives": [
             "Determine whether the site is storing sensitive data in client-side storage.",
             "The code handling of the storage objects should be examined for possibilities of injection attacks, such as utilizing unvalidated input or vulnerable libraries."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Cross Site Script Inclusion",
@@ -1267,11 +1212,7 @@
             "Locate sensitive data across the system.",
             "Assess the leakage of sensitive data through various techniques."
           ],
-          "cre_ids": [
-            "046-257",
-            "617-524",
-            "455-358"
-          ]
+          "cre_ids": []
         },
         {
           "name": "Reverse Tabnabbing",
@@ -1280,7 +1221,8 @@
           "objectives": [
             "Identify links and `window.open()` calls that open a new tab or window without `noopener`.",
             "Assess whether a page opened from the application can change the location of the original page through `window.opener`."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Client-side Template Injection",
@@ -1290,7 +1232,8 @@
             "Identify the client-side framework and its version used by the application.",
             "Detect injection points where user input is reflected into the DOM and processed by the template engine.",
             "Assess if the injection allows for arbitrary JavaScript execution (XSS) via the template syntax."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "DOM Clobbering",
@@ -1300,7 +1243,8 @@
             "Identify injection points where user-supplied HTML keeps its `id` or `name` attributes.",
             "Identify scripts that read global variables, `document` properties, or form properties that may be undefined, and pass them to sensitive operations.",
             "Assess whether clobbering those references changes the behavior of the application."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Cross-Site Leaks",
@@ -1310,7 +1254,8 @@
             "Identify responses that change with the authenticated user's state or data.",
             "Determine whether a cross-site page can observe those differences through browser side channels.",
             "Assess whether the application uses the browser defenses that stop cross-site requests or remove the side channels."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Client-side Path Traversal",
@@ -1320,7 +1265,8 @@
             "Identify inputs that reach the path of a client-side request.",
             "Determine which unintended endpoints, methods, and actions those inputs can reach.",
             "Assess the impact, including bypass of anti-CSRF defenses and escalation to Cross Site Scripting."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Service Workers",
@@ -1331,7 +1277,8 @@
             "Determine whether an attacker can influence which script is registered, its scope, or the scripts it loads.",
             "Assess whether the worker's cache and fetch handling can expose or substitute sensitive responses.",
             "Determine whether a worker keeps running after logout or after a vulnerability is fixed."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "DNS Rebinding",
@@ -1341,7 +1288,8 @@
             "Identify services in scope that are reachable only from the local machine or an internal network and are used from a browser.",
             "Determine whether those services accept requests with an unexpected `Host` header and without authentication.",
             "Determine whether server-side URL fetching can be redirected to internal addresses by changing DNS answers between validation and use."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Server-Sent Events",
@@ -1352,7 +1300,8 @@
             "Determine whether a stream can be read from another origin or by another user.",
             "Verify that authorization is enforced when the stream is opened, for every event it sends, and after the user's access changes.",
             "Assess whether user-controlled data can inject fields or events into the stream, or script into the page that consumes it."
-          ]
+          ],
+          "cre_ids": []
         }
       ]
     },
@@ -1367,7 +1316,8 @@
             "Find all API endpoints supported by the back-end server code, documented or undocumented.",
             "Find all parameters for each endpoint supported by the back-end server, documented or undocumented.",
             "Discover interesting data related to APIs in HTML and JavaScript sent to clients."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "API Broken Object Level Authorization",
@@ -1375,7 +1325,8 @@
           "reference": "https://wstg.owasp.org/latest/16-API_Testing/02-Broken_Object_Level_Authorization",
           "objectives": [
             "The objective of this test is to identify whether the API enforces proper object-level authorization checks, ensuring that users can only access and manipulate objects they are authorized to interact with."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Excessive Data Exposure",
@@ -1385,7 +1336,8 @@
             "Identify API responses that contain more data than what the client application displays or requires.",
             "Detect sensitive fields returned in API responses such as password hashes, authentication tokens, internal object IDs, PII, or infrastructure details.",
             "Determine whether the API relies on client-side filtering rather than server-side field selection to control data exposure."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "API Broken Function Level Authorization",
@@ -1393,7 +1345,8 @@
           "reference": "https://wstg.owasp.org/latest/16-API_Testing/04-Broken_Function_Level_Authorization",
           "objectives": [
             "The goal of this test is to determine if the API enforces role or privilege-based access control to restrict users from accessing or executing functions they are not authorized to use. This ensures that function-level security boundaries are properly enforced."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Testing API Authentication Mechanisms",
@@ -1406,7 +1359,8 @@
             "Evaluate whether APIs that accept session cookies enforce CSRF defenses.",
             "Test whether authentication is enforced for every HTTP method on an endpoint.",
             "Confirm that OAuth token endpoints enforce rate limiting."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "API Rate Limiting and Resource Consumption",
@@ -1417,7 +1371,8 @@
             "Identify bypass techniques for existing rate limits.",
             "Confirm that pagination, batch operations, and query complexity are bounded.",
             "Verify that upload size, response size, and timeout controls exist."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "API Mass Assignment",
@@ -1428,7 +1383,8 @@
             "Determine which object properties can be set through client-supplied data by comparing API responses across methods.",
             "Confirm whether privileged or internal-only properties are accepted through REST-specific vectors (PUT vs PATCH, nested JSON, content-type switching).",
             "Test GraphQL mutations for field-level authorization bypass."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "GraphQL",
@@ -1438,7 +1394,8 @@
             "Assess that a secure and production-ready configuration is deployed.",
             "Validate all input fields against generic attacks.",
             "Ensure that proper access controls are applied."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Inbound Webhooks",
@@ -1449,7 +1406,8 @@
             "Verify tenant, project, and object binding so a valid event for one customer cannot affect another.",
             "Verify replay and duplicate-delivery handling.",
             "Verify that revoked integrations stop accepting events and remain manageable only by authorized principals."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "gRPC",
@@ -1460,7 +1418,8 @@
             "Determine whether reflection and built-in services expose information that should not be public.",
             "Assess whether authentication and authorization are enforced for every method, call type, and entry point.",
             "Assess how the service handles unexpected message content, sizes, and errors."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "Unsafe Consumption of APIs",
@@ -1471,7 +1430,8 @@
             "Assess whether the API validates data from third parties and handles their redirects and errors safely.",
             "Assess whether the API encrypts its calls to third parties, verifies the server certificate, and applies timeouts and size limits.",
             "Determine whether the API sends credentials or unneeded data to third parties."
-          ]
+          ],
+          "cre_ids": []
         }
       ]
     },
@@ -1487,7 +1447,8 @@
             "Identify the compiler toolchain and source language (such as C/C++, Rust, Go, or .NET) from section metadata, imports, exports, and glue code.",
             "Detect exposed debugging artifacts: source maps, DWARF information, and the `name` custom section.",
             "Map the infrastructure attack surface by extracting embedded URLs, API endpoints, and internal hostnames or IP addresses."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "WebAssembly Static Analysis",
@@ -1499,7 +1460,8 @@
             "Convert the binary into readable representations such as WAT, pseudo-code, disassembly, or JavaScript.",
             "Map data-segment offsets and inspect retained debug or compiler metadata in depth.",
             "Use a controlled modification of a test copy to check whether a security-sensitive decision appears to be enforced only in client-side code."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "WebAssembly Dynamic Analysis",
@@ -1512,7 +1474,8 @@
             "Search, inspect, and monitor live linear memory (`WebAssembly.Memory`) for transient secrets, unencrypted credentials, and authorization states using native browser tooling.",
             "Debug executing modules at runtime using instruction-level breakpoints within disassembled WAT views.",
             "Test client-side business logic and validation routines by invoking exported functions with crafted inputs via the browser console."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "WebAssembly Memory Corruption",
@@ -1525,7 +1488,8 @@
             "Subvert internal module control flow by overwriting function pointers (`__indirect_function_table` indices) used in `call_indirect` dispatches.",
             "Exploit heap Use-After-Free (UAF) and double-free conditions to overwrite the contents of freed-and-reallocated chunks and subvert authentication or state checks.",
             "Trigger format string vulnerabilities and 32-bit integer truncations across the JS/Wasm boundary to bypass host validation and achieve arbitrary memory reads or writes."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "WebAssembly Host Boundary and WASI Misconfigurations",
@@ -1538,7 +1502,8 @@
             "Verify that WASI filesystem mounts enforce least-privilege directory scoping, read-only permissions where appropriate, and symlink restrictions.",
             "Check for leaked host environment variables and unrestricted outbound networking leading to Server-Side Request Forgery (SSRF) in WASI workloads.",
             "Test server-side and edge Wasm deployments for state and memory leakage across reused instances."
-          ]
+          ],
+          "cre_ids": []
         },
         {
           "name": "WebAssembly Resource Exhaustion and Concurrency",
@@ -1550,7 +1515,8 @@
             "Assess platforms that compile user-supplied Wasm modules for compilation-time and memory-usage exhaustion (compilation bombs).",
             "Identify TOCTOU race conditions, unsynchronized shared-state mutations, and unbounded wait deadlocks in multi-threaded modules using `SharedArrayBuffer`.",
             "Audit `COOP`, `COEP`, and Cross-Origin Resource Policy (CORP) headers deployed to enable Wasm threads for unintended cross-origin exposure."
-          ]
+          ],
+          "cre_ids": []
         }
       ]
     }
