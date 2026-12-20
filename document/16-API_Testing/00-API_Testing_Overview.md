@@ -109,7 +109,7 @@ Application APIs that conform to REST principles use the response status code of
 
 ## Mapping to the OWASP API Security Top 10
 
-The tests in this chapter, together with related tests elsewhere in this guide, map to the [OWASP API Security Top 10 2023](https://owasp.org/API-Security/editions/2023/en/0x11-t10/). The [GraphQL](08-GraphQL.md) and [gRPC](10-gRPC.md) tests apply several of these risks to those technologies.
+The tests in this chapter, together with related tests elsewhere in this guide, map to the [OWASP API Security Top 10 2023](https://owasp.org/API-Security/editions/2023/en/0x11-t10/). The [GraphQL](08-GraphQL.md), [gRPC](10-gRPC.md), and [SOAP Web Services](12-SOAP_Web_Services.md) tests apply several of these risks to those technologies.
 
 | OWASP API Security Top 10 2023 | Tests |
 |---|---|
