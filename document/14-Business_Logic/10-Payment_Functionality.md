@@ -131,7 +131,7 @@ If the payment gateway uses an IFRAME instead, it may be possible to perform a s
 
 #### Encrypted Transaction Details
 
-In order to prevent the transaction being tampered with, some payment gateways will encrypt the details of the request that is made to them. For example, [PayPal](https://developer.paypal.com/api/nvp-soap/paypal-payments-standard/integration-guide/encryptedwebpayments/#link-usingewptoprotectmanuallycreatedpaymentbuttons) does this using public key cryptography.
+In order to prevent the transaction being tampered with, some older payment gateway integrations encrypt the details of the request that is made to them, for example the legacy [PayPal Encrypted Website Payments](https://developer.paypal.com/api/nvp-soap/paypal-payments-standard/integration-guide/encryptedwebpayments/#link-usingewptoprotectmanuallycreatedpaymentbuttons) buttons, which use public key cryptography. Most current gateways avoid the problem by having the application create the payment or checkout session with a server-to-server API call, so the amount is sent to the gateway by the application rather than directly from the browser. In that case, test whether any amount, currency or item value sent from the browser to the application is used when it creates the session.
 
 The first thing to try is making an unencrypted request, as some payment gateways allow insecure transactions unless they have been specifically configured to reject them.
 
@@ -150,16 +150,22 @@ Once you have this key, you can then try and create an encrypted request (based 
 Other payment gateways use a secure hash (or a HMAC) of the transaction details to prevent tampering. The exact details of how this is done will vary between providers (for example, [Peach Payments](https://developer.peachpayments.com/docs/checkout-authentication) uses HMAC-SHA256), but it will normally include the details of the transaction and a secret value. For example, a hash may be calculated as:
 
 ```php
-$secure_hash = md5($merchant_id . $transaction_id . $items . $total_value . $secret)
+$secure_hash = hash_hmac('sha256', json_encode([$merchant_id, $transaction_id, $items, $total_value]), $secret);
 ```
 
+Older integrations may instead use a plain hash with the secret appended, such as `md5($merchant_id . $transaction_id . $items . $total_value . $secret)`, which is weaker and easier to brute-force.
+
 This value is then added to the POST request that is sent to the payment gateway, and verified to ensure that the transaction hasn't been tampered with.
+
+The fields need an unambiguous encoding, such as a structured serialization or length-prefixed values. If they're simply concatenated, different values can produce the same input (for example, `merchant_id=12` and `transaction_id=3` versus `merchant_id=1` and `transaction_id=23`), so check whether the gateway lets you move characters between fields without invalidating the hash.
 
 The first thing to try is removing the secure hash, as some payment gateways allow insecure transactions unless a specific configuration option has been set.
 
 The POST request should contain all of the values required to calculate this hash, other than the secret key. This means that if you know how the hash is calculated (which should be included in the payment gateway's documentation), then you can attempt to brute-force the secret. Alternatively, if the site is running an off-the-shelf application, there may be a default secret in the configuration files or source code. Finally, if you can find a backup of the site, or otherwise gain access to the configuration files, you may be able to find the secret there.
 
 If you can obtain this secret, you can then tamper the transaction details, and then generate your own secure hash which will be accepted by the payment gateway.
+
+Webhook signatures are a separate mechanism that works in the other direction: the payment gateway signs the notification it sends back to the application, such as a "payment succeeded" event. For example, [Stripe](https://docs.stripe.com/webhooks) signs the timestamp and the raw JSON payload with HMAC-SHA256. Check that the application verifies this signature and rejects old timestamps, otherwise you may be able to forge or replay a notification and have an unpaid order marked as paid.
 
 #### Currency Tampering
 
@@ -172,9 +178,11 @@ If the value of items on the site changes over time (for example on a currency e
 - View the current price of gold on the site.
 - Initiate a buy request for 1oz of gold.
 - Intercept and freeze the request.
-- Wait one minutes to check the price of gold again:
-    - If it increases, allow the transaction to complete, and buy the gold for less than it's current value.
+- Wait one minute to check the price of gold again:
+    - If it increases, allow the transaction to complete, and buy the gold for less than its current value.
     - If it decreases, drop the request.
+
+Applications that show a locked price or quote should tie it to a server-side quote ID with a short expiry, and reject the order once that quote has expired. Test whether an expired quote ID, or an old price sent in the request, is still accepted.
 
 If the site allows the user to make payments using cryptocurrencies (which are usually far more volatile), it may be possible to exploit this by obtaining a fixed price in that cryptocurrency, and then waiting to see if the value rises or falls compared to the main currency used by the site.
 

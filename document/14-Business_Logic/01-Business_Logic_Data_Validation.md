@@ -26,11 +26,7 @@ Many credit card systems are now downloading account balances nightly so the cus
 
 ### Example 3
 
-[Distributed Denial of Dollar (DDo$)](https://www.zdnet.com/article/pirate-bay-defendant-urges-ddo-attack-on-lawyer/):
-This was a campaign that was proposed by the founder of the site "The Pirate Bay" against the law firm who brought prosecutions against "The Pirate Bay". The goal was to take advantage of errors in the design of business features and in the process of credit transfer validation.
-
-This attack was performed by sending very small amounts of money of 1 SEK ($0.13 USD) to the law firm.
-The bank account to which the payments were directed had only 1000 free transfers, after which any transfers have a surcharge for the account holder (2 SEK). After the first thousand internet transactions every 1 SEK donation to the law firm will actually end up costing it 1 SEK instead.
+[SMS pumping](https://www.twilio.com/docs/verify/preventing-toll-fraud) abuses sign-up, login or password reset forms that send a one-time code by SMS. Attackers submit large numbers of premium-rate or high-cost international phone numbers that they share revenue with, so every code the application sends costs the business money and earns the attacker a cut. The phone number field is valid as far as its format goes, so the problem is that the application doesn't limit which countries or number ranges it will send to, or how many codes a session, account or number can request.
 
 ### Example 4
 

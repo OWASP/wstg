@@ -71,13 +71,13 @@ The first step is to determine what the filters are allowing or blocking, and wh
 If the filtering is performed on the server-side, then various techniques can be attempted to bypass it, including:
 
 - Change the value of `Content-Type` as `image/jpeg` in HTTP request.
-- Change the extensions to a less common extension, such as `file.php5`, `file.shtml`, `file.asa`, `file.jsp`, `file.jspx`, `file.aspx`, `file.asp`, `file.phtml`, `file.cshtml`
+- Change the extensions to a less common extension that the server still runs as code, such as `file.phtml`, `file.php5`, `file.phar` or `file.pht` for PHP, `file.jspx` or `file.jsp` for Java, `file.aspx`, `file.ashx`, `file.asmx` or `file.cshtml` for ASP.NET, and `file.shtml` for server-side includes.
 - Use double extensions such as `file.jpg.php` or `file.png.php`. For this to work properly, you must first understand how the web server handles files with multiple extensions. For instance, in certain scenario, the web server may only check if `.jpg` or `.png` is part of the file's extension which may allow attackers to bypass file extension filter.
 - Change the [file signature](https://en.wikipedia.org/wiki/List_of_file_signatures) or magic byte of the uploaded file.
 - Change the capitalisation of the extension, such as `file.PhP` or `file.AspX`
 - If the request includes multiple filenames, change them to different values.
-- Using special trailing characters such as spaces, dots or null characters such as `file.asp...`, `file.php;jpg`, `file.asp%00.jpg`, `1.jpg%00.php`
-- In badly configured versions of Nginx, uploading a file as `test.jpg/x.php` may allow it to be executed as `x.php`.
+- Using special trailing characters such as spaces or dots (`file.php.`, `file.aspx...`), which Windows strips from filenames, or a semicolon (`file.asp;.jpg`), which older IIS versions cut the name at. Null bytes (`file.php%00.jpg`) only truncate the name in legacy runtimes such as PHP before 5.3.4, but are still worth a try on older stacks.
+- When Nginx passes every path ending in `.php` to PHP-FPM, requesting an uploaded image as `/uploads/test.jpg/x.php` may run `test.jpg` as PHP. This needs `cgi.fix_pathinfo=1` and a PHP-FPM pool whose `security.limit_extensions` has been widened beyond `.php`, so it mostly affects older or customized setups.
 - Upload an `.htaccess` file with the following content: `AddType application/x-httpd-php .png`. This will cause the Apache server to execute `.png` images as if they were `.php` resources.
 - On IIS, upload a `web.config` file. A `web.config` placed in a directory can change how the server handles files in that directory, for example by adding a handler mapping that executes a permitted extension as server-side code.
 - On PHP servers running as CGI or FastCGI (such as PHP-FPM), upload a `.user.ini` file containing `auto_prepend_file=image.png`. If the directory also contains a PHP script, the uploaded image will be included and executed before that script runs.
