@@ -629,7 +629,7 @@ def _write_cre_opencre_summary_report(
     if not OPENCRE_MAPPING_ENABLED:
         emit_markdown_report(
             "## Checklist JSON: OpenCRE and `cre_ids`\n\n"
-            "The OpenCRE mapping is disabled, so `cre_ids` is empty for every test.\n\n"
+            "The OpenCRE mapping is disabled, so `cre_ids` is empty for every test. Until after the release of 5.0 and the update of the OpenCRE data.\n\n"
         )
         return
 
