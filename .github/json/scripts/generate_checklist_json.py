@@ -20,6 +20,10 @@ DOC_BASE = REPO_ROOT / "document"
 OUTPUT_PATH = REPO_ROOT / "checklists" / "checklist.json"
 REFERENCE_PREFIX = "https://wstg.owasp.org/latest/"
 
+# Disabled for now: OpenCRE's WSTG entries use v4.2 test ids, so looking up the renumbered
+# v5.0 ids returns wrong or missing mappings. While this is False, every ``cre_ids`` is an
+# empty list and OpenCRE is not queried. See https://github.com/OWASP/wstg/issues/1888
+OPENCRE_MAPPING_ENABLED = False
 OPENCRE_STANDARD = "OWASP Web Security Testing Guide (WSTG)"
 OPENCRE_BASE_URL = "https://www.opencre.org/rest/v1/standard"
 OPENCRE_LOOKUP_DESCRIPTION = (
@@ -367,6 +371,12 @@ def enrich_with_opencre(
         )
     )
 
+    if not OPENCRE_MAPPING_ENABLED:
+        for test in all_tests:
+            if isinstance(test, dict):
+                test["cre_ids"] = []
+        return checklist, existing_cre_ids, unique_ids, []
+
     results: dict[str, list[str] | None] = {}
     failures: list[tuple[str, int | None, str]] = []
 
@@ -616,6 +626,13 @@ def _write_cre_opencre_summary_report(
     One markdown section: ``cre_ids`` delta vs prior ``checklist.json`` plus a
     per-test table in guide order (ID, name, status, CRE ids).
     """
+    if not OPENCRE_MAPPING_ENABLED:
+        emit_markdown_report(
+            "## Checklist JSON: OpenCRE and `cre_ids`\n\n"
+            "The OpenCRE mapping is disabled, so `cre_ids` is empty for every test. Until after the release of 5.0 and the update of the OpenCRE data.\n\n"
+        )
+        return
+
     guide_rank = {tid: i for i, tid in enumerate(guide_order_ids)}
     new_cre = collect_cre_ids_by_test_id(data)
     all_ids = set(existing_cre_ids) | set(new_cre) | set(guide_order_ids)
