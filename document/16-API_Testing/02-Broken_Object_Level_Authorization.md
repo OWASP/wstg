@@ -62,8 +62,8 @@ Example: `GET /api/users` returns data for all users instead of only the authent
 
 ## Indicators of BOLA
 
-- Successful exploitation: if modifying an object ID in the request returns data or allows actions on objects that belong to other users, the API is vulnerable to BOLA.
-- Error responses: properly secured APIs in general would return `403 Forbidden` or `401 Unauthorized` for unauthorized object access. A `200 OK` response for another user's object indicates BOLA.
+- Successful exploitation: if modifying an object ID returns data or permits an operation that the requesting account is not authorized to access or perform under the application's policy, the API is vulnerable to BOLA.
+- Error responses: an API may return `403 Forbidden` or `404 Not Found` to deny access to an object. A `401 Unauthorized` response normally indicates missing or invalid authentication credentials. Inspect the response body and, for state-changing requests, verify the actual resource state using an authorized account. A status code alone does not establish whether object-level authorization succeeded or failed.
 - Inconsistent responses: if some endpoints enforce authorization and others do not, it points to incomplete or inconsistent security controls.
 
 ## Remediation
@@ -71,7 +71,7 @@ Example: `GET /api/users` returns data for all users instead of only the authent
 - Object Ownership Checks: ensure that object-level authorization checks are performed for every API request. Always verify that the user making the request is authorized to access the requested object.
 - Role-Based Access Control (RBAC): implement RBAC policies that define which roles can access or modify specific objects.
 - Least Privilege Principle: apply the principle of least privilege to ensure that users can only access the minimum set of objects they need for their role.
-- Use UUIDs or Non-Sequential IDs: prefer non-predictable, non-sequential object identifiers (e.g., UUIDs instead of simple integers) to make enumeration and brute-force attacks harder.
+- Use UUIDs or Non-Sequential IDs: prefer non-predictable, non-sequential object identifiers (e.g., UUIDs instead of simple integers) to make enumeration and brute-force attacks harder. Enforce object-level authorization even when identifiers are difficult to guess.
 
 ## Tools
 
@@ -85,5 +85,6 @@ Example: `GET /api/users` returns data for all users instead of only the authent
 ## References
 
 - [OWASP API Security Top 10: BOLA](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)
+- [RFC 9110: HTTP Semantics, Client Error Status Codes](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5)
 - [Insecure Direct Object References (IDOR)](../09-Authorization/04-Insecure_Direct_Object_References.md)
 - [GraphQL](08-GraphQL.md)
