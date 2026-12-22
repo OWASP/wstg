@@ -10,6 +10,8 @@ Broken Object Level Authorization (BOLA) occurs when an API does not properly en
 
 Exploiting BOLA can lead to unauthorized access to sensitive data, user impersonation, horizontal privilege escalation (accessing other users' resources), and vertical privilege escalation (gaining unauthorized admin-level access).
 
+Do not treat ownership or an HTTP status code alone as proof of a BOLA finding. Determine whether the caller's permissions allow the requested object access or effect. Objects can be intentionally shared or publicly accessible, and an API can return `404 Not Found` to conceal an existing object for which the caller lacks permission.
+
 ## Test Objectives
 
 - The objective of this test is to identify whether the API enforces proper object-level authorization checks, ensuring that users can only access and manipulate objects they are authorized to interact with.
@@ -39,6 +41,8 @@ Example: Modify a request like `GET /api/users/123/profile` (where 123 is the cu
 
 Depending on the application context, utilize two different accounts to perform the tests. With an account A, create resources that exclusively belongs to that account (e.g. purchase order) and with an account B, try to access the resource from account A (e.g. purchase order).
 
+Use the intended authorization policy to decide whether access is expected. Do not confuse a missing or invalid authentication credential with an object-level access denial. Missing or invalid credentials concern authentication, while BOLA concerns whether an authenticated caller may access or affect a particular object.
+
 ### Test Object-Level Access with Different HTTP Methods
 
 Test various HTTP methods for BOLA vulnerabilities:
@@ -62,8 +66,8 @@ Example: `GET /api/users` returns data for all users instead of only the authent
 
 ## Indicators of BOLA
 
-- Successful exploitation: if modifying an object ID in the request returns data or allows actions on objects that belong to other users, the API is vulnerable to BOLA.
-- Error responses: properly secured APIs in general would return `403 Forbidden` or `401 Unauthorized` for unauthorized object access. A `200 OK` response for another user's object indicates BOLA.
+- Successful exploitation: if modifying an object ID in the request returns data or allows actions on objects for which the caller lacks permission, the API is vulnerable to BOLA.
+- Error responses: an authentication failure may return `401 Unauthorized`, while an authorization failure may return `403 Forbidden`. An API may also return `404 Not Found` to conceal an object that the caller is not permitted to access. HTTP status codes alone do not establish whether access was authorized, so verify the caller's permissions and the resource effect.
 - Inconsistent responses: if some endpoints enforce authorization and others do not, it points to incomplete or inconsistent security controls.
 
 ## Remediation
@@ -71,7 +75,7 @@ Example: `GET /api/users` returns data for all users instead of only the authent
 - Object Ownership Checks: ensure that object-level authorization checks are performed for every API request. Always verify that the user making the request is authorized to access the requested object.
 - Role-Based Access Control (RBAC): implement RBAC policies that define which roles can access or modify specific objects.
 - Least Privilege Principle: apply the principle of least privilege to ensure that users can only access the minimum set of objects they need for their role.
-- Use UUIDs or Non-Sequential IDs: prefer non-predictable, non-sequential object identifiers (e.g., UUIDs instead of simple integers) to make enumeration and brute-force attacks harder.
+- Use UUIDs or Non-Sequential IDs: prefer non-predictable, non-sequential object identifiers (e.g., UUIDs instead of simple integers) to make enumeration and brute-force attacks harder. These identifiers do not provide authorization, so retain object-level authorization checks for every request regardless of identifier predictability.
 
 ## Tools
 
@@ -85,5 +89,6 @@ Example: `GET /api/users` returns data for all users instead of only the authent
 ## References
 
 - [OWASP API Security Top 10: BOLA](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)
+- [RFC 9110, HTTP Semantics: 15.5.2 Unauthorized and 15.5.4 Forbidden](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5)
 - [Insecure Direct Object References (IDOR)](../09-Authorization/04-Insecure_Direct_Object_References.md)
 - [GraphQL](08-GraphQL.md)
