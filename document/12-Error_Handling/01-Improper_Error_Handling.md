@@ -115,7 +115,7 @@ For remediation, see the [OWASP Top 10 Proactive Controls C3: Validate Input and
 
 ## Playgrounds
 
-- [Juice Shop - Error Handling](https://pwning.owasp-juice.shop/companion-guide/latest/part2/security-misconfiguration.html#provoke-an-error-that-is-neither-very-gracefully-nor-consistently-handled)
+- [Juice Shop - Error Handling](https://pwning.owasp-juice.shop/companion-guide/latest/part2/security-misconfiguration.html#_provoke_an_error_that_is_neither_very_gracefully_nor_consistently_handled)
 
 ## References
 

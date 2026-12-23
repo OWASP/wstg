@@ -107,6 +107,6 @@ Regardless of where secrets live (filesystem, container image, Kubernetes `Secre
 
 - [CWE-732: Incorrect Permission Assignment for Critical Resource](https://cwe.mitre.org/data/definitions/732.html)
 - [Kubernetes: Configure a Security Context for a Pod or Container](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
-- [Kubernetes: Secrets - defaultMode](https://kubernetes.io/docs/concepts/configuration/secret/#secret-files-permissions)
+- [Kubernetes: Secrets - defaultMode](https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/#set-posix-permissions-for-secret-keys)
 - [AWS: Blocking public access to your S3 storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)
 - [CIS Docker Benchmark](https://www.cisecurity.org/benchmark/docker)
