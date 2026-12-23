@@ -866,7 +866,7 @@
           "objectives": [
             "Identify SSRF injection points.",
             "Test if the injection points are exploitable.",
-            "Asses the severity of the vulnerability."
+            "Assess the severity of the vulnerability."
           ],
           "cre_ids": []
         },
