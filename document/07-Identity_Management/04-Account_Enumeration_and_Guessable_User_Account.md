@@ -122,9 +122,35 @@ For example, messages similar to the following:
 - `Invalid username: email address is not valid or the specified user was not found.`
 - `Valid username: Your password has been successfully sent to the email address you registered with.`
 
-#### Friendly 404 Error Message
+#### Soft 404s, SPA Fallbacks, and HTTP 200 Bot-Protection Challenges
 
-When you request a user within the directory that does not exist, you don't always receive a 404 error code. Instead, you may receive "200 OK" with an image. In this case, you can assume that the user does not exist when you receive that specific image. You can apply this logic to other web server responses. The trick is a good analysis of web server and web application messages.
+A request for a nonexistent user does not always return `404 Not Found`. Modern applications and edge layers frequently answer with `200 OK` even when no account exists or when the request is blocked:
+
+- Soft 404 pages: the application renders a custom "not found" template or placeholder image with HTTP status `200 OK`.
+- Single-Page Application (SPA) fallbacks: a catch-all route serves the same HTML shell (`index.html`) with `200 OK` for every unrecognized profile path, leaving the client-side router to display the error state.
+- Web Application Firewall (WAF) and anti-bot interstitials: instead of returning `403` or `429`, edge defenses often answer automated probes or datacenter IP addresses with `200 OK` containing a JavaScript verification loader, a `<meta http-equiv="refresh">` redirect, a `Set-Cookie` challenge token, or a generic stub page.
+
+Automated tools that treat any `200 OK` response (or any response lacking a literal `"not found"` string) as a valid account produce high false-positive rates in these environments. Before running enumeration probes, calibrate against three controls:
+
+1. Known valid account: request a tester-owned account and record its status code, `Content-Type`, redirect target, response length, and positive account-specific markers (for example, structured JSON fields or a profile `<title>`).
+2. Random nonexistent account: request a high-entropy nonexistent identifier (for example, `nonexistent-9f4c2a1b`) and record the baseline response for missing accounts.
+3. Malformed identifier: request an identifier containing disallowed characters to distinguish input-validation errors (`400` or `422`) from missing-account responses.
+
+Inspect headers and bodies across all three controls with `curl`:
+
+```bash
+for u in alice nonexistent-9f4c2a1b 'bad!user'; do
+  echo "=== $u ==="
+  curl -sS -D - "https://example.com/api/users/$u" | head -n 12
+done
+```
+
+Apply these checks when evaluating enumeration results:
+
+- Positive presence markers: confirm valid accounts by matching markers unique to real account responses (such as expected JSON schema fields or canonical profile titles) rather than relying solely on HTTP status codes or the absence of error text.
+- Header and content-type anomalies: flag responses whose `Content-Type` switches unexpectedly (for example, `text/html` from a JSON endpoint) or that introduce challenge cookies and interstitial refresh tags.
+- Dynamic calibration in fuzzers: enable auto-calibration or filter by baseline response size, word count, or regular expression (for example, `ffuf -ac` or `-fs` / `-fw` / `-fr`) so soft 404s and SPA shells are excluded automatically.
+- Mid-run control re-probing: during automated runs, periodically re-query the known valid control account. Progressive throttling or IP-reputation rules can silently switch every subsequent response, including existing accounts, to a `200 OK` bot-challenge page, invalidating the remainder of the run unless detected.
 
 #### Analyzing Response Times
 
