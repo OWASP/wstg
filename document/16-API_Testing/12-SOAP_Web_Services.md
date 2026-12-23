@@ -140,11 +140,13 @@ Test every operation in the WSDL, not only the operations that the client uses:
 
 #### Required Elements
 
-A service that verifies a signature when one is present, but does not require one, accepts unsigned messages. The service should reject each of these requests:
+A service that verifies a signature when one is present, but does not require one, accepts unsigned messages. Where the security policy of the service requires WS-Security, the service should reject each of these requests:
 
 - A request without the `wsse:Security` header block.
 - Three requests that each lack one element that the policy requires: the signature, the timestamp, or the token.
 - A request with an unencrypted `Body`, when the policy requires message-level encryption.
+
+Some services authenticate callers only at the transport level, for example with a TLS client certificate, and do not use WS-Security. For such a service, a request without the header block is not a finding.
 
 #### Username Tokens
 
