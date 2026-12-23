@@ -8,7 +8,7 @@
 
 JSON Web Tokens (JWTs) are cryptographically signed JSON tokens, intended to share claims between systems. They are frequently used as authentication or session tokens, particularly on REST APIs.
 
-JWTs are a common source of vulnerabilities, both in how they are in implemented in applications, and in the underlying libraries. As they are used for authentication, a vulnerability can easily result in a complete compromise of the application.
+JWTs are a common source of vulnerabilities, both in how they are implemented in applications, and in the underlying libraries. As they are used for authentication, a vulnerability can easily result in a complete compromise of the application.
 
 ## Test Objectives
 
@@ -25,7 +25,7 @@ JWTs are made up of three components:
 - The payload (or body)
 - The signature
 
-Each component is base64 encoded, and they are separated by periods (`.`). Keep in mind the base64 encoding used in a JWT strips out the equals signs (`=`), so you may need to add these back in to decode the sections.
+Each component is base64url encoded ([RFC 7515 §2](https://datatracker.ietf.org/doc/html/rfc7515#section-2)), and they are separated by periods (`.`). This differs from standard base64 in two ways: `-` and `_` are used instead of `+` and `/`, and the trailing equals signs (`=`) are removed. A standard base64 decoder may need both changes reverted to decode the sections.
 
 ### Analyse the Contents
 
@@ -40,13 +40,14 @@ The header defines the type of token (typically `JWT`), and the algorithm used f
 }
 ```
 
-There are three main types of algorithms that are used to calculate the signatures:
+These are the main types of algorithms that are used to calculate the signatures:
 
 | Algorithm | Description |
 |-----------|-------------|
 | HSxxx | HMAC using a secret key and SHA-xxx. |
 | RSxxx and PSxxx | Public key signature using RSA. |
 | ESxxx | Public key signature using ECDSA. |
+| EdDSA | Public key signature using Ed25519 or Ed448 ([RFC 8037](https://datatracker.ietf.org/doc/html/rfc8037#section-3.1)). |
 
 There are also a wide range of [other algorithms](https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms) which may be used for encrypted tokens (JWEs), although these are less common.
 
@@ -63,7 +64,7 @@ The payload of the JWT contains the actual data. An example payload is shown bel
 }
 ```
 
-The payload is it not usually encrypted, so review it to determine whether there is any sensitive of potentially inappropriate data included within it.
+The payload is not usually encrypted, so review it to determine whether there is any sensitive or potentially inappropriate data included within it.
 
 This JWT includes the username and administrative status of the user, as well as two standard claims (`iat` and `exp`). These claims are defined in [RFC 7519](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1), a brief summary of them is given in the table below:
 
@@ -169,25 +170,37 @@ Some implementations try and avoid this by explicitly blocking the use of the `n
 
 #### ECDSA "Psychic Signatures"
 
-A vulnerability was identified in Java version 15 to 18 where they did not correctly validate ECDSA signatures in some circumstances ([CVE-2022-21449](https://neilmadden.blog/2022/04/19/psychic-signatures-in-java/), known as "psychic signatures"). If one of these vulnerable versions is used to parse a JWT using the `ES256` algorithm, this can be used to completely bypass the signature verification by tampering the body and then replacing the signature with the following value:
+A vulnerability was identified in Java versions 15 to 18 where they did not correctly validate ECDSA signatures in some circumstances ([CVE-2022-21449](https://neilmadden.blog/2022/04/19/psychic-signatures-in-java/), known as "psychic signatures"). It was fixed in Java 17.0.3 and 18.0.1. If one of the vulnerable versions is used to verify a JWT that uses the `ES256` algorithm, the signature check can be bypassed by tampering with the body and then replacing the signature with a fixed value.
+
+The value to use depends on how the JWT library passes the signature to Java, so test both of the following:
+
+1. A signature in the format that JWTs use, which is `r` and `s` as 32 bytes each ([RFC 7518 §3.4](https://datatracker.ietf.org/doc/html/rfc7518#section-3.4)). Here both are set to the order of the P-256 curve, which Java wrongly treats like zero:
+
+    ```txt
+    _____wAAAAD__________7zm-q2nF56E87nKwvxjJVH_____AAAAAP__________vOb6racXnoTzucrC_GMlUQ
+    ```
+
+2. A DER-encoded signature with `r` and `s` set to zero, for libraries that also accept DER:
+
+    ```txt
+    MAYCAQACAQA
+    ```
+
+The first one results in a JWT which looks like this:
 
 ```txt
-MAYCAQACAQA
+eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbiI6InRydWUifQ._____wAAAAD__________7zm-q2nF56E87nKwvxjJVH_____AAAAAP__________vOb6racXnoTzucrC_GMlUQ
 ```
 
-Resulting in a JWT which looks something like this:
-
-```txt
-eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbiI6InRydWUifQ.MAYCAQACAQA
-```
+On Java 17.0.2, java-jwt 3.19.1, Nimbus JOSE + JWT 9.21 and JJWT 0.11.2 all accept the first value, but only JJWT 0.11.2 accepts the second. A rejected `MAYCAQACAQA` therefore does not show that the application is safe. Newer versions of these libraries check `r` and `s` themselves and reject both values, even on a vulnerable version of Java.
 
 ### Weak HMAC Keys
 
 If the JWT is signed using a HMAC-based algorithm (such as HS256), the security of the signature is entirely reliant on the strength of the secret key used in the HMAC.
 
-If the application is using off-the-shelf or open source software, the first step should be go investigate the code, and see whether there is default HMAC signing key that is used.
+If the application is using off-the-shelf or open source software, the first step should be to investigate the code, and see whether there is a default HMAC signing key that is used.
 
-If there isn't a default, then it may be possible to crack guess or brute-force they key. The simplest way to do this is to use the [crackjwt.py](https://github.com/Sjord/jwtcrack) script, which simply requires the JWT and a dictionary file.
+If there isn't a default, then it may be possible to guess or brute-force the key. The simplest way to do this is to use the [crackjwt.py](https://github.com/Sjord/jwtcrack) script, which simply requires the JWT and a dictionary file.
 
 A more powerful option is to convert the JWT into a format that can be used by [John the Ripper](https://github.com/openwall/john) using the [jwt2john.py](https://github.com/Sjord/jwtcrack/blob/master/jwt2john.py) script. John can then be used to carry out much more advanced attacks against the key.
 
