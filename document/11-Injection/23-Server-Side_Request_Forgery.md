@@ -177,9 +177,9 @@ Filters that match literal strings or check only dotted-quad IPv4 ranges often m
 When an application validates a URL with one parser (or regular expression) and sends the request with a different HTTP client library, discrepancies between [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986) and the [WHATWG URL Standard](https://url.spec.whatwg.org/) can cause the two components to extract different hostnames, resulting in attacks similar to [semantic attacks](https://datatracker.ietf.org/doc/html/rfc3986#section-7.6):
 
 - Userinfo confusion with `@`: `https://expected.example@127.0.0.1/`, or multiple `@` characters (`https://user@127.0.0.1@expected.example/`), where one parser splits on the first `@` and another splits on the last `@`.
-- Backslash authority confusion: WHATWG parsers treat `\` as a path delimiter (`/`), whereas strict RFC 3986 parsers do not. Test both directions:
-    - `http://expected.example\@127.0.0.1/`: a WHATWG validator sees host `expected.example`, while an RFC 3986 client treats `expected.example\` as userinfo and connects to `127.0.0.1`.
-    - `http://127.0.0.1\@expected.example/`: an RFC 3986 validator sees host `expected.example`, while a WHATWG client connects to `127.0.0.1`.
+- Backslash authority confusion: WHATWG parsers treat `\` as a path delimiter (`/`), whereas strict RFC 3986 parsers reject `\` in the authority and permissive RFC 3986-style parsers accept it as part of userinfo rather than ending the host. Test both directions:
+    - `http://expected.example\@127.0.0.1/`: a WHATWG validator sees host `expected.example`, while a permissive RFC 3986-style client treats `expected.example\` as userinfo and connects to `127.0.0.1`.
+    - `http://127.0.0.1\@expected.example/`: a permissive RFC 3986-style validator sees host `expected.example`, while a WHATWG client connects to `127.0.0.1`.
 - Fragment confusion with `#`: `https://127.0.0.1#expected.example` or `https://expected.example#@127.0.0.1/`.
 - Encoded characters, non-ASCII Unicode hostnames, or combinations of the techniques above.
 
