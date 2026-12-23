@@ -62,6 +62,7 @@ This document is released under the [Creative Commons 4.0 License](https://creat
 - Tal Argoni
 - Tarcísio Luchesi (Poystick)
 - Victoria Drake
+- Yared Henriquez (DevCop95)
 
 ## Graphic Designers
 
