@@ -84,7 +84,7 @@ Some applications will provide the user with a list of recovery or backup codes 
 - Brute-force protection is in place (such as account lockout).
 - The user is notified (for example via email or SMS) when a code is used.
 
-See the ["Backup Codes" section in the Forgotten Password Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html#backup-codes) for further details.
+See the ["Resetting MFA" section in the Multifactor Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html#resetting-mfa) for further details.
 
 #### MFA Reset Process
 
