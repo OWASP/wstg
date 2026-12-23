@@ -118,7 +118,7 @@ By contrast, the `PUT` and `DELETE` methods are commonly used by modern RESTful 
 ```http
 PUT /api/users/foo HTTP/1.1
 Host: example.org
-Content-Length: 34
+Content-Length: 24
 
 {
     "role": "user"

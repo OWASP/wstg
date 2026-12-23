@@ -182,7 +182,7 @@ Response:
               "description": "Indicates this type is a union. `possibleTypes` is a valid field.",
               "isDeprecated": false,
               "deprecationReason": null
-            },
+            }
           ],
           "possibleTypes": null
         }
