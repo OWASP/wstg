@@ -12,7 +12,7 @@ Web applications often interact with internal or external resources. While you m
 
 - Identify SSRF injection points.
 - Test if the injection points are exploitable.
-- Asses the severity of the vulnerability.
+- Assess the severity of the vulnerability.
 
 ## How to Test
 
@@ -152,23 +152,43 @@ To test AI-driven server-side fetches:
 
 ### Common Filter Bypass
 
-Some applications block references to `localhost` and `127.0.0.1`. This can be circumvented by:
+Some applications block references to `localhost` and `127.0.0.1`. Test whether the filter handles alternative IP representations, URL parser differentials, redirects, and DNS rebinding.
 
-- Using alternative IP representation that evaluate to `127.0.0.1`:
+#### Alternative IP Representations
+
+Filters that match literal strings or check only dotted-quad IPv4 ranges often miss equivalent notations:
+
+- Alternative IPv4 forms for `127.0.0.1`:
     - Decimal notation: `2130706433`
+    - Hexadecimal notation: `0x7f000001`
     - Octal notation: `017700000001`
     - IP shortening: `127.1`
-    - Alternative IPs treated as loopback: `127.0.0.2`
-- String obfuscation
-- Creating a public DNS on a domain you own that resolves to `127.0.0.1`
+    - Other loopback addresses in `127.0.0.0/8`: `127.0.0.2`
+- Unspecified addresses: `0.0.0.0` (or shorthand `0`) and IPv6 `[::]`. On Linux and macOS, connecting to these unspecified addresses can reach services listening on loopback, whereas Windows rejects outbound connections to `0.0.0.0` and `[::]`.
+- IPv6 loopback and IPv4-mapped IPv6 addresses:
+    - Loopback: `[::1]`
+    - IPv4-mapped IPv6 for loopback: `[::ffff:127.0.0.1]`, `[::ffff:7f00:1]`, or expanded `[0:0:0:0:0:ffff:127.0.0.1]`
+    - IPv4-mapped IPv6 for cloud metadata: `[::ffff:169.254.169.254]` or `[::ffff:a9fe:a9fe]`
+    - On dual-stack hosts, validators that inspect only IPv4 ranges without normalizing IPv4-mapped IPv6 addresses may allow these requests through to IPv4 internal services.
+- Custom DNS records: configure a public DNS record (`A` or `AAAA`) on a domain you control that resolves to an internal address such as `127.0.0.1` or `::1`.
 
-Sometimes the application allows input that matches a certain expression, like a domain. That can be circumvented if the URL schema parser is not properly implemented, resulting in attacks similar to [semantic attacks](https://datatracker.ietf.org/doc/html/rfc3986#section-7.6).
+#### URL Parser Differentials
 
-- Using the `@` character to separate between the userinfo and the host: `https://expected-domain@attacker-domain`
-- URL fragmentation with the `#` character: `https://attacker-domain#expected-domain`
-- URL encoding
-- Fuzzing
-- Combinations of all of the above
+When an application validates a URL with one parser (or regular expression) and sends the request with a different HTTP client library, discrepancies between [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986) and the [WHATWG URL Standard](https://url.spec.whatwg.org/) can cause the two components to extract different hostnames, resulting in attacks similar to [semantic attacks](https://datatracker.ietf.org/doc/html/rfc3986#section-7.6):
+
+- Userinfo confusion with `@`: `https://expected.example@127.0.0.1/`, or multiple `@` characters (`https://user@127.0.0.1@expected.example/`), where one parser splits on the first `@` and another splits on the last `@`.
+- Backslash authority confusion: WHATWG parsers treat `\` as a path delimiter (`/`), whereas strict RFC 3986 parsers do not. Test both directions:
+    - `http://expected.example\@127.0.0.1/`: a WHATWG validator sees host `expected.example`, while an RFC 3986 client treats `expected.example\` as userinfo and connects to `127.0.0.1`.
+    - `http://127.0.0.1\@expected.example/`: an RFC 3986 validator sees host `expected.example`, while a WHATWG client connects to `127.0.0.1`.
+- Fragment confusion with `#`: `https://127.0.0.1#expected.example` or `https://expected.example#@127.0.0.1/`.
+- Encoded characters, non-ASCII Unicode hostnames, or combinations of the techniques above.
+
+#### Redirect Chains and DNS Rebinding
+
+Even when an application validates the initial URL and resolves its IP address, two multi-step bypasses remain common:
+
+- Redirect chain bypass: point the parameter at an allowed external URL under your control that returns an HTTP redirect (`301`, `302`, `303`, `307`, or `308`) with a `Location` header targeting an internal address such as `http://127.0.0.1/` or `http://169.254.169.254/latest/meta-data/`. If the HTTP client follows redirects without revalidating each hop, the filter is bypassed. Note that `301`, `302`, and `303` typically change a `POST` request into a `GET` request, which can turn a `POST`-only webhook fetcher into a `GET` request against internal endpoints, whereas `307` and `308` preserve the original method and body ([RFC 9110 Section 15.4](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4)). Check also whether sensitive headers are forwarded across cross-origin redirects; see [Unsafe Consumption of APIs](../16-API_Testing/11-Unsafe_Consumption_of_APIs.md#redirect-handling).
+- Server-side DNS rebinding (Time-of-Check to Time-of-Use, or TOCTOU): if the server resolves a hostname to verify that the IP is public, and then passes the original hostname to an HTTP client that performs a second DNS lookup before connecting, an attacker-controlled DNS server with a short TTL can return a public IP for the check and an internal IP for the connection. See [Server-Side Rebinding](../15-Client-side/19-DNS_Rebinding.md#server-side-rebinding) for the testing procedure.
 
 For additional payloads and bypass techniques, see the [references](#references) section.
 
@@ -176,12 +196,21 @@ For additional payloads and bypass techniques, see the [references](#references)
 
 - [Directory Traversal and File Include](../09-Authorization/01-Directory_Traversal_File_Include.md)
 - [File Inclusion](05.1-File_Inclusion.md)
+- [DNS Rebinding](../15-Client-side/19-DNS_Rebinding.md)
 - [Inbound Webhooks](../16-API_Testing/09-Inbound_Webhooks.md)
+- [Unsafe Consumption of APIs](../16-API_Testing/11-Unsafe_Consumption_of_APIs.md)
 - [GraphQL](../16-API_Testing/08-GraphQL.md)
 
 ## Remediation
 
-SSRF is known to be one of the hardest attacks to defeat without the use of allow lists that require specific IPs and URLs to be allowed. For more on SSRF prevention, read the [Server Side Request Forgery Prevention Cheatsheet](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html).
+SSRF is difficult to defeat with blocklists alone; prefer an allowlist of permitted schemes, hosts, and ports wherever possible. When the application must fetch user-supplied URLs:
+
+- Parse the URL once with the same parser used by the HTTP client, and allow only required schemes (such as `https`) and ports.
+- Resolve the hostname once, normalize IPv4-mapped IPv6 addresses to their underlying IPv4 form, reject loopback, link-local, private, unspecified, and reserved ranges, and connect directly to the validated IP address (preserving the `Host` header and TLS Server Name Indication (SNI)) to prevent DNS rebinding.
+- Disable automatic HTTP redirects, or repeat URL parsing, DNS resolution, and IP validation on every redirect hop without forwarding credentials across origins.
+- Enforce egress network controls so application servers cannot reach cloud metadata endpoints or internal management networks directly.
+
+For more on SSRF prevention, read the [Server Side Request Forgery Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html).
 
 ## Tools
 
@@ -199,7 +228,9 @@ SSRF is known to be one of the hardest attacks to defeat without the use of allo
 - [Bugcrowd Webinar: SSRF](https://www.bugcrowd.com/resources/levelup/server-side-forgery-request/)
 - [Hackerone Blog: SSRF](https://www.hackerone.com/blog-How-To-Server-Side-Request-Forgery-SSRF)
 - [Hacker101: SSRF](https://www.hacker101.com/sessions/ssrf.html)
-- [URI Generic Syntax](https://datatracker.ietf.org/doc/html/rfc3986)
+- [URI Generic Syntax (RFC 3986)](https://datatracker.ietf.org/doc/html/rfc3986)
+- [WHATWG URL Standard](https://url.spec.whatwg.org/)
+- [RFC 9110: HTTP Semantics, Section 15.4 Redirection 3xx](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4)
 - [OWASP Top 10 for Large Language Model Applications (LLM01: Prompt Injection and LLM06: Excessive Agency)](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 - [OWASP LLM Prompt Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)
 - [OWASP AI Testing Guide](https://owasp.org/projects/ai-testing-guide)
