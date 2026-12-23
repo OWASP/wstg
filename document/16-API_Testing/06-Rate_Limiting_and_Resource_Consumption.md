@@ -251,14 +251,14 @@ In an agreed test window or staging environment, send a payload larger than the 
 python3 -c 'print("{\"data\":\"" + "a" * 2_000_000 + "\"}")' > /tmp/large.json
 
 # Standard request with Content-Length
-curl -s -o /dev/null -w "%{http_code} Time:%{time_total}\n" \
+curl -sS -w "\nHTTP %{http_code}\n" \
   -X POST -H "Authorization: Bearer <TOKEN>" \
   -H "Content-Type: application/json" \
   --data-binary @/tmp/large.json \
   https://api.example.com/v1/items
 
 # Chunked request without Content-Length (HTTP/1.1)
-curl --http1.1 -s -o /dev/null -w "%{http_code} Time:%{time_total}\n" \
+curl --http1.1 -sS -w "\nHTTP %{http_code}\n" \
   -X POST -H "Authorization: Bearer <TOKEN>" \
   -H "Content-Type: application/json" \
   -H "Transfer-Encoding: chunked" \
@@ -266,18 +266,18 @@ curl --http1.1 -s -o /dev/null -w "%{http_code} Time:%{time_total}\n" \
   https://api.example.com/v1/items
 ```
 
-Secure behavior rejects both requests early with `413 Content Too Large` ([RFC 9110 Section 15.5.14](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.14)) or closes the connection before reading the full body. Insecure behavior accepts chunked bodies past the limit, or returns `400` or `422` citing an inner field name after a noticeable delay, which indicates the server buffered and parsed the entire payload before applying the limit.
+Secure behavior rejects both requests early with `413 Content Too Large` ([RFC 9110 Section 15.5.14](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.14)) or closes the connection before reading the full body. Insecure behavior accepts chunked bodies past the limit, or returns `400` or `422` with a response body citing an inner field name or schema constraint, which indicates the server buffered and parsed the entire payload before applying the limit.
 
 #### Compressed Request Bodies
 
 Some APIs accept compressed request bodies (`Content-Encoding: gzip`, `deflate`, `br`, or `zstd`). If the server validates only the compressed `Content-Length` header and decompresses the full payload in memory before checking the uncompressed size, a small compressed body can expand by orders of magnitude ([CWE-409](https://cwe.mitre.org/data/definitions/409.html)).
 
-Test with a small, controlled payload in staging (for example, a 5 MB repetitive JSON document that compresses to roughly 5 KB with gzip):
+Choose a payload whose compressed size is below the configured request size limit while its decompressed size exceeds that limit. For example, against an API with a 1 MB request limit, test in staging with a 5 MB repetitive JSON document that compresses to roughly 5 KB with gzip:
 
 ```bash
 python3 -c 'import gzip; open("/tmp/compressed.json.gz","wb").write(gzip.compress(("{\"data\":\"" + "a" * 5_000_000 + "\"}").encode(), compresslevel=9))'
 
-curl -s -o /dev/null -w "%{http_code} Size:%{size_upload} Time:%{time_total}\n" \
+curl -sS -w "\nHTTP %{http_code} Size:%{size_upload}\n" \
   -X POST -H "Authorization: Bearer <TOKEN>" \
   -H "Content-Type: application/json" \
   -H "Content-Encoding: gzip" \
@@ -285,7 +285,7 @@ curl -s -o /dev/null -w "%{http_code} Size:%{size_upload} Time:%{time_total}\n" 
   https://api.example.com/v1/items
 ```
 
-If the API does not accept compressed request bodies and rejects the request with `415 Unsupported Media Type` or `400 Bad Request`, this attack vector does not apply. If compression is supported, secure behavior enforces the byte cap during streaming decompression and rejects the request with `413 Content Too Large` without buffering the full expanded body. Insecure behavior decompresses the full payload into memory, causing application-level validation errors (`422`), elevated latency, or `500`/`503` failures.
+If the API does not accept compressed request bodies and rejects the request with `415 Unsupported Media Type` or `400 Bad Request`, this attack vector does not apply. If compression is supported, secure behavior enforces the byte cap during streaming decompression and rejects the request with `413 Content Too Large` without buffering the full expanded body. Insecure behavior decompresses the full payload past the configured limit into memory, evidenced by application-level validation errors (`422`) referencing inner fields, `200 OK` responses accepting the oversized payload, or `500`/`503` failures (response timing alone is a weak signal at megabyte scales).
 
 ### Test File Upload Size and Count Limits
 
@@ -358,18 +358,18 @@ In an agreed test window or staging environment, verify the following HTTP-layer
 
 - Cost-multiplier parameters: send requests with large input contexts or parameters that multiply output work (such as high `max_tokens`, multiple completions via `n`, or batched inputs). Verify that the server caps these parameters and enforces a token or cost-unit quota rather than counting each call only as one request.
 - Streaming cancellation and billing: where an endpoint streams responses (for example with `"stream": true` over [Server-Sent Events](../15-Client-side/20-Server-Sent_Events.md)), disconnect mid-stream with `curl --max-time 1`. Check whether partial usage is still counted against the account's quota and whether the server stops generation rather than letting canceled streams consume unbounded compute.
-- Identity binding: verify that usage and compute quotas are enforced per authenticated user or tenant account rather than relying on client-controlled headers (`X-Forwarded-For`), `User-Agent` changes, or disposable anonymous sessions.
+- Identity binding: verify that usage and compute quotas are enforced per authenticated user or tenant account rather than relying on client-controlled headers (`X-Forwarded-For`), IP rotation, `User-Agent` changes, or disposable anonymous sessions.
 
 ```bash
-# Test server-side bounds on cost-multiplying parameters
-curl -s -o /dev/null -w "%{http_code} Time:%{time_total}\n" \
+# Test server-side bounds on cost-multiplying parameters and inspect the response
+curl -sS -w "\nHTTP %{http_code}\n" \
   -X POST -H "Authorization: Bearer <TOKEN>" \
   -H "Content-Type: application/json" \
   -d '{"prompt":"Summarize the policy.","max_tokens":100000,"n":20}' \
   https://api.example.com/v1/completions
 ```
 
-Insecure behavior: oversized cost parameters are accepted without server-side caps, disconnected streams are not accounted against quota, or rotating headers resets the usage limit.
+Inspect the response body even when the server returns `200 OK`, because an API that silently clamps `max_tokens` or `n` to a safe ceiling still answers `200`. Check the actual number of returned completions and the reported token usage (for example, `choices` length and `usage.completion_tokens`) against the documented limits. Insecure behavior: oversized cost parameters are honored without server-side caps or clamping, disconnected streams are not accounted against quota, or rotating IPs or headers resets the usage limit.
 
 ## Related Test Cases
 
