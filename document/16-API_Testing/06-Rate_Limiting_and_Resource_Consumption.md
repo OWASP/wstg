@@ -272,20 +272,34 @@ Secure behavior rejects both requests early with `413 Content Too Large` ([RFC 9
 
 Some APIs accept compressed request bodies (`Content-Encoding: gzip`, `deflate`, `br`, or `zstd`). If the server validates only the compressed `Content-Length` header and decompresses the full payload in memory before checking the uncompressed size, a small compressed body can expand by orders of magnitude ([CWE-409](https://cwe.mitre.org/data/definitions/409.html)).
 
-Choose a payload whose compressed size is below the configured request size limit while its decompressed size exceeds that limit. For example, against an API with a 1 MB request limit, test in staging with a 5 MB repetitive JSON document that compresses to roughly 5 KB with gzip:
+First, take a small request body that the endpoint accepts uncompressed and send the same body with gzip. This shows whether the endpoint supports compressed requests.
+
+Then send a document whose compressed size is below the configured request size limit while its decompressed size exceeds that limit. Keep the document valid for the endpoint's schema and pad it with whitespace, which JSON ignores between tokens, so that field validation does not reject it for another reason. For example, against an API with a 1 MB request limit, test in staging with a 5 MB padded document that compresses to roughly 5 KB:
 
 ```bash
-python3 -c 'import gzip; open("/tmp/compressed.json.gz","wb").write(gzip.compress(("{\"data\":\"" + "a" * 5_000_000 + "\"}").encode(), compresslevel=9))'
+# Replace {"data":"a"} with a small body that the endpoint accepts
+python3 -c 'import gzip; open("/tmp/small.json.gz","wb").write(gzip.compress(b"{\"data\":\"a\"}"))'
+python3 -c 'import gzip; open("/tmp/padded.json.gz","wb").write(gzip.compress(b"{\"data\":\"a\"" + b" " * 5_000_000 + b"}"))'
 
-curl -sS -w "\nHTTP %{http_code} Size:%{size_upload}\n" \
-  -X POST -H "Authorization: Bearer <TOKEN>" \
-  -H "Content-Type: application/json" \
-  -H "Content-Encoding: gzip" \
-  --data-binary @/tmp/compressed.json.gz \
-  https://api.example.com/v1/items
+for f in small padded; do
+  echo "=== $f ==="
+  curl -sS -w "\nHTTP %{http_code} Size:%{size_upload}\n" \
+    -X POST -H "Authorization: Bearer <TOKEN>" \
+    -H "Content-Type: application/json" \
+    -H "Content-Encoding: gzip" \
+    --data-binary @/tmp/$f.json.gz \
+    https://api.example.com/v1/items
+done
 ```
 
-If the API does not accept compressed request bodies and rejects the request with `415 Unsupported Media Type` or `400 Bad Request`, this attack vector does not apply. If compression is supported, secure behavior enforces the byte cap during streaming decompression and rejects the request with `413 Content Too Large` without buffering the full expanded body. Insecure behavior decompresses the full payload past the configured limit into memory, evidenced by application-level validation errors (`422`) referencing inner fields, `200 OK` responses accepting the oversized payload, or `500`/`503` failures (response timing alone is a weak signal at megabyte scales).
+Compare both responses:
+
+- Small body rejected with `415 Unsupported Media Type` or `400 Bad Request`: the endpoint does not appear to accept compressed request bodies, so this attack vector does not apply.
+- Small body accepted, padded body rejected with `413 Content Too Large`: secure behavior. Confirm where possible that the byte cap is enforced during streaming decompression, without buffering the full expanded body.
+- Both bodies accepted: insecure behavior. The server decompressed and parsed a payload past the configured limit.
+- Small body accepted, padded body rejected with a generic `400`: inconclusive. The server may have stopped at the limit or expanded the full body before failing. Check the error message, server logs, or memory metrics.
+
+Application-level validation errors (`422`) that reference inner fields, or `500`/`503` failures, also suggest that the full payload was expanded into memory. Response timing alone is a weak signal at megabyte scales.
 
 ### Test File Upload Size and Count Limits
 
