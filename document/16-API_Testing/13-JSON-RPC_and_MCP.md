@@ -33,7 +33,7 @@ Look for the following when mapping the application, as described in [API Reconn
 - Responses with a `result` or `error` member and a matching `id`.
 - For MCP, a Streamable HTTP endpoint (commonly `/mcp`), a legacy Server-Sent Events endpoint (`/sse`), or an `MCP-Protocol-Version` header. The metadata document `/.well-known/oauth-protected-resource` points to the authorization server when the endpoint uses OAuth.
 
-JSON-RPC has no built-in discovery, so recover the method names from the client code, API documentation, or an interface description such as an [OpenRPC](https://open-rpc.org/) document. MCP does define discovery: a client lists the server's tools, resources, and prompts with the `tools/list`, `resources/list`, and `prompts/list` methods. Record every method, including those the client never calls.
+JSON-RPC has no built-in discovery, so recover the method names from the client code, API documentation, or an interface description such as an [OpenRPC](https://open-rpc.org/) document. MCP does define discovery: a client lists the server's tools, resources, and prompts with the `tools/list`, `resources/list`, and `prompts/list` methods. From protocol version 2026-07-28, a server must also implement `server/discover`, which returns its supported versions, capabilities, and identity in a single call. Record every method, including those the client never calls.
 
 ### Read the Response Envelope, Not the Status Code
 
@@ -61,15 +61,15 @@ Because one endpoint serves every method, access control has to be applied per m
 The protocol is specific about several points, and implementations do not always follow it. A mismatch can reveal the library in use, help with bypasses, or leak internal details:
 
 - Version: the `jsonrpc` member must be exactly `"2.0"`. Send `"1.0"`, a missing member, or another value, and check whether the server rejects it with `-32600` or processes the call anyway.
-- Parameters: send a by-name object where the method expects named members, then an unknown member and a missing required member. A strict server answers with `-32602`; a lenient one may run the method with default or empty values and return a misleading result.
-- Notifications: a request without an `id` is a notification, and the server must not reply to it. Confirm that the server stays silent, and consider whether a method that changes state should be callable with no response to correlate.
+- Parameters: send a by-position array where the method expects a by-name object, and the reverse, then an unknown member and a missing required member. A strict server answers with `-32602`; a lenient one may map the values anyway, or run the method with default or empty values, and return a misleading result.
+- Notifications: a request without an `id` is a notification, and the server must not return a JSON-RPC response for it. Over HTTP the server still answers, typically with an empty body: the MCP Streamable HTTP transport uses `202 Accepted`. Consider whether a method that changes state can be called as a notification, with no response object to correlate.
 - Error contents: read the `message` and `data` members of an error. Some libraries place an exception type, a stack trace, or a database message in `data`. See [Improper Error Handling](../12-Error_Handling/01-Improper_Error_Handling.md).
 
 ### Batch Requests
 
 JSON-RPC lets a client send an array of request objects in one HTTP request, and the server processes them together. Batches raise two concerns:
 
-- Resource consumption: a large batch multiplies the work of a single HTTP request and can bypass a rate limit that counts requests rather than operations. Increase the batch size and watch the response time, as described in [Rate Limiting and Resource Consumption](06-Rate_Limiting_and_Resource_Consumption.md). Check also whether a batch can repeat an expensive or sensitive method many times.
+- Resource consumption: a large batch multiplies the work of a single HTTP request and can bypass a rate limit that counts requests rather than operations. Send a batch of many calls to a rate-limited method and count how many succeed: if more operations succeed than the limit allows for a single client, the limit counts HTTP requests rather than operations. See [Rate Limiting and Resource Consumption](06-Rate_Limiting_and_Resource_Consumption.md). Check also whether a batch can repeat an expensive or sensitive method many times.
 - Handling: send an empty array and an array with one invalid value. The server should answer an empty array with a single `-32600` error, and should return one response object per non-notification request in the batch.
 
 Note that MCP removed batch support in its 2025-06-18 revision, while plain JSON-RPC 2.0 keeps it. An MCP server that still accepts a batch is running, or tolerating, an older protocol version.
