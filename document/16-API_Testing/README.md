@@ -23,3 +23,5 @@
 16.10 [gRPC](10-gRPC.md)
 
 16.11 [Unsafe Consumption of APIs](11-Unsafe_Consumption_of_APIs.md)
+
+16.13 [JSON-RPC and HTTP-Based MCP Endpoints](13-JSON-RPC_and_MCP.md)
