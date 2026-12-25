@@ -118,8 +118,8 @@ curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer <TOKEN>" https:
 # URL-encoded slash
 curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer <TOKEN>" https://api.example.com/v1%2fusers/me
 
-# Dot segment
-curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer <TOKEN>" https://api.example.com/v1/./users/me
+# Dot segment (--path-as-is stops curl from removing it)
+curl --path-as-is -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer <TOKEN>" https://api.example.com/v1/./users/me
 ```
 
 Test HTTP method switching against the rate-limited resource:
