@@ -35,7 +35,7 @@ These behaviors can lead to persistent desynchronization, cache poisoning, crede
 
 ### Black-Box Testing
 
-Lines in the HTTP/1.1 examples below end in CRLF (`\r\n`), and every `Content-Length` value and chunk size counts those two bytes. If you change a payload, recalculate the lengths, or the front end waits for bytes that never arrive and the request times out.
+Line breaks in the HTTP/1.1 examples below are CRLF (`\r\n`), and every `Content-Length` value and chunk size counts them. In the CL.TE and TE.TE examples, the smuggled `GET /404` request has no CRLF after its last header line. It is left unfinished on purpose, so that the next request on the connection is appended to its last header. In the TE.CL example, the blank line after `Content-Length: 0` ends the chunk and is not counted in the chunk size. If you change a payload, recalculate the lengths, or the front end waits for bytes that never arrive and the request times out.
 
 #### CL.TE Desynchronization
 
