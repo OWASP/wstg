@@ -138,4 +138,4 @@ The tests in this chapter, together with related tests elsewhere in this guide, 
 1. [OWASP REST Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)
 2. [OWASP REST Assessment Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/REST_Assessment_Cheat_Sheet.html)
 3. [OWASP API Security Project](https://owasp.org/www-project-api-security/)
-4. [OWASP API Security Tools](https://owasp.org/www-community/api_security_tools)
+4. [OWASP API Security Tools](https://community.owasp.org/api_security_tools)

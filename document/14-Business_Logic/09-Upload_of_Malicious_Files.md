@@ -191,7 +191,7 @@ Many other file formats also have specific security concerns that need to be tak
 - SVG images are XML documents and can contain JavaScript. Scripts do not run when an SVG is displayed through an `<img>` tag or as a CSS background, but they do when the file is opened directly or embedded as a document (for example with `<object>`, `<embed>`, or `<iframe>`). If the application serves uploaded SVGs from its own origin as `image/svg+xml`, open the uploaded file's URL directly to check for stored XSS. SVGs can also be used for XXE attacks if the server parses them.
 - HTML and XHTML files can lead to stored XSS in the same way if they are served inline from the application's origin. See [Upload of Unexpected File Types](08-Upload_of_Unexpected_File_Types.md).
 - Polyglot files are valid in more than one format, such as a GIF image that is also valid JavaScript. Browsers refuse to execute a script served with an image MIME type such as `image/gif`, so this only works if the server returns the uploaded file with a type the browser accepts for scripts (with `X-Content-Type-Options: nosniff`, a JavaScript MIME type), and if there is a separate injection point that can load it with a `<script>` tag. When both are true, the polyglot can bypass a Content Security Policy that allows scripts from the application's own origin.
-- CSV files may allow [CSV injection attacks](https://owasp.org/www-community/attacks/CSV_Injection).
+- CSV files may allow [CSV injection attacks](https://community.owasp.org/attacks/CSV_Injection).
 - Office files may contain malicious macros or PowerShell code.
 - PDFs may contain malicious JavaScript.
 
@@ -240,7 +240,7 @@ Fully protecting against malicious file upload can be complex, and the exact ste
 ## References
 
 - [OWASP - File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)
-- [OWASP - Unrestricted File Upload](https://owasp.org/www-community/vulnerabilities/Unrestricted_File_Upload)
+- [OWASP - Unrestricted File Upload](https://community.owasp.org/vulnerabilities/Unrestricted_File_Upload)
 - [Why File Upload Forms are a Major Security Threat](https://www.acunetix.com/websitesecurity/upload-forms-threat/)
 - [8 Basic Rules to Implement Secure File Uploads](https://www.sans.org/blog/8-basic-rules-to-implement-secure-file-uploads)
 - [Stop people uploading malicious PHP files via forms](https://stackoverflow.com/questions/602539/stop-people-uploading-malicious-php-files-via-forms)

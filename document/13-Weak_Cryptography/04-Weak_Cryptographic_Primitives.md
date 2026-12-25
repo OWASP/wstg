@@ -157,10 +157,10 @@ CWE-780: Use of RSA Algorithm without OAEP
 - [Cryptographic Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html)
 - [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
 - [Secure Coding - Do not use insecure or weak cryptographic algorithms](https://cmu-sei.github.io/secure-coding-standards/sei-cert-oracle-coding-standard-for-java/recommendations/miscellaneous-msc/msc61-j)
-- [Insecure Randomness](https://owasp.org/www-community/vulnerabilities/Insecure_Randomness)
-- [Insufficient Entropy](https://owasp.org/www-community/vulnerabilities/Insufficient_Entropy)
-- [Insufficient Session-ID Length](https://owasp.org/www-community/vulnerabilities/Insufficient_Session-ID_Length)
-- [Using a broken or risky cryptographic algorithm](https://owasp.org/www-community/vulnerabilities/Using_a_broken_or_risky_cryptographic_algorithm)
+- [Insecure Randomness](https://community.owasp.org/vulnerabilities/Insecure_Randomness)
+- [Insufficient Entropy](https://community.owasp.org/vulnerabilities/Insufficient_Entropy)
+- [Insufficient Session-ID Length](https://community.owasp.org/vulnerabilities/Insufficient_Session-ID_Length)
+- [Using a broken or risky cryptographic algorithm](https://community.owasp.org/vulnerabilities/Using_a_broken_or_risky_cryptographic_algorithm)
 - [Javax.crypto.cipher API](https://docs.oracle.com/javase/8/docs/api/javax/crypto/Cipher.html)
 - ISO 18033-1:2015 - Encryption Algorithms
 - ISO 18033-2:2015 - Asymmetric Ciphers

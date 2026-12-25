@@ -24,7 +24,7 @@ How to Test section.
 
 ## How to Test
 
-- Access resources and conduct operations without login. - Direct page request ([forced browsing](https://owasp.org/www-community/attacks/Forced_browsing))
+- Access resources and conduct operations without login. - Direct page request ([forced browsing](https://community.owasp.org/attacks/Forced_browsing))
 - Access resources and conduct operations horizontally.
 - Access resources and conduct operations vertically.
 
