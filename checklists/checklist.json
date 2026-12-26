@@ -282,7 +282,11 @@
           "id": "WSTG-IDNT-03",
           "reference": "https://wstg.owasp.org/latest/07-Identity_Management/03-Account_Provisioning_Process",
           "objectives": [
-            "Verify which accounts may provision other accounts and of what type."
+            "Verify which accounts may provision other accounts and of what type.",
+            "Identify every channel that creates, changes, or removes accounts.",
+            "Assess whether the SCIM API authenticates its clients, and limits each client to its own tenant and to the roles it may grant.",
+            "Assess whether JIT provisioning limits who can get an account, which roles they get, and which existing accounts they can reach.",
+            "Verify that de-provisioning ends all access of the account."
           ],
           "cre_ids": []
         },
