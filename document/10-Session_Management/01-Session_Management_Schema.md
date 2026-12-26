@@ -192,7 +192,7 @@ If the tester has access to the session management schema implementation, they c
 - Cookie configuration:
     - non-persistent: only RAM memory
     - secure (set only on HTTPS channel): `Set-Cookie: cookie=data; path=/; domain=.aaa.it; secure`
-    - [HTTPOnly](https://owasp.org/www-community/HttpOnly) (not readable by a script): `Set-Cookie: cookie=data; path=/; domain=.aaa.it; HttpOnly`
+    - [HTTPOnly](https://community.owasp.org/HttpOnly) (not readable by a script): `Set-Cookie: cookie=data; path=/; domain=.aaa.it; HttpOnly`
 
 More information here: [cookies attributes](02-Cookies_Attributes.md)
 

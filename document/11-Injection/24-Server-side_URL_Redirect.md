@@ -108,7 +108,7 @@ More guidance is available in the [Unvalidated Redirects and Forwards Cheat Shee
 ## References
 
 - [OWASP Unvalidated Redirects and Forwards Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html)
-- [OWASP: Open Redirect](https://owasp.org/www-community/attacks/open_redirect)
+- [OWASP: Open Redirect](https://community.owasp.org/attacks/open_redirect)
 - [CWE-601: URL Redirection to Untrusted Site ('Open Redirect')](https://cwe.mitre.org/data/definitions/601.html)
 - [RFC 9700: Best Current Practice for OAuth 2.0 Security, Section 4.11 Open Redirection](https://www.rfc-editor.org/rfc/rfc9700.html#section-4.11)
 - [RFC 9110: HTTP Semantics, Section 10.2.2 Location](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.2)

@@ -33,4 +33,4 @@ To mitigate the risk of easily guessed passwords facilitating unauthorized acces
 
 ## References
 
-- [Brute Force Attacks](https://owasp.org/www-community/attacks/Brute_force_attack)
+- [Brute Force Attacks](https://community.owasp.org/attacks/Brute_force_attack)

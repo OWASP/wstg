@@ -8,7 +8,7 @@
 
 SQL injection testing checks if it is possible to inject data into an application/site so that it executes a user-controlled SQL query in the database. Testers find a SQL injection vulnerability if the application uses user input to create SQL queries without proper input validation. Successful exploitation of this class of vulnerability allows an unauthorized user to access or manipulate data in the database, which if you didn't know already is quite bad.
 
-An [SQL injection](https://owasp.org/www-community/attacks/SQL_Injection) attack consists of insertion or "injection" of either a partial or complete SQL query via the data input or transmitted from the client (browser) to the web application. A successful SQL injection attack can read sensitive data from the database, modify database data (insert/update/delete), execute administration operations on the database (such as shutdown the DBMS), recover the content of a given file existing on the DBMS file system or write files into the file system, and, in some cases, issue commands to the operating system. SQL injection attacks are a type of injection attack, in which SQL commands are injected into data-plane input to affect the execution of predefined SQL commands.
+An [SQL injection](https://community.owasp.org/attacks/SQL_Injection) attack consists of insertion or "injection" of either a partial or complete SQL query via the data input or transmitted from the client (browser) to the web application. A successful SQL injection attack can read sensitive data from the database, modify database data (insert/update/delete), execute administration operations on the database (such as shutdown the DBMS), recover the content of a given file existing on the DBMS file system or write files into the file system, and, in some cases, issue commands to the operating system. SQL injection attacks are a type of injection attack, in which SQL commands are injected into data-plane input to affect the execution of predefined SQL commands.
 
 In general, the way web applications construct SQL statements involving SQL syntax written by the programmers is mixed with user-supplied data. Example:
 
@@ -544,7 +544,7 @@ Automation:
 
 #### Boolean Exploitation Technique
 
-The Boolean exploitation technique is very useful when the tester finds a [Blind SQL Injection](https://owasp.org/www-community/attacks/Blind_SQL_Injection) situation, in which nothing is known about the outcome of an operation. For example, this behavior happens in cases where the programmer has created a custom error page that does not reveal anything about the structure of the query or the database, or return any SQL error - it may just return an HTTP 404 or 500, or a browser redirect.
+The Boolean exploitation technique is very useful when the tester finds a [Blind SQL Injection](https://community.owasp.org/attacks/Blind_SQL_Injection) situation, in which nothing is known about the outcome of an operation. For example, this behavior happens in cases where the programmer has created a custom error page that does not reveal anything about the structure of the query or the database, or return any SQL error - it may just return an HTTP 404 or 500, or a browser redirect.
 
 By using inference methods, it is possible to avoid this obstacle and thus succeed in recovering the values of some desired fields. This method consists of carrying out a series of boolean queries against the server, observing the answers, and finally deducing the meaning of such answers. Consider, as before, the `www.example.com` domain, and suppose that it contains a parameter named `id` vulnerable to SQL injection. This means that when carrying out the following request:
 
@@ -620,7 +620,7 @@ Since Oracle Database 11g, `UTL_INADDR` and `UTL_HTTP` can only reach the networ
 
 #### Out-of-Band Exploitation Technique
 
-This technique is very useful when the tester finds a [Blind SQL Injection](https://owasp.org/www-community/attacks/Blind_SQL_Injection) situation, in which nothing is known about the outcome of an operation. The technique consists of the use of DBMS functions to perform an out-of-band connection and deliver the results of the injected query as part of the request to the tester’s server. Like the error-based techniques, each DBMS has its functions. Check for specific DBMS sections.
+This technique is very useful when the tester finds a [Blind SQL Injection](https://community.owasp.org/attacks/Blind_SQL_Injection) situation, in which nothing is known about the outcome of an operation. The technique consists of the use of DBMS functions to perform an out-of-band connection and deliver the results of the injected query as part of the request to the tester’s server. Like the error-based techniques, each DBMS has its functions. Check for specific DBMS sections.
 
 Consider the following SQL query:
 
@@ -646,7 +646,7 @@ Connection: close
 
 #### Time Delay Exploitation Technique
 
-The time delay exploitation technique is very useful when the tester finds a [Blind SQL Injection](https://owasp.org/www-community/attacks/Blind_SQL_Injection) situation, in which nothing is known about the outcome of an operation. This technique consists of sending an injected query and in case the conditional is true, the tester can monitor the time taken for the server to respond. If there is a delay, the tester can assume the result of the conditional query is true. This exploitation technique can be different from DBMS to DBMS (check DBMS specific section).
+The time delay exploitation technique is very useful when the tester finds a [Blind SQL Injection](https://community.owasp.org/attacks/Blind_SQL_Injection) situation, in which nothing is known about the outcome of an operation. This technique consists of sending an injected query and in case the conditional is true, the tester can monitor the time taken for the server to respond. If there is a delay, the tester can assume the result of the conditional query is true. This exploitation technique can be different from DBMS to DBMS (check DBMS specific section).
 
 Consider the following SQL query:
 
@@ -729,7 +729,7 @@ Most of the situations and techniques presented here can be performed in an auto
 
 ### SQL Injection Signature Evasion Techniques
 
-The techniques are used to bypass defenses such as Web application firewalls (WAFs) or intrusion prevention systems (IPSs). Also refer to [https://owasp.org/www-community/attacks/SQL_Injection_Bypassing_WAF](https://owasp.org/www-community/attacks/SQL_Injection_Bypassing_WAF)
+The techniques are used to bypass defenses such as Web application firewalls (WAFs) or intrusion prevention systems (IPSs). Also refer to [https://community.owasp.org/attacks/SQL_Injection_Bypassing_WAF](https://community.owasp.org/attacks/SQL_Injection_Bypassing_WAF)
 
 #### Whitespace
 
@@ -884,7 +884,7 @@ For generic input validation security, refer to the [Input Validation CheatSheet
 ## References
 
 - [A05:2025 Injection](https://owasp.org/Top10/2025/A05_2025-Injection/)
-- [SQL Injection](https://owasp.org/www-community/attacks/SQL_Injection)
+- [SQL Injection](https://community.owasp.org/attacks/SQL_Injection)
 - [SQL Injection](https://www.w3schools.com/sql/sql_injection.asp)
 - [OWASP Top 10 for Large Language Model Applications (LLM05: Improper Output Handling and LLM06: Excessive Agency)](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 - [PortSwigger Web Security Academy: Web LLM attacks](https://portswigger.net/web-security/llm-attacks)
