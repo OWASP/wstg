@@ -161,7 +161,7 @@ Always validate the chosen mitigation against the spreadsheet applications and w
 
 ## References
 
-- [OWASP CSV Injection](https://owasp.org/www-community/attacks/CSV_Injection)
+- [OWASP CSV Injection](https://community.owasp.org/attacks/CSV_Injection)
 - [CWE-1236: Improper Neutralization of Formula Elements in a CSV File](https://cwe.mitre.org/data/definitions/1236.html)
 - [HackerOne Report #72785: CSV Injection](https://hackerone.com/reports/72785)
 - [HackerOne Report #118582: CSV Injection](https://hackerone.com/reports/118582)

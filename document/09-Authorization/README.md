@@ -13,3 +13,5 @@
 9.5.1 [OAuth Authorization Server Weaknesses](05.1-OAuth_Authorization_Server_Weaknesses.md)
 
 9.5.2 [OAuth Client Weaknesses](05.2-OAuth_Client_Weaknesses.md)
+
+9.6 [Tenant Isolation](06-Tenant_Isolation.md)

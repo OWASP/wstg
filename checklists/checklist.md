@@ -57,6 +57,7 @@ The following is the list of items to test during the assessment:
 | WSTG-ATHZ-03      | Privilege Escalation                                                       |        |       |
 | WSTG-ATHZ-04      | Insecure Direct Object References                                          |        |       |
 | WSTG-ATHZ-05      | OAuth Weaknesses                                                           |        |       |
+| WSTG-ATHZ-06      | Tenant Isolation                                                           |        |       |
 | **WSTG-SESS**     | **Session Management**                                                     |        |       |
 | WSTG-SESS-01      | Session Management Schema                                                  |        |       |
 | WSTG-SESS-02      | Cookies Attributes                                                         |        |       |
@@ -147,6 +148,7 @@ The following is the list of items to test during the assessment:
 | WSTG-APIT-09      | Inbound Webhooks                                                           |        |       |
 | WSTG-APIT-10      | gRPC                                                                       |        |       |
 | WSTG-APIT-11      | Unsafe Consumption of APIs                                                 |        |       |
+| WSTG-APIT-12      | SOAP Web Services                                                          |        |       |
 | **WSTG-WASM**     | **WebAssembly Testing**                                                    |        |       |
 | WSTG-WASM-01      | WebAssembly Reconnaissance                                                 |        |       |
 | WSTG-WASM-02      | WebAssembly Static Analysis                                                |        |       |

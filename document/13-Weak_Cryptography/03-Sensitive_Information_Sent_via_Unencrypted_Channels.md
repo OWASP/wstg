@@ -17,7 +17,7 @@ As a rule of thumb, if data must be protected when it is stored, this data must 
 - Information used in authentication, such as credentials, PINs, session identifiers, tokens, and cookies
 - Information protected by laws, regulations, or specific organizational policy, such as credit cards, medical records, and personal data
 
-If the application transmits sensitive information via unencrypted channels such as HTTP, it is considered a security risk. Attackers can take over accounts by [sniffing network traffic](https://owasp.org/www-community/attacks/Manipulator-in-the-middle_attack). Some examples are Basic authentication which sends authentication credentials in plain-text over HTTP, form based authentication credentials sent via HTTP, or plain-text transmission of any other information considered sensitive due to regulations, laws, organizational policy or application business logic.
+If the application transmits sensitive information via unencrypted channels such as HTTP, it is considered a security risk. Attackers can take over accounts by [sniffing network traffic](https://community.owasp.org/attacks/Manipulator-in-the-middle_attack). Some examples are Basic authentication which sends authentication credentials in plain-text over HTTP, form based authentication credentials sent via HTTP, or plain-text transmission of any other information considered sensitive due to regulations, laws, organizational policy or application business logic.
 
 Examples for Personal Identifying Information (PII) are:
 
@@ -150,6 +150,6 @@ Use HTTPS for the whole web site and redirect any HTTP requests to HTTPS.
 
 ## References
 
-- [OWASP Insecure Transport](https://owasp.org/www-community/vulnerabilities/Insecure_Transport)
+- [OWASP Insecure Transport](https://community.owasp.org/vulnerabilities/Insecure_Transport)
 - [OWASP HTTP Strict Transport Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html)
 - [Let's Encrypt](https://letsencrypt.org)

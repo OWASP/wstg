@@ -118,8 +118,8 @@ curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer <TOKEN>" https:
 # URL-encoded slash
 curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer <TOKEN>" https://api.example.com/v1%2fusers/me
 
-# Dot segment
-curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer <TOKEN>" https://api.example.com/v1/./users/me
+# Dot segment (--path-as-is stops curl from removing it)
+curl --path-as-is -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer <TOKEN>" https://api.example.com/v1/./users/me
 ```
 
 Test HTTP method switching against the rate-limited resource:
@@ -138,7 +138,22 @@ curl -s -o /dev/null -w "%{http_code}" -X POST \
   https://api.example.com/v1/users/search
 ```
 
-Insecure behavior: a `200 OK` on a path variant after the rate limit was triggered, indicating each variant is counted as a separate endpoint.
+Insecure behavior: a `200 OK` on a path variant after the rate limit was triggered, with the same response as the original endpoint. This indicates that the rate limiter (often a proxy, gateway, or WAF) counts the literal path, while the back end normalizes it to the same endpoint. A `404 Not Found` or a different response means that the variant did not reach the endpoint and is not a bypass.
+
+If each literal path has its own counter, new variants keep avoiding the limit. To confirm this, send a different variant in each request and compare the status and size of every response with the original:
+
+```bash
+# /v1/./users/me, /v1/././users/me, /v1/./././users/me, ...
+SEGMENTS=""
+for i in $(seq 1 30); do
+  SEGMENTS="./$SEGMENTS"
+  curl --path-as-is -s -o /dev/null -w "%{http_code} %{size_download}\n" \
+    -H "Authorization: Bearer <TOKEN>" \
+    "https://api.example.com/v1/${SEGMENTS}users/me"
+done
+```
+
+The impact is highest on login, one-time password, and password recovery endpoints, where the bypass allows brute force. Also try the variants on paths that the proxy or gateway blocks, because an access rule that compares the literal path has the same weakness.
 
 ### Bypass via Parameter Pollution
 
@@ -318,7 +333,7 @@ In an agreed test window or staging environment, verify that usage and compute q
 
 - Implement per-client, per-endpoint rate limits. Return rate limit headers (the common `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset` or the IETF draft `RateLimit`, `RateLimit-Policy`).
 - Key rate limits on authenticated user identity, not only source IP. Ignore client-supplied IP headers for rate limiting decisions.
-- Normalize request paths before rate limit evaluation (case, trailing slashes, encoding).
+- Normalize request paths before rate limit evaluation (case, trailing slashes, duplicate slashes, dot segments, encoding). Apply rate limits and access rules to the same normalized path that the back end uses.
 - Enforce a server-side maximum page size. Ignore client-requested values that exceed it.
 - Cap the number of items in array and bulk request parameters.
 - Implement GraphQL query depth limits, cost analysis, and batch size caps. See the [OWASP GraphQL Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html).
@@ -341,6 +356,7 @@ In an agreed test window or staging environment, verify that usage and compute q
 
 - [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110)
 - [RFC 6585: Additional HTTP Status Codes](https://www.rfc-editor.org/rfc/rfc6585)
+- [CWE-180: Incorrect Behavior Order: Validate Before Canonicalize](https://cwe.mitre.org/data/definitions/180.html)
 - [CWE-770: Allocation of Resources Without Limits or Throttling](https://cwe.mitre.org/data/definitions/770.html)
 - [CWE-400: Uncontrolled Resource Consumption](https://cwe.mitre.org/data/definitions/400.html)
 - [CWE-799: Improper Control of Interaction Frequency](https://cwe.mitre.org/data/definitions/799.html)
