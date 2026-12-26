@@ -34,15 +34,15 @@ As mentioned above, this type of attack is often designed to allow an attacker t
 
 If the `https://www.target.site` web page is successfully loaded into a frame, then the site is vulnerable to clickjacking. An example of HTML code to create this testing web page is displayed in the following snippet:
 
-```htmls
-    <html>
-        <head>
-            <title>Clickjack test web page</title>
-        </head>
-        <body>
-            <iframe src="https://www.target.site" width="400" height="400"></iframe>
-        </body>
-    </html>
+```html
+<html>
+    <head>
+        <title>Clickjack test web page</title>
+    </head>
+    <body>
+        <iframe src="https://www.target.site" width="400" height="400"></iframe>
+    </body>
+</html>
 ```
 
 ### Test Application against Disabled JavaScript
@@ -84,11 +84,11 @@ The HTTP Content-Security-Policy (CSP) response header allows web page administr
 #### Content Security Policy Response Header
 
 - Using a browser, open developer tools and access the target web page. Navigate to the Network tab.
-- Look for the request that loads the web page. It should have the same domain as the web page - usually be the first item on the Network tab.
+- Look for the request that loads the web page. It should have the same domain as the web page - usually the first item on the Network tab.
 - Once you click on the file, more information will come up. Look for a 200 OK response code.
-- Scroll down to the Response Header Section. Content-Security-Policy section indicates level of protecting adopted.
+- Scroll down to the Response Header Section. The `Content-Security-Policy` header indicates the level of protection adopted.
 
-Alternatively view the web page source to find Content-Security-Policy in a meta tag. WSTG has a detailed information on [Content Security Policy](../06-Configuration_and_Deployment_Management/10-Content_Security_Policy.md).
+> Note: Browsers ignore the `frame-ancestors` directive when `Content-Security-Policy` is delivered in a `<meta>` tag rather than an HTTP response header, so a `<meta>` tag does not provide clickjacking protection. WSTG has detailed information on [Content Security Policy](../06-Configuration_and_Deployment_Management/10-Content_Security_Policy.md).
 
 ##### Proxies
 
@@ -108,12 +108,12 @@ To assess the exposure:
 2. Check whether these controls accept a click that arrives right after the page is displayed, without any earlier interaction with the page. For example, open the page from a link in another window, keep the pointer still where the control will appear, and click as soon as it renders. If the action completes, the page is exposed.
 3. Note whether these pages rely only on framing protections, since those don't cover this case.
 
-### Remediation
+## Remediation
 
 - For measures to prevent clickjacking, see the [Clickjacking Defense Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html).
 - Framing protections don't prevent clickjacking without frames. For sensitive actions, see [Defending against DoubleClickjacking](https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html#defending-against-doubleclickjacking) in the same cheat sheet.
-- For interactive labs on clickjacking visit [Port Swigger Web Page](https://portswigger.net/web-security/clickjacking)
-- For additional resources on clickJacking visit the [OWASP community](https://community.owasp.org/attacks/Clickjacking)
+- For interactive labs on clickjacking, visit the [PortSwigger Web Security Academy](https://portswigger.net/web-security/clickjacking).
+- For additional resources on clickjacking, visit the [OWASP community](https://community.owasp.org/attacks/Clickjacking).
 
 ## Tools
 
