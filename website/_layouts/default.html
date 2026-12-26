@@ -8,11 +8,14 @@
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <a href="#page-end" class="skip-link">Skip to bottom of page</a>
   </div>
+  {% if page.layout == "home" or page.collection_name == "latest" %}<!-- Testers: viewing page source is still part of information gathering. -->{% endif %}
+  {% if page.collection_name == "latest" and page.url contains "Review_Web_Page_Content" %}<!-- You are reading the page about this. Comments, metadata, and hidden fields: check them all. -->{% endif %}
   {% include header.html %}
   {{ content }}
   {% include footer.html %}
   {% include search-dialog.html %}
   <script src="{{ site.baseurl }}/assets/js/theme.js" defer></script>
+  <script src="{{ site.baseurl }}/assets/js/extras.js" defer></script>
   <script src="{{ site.baseurl }}/assets/js/search.js" defer></script>
 </body>
 </html>

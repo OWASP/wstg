@@ -2532,8 +2532,6 @@ html.focus-mode .doc-nav-bar {
   h6 {
     page-break-after: avoid;
     page-break-before: avoid;
-    orphans: 3;
-    widows: 3;
   }
 
   /* Links: show URLs in print */

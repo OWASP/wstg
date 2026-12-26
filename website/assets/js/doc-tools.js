@@ -513,24 +513,23 @@
     var storageKey = 'wstg-focus-mode';
     var focusModeClass = 'focus-mode';
 
-    // Restore saved preference
-    if (localStorage.getItem(storageKey) === '1') {
-      document.documentElement.classList.add(focusModeClass);
-      toggle.classList.add('active');
+    function render(on) {
+      document.documentElement.classList.toggle(focusModeClass, on);
+      toggle.classList.toggle('active', on);
+      toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+      toggle.setAttribute('title', 'Focus mode: ' + (on ? 'On' : 'Off'));
     }
+
+    // Restore saved preference (head.html already applied the class before paint)
+    var saved = false;
+    try { saved = localStorage.getItem(storageKey) === '1'; } catch (e) {}
+    render(saved);
 
     // Handle toggle click
     toggle.addEventListener('click', function() {
-      var isFocusMode = document.documentElement.classList.contains(focusModeClass);
-      if (isFocusMode) {
-        document.documentElement.classList.remove(focusModeClass);
-        toggle.classList.remove('active');
-        localStorage.setItem(storageKey, '0');
-      } else {
-        document.documentElement.classList.add(focusModeClass);
-        toggle.classList.add('active');
-        localStorage.setItem(storageKey, '1');
-      }
+      var on = !document.documentElement.classList.contains(focusModeClass);
+      render(on);
+      try { localStorage.setItem(storageKey, on ? '1' : '0'); } catch (e) {}
     });
   }
 
