@@ -506,6 +506,18 @@
             "Determine if OAuth2 implementation is vulnerable or using a deprecated or custom implementation."
           ],
           "cre_ids": []
+        },
+        {
+          "name": "Tenant Isolation",
+          "id": "WSTG-ATHZ-06",
+          "reference": "https://wstg.owasp.org/latest/09-Authorization/06-Tenant_Isolation",
+          "objectives": [
+            "Identify how the application decides which tenant a request belongs to, and which values from the client influence that decision.",
+            "Assess whether a user of one tenant can read, change, or delete the data, the settings, or the users of another tenant, directly or through a feature that all tenants share.",
+            "Assess whether the application limits roles and administrative functions to the tenant in which the user holds them.",
+            "Determine whether access ends when a user leaves a tenant and after the removal of a tenant."
+          ],
+          "cre_ids": []
         }
       ]
     },
