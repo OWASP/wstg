@@ -88,7 +88,7 @@ The HTTP Content-Security-Policy (CSP) response header allows web page administr
 - Once you click on the file, more information will come up. Look for a 200 OK response code.
 - Scroll down to the Response Header Section. The `Content-Security-Policy` header indicates the level of protection adopted.
 
-Note that browsers ignore the `frame-ancestors` directive when `Content-Security-Policy` is delivered in a `<meta>` tag rather than an HTTP response header, so a `<meta>` tag does not provide clickjacking protection. WSTG has detailed information on [Content Security Policy](../06-Configuration_and_Deployment_Management/10-Content_Security_Policy.md).
+> Note: Browsers ignore the `frame-ancestors` directive when `Content-Security-Policy` is delivered in a `<meta>` tag rather than an HTTP response header, so a `<meta>` tag does not provide clickjacking protection. WSTG has detailed information on [Content Security Policy](../06-Configuration_and_Deployment_Management/10-Content_Security_Policy.md).
 
 ##### Proxies
 
