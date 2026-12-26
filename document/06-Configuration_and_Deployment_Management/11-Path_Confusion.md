@@ -10,7 +10,7 @@ Path Confusion occurs when different components in the request path (routers, pr
 
 For example, if routes are not configured correctly and the target also uses a CDN, an attacker can exploit the mismatch between what the origin serves and what the cache stores/keys on to execute web cache deception attacks. Systematic cache-key discovery and unkeyed-input poisoning are covered in [Web Cache Poisoning](14-Web_Cache_Poisoning.md).
 
-Scope note: this test is about identity confusion over the path string itself between components that should agree on it - it is not about supplying `../` or encoded traversal sequences to escape a directory (that is path traversal, covered under Input Validation / Injection testing, e.g. WSTG-ATHZ-01 / directory traversal tests). Path Confusion findings typically involve a path that is syntactically valid and does not attempt to leave the intended directory, but is interpreted inconsistently by different layers.
+Scope note: this test is about identity confusion over the path string itself between components that should agree on it - it is not about supplying `../` or encoded traversal sequences to escape a directory (that is path traversal, covered under Authorization testing in [Directory Traversal and File Include](../09-Authorization/01-Directory_Traversal_File_Include.md), WSTG-ATHZ-01). Path Confusion findings typically involve a path that is syntactically valid and does not attempt to leave the intended directory, but is interpreted inconsistently by different layers.
 
 As a result, to prevent other attacks, this configuration should be evaluated by the tester.
 
@@ -27,7 +27,7 @@ In a black-box testing scenario, replace all the existing paths with paths that 
 
 For example, there is a path in the application that is a dashboard and shows the amount of the user's account balance (money or game credits).
 
-Assume the path is `https://example.com/user/dashboard`, test the different modes that the developer may have considered for this path. For Web Cache Deception vulnerabilities consider a path such as `https:// example.com/user/dashboard/non.js` if dashboard information is visible, and the target uses a CDN (or other web cache), then Web Cache Deception attacks are likely applicable.
+Assume the path is `https://example.com/user/dashboard`. Test the different modes that the developer may have considered for this path. For Web Cache Deception vulnerabilities, consider a path such as `https://example.com/user/dashboard/non.js`. If dashboard information is visible and the target uses a CDN (or other web cache), then Web Cache Deception attacks are likely applicable.
 
 For each protected or routed path, also test the following variants and compare status code, response body, and which control (if any) is applied, against the baseline path:
 
@@ -41,22 +41,20 @@ A finding exists when any variant reaches a different outcome (bypasses auth, hi
 
 ### White-Box Testing
 
-Examine the application routing configuration, Most of the time, developers use regular expressions in application routing.
+Examine the application routing configuration. Most of the time, developers use regular expressions in application routing.
 
-In this example, in the `urls.py` file of a Django framework application, you can see an example of Path Confusion. The developer did not use the correct regular expression resulting in a vulnerability:
+In this example, in the `urls.py` file of a Django framework application, you can see an example of Path Confusion. The developer omitted the end anchor (`$`) in the regular expression, resulting in a vulnerability:
 
 ```python
-    from django.urls import re_path
-    from . import views
+from django.urls import re_path
+from . import views
 
-    urlpatterns = [
-
-        re_path(r'.*^dashboard', views.path_confusion ,name = 'index'),
-
-    ]
+urlpatterns = [
+    re_path(r'^dashboard', views.path_confusion, name='index'),
+]
 ```
 
-If the path `https://example.com/dashboard/none.js` is also opened by the user in the browser, the user dashboard information can be displayed, and if the target uses a CDN or web cache, a Web Cache Deception attack can be implemented.
+Because the pattern has no end anchor, opening `https://example.com/dashboard/none.js` in the browser still matches `views.path_confusion` and displays the user's dashboard information. If the target uses a CDN or web cache, a Web Cache Deception attack can be implemented.
 
 ## Tools
 
@@ -65,9 +63,9 @@ If the path `https://example.com/dashboard/none.js` is also opened by the user i
 
 ## Remediation
 
-- Refrain from classify/handling cached based on file extension or path (leverage content-type).
-- Ensure the caching mechanism(s) adhere to cache-control headers specified by your application.
-- Implement RFC compliant File Not Found handling and redirects.
+- Refrain from classifying or handling cached content based on file extension or path (rely on `Content-Type` instead).
+- Ensure the caching mechanism(s) adhere to `Cache-Control` headers specified by your application.
+- Implement RFC-compliant File Not Found handling and redirects.
 - Normalize paths (case, trailing slash, encoding, repeated separators) consistently, and to the same canonical form, in every component that makes a security decision based on the path (application, reverse proxy, cache, CDN, WAF).
 - Perform security-relevant path matching (access control, routing) after normalization/decoding, not on the raw request-line string.
 
