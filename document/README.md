@@ -364,6 +364,8 @@
 
 ### 16.11 [Unsafe Consumption of APIs](16-API_Testing/11-Unsafe_Consumption_of_APIs.md)
 
+### 16.12 [SOAP Web Services](16-API_Testing/12-SOAP_Web_Services.md)
+
 ## 17. [WebAssembly Testing](17-WebAssembly_Testing/README.md)
 
 ### 17.0 [WebAssembly Testing Overview](17-WebAssembly_Testing/00-WebAssembly_Testing_Overview.md)

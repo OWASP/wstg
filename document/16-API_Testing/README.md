@@ -23,3 +23,5 @@
 16.10 [gRPC](10-gRPC.md)
 
 16.11 [Unsafe Consumption of APIs](11-Unsafe_Consumption_of_APIs.md)
+
+16.12 [SOAP Web Services](12-SOAP_Web_Services.md)
