@@ -23,7 +23,7 @@ This article corresponds to OWASP API Security Top 10 [API4:2023 Unrestricted Re
 - Verify that per-client and per-endpoint rate limits are enforced.
 - Identify bypass techniques for existing rate limits.
 - Confirm that pagination, batch operations, and query complexity are bounded.
-- Verify that upload size, response size, and timeout controls exist.
+- Verify that request body size, decompression, upload size, response size, and timeout controls exist.
 
 ## How to Test
 
@@ -238,6 +238,69 @@ curl -s -X POST -H "Content-Type: application/json" \
 
 Scale to 100, 500, 1000 batched queries and observe whether the server rejects oversized batches or returns errors.
 
+### Test Request Body Size and Decompression Limits
+
+APIs that accept structured payloads (such as JSON or XML) should enforce maximum body sizes at the transport or gateway layer before deserializing, validating schemas, or tokenizing the input. Rejecting an oversized request only after parsing the full body still lets an attacker exhaust CPU and memory.
+
+#### Pre-Parse Request Body Bounds
+
+In an agreed test window or staging environment, send a payload larger than the documented maximum request size using both a standard `Content-Length` request and a chunked request (which omits `Content-Length` and tests whether streaming reads are also capped):
+
+```bash
+# Generate a 2 MB JSON payload
+python3 -c 'print("{\"data\":\"" + "a" * 2_000_000 + "\"}")' > /tmp/large.json
+
+# Standard request with Content-Length
+curl -sS -w "\nHTTP %{http_code}\n" \
+  -X POST -H "Authorization: Bearer <TOKEN>" \
+  -H "Content-Type: application/json" \
+  --data-binary @/tmp/large.json \
+  https://api.example.com/v1/items
+
+# Chunked request without Content-Length (HTTP/1.1)
+curl --http1.1 -sS -w "\nHTTP %{http_code}\n" \
+  -X POST -H "Authorization: Bearer <TOKEN>" \
+  -H "Content-Type: application/json" \
+  -H "Transfer-Encoding: chunked" \
+  --data-binary @/tmp/large.json \
+  https://api.example.com/v1/items
+```
+
+Secure behavior rejects both requests early with `413 Content Too Large` ([RFC 9110 Section 15.5.14](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.14)) or closes the connection before reading the full body. Insecure behavior accepts chunked bodies past the limit, or returns `400` or `422` with a response body citing an inner field name or schema constraint, which indicates the server buffered and parsed the entire payload before applying the limit.
+
+#### Compressed Request Bodies
+
+Some APIs accept compressed request bodies (`Content-Encoding: gzip`, `deflate`, `br`, or `zstd`). If the server validates only the compressed `Content-Length` header and decompresses the full payload in memory before checking the uncompressed size, a small compressed body can expand by orders of magnitude ([CWE-409](https://cwe.mitre.org/data/definitions/409.html)).
+
+First, take a small request body that the endpoint accepts uncompressed and send the same body with gzip. This shows whether the endpoint supports compressed requests.
+
+Then send a document whose compressed size is below the configured request size limit while its decompressed size exceeds that limit. Keep the document valid for the endpoint's schema and pad it with whitespace, which JSON ignores between tokens, so that field validation does not reject it for another reason. For example, against an API with a 1 MB request limit, test in staging with a 5 MB padded document that compresses to roughly 5 KB:
+
+```bash
+# Replace {"data":"a"} with a small body that the endpoint accepts
+python3 -c 'import gzip; open("/tmp/small.json.gz","wb").write(gzip.compress(b"{\"data\":\"a\"}"))'
+python3 -c 'import gzip; open("/tmp/padded.json.gz","wb").write(gzip.compress(b"{\"data\":\"a\"" + b" " * 5_000_000 + b"}"))'
+
+for f in small padded; do
+  echo "=== $f ==="
+  curl -sS -w "\nHTTP %{http_code} Size:%{size_upload}\n" \
+    -X POST -H "Authorization: Bearer <TOKEN>" \
+    -H "Content-Type: application/json" \
+    -H "Content-Encoding: gzip" \
+    --data-binary @/tmp/$f.json.gz \
+    https://api.example.com/v1/items
+done
+```
+
+Compare both responses:
+
+- Small body rejected with `415 Unsupported Media Type` or `400 Bad Request`: the endpoint does not appear to accept compressed request bodies, so this attack vector does not apply.
+- Small body accepted, padded body rejected with `413 Content Too Large`: secure behavior. Confirm where possible that the byte cap is enforced during streaming decompression, without buffering the full expanded body.
+- Both bodies accepted: insecure behavior. The server decompressed and parsed a payload past the configured limit.
+- Small body accepted, padded body rejected with a generic `400`: inconclusive. The server may have stopped at the limit or expanded the full body before failing. Check the error message, server logs, or memory metrics.
+
+Application-level validation errors (`422`) that reference inner fields, or `500`/`503` failures, also suggest that the full payload was expanded into memory. Response timing alone is a weak signal at megabyte scales.
+
 ### Test File Upload Size and Count Limits
 
 For zip bombs and other malicious file tests, see [Upload of Malicious Files](../14-Business_Logic/09-Upload_of_Malicious_Files.md). For per-function abuse limits, see [Number of Times a Function Can Be Used Limits](../14-Business_Logic/05-Number_of_Times_a_Function_Can_Be_Used_Limits.md). The following tests cover API-specific size and count limits.
@@ -299,11 +362,28 @@ seq 1 200 | xargs -P 200 -I{} curl -s -o /dev/null -w "%{http_code} %{time_total
 
 Compare response codes and response times against the documented capacity of the API or a baseline measured at normal load. Insecure behavior: the API shows no connection throttling (no `429` or `503` responses) and response times remain stable at volumes far exceeding documented limits, indicating absent per-client connection caps.
 
+Also test how the API handles early client disconnects on expensive endpoints. Send a small burst of slow or compute-heavy requests in staging with a short client timeout (for example, `curl --max-time 1`) and immediately issue a normal control request to a lightweight endpoint. If valid requests stall or time out after the clients have disconnected, the server may be continuing orphaned work without admission limits or cancellation propagation.
+
 ### Test Per-Account Usage Limits on AI Endpoints
 
-APIs backed by Artificial Intelligence (AI) models or automated processing pipelines can consume significantly higher compute resources and third-party API quota per request than standard endpoints. Standard request-per-minute (RPM) rate limits alone may not prevent resource exhaustion or cost abuse if individual requests can bypass per-account usage controls.
+APIs backed by Artificial Intelligence (AI) models or automated processing pipelines can consume significantly higher compute resources and third-party API quota per request than standard endpoints. Standard request-per-minute (RPM) rate limits alone may not prevent resource exhaustion or cost abuse if individual requests can multiply compute cost or bypass per-account usage controls.
 
-In an agreed test window or staging environment, verify that usage and compute quotas are enforced per authenticated user or tenant account rather than relying on client-controlled headers, IP rotation, or disposable anonymous sessions.
+In an agreed test window or staging environment, verify the following HTTP-layer controls (for model-level testing, see the [OWASP AI Testing Guide](https://owasp.org/projects/ai-testing-guide)):
+
+- Cost-multiplier parameters: send requests with large input contexts or parameters that multiply output work (such as high `max_tokens`, multiple completions via `n`, or batched inputs). Verify that the server caps these parameters and enforces a token or cost-unit quota rather than counting each call only as one request.
+- Streaming cancellation and billing: where an endpoint streams responses (for example with `"stream": true` over [Server-Sent Events](../15-Client-side/20-Server-Sent_Events.md)), disconnect mid-stream with `curl --max-time 1`. Check whether partial usage is still counted against the account's quota and whether the server stops generation rather than letting canceled streams consume unbounded compute.
+- Identity binding: verify that usage and compute quotas are enforced per authenticated user or tenant account rather than relying on client-controlled headers (`X-Forwarded-For`), IP rotation, `User-Agent` changes, or disposable anonymous sessions.
+
+```bash
+# Test server-side bounds on cost-multiplying parameters and inspect the response
+curl -sS -w "\nHTTP %{http_code}\n" \
+  -X POST -H "Authorization: Bearer <TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{"prompt":"Summarize the policy.","max_tokens":100000,"n":20}' \
+  https://api.example.com/v1/completions
+```
+
+Inspect the response body even when the server returns `200 OK`, because an API that silently clamps `max_tokens` or `n` to a safe ceiling still answers `200`. Check the actual number of returned completions and the reported token usage (for example, `choices` length and `usage.completion_tokens`) against the documented limits. Insecure behavior: oversized cost parameters are honored without server-side caps or clamping, disconnected streams are not accounted against quota, or rotating IPs or headers resets the usage limit.
 
 ## Related Test Cases
 
@@ -322,8 +402,11 @@ In an agreed test window or staging environment, verify that usage and compute q
 - Enforce a server-side maximum page size. Ignore client-requested values that exceed it.
 - Cap the number of items in array and bulk request parameters.
 - Implement GraphQL query depth limits, cost analysis, and batch size caps. See the [OWASP GraphQL Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html).
+- Enforce strict request body size limits before JSON parsing, schema validation, or tokenization, covering both `Content-Length` and chunked transfers, and return `413 Content Too Large` when exceeded.
+- Disable compressed request bodies where unneeded; where supported, enforce maximum size limits during streaming decompression rather than after buffering the expanded payload.
 - Set upload and response size limits at both the web server and application layers.
-- Configure server-side request timeouts and per-client connection limits.
+- Configure server-side request timeouts, bounded in-flight admission queues, client-disconnect cancellation, and per-client connection limits.
+- Enforce per-account token or compute-unit quotas and server-side caps on cost-multiplying parameters for AI and other compute-heavy endpoints.
 - See the [OWASP REST Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html).
 
 ## Tools
@@ -340,9 +423,11 @@ In an agreed test window or staging environment, verify that usage and compute q
 ## References
 
 - [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110)
+- [RFC 9110: HTTP Semantics, Section 15.5.14 (413 Content Too Large)](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.14)
 - [RFC 6585: Additional HTTP Status Codes](https://www.rfc-editor.org/rfc/rfc6585)
 - [CWE-770: Allocation of Resources Without Limits or Throttling](https://cwe.mitre.org/data/definitions/770.html)
 - [CWE-400: Uncontrolled Resource Consumption](https://cwe.mitre.org/data/definitions/400.html)
+- [CWE-409: Improper Handling of Highly Compressed Data (Data Amplification)](https://cwe.mitre.org/data/definitions/409.html)
 - [CWE-799: Improper Control of Interaction Frequency](https://cwe.mitre.org/data/definitions/799.html)
 - [OWASP API Security Top 10 - API4:2023 Unrestricted Resource Consumption](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/)
 - [OWASP REST Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)
