@@ -4,7 +4,8 @@
 (function () {
   "use strict";
 
-  var BASE = (document.currentScript && document.currentScript.src || "").replace(/\/assets\/js\/[^/]*$/, "");
+  var self = document.currentScript || document.querySelector('script[src*="/assets/js/extras.js"]');
+  var BASE = (self && self.src || "").replace(/\/assets\/js\/[^/]*$/, "");
   var INFO_URL = BASE + "/latest/05-Information_Gathering/";
   var DEBUG_URL = BASE + "/debug/";
   var RAIN_MS = 5000;
@@ -216,13 +217,13 @@
     btn.type = "button";
     btn.textContent = "\uD83D\uDC07";
     btn.setAttribute("aria-label", "A white rabbit");
-    btn.style.cssText = "position:fixed;left:.5rem;bottom:.5rem;z-index:50;padding:.1rem .3rem;font-size:1.25rem;" +
+    btn.style.cssText = "position:fixed;left:.5rem;bottom:.5rem;z-index:9999;padding:.1rem .3rem;font-size:1.25rem;" +
       "line-height:1;background:transparent;border:0;cursor:pointer;opacity:.6;";
     btn.addEventListener("click", function () {
       btn.remove();
       var toast = document.createElement("div");
       toast.setAttribute("role", "status");
-      toast.style.cssText = "position:fixed;left:.5rem;bottom:.5rem;z-index:50;padding:.5rem .75rem;" +
+      toast.style.cssText = "position:fixed;left:.5rem;bottom:.5rem;z-index:9999;padding:.5rem .75rem;" +
         "background:#000;color:#00ff41;border:1px solid #00ff41;font:1rem monospace;";
       var go = document.createElement("button");
       go.type = "button";

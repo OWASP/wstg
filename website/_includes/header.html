@@ -16,6 +16,16 @@
         </svg>
         <span class="focus-mode-label" aria-hidden="true">Focus</span>
       </button>
+      <script>
+        // Match the saved state immediately (the class was set in <head>), before doc-tools.js runs.
+        (function () {
+          var b = document.getElementById('focus-mode-toggle');
+          if (b && document.documentElement.classList.contains('focus-mode')) {
+            b.setAttribute('aria-pressed', 'true');
+            b.setAttribute('title', 'Focus mode: On');
+          }
+        })();
+      </script>
       <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Theme: system. Click to switch." title="Theme">
         <span class="theme-toggle-icon-wrap">
           <svg class="theme-toggle-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
