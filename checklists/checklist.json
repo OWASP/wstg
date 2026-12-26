@@ -1436,6 +1436,20 @@
             "Determine whether the API sends credentials or unneeded data to third parties."
           ],
           "cre_ids": []
+        },
+        {
+          "name": "SOAP Web Services",
+          "id": "WSTG-APIT-12",
+          "reference": "https://wstg.owasp.org/latest/16-API_Testing/12-SOAP_Web_Services",
+          "objectives": [
+            "Identify SOAP endpoints, and recover the service description and the full list of operations.",
+            "Assess whether filters and the service agree on the operation that a message calls.",
+            "Assess whether the service enforces authentication and authorization for every operation and entry point.",
+            "Assess whether the service requires and validates WS-Security tokens, timestamps, signatures, and encryption, and whether it rejects replayed messages.",
+            "Assess how the service handles malicious XML, injection through message parameters, attachments, and WS-Addressing header blocks.",
+            "Determine whether faults and published metadata reveal internal information."
+          ],
+          "cre_ids": []
         }
       ]
     },
