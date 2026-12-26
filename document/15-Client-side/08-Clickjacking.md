@@ -113,7 +113,7 @@ To assess the exposure:
 - For measures to prevent clickjacking, see the [Clickjacking Defense Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html).
 - Framing protections don't prevent clickjacking without frames. For sensitive actions, see [Defending against DoubleClickjacking](https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html#defending-against-doubleclickjacking) in the same cheat sheet.
 - For interactive labs on clickjacking, visit the [PortSwigger Web Security Academy](https://portswigger.net/web-security/clickjacking).
-- For additional resources on clickjacking, visit the [OWASP community](https://owasp.org/www-community/attacks/Clickjacking).
+- For additional resources on clickjacking, visit the [OWASP community](https://community.owasp.org/attacks/Clickjacking).
 
 ## Tools
 
@@ -122,7 +122,7 @@ To assess the exposure:
 
 ## References
 
-- [OWASP Clickjacking](https://owasp.org/www-community/attacks/Clickjacking)
+- [OWASP Clickjacking](https://community.owasp.org/attacks/Clickjacking)
 - [Wikipedia Clickjacking](https://en.wikipedia.org/wiki/Clickjacking)
 - [Gustav Rydstedt, Elie Bursztein, Dan Boneh, and Collin Jackson: "Busting Frame Busting: a Study of Clickjacking Vulnerabilities on Popular Sites"](https://seclab.stanford.edu/websec/framebusting/framebust.pdf)
 - [Paulos Yibelo: "DoubleClickjacking: A New Era of UI Redressing"](https://www.paulosyibelo.com/2024/12/doubleclickjacking-what.html)

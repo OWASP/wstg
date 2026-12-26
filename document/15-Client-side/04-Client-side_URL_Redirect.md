@@ -61,4 +61,4 @@ This can be exploited by submitting the following query string:
 https://www.victim.site/?#javascript:alert(document.cookie)
 ```
 
-When testing for this vulnerability, consider that some characters are treated differently by different browsers. For reference, see [DOM-based XSS](https://owasp.org/www-community/attacks/DOM_Based_XSS).
+When testing for this vulnerability, consider that some characters are treated differently by different browsers. For reference, see [DOM-based XSS](https://community.owasp.org/attacks/DOM_Based_XSS).

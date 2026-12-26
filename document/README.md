@@ -158,6 +158,8 @@
 
 #### 9.5.2 [OAuth Client Weaknesses](09-Authorization/05.2-OAuth_Client_Weaknesses.md)
 
+### 9.6 [Tenant Isolation](09-Authorization/06-Tenant_Isolation.md)
+
 ## 10. [Session Management](10-Session_Management/README.md)
 
 ### 10.1 [Session Management Schema](10-Session_Management/01-Session_Management_Schema.md)
@@ -363,6 +365,8 @@
 ### 16.10 [gRPC](16-API_Testing/10-gRPC.md)
 
 ### 16.11 [Unsafe Consumption of APIs](16-API_Testing/11-Unsafe_Consumption_of_APIs.md)
+
+### 16.12 [SOAP Web Services](16-API_Testing/12-SOAP_Web_Services.md)
 
 ## 17. [WebAssembly Testing](17-WebAssembly_Testing/README.md)
 

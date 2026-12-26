@@ -112,6 +112,6 @@ The application should always first invalidate the existing session ID before au
 
 ## References
 
-- [Session Fixation](https://owasp.org/www-community/attacks/Session_fixation)
+- [Session Fixation](https://community.owasp.org/attacks/Session_fixation)
 - [ACROS Security](https://www.acrossecurity.com/papers/session_fixation.pdf)
 - [Chris Shiflett](https://shiflett.org/articles/session-fixation)

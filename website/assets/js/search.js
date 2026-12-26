@@ -118,6 +118,9 @@
       }) };
       fuse.search(expr, { limit: max }).forEach(function (x) { if (x.score <= 0.3) out.push(x.item); });
     }
+    // Heading records rank after page records so common terms still lead with pages.
+    out = out.filter(function (r) { return r.u.indexOf("#") === -1; })
+      .concat(out.filter(function (r) { return r.u.indexOf("#") !== -1; }));
     return out.slice(0, max);
   }
 
@@ -136,12 +139,36 @@
     return n;
   }
 
+  // A single pseudo-result that runs the matched extra (see extras.js).
+  function renderExtra(extra) {
+    status.textContent = "1 result";
+    var li = el("li", "wstg-search-result");
+    li.id = "wstg-search-r0";
+    li.setAttribute("role", "option");
+    li.setAttribute("aria-selected", "false");
+    var a = el("a");
+    a.href = "#";
+    a.tabIndex = -1;
+    a.setAttribute("data-extra", "");
+    a.appendChild(el("span", "wstg-search-result-title", extra.title));
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      closeSearch();
+      extra.run();
+    });
+    li.appendChild(a);
+    list.appendChild(li);
+    input.setAttribute("aria-expanded", "true");
+  }
+
   function render(q) {
     list.textContent = "";
     active = -1;
     input.setAttribute("aria-expanded", "false");
     input.removeAttribute("aria-activedescendant");
     if (q.trim().length < 2) { status.textContent = ""; return; }
+    var extra = window.wstgExtras && window.wstgExtras.match(q);
+    if (extra) { renderExtra(extra); return; }
     if (loadFailed) { status.textContent = "Search is unavailable. Use the Contents filter instead."; return; }
     if (!fuse) { status.textContent = "Loading search…"; return; }
     var results = search(q, window.matchMedia("(max-width: 900px)").matches ? 12 : 8);
@@ -247,7 +274,9 @@
       e.preventDefault();
       // Arrowed-to result opens directly; plain Enter goes to the results page.
       var a = active >= 0 && list.children[active] && list.children[active].querySelector("a");
-      if (a) window.location.href = a.href;
+      if (!a) a = list.querySelector("a[data-extra]"); // sole extra result: Enter confirms it
+      if (a && a.hasAttribute("data-extra")) a.click();
+      else if (a) window.location.href = a.href;
       else if (input.value.trim()) window.location.href = resultsUrl(input.value);
     } else if (e.key === "Escape") {
       e.preventDefault();

@@ -282,7 +282,11 @@
           "id": "WSTG-IDNT-03",
           "reference": "https://wstg.owasp.org/latest/07-Identity_Management/03-Account_Provisioning_Process",
           "objectives": [
-            "Verify which accounts may provision other accounts and of what type."
+            "Verify which accounts may provision other accounts and of what type.",
+            "Identify every channel that creates, changes, or removes accounts.",
+            "Assess whether the SCIM API authenticates its clients, and limits each client to its own tenant and to the roles it may grant.",
+            "Assess whether JIT provisioning limits who can get an account, which roles they get, and which existing accounts they can reach.",
+            "Verify that de-provisioning ends all access of the account."
           ],
           "cre_ids": []
         },
@@ -500,6 +504,18 @@
           "reference": "https://wstg.owasp.org/latest/09-Authorization/05-OAuth_Weaknesses",
           "objectives": [
             "Determine if OAuth2 implementation is vulnerable or using a deprecated or custom implementation."
+          ],
+          "cre_ids": []
+        },
+        {
+          "name": "Tenant Isolation",
+          "id": "WSTG-ATHZ-06",
+          "reference": "https://wstg.owasp.org/latest/09-Authorization/06-Tenant_Isolation",
+          "objectives": [
+            "Identify how the application decides which tenant a request belongs to, and which values from the client influence that decision.",
+            "Assess whether a user of one tenant can read, change, or delete the data, the settings, or the users of another tenant, directly or through a feature that all tenants share.",
+            "Assess whether the application limits roles and administrative functions to the tenant in which the user holds them.",
+            "Determine whether access ends when a user leaves a tenant and after the removal of a tenant."
           ],
           "cre_ids": []
         }
@@ -1430,6 +1446,20 @@
             "Assess whether the API validates data from third parties and handles their redirects and errors safely.",
             "Assess whether the API encrypts its calls to third parties, verifies the server certificate, and applies timeouts and size limits.",
             "Determine whether the API sends credentials or unneeded data to third parties."
+          ],
+          "cre_ids": []
+        },
+        {
+          "name": "SOAP Web Services",
+          "id": "WSTG-APIT-12",
+          "reference": "https://wstg.owasp.org/latest/16-API_Testing/12-SOAP_Web_Services",
+          "objectives": [
+            "Identify SOAP endpoints, and recover the service description and the full list of operations.",
+            "Assess whether filters and the service agree on the operation that a message calls.",
+            "Assess whether the service enforces authentication and authorization for every operation and entry point.",
+            "Assess whether the service requires and validates WS-Security tokens, timestamps, signatures, and encryption, and whether it rejects replayed messages.",
+            "Assess how the service handles malicious XML, injection through message parameters, attachments, and WS-Addressing header blocks.",
+            "Determine whether faults and published metadata reveal internal information."
           ],
           "cre_ids": []
         }

@@ -25,20 +25,20 @@ TITLE_HINT_RULES: list[tuple[re.Pattern[str], list[str]]] = [
     # XML family: titles say "XML Injection" / "XPath Injection", not XXE.
     (re.compile(r"xml[\s-]*injection"), ["xxe", "xmli", "xml injection"]),
     (re.compile(r"xpath"), ["xpathi", "xml"]),
-    (re.compile(r"ssi[\s-]*injection|server[\s-]*side[\s-]*include"), ["ssi injection"]),
+    (re.compile(r"ssi[\s-]*injection|server[\s-]*side[\s-]*include"), ["ssi injection", "cgi"]),
     (re.compile(r"cross[\s-]*site[\s-]*request[\s-]*forgery"), ["csrf", "xsrf"]),
     (re.compile(r"server[\s-]*side[\s-]*request[\s-]*forgery"), ["ssrf"]),
     (re.compile(r"server[\s-]*side[\s-]*template[\s-]*injection"), ["ssti"]),
     (re.compile(r"client[\s-]*side[\s-]*template[\s-]*injection"), ["csti"]),
-    (re.compile(r"multi[\s-]*factor[\s-]*authentication"), ["mfa", "2fa", "totp"]),
+    (re.compile(r"multi[\s-]*factor[\s-]*authentication"), ["mfa", "2fa", "totp", "hotp"]),
     (re.compile(r"broken[\s-]*object[\s-]*level[\s-]*authorization"), ["bola", "idor"]),
     (re.compile(r"broken[\s-]*function[\s-]*level[\s-]*authorization"), ["bfla"]),
-    (re.compile(r"transport[\s-]*layer[\s-]*security"), ["tls", "ssl", "https"]),
+    (re.compile(r"transport[\s-]*layer[\s-]*security"), ["tls", "ssl", "https", "heartbleed"]),
     (re.compile(r"encrypted[\s-]*channel"), ["tls", "ssl", "https"]),
     (re.compile(r"unencrypted[\s-]*channel"), ["tls", "ssl", "https", "cleartext"]),
     (re.compile(r"response[\s-]*splitting"), ["crlf", "response splitting"]),
     (re.compile(r"\bcookie"), ["cookies", "set-cookie", "httponly", "samesite", "secure flag"]),
-    (re.compile(r"cloud[\s-]*storage"), ["s3", "bucket", "blob storage"]),
+    (re.compile(r"cloud[\s-]*storage"), ["s3", "bucket", "blob storage", "iam", "acl"]),
     (re.compile(r"directory[\s-]*traversal"), ["path traversal", "dotdot", "lfi"]),
     (re.compile(r"sql[\s-]*server"), ["mssql", "sql server"]),
     (re.compile(r"ria[\s-]*cross[\s-]*domain|cross[\s-]*domain[\s-]*policy"), ["crossdomain.xml", "clientaccesspolicy"]),
@@ -46,8 +46,8 @@ TITLE_HINT_RULES: list[tuple[re.Pattern[str], list[str]]] = [
     (re.compile(r"reverse[\s-]*tabnabbing"), ["tabnabbing", "window.opener"]),
     (re.compile(r"clickjacking"), ["ui redress", "ui redressing", "x-frame-options", "framing"]),
     (re.compile(r"process[\s-]*timing"), ["race condition", "toctou"]),
-    (re.compile(r"metafiles"), ["robots", "robots.txt", "sitemap", "sitemap.xml"]),
-    (re.compile(r"lock[\s-]*out"), ["rate limit", "bruteforce", "brute force", "account lockout"]),
+    (re.compile(r"metafiles"), ["robots", "robots.txt", "sitemap", "sitemap.xml", "security.txt", "humans.txt", "well-known"]),
+    (re.compile(r"lock[\s-]*out"), ["rate limit", "bruteforce", "brute force", "account lockout", "credential stuffing", "captcha"]),
     (re.compile(r"number[\s-]*of[\s-]*times[\s-]*a[\s-]*function|function[\s-]*can[\s-]*be[\s-]*used"), ["rate limit", "bruteforce", "brute force"]),
     (re.compile(r"content[\s-]*security[\s-]*policy"), ["csp", "headers"]),
     (re.compile(r"http[\s-]*strict[\s-]*transport[\s-]*security"), ["hsts", "headers"]),
@@ -56,7 +56,7 @@ TITLE_HINT_RULES: list[tuple[re.Pattern[str], list[str]]] = [
     (re.compile(r"security[\s-]*header"), ["headers"]),
     (re.compile(r"cross[\s-]*site[\s-]*script[\s-]*inclusion"), ["xssi"]),
     (re.compile(r"file[\s-]*inclusion"), ["lfi", "rfi"]),
-    (re.compile(r"command[\s-]*injection"), ["rce", "cmdi", "os command"]),
+    (re.compile(r"command[\s-]*injection"), ["rce", "cmdi", "os command", "cgi"]),
     (re.compile(r"code[\s-]*injection"), ["rce"]),
     (re.compile(r"http[\s-]*parameter[\s-]*pollution"), ["hpp"]),
     (re.compile(r"http[\s-]*verb[\s-]*tampering"), ["verb tampering"]),
@@ -66,7 +66,7 @@ TITLE_HINT_RULES: list[tuple[re.Pattern[str], list[str]]] = [
     (re.compile(r"mass[\s-]*assignment"), ["mass assign"]),
     (re.compile(r"padding[\s-]*oracle"), ["padding oracle attack"]),
     (re.compile(r"\bgraphql\b"), ["gql"]),
-    (re.compile(r"\boauth\b"), ["oauth2"]),
+    (re.compile(r"\boauth\b"), ["oauth2", "sso"]),
     (re.compile(r"open[\s-]*redirect|url[\s-]*redirect"), ["open redirect"]),
     (re.compile(r"insecure[\s-]*direct[\s-]*object"), ["idor"]),
     (re.compile(r"privilege[\s-]*escalation"), ["privesc"]),
@@ -75,6 +75,19 @@ TITLE_HINT_RULES: list[tuple[re.Pattern[str], list[str]]] = [
     (re.compile(r"imap|smtp"), ["email injection"]),
     (re.compile(r"websocket"), ["ws"]),
     (re.compile(r"browser[\s-]*storage"), ["localstorage", "sessionstorage"]),
+    # Concepts the pages cover but whose titles never say (found by auditing search misses).
+    (re.compile(r"application[\s-]*platform[\s-]*configuration"), ["debug", "debugging", "debug mode", "docker", "secrets", "sample files"]),
+    (re.compile(r"admin[\s-]*interfaces"), ["k8s"]),
+    (re.compile(r"\bapi[\s-]*reconnaissance"), ["swagger", "openapi"]),
+    (re.compile(r"\bapi[\s-]*authentication[\s-]*mechanisms"), ["api key", "api keys"]),
+    (re.compile(r"map[\s-]*application[\s-]*architecture"), ["waf", "cdn", "reverse proxy", "load balancer"]),
+    (re.compile(r"openid[\s-]*connect"), ["oidc", "sso", "single sign-on"]),
+    (re.compile(r"\bsaml\b"), ["saml", "sso", "single sign-on"]),
+    (re.compile(r"logout[\s-]*functionality"), ["sso", "single sign-out"]),
+    (re.compile(r"file[\s-]*permissions"), ["docker", "container", "secrets"]),
+    (re.compile(r"upload[\s-]*of[\s-]*malicious"), ["zip slip", "zipslip", "webshell"]),
+    (re.compile(r"old[\s-]*backup"), ["backup", "backups", ".git", ".bak"]),
+    (re.compile(r"improper[\s-]*error[\s-]*handling|error[\s-]*code"), ["stack trace", "stacktrace"]),
 ]
 
 
@@ -336,6 +349,57 @@ def extract_objectives(text: str) -> str:
     return truncate("; ".join(items), OBJECTIVES_MAX)
 
 
+# H3/H4 headings that repeat on most pages and say nothing searchable.
+GENERIC_HEADING_RE = re.compile(
+    r"^(?:summary|test objectives|how to test|references|tools|related test cases|"
+    r"examples?|remediation|whitepapers|books|online resources|overview|introduction|"
+    r"conclusion|notes?|requests|responses|how to use|threats|"
+    r"(?:black|gray|grey|white)[- ]?box.*|test(?:ing)?\b.*)$",
+    re.IGNORECASE,
+)
+
+
+def clean_heading(text: str) -> str:
+    """Heading text as rendered: unlike strip_markdown, keeps underscores and leading numbers."""
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"<[^>]+>", "", text)
+    return re.sub(r"[`*]", "", text).strip()
+
+
+def kramdown_id(heading: str) -> str:
+    """Mirror the site's heading anchors (kramdown GFM ids: keeps digits and underscores)."""
+    gen = re.sub(r"[^a-z0-9 _-]", "", heading.lower()).replace(" ", "-")
+    return gen or "section"
+
+
+def extract_heading_records(text: str, page_url: str, page_title: str) -> list[dict]:
+    """One search record per searchable H3/H4, anchored like kramdown's ids."""
+    records: list[dict] = []
+    seen_ids: dict[str, int] = {}
+    in_code = False
+    for line in text.splitlines():
+        if line.lstrip().startswith("```"):
+            in_code = not in_code
+            continue
+        if in_code:
+            continue
+        match = re.match(r"^(#{1,6})\s+(.+?)\s*#*\s*$", line)
+        if not match:
+            continue
+        heading = clean_heading(match.group(2))
+        base = kramdown_id(heading)
+        count = seen_ids.get(base, 0)
+        seen_ids[base] = count + 1
+        anchor = base if count == 0 else f"{base}-{count}"
+        if len(match.group(1)) not in (3, 4):
+            continue
+        if len(heading) < 4 or GENERIC_HEADING_RE.match(heading):
+            continue
+        records.append({"t": heading, "u": f"{page_url}#{anchor}", "c": page_title})
+    return records
+
+
 def build_search_records(nodes: list[dict], doc_root: Path) -> list[dict]:
     """Flatten nav nodes (pages and ToC fragments) into lean search records."""
     records: list[dict] = []
@@ -364,10 +428,16 @@ def build_search_records(nodes: list[dict], doc_root: Path) -> list[dict]:
             if node.get("hints"):
                 record["h"] = " ".join(node["hints"])
             records.append(record)
+            if text and "#" not in node["url"]:
+                records.extend(extract_heading_records(text, node["url"], node["title"]))
             walk(node.get("children") or [], crumb or node["title"])
 
     walk(nodes, "")
-    return records
+    # A ToC node and a heading record can name the same anchor: keep the ToC node.
+    by_url: dict[str, dict] = {}
+    for record in records:
+        by_url[record["u"]] = record
+    return list(by_url.values())
 
 
 def write_search_index(
