@@ -37,7 +37,7 @@ Deprecated, do not recommend: `X-XSS-Protection` is deprecated and disabled or r
 - Duplicate Security Headers: Multiple occurrences of the same header with conflicting values can lead to unpredictable browser behavior, potentially disabling the security measures entirely.
 - Legacy or Deprecated Headers: Inclusion of obsolete headers (e.g., HPKP, `X-XSS-Protection`) or directives (e.g., `ALLOW-FROM` in X-Frame-Options) that are no longer supported by modern browsers may create unnecessary risks.
 - Invalid Placement of Security Headers: Some headers are only effective under specific conditions. For example, headers like HSTS must be delivered over HTTPS; if sent over HTTP, they become ineffective.
-- META Tag Handling Mistakes: In cases where security policies such as Content-Security-Policy (CSP) are enforced via both HTTP headers and META tags (using `http-equiv`), there is a risk that the META tag value might override or conflict with the secure logic defined in the HTTP header. This can lead to a scenario where an insecure policy inadvertently takes precedence, weakening the overall security posture.
+- META Tag Handling Mistakes: A CSP delivered through a META tag does not override an enforced HTTP header policy. Both policies apply, so an additional policy can further restrict the page, but cannot relax the header policy. META delivery also has limitations: it does not protect content processed before the tag and does not support directives such as `frame-ancestors`.
 - Hop-by-Hop Header Injection: Occurs when intermediaries incorrectly process the `Connection` header, allowing attackers to list and "strip" sensitive internal security headers (like `X-Forwarded-For`) before the request reaches the back end.
 
 ## Risks of Misconfigured Security Headers
@@ -113,8 +113,8 @@ Clear-Site-Data: "cache","cookies","storage"
 
 ### Evaluate META Tag Handling
 
-- Dual Enforcement Checks: When a security policy like CSP is applied through both an HTTP header and a META tag using `http-equiv`, confirm that the HTTP header (which is generally considered more authoritative) is not inadvertently overridden by the META tag.
-- Review Browser Behavior: Test the application in various browsers to see if any differences occur due to the presence of conflicting directives. Where possible, avoid using dual definitions to prevent unintended security lapses.
+- Dual Enforcement Checks: When CSP is delivered through both an HTTP header and a META tag using `http-equiv`, evaluate both enforced policies. A resource must satisfy each policy; a permissive META policy cannot relax restrictions imposed by the header.
+- Review Browser Behavior: Test the application in supported browsers for unintended blocking from combined policies. Place a META policy early in the document head, and use an HTTP header when the policy must apply before the tag is processed or requires directives unsupported in META delivery.
 
 ### Test for Header Stripping (Hop-by-Hop Injection)
 
@@ -241,7 +241,7 @@ A [Content Security Policy](10-Content_Security_Policy.md) can restrict the host
 - Correct Header Configuration: Ensure that headers are correctly implemented with proper values and no typos.
 - Enforce Strict Directives: Configure headers with the most secure settings that still allow for required functionality. For example, avoid using `*` in CORS policies unless absolutely necessary.
 - Remove Deprecated Headers: Replace legacy security headers with modern equivalents and remove any that are no longer supported.
-- Avoid Conflicting Definitions: Prevent duplicate header definitions and ensure that META tags do not conflict with HTTP headers for security policies.
+- Review Combined Policies: Review CSP headers and META tags together to avoid unintended blocking, and use HTTP headers for directives unsupported in META delivery.
 - Restrict Connection Header: Configure proxies to ignore client-supplied values in the `Connection` header that match sensitive internal headers.
 - Zero Trust: Avoid relying solely on hop-by-hop headers for critical security decisions.
 - Pin Third-Party Resources: Add `integrity` and `crossorigin` attributes to third-party scripts and style sheets that can be pinned, reference exact versions or host a copy on the application's own origin, and pin imported JavaScript modules with the `integrity` field of an import map.
