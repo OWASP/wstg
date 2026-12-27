@@ -63,14 +63,14 @@ AngularJS acts on the DOM. If an attacker can inject a string containing Angular
 
 {% endraw %}
 
-AngularJS versions before 1.6 evaluate expressions in a sandbox, and exploitation requires breaking out of it. The complexity of the payload depends heavily on the specific version, and the example below only works on AngularJS 1.5.0 to 1.5.8. The sandbox was removed in AngularJS 1.6, so on 1.6 and later the plain probe above (for example `constructor.constructor('alert(1)')()`) is sufficient.
+AngularJS versions before 1.6 evaluate expressions in a sandbox, and exploitation requires breaking out of it. The complexity of the payload depends heavily on the specific version, and the example below works on AngularJS 1.5.0 to 1.5.8, but not on 1.5.9 or later. The sandbox was removed in AngularJS 1.6, so on 1.6 and later the plain probe above (for example `constructor.constructor('alert(1)')()`) is sufficient.
 
 ##### Example Payload (AngularJS 1.5.0-1.5.8 Sandbox Bypass)
 
 {% raw %}
 
 ```javascript
-{{x={'y':''.constructor.prototype};x['y'].charAt=[].join;$eval('x=alert(1)');}}
+{{x={'y':''.constructor.prototype};x['y'].charAt=[].join;$eval('x=1} } };alert(1)//');}}
 ```
 
 {% endraw %}

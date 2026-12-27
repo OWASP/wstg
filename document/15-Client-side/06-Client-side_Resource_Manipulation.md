@@ -59,8 +59,10 @@ With the payload handler for `html.html`:
 <?php
 header('Access-Control-Allow-Origin: https://www.victim.com');
 ?>
-<script>alert(document.cookie);</script>
+<img src="x" onerror="alert(document.cookie)">
 ```
+
+The payload uses an event handler because browsers do not run a `<script>` element that is inserted through `innerHTML`.
 
 ## Test Objectives
 
