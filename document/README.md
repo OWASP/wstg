@@ -368,6 +368,8 @@
 
 ### 16.12 [SOAP Web Services](16-API_Testing/12-SOAP_Web_Services.md)
 
+### 16.13 [JSON-RPC and HTTP-Based MCP Endpoints](16-API_Testing/13-JSON-RPC_and_MCP.md)
+
 ## 17. [WebAssembly Testing](17-WebAssembly_Testing/README.md)
 
 ### 17.0 [WebAssembly Testing Overview](17-WebAssembly_Testing/00-WebAssembly_Testing_Overview.md)
