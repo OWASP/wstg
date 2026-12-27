@@ -31,7 +31,7 @@ Strict-Transport-Security: max-age=31536000
 ```
 
 - Evaluate the directive values, an example preload-eligible header being `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`:
-    - `max-age` (seconds until the browser stops forcing HTTPS for this host) should be at least `31536000` (1 year), or `63072000` (2 years) if the domain is being submitted to, or already on, the HSTS preload list; flag anything materially shorter or `max-age=0` outside of an intentional HSTS-disable rollback.
+    - `max-age` (seconds until the browser stops forcing HTTPS for this host) should be at least `31536000` (1 year). The HSTS preload submission service also requires at least one year and gives `63072000` (2 years) as an example; flag materially shorter values or `max-age=0` outside of an intentional HSTS-disable rollback.
     - Check whether `includeSubDomains` (extends the policy to every subdomain of the host that sent the header) is present and, if so, spot-check a sample of those subdomains - including ones outside the immediate application (such as mail, internal tools, and staging) - to confirm they all serve valid HTTPS. A subdomain that cannot serve HTTPS will become unreachable to browsers that have cached the policy. The scope follows the host that sent the header: on `example.com` it covers `mail.example.com`, but on `app.example.com` it only covers names under `app.example.com`, so check the base domain's response too.
     - Check whether `preload` is present, and if so, confirm the domain actually appears on the [Chromium HSTS preload list](https://hstspreload.org/) that Chrome, Firefox, Safari, and Edge all consume (the `preload` directive itself has no browser effect; only actual list membership matters):
 
