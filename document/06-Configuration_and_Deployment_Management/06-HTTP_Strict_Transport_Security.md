@@ -17,7 +17,7 @@ Its absence, or a weak configuration, can lead to security issues such as:
 ## Test Objectives
 
 - Review the HSTS header, its directives, and their values for consistency with current best practice.
-- Confirm the site is protected against the first-request trust gap, either via preload or an otherwise hardened HTTP-to-HTTPS path.
+- Assess the first-request trust gap and whether a preloaded policy protects the domain.
 - Confirm HSTS is applied consistently across the domain and relevant subdomains, and does not mask mixed-content issues.
 
 ## How to Test
@@ -41,13 +41,13 @@ curl -s "https://hstspreload.org/api/v2/status?domain=example.com"
 
   If `preload` is present but the domain is not yet listed (or was removed), confirm this is an in-progress submission rather than a stale/no-op directive.
 
-- Check the first-request/redirect path: HSTS only protects requests made after the browser has already seen the header once for that host (Trust On First Use), so a user's very first visit - or any visit after the cached policy has expired - is still made over plain HTTP unless the host is preloaded, and that first request/redirect can be intercepted or stripped before the browser ever learns about HSTS. Test it directly:
+- Check the first-request/redirect path: without a preloaded policy or an applicable cached policy (including an ancestor's `includeSubDomains` policy), a browser does not upgrade an initial HTTP request using HSTS. That request and its redirect can be intercepted before the browser learns the policy. A first visit made directly over HTTPS does not use plain HTTP, but still depends on a successful secure connection before a policy can be learned. Test the HTTP redirect directly:
 
 ```bash
 curl -s -D- http://example.com | head -n 5
 ```
 
-  Confirm this returns a redirect (`301`/`308`) to the HTTPS equivalent, and that the resulting HTTPS response carries the HSTS header (the header itself is ignored by browsers if sent over plain HTTP, per spec, so it must be re-asserted on the HTTPS side of the redirect). `preload` is the only mechanism that closes this gap entirely, since the policy is then shipped inside the browser rather than learned from a prior response.
+  Confirm this returns a redirect (`301`/`308`) to the HTTPS equivalent, and that the resulting HTTPS response carries the HSTS header (the header itself is ignored by browsers if sent over plain HTTP, per spec, so it must be re-asserted on the HTTPS side of the redirect). A preloaded policy protects the initial HTTP request in browsers that include it, without requiring a prior response from the host.
 
 - Check the interaction with mixed content: HSTS works per host, not per page. The browser upgrades any `http://` request (navigation or subresource, from any page) to a host it knows has an HSTS policy, cached or preloaded, and leaves `http://` requests to other hosts alone. Inspect the page source/network tab for absolute `http://otherhost/...` references - unless `otherhost` has its own HSTS policy, these are still subject to ordinary browser [mixed content](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Mixed_content) handling independent of the tested site's HSTS. Separately, confirm any same-host `http://` links in markup are HTTPS by design rather than only "working" because HSTS silently upgraded them - that upgrade can mask a link that should have been fixed.
 
