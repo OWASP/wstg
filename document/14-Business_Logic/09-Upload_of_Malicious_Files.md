@@ -130,7 +130,8 @@ echo 'traversed' > /tmp/traversed
 zip test.zip base ../../../../../../../../tmp/traversed
 # Remove the local copy, so that it is not mistaken for the extracted file
 rm /tmp/traversed
-# Verify compressed files content
+# Verify that the stored path keeps its ../ components
+# (unzip skips them when it extracts, so use the vulnerable code above to test the extraction)
 unzip -l test.zip
 ```
 
