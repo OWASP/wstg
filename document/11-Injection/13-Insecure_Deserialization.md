@@ -58,7 +58,7 @@ PHP serialization is human-readable and uses specific characters to represent da
 (for example, `O` for object, `a` for array, `s` for string).
 
 ```http
-Cookie: user_data=O:4:"User":2:{s:8:"username";s:5:"admin";s:8:"isAdmin";b:1;}
+Cookie: user_data=O:4:"User":2:{s:8:"username";s:5:"admin";s:7:"isAdmin";b:1;}
 ```
 
 ##### Python Pickle
@@ -134,7 +134,7 @@ Example (PHP):
 A serialized object representing user state:
 
 ```php
-O:4:"User":2:{s:8:"username";s:3:"bob";s:8:"isAdmin";b:0;}
+O:4:"User":2:{s:8:"username";s:3:"bob";s:7:"isAdmin";b:0;}
 ```
 
 If the application relies on this object for authorization decisions, change `b:0;` to
