@@ -28,6 +28,7 @@ This document is released under the [Creative Commons 4.0 License](https://creat
 - Aaron Williams
 - Alessia Michela Di Campi
 - Alexander Bas
+- Bala Thripura Akasam
 - Garth Boyd
 - Davide Danelon
 - Elie Saad
