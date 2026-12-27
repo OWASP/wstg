@@ -149,6 +149,7 @@ The following is the list of items to test during the assessment:
 | WSTG-APIT-10      | gRPC                                                                       |        |       |
 | WSTG-APIT-11      | Unsafe Consumption of APIs                                                 |        |       |
 | WSTG-APIT-12      | SOAP Web Services                                                          |        |       |
+| WSTG-APIT-13      | JSON-RPC and HTTP-Based MCP Endpoints                                      |        |       |
 | **WSTG-WASM**     | **WebAssembly Testing**                                                    |        |       |
 | WSTG-WASM-01      | WebAssembly Reconnaissance                                                 |        |       |
 | WSTG-WASM-02      | WebAssembly Static Analysis                                                |        |       |

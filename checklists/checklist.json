@@ -1462,6 +1462,18 @@
             "Determine whether faults and published metadata reveal internal information."
           ],
           "cre_ids": []
+        },
+        {
+          "name": "JSON-RPC and HTTP-Based MCP Endpoints",
+          "id": "WSTG-APIT-13",
+          "reference": "https://wstg.owasp.org/latest/16-API_Testing/13-JSON-RPC_and_MCP",
+          "objectives": [
+            "Identify JSON-RPC and MCP endpoints and recover the available methods.",
+            "Assess whether authentication and authorization are enforced for every method.",
+            "Determine how the endpoint handles malformed requests, unexpected versions, and batches.",
+            "Assess the transport controls of HTTP-based MCP servers, such as version handling, header validation, and origin checks."
+          ],
+          "cre_ids": []
         }
       ]
     },
