@@ -16,7 +16,7 @@ The following example shows a snippet of vulnerable code that allows an unvalida
 
 ```js
 var userposition=location.href.indexOf("user=");
-var user=location.href.substring(userposition+5);
+var user=decodeURIComponent(location.href.substring(userposition+5));
 document.getElementById("Welcome").innerHTML=" Hello, "+user;
 ```
 
@@ -24,7 +24,7 @@ The following example shows vulnerable code using the `document.write()` functio
 
 ```js
 var userposition=location.href.indexOf("user=");
-var user=location.href.substring(userposition+5);
+var user=decodeURIComponent(location.href.substring(userposition+5));
 document.write("<h1>Hello, " + user +"</h1>");
 ```
 
@@ -34,7 +34,7 @@ In both examples, this vulnerability can be exploited with an input such as:
 https://vulnerable.site/page.html?user=<img%20src='aaa'%20onerror=alert(1)>
 ```
 
-This input will add an image tag to the page that will execute arbitrary JavaScript code inserted by the malicious user in the HTML context.
+This input will add an image tag to the page that will execute arbitrary JavaScript code inserted by the malicious user in the HTML context. Current browsers percent-encode `<` and `>` in `location.href`, so the injection depends on the page decoding the value, as both examples do.
 
 ## Test Objectives
 
@@ -51,21 +51,22 @@ Consider the following HTML code and script:
 <script src="../js/jquery-3.7.1.js"></script>
 <script>
 function setMessage(){
-    var t=location.hash.slice(1);
-    $("div[id="+t+"]").text("The DOM is now loaded and can be manipulated.");
+    var t=decodeURIComponent(location.hash.slice(1));
+    $("#status").html("Selected: "+t);
 }
 $(setMessage);
 $(window).on("hashchange",setMessage);
 </script>
 <body>
     <script src="../js/embed.js"></script>
+    <p id="status"></p>
     <span><a href="#message" > Show Here</a><div id="message">Showing Message1</div></span>
     <span><a href="#message1" > Show Here</a><div id="message1">Showing Message2</div>
     <span><a href="#message2" > Show Here</a><div id="message2">Showing Message3</div>
 </body>
 ```
 
-It is possible to inject HTML code.
+It is possible to inject HTML code, for example with the fragment `#<img src=x onerror=alert(1)>`, because `html()` parses its argument as HTML. In jQuery versions before 1.9, building a selector from the same value, such as `$("div[id="+t+"]")`, has the same effect.
 
 ### Injection Without Script Execution
 

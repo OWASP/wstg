@@ -78,8 +78,8 @@ W3C recommendation on [Web Crypto API](https://www.w3.org/TR/WebCryptoAPI/) [rec
 
 ```javascript
 const dumpIndexedDB = dbName => {
-  const DB_VERSION = 1;
-  const req = indexedDB.open(dbName, DB_VERSION);
+  // Without a version, the database is opened at its current version
+  const req = indexedDB.open(dbName);
   req.onsuccess = function() {
     const db = req.result;
     const objectStoreNames = db.objectStoreNames || [];
