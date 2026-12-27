@@ -156,7 +156,7 @@
           "reference": "https://wstg.owasp.org/latest/06-Configuration_and_Deployment_Management/06-HTTP_Strict_Transport_Security",
           "objectives": [
             "Review the HSTS header, its directives, and their values for consistency with current best practice.",
-            "Confirm the site is protected against the first-request trust gap, either via preload or an otherwise hardened HTTP-to-HTTPS path.",
+            "Assess the first-request trust gap and whether a preloaded policy protects the domain.",
             "Confirm HSTS is applied consistently across the domain and relevant subdomains, and does not mask mixed-content issues."
           ],
           "cre_ids": []
