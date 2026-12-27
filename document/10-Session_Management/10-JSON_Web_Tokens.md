@@ -6,7 +6,7 @@
 
 ## Summary
 
-JSON Web Tokens (JWTs) are cryptographically signed JSON tokens, intended to share claims between systems. They are frequently used as authentication or session tokens, particularly on REST APIs.
+JSON Web Tokens (JWTs) carry JSON claims between systems. The claims can be protected by a JSON Web Signature (JWS), encrypted using JSON Web Encryption (JWE), or both in a nested JWT ([RFC 7519 §3](https://datatracker.ietf.org/doc/html/rfc7519#section-3)). They are frequently used as authentication or session tokens, particularly on REST APIs. The examples below focus on JWTs represented as JWS Compact Serialization.
 
 JWTs are a common source of vulnerabilities, both in how they are implemented in applications, and in the underlying libraries. As they are used for authentication, a vulnerability can easily result in a complete compromise of the application.
 
@@ -19,13 +19,15 @@ JWTs are a common source of vulnerabilities, both in how they are implemented in
 
 ### Overview
 
-JWTs are made up of three components:
+A JWT using JWS Compact Serialization is made up of three components:
 
 - The header
 - The payload (or body)
 - The signature
 
 Each component is base64url encoded ([RFC 7515 §2](https://datatracker.ietf.org/doc/html/rfc7515#section-2)), and they are separated by periods (`.`). This differs from standard base64 in two ways: `-` and `_` are used instead of `+` and `/`, and the trailing equals signs (`=`) are removed. A standard base64 decoder may need both changes reverted to decode the sections.
+
+A JWT using JWE Compact Serialization has five period-separated components: a protected header, an encrypted key, an initialization vector, ciphertext, and an authentication tag ([RFC 7516 §3.1](https://datatracker.ietf.org/doc/html/rfc7516#section-3.1)). Identify the serialization before attempting to decode the claims: base64url decoding the ciphertext does not reveal the plaintext claims.
 
 ### Analyse the Contents
 
@@ -64,7 +66,7 @@ The payload of the JWT contains the actual data. An example payload is shown bel
 }
 ```
 
-The payload is not usually encrypted, so review it to determine whether there is any sensitive or potentially inappropriate data included within it.
+The JWS payload is encoded rather than encrypted, so review it to determine whether there is any sensitive or potentially inappropriate data included within it.
 
 This JWT includes the username and administrative status of the user, as well as two standard claims (`iat` and `exp`). These claims are defined in [RFC 7519](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1), a brief summary of them is given in the table below:
 
@@ -77,7 +79,7 @@ This JWT includes the username and administrative status of the user, as well as
 
 #### Signature
 
-The signature is calculated using the algorithm defined in the JWT header, and then base64 encoded and appended to the token. Modifying any part of the JWT should cause the signature to be invalid, and the token to be rejected by the server.
+The JWS signature or message authentication code is calculated using the declared algorithm, then base64url encoded and appended to the token. The verifier must enforce its expected algorithm. Modifying the protected header or payload without producing a valid signature should cause the token to be rejected by the server.
 
 To read these three parts from a token, decode it with a JWT tool. Gori's JWT tab decodes a token as you paste it and keeps the claims editable for re-signing. `gori run jwt` prints the same decode:
 
@@ -397,6 +399,7 @@ If Service B trusts the IdP signature but omits `aud` validation, an attacker wi
 ## References
 
 - [RFC 7515 JSON Web Signature (JWS)](https://datatracker.ietf.org/doc/html/rfc7515)
+- [RFC 7516 JSON Web Encryption (JWE)](https://datatracker.ietf.org/doc/html/rfc7516)
 - [RFC 7519 JSON Web Token (JWT)](https://datatracker.ietf.org/doc/html/rfc7519)
 - [RFC 8725 JSON Web Token Best Current Practices](https://datatracker.ietf.org/doc/html/rfc8725)
 - [OWASP JSON Web Token Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html)
