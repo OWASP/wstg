@@ -262,18 +262,18 @@ APIs that accept structured payloads (such as JSON or XML) should enforce maximu
 In an agreed test window or staging environment, send a payload larger than the documented maximum request size using both a standard `Content-Length` request and a chunked request (which omits `Content-Length` and tests whether streaming reads are also capped):
 
 ```bash
-# Generate a 2 MB JSON payload
+# Generate a 2 MB JSON payload (adjust to exceed the documented limit)
 python3 -c 'print("{\"data\":\"" + "a" * 2_000_000 + "\"}")' > /tmp/large.json
 
 # Standard request with Content-Length
-curl -sS -w "\nHTTP %{http_code}\n" \
+curl -sS -w "\nHTTP %{http_code} Size:%{size_upload}\n" \
   -X POST -H "Authorization: Bearer <TOKEN>" \
   -H "Content-Type: application/json" \
   --data-binary @/tmp/large.json \
   https://api.example.com/v1/items
 
 # Chunked request without Content-Length (HTTP/1.1)
-curl --http1.1 -sS -w "\nHTTP %{http_code}\n" \
+curl --http1.1 -sS -w "\nHTTP %{http_code} Size:%{size_upload}\n" \
   -X POST -H "Authorization: Bearer <TOKEN>" \
   -H "Content-Type: application/json" \
   -H "Transfer-Encoding: chunked" \
@@ -281,7 +281,11 @@ curl --http1.1 -sS -w "\nHTTP %{http_code}\n" \
   https://api.example.com/v1/items
 ```
 
-Secure behavior rejects both requests early with `413 Content Too Large` ([RFC 9110 Section 15.5.14](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.14)) or closes the connection before reading the full body. Insecure behavior accepts chunked bodies past the limit, or returns `400` or `422` with a response body citing an inner field name or schema constraint, which indicates the server buffered and parsed the entire payload before applying the limit.
+Compare the status code, response body, and `Size` (`%{size_upload}`) reported by `curl` against the full payload size:
+
+- Both requests rejected with `413 Content Too Large` ([RFC 9110 Section 15.5.14](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.14)) or a closed connection well before the full payload is sent (for example, `Size:0` or a small buffer on a `Content-Length` check, or stopping near the configured limit on a chunked request): secure behavior, showing that the server rejected the body early.
+- Either request rejected with `413` after the full payload was uploaded: inconclusive. A `413` alone does not confirm pre-parse rejection, because an application can read and parse the entire body before returning `413`, while a reverse proxy or TCP buffer can also accept the full upload before rejecting it. Confirm with server logs, bytes-read or memory metrics, or direct origin testing.
+- Either request accepted past the limit, or `400`/`422` with a response body citing an inner field name or schema constraint: insecure behavior, indicating the server buffered and parsed the payload past the limit.
 
 #### Compressed Request Bodies
 
