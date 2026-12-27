@@ -129,7 +129,7 @@ so that `<foo>` won't be parsed as markup and will be considered as character da
 
 If a node is created in the following way:
 
-`<username><![CDATA[<$userName]]></username>`
+`<username><![CDATA[$userName]]></username>`
 
 the tester could try to inject the end CDATA string `]]>` in order to try to invalidate the XML document.
 
