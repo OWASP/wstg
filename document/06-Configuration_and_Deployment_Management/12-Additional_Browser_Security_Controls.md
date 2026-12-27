@@ -55,8 +55,8 @@ To inspect the security headers used by an application, employ the following met
 - Intercepting Proxies: Use tools such as Burp Suite to analyze server responses.
 - Command-line Tools: Execute a curl command to retrieve HTTP response headers: `curl -I https://example.com`
     - Sometimes the web application will redirect to a new page, in order to follow redirect use the following command:`curl -L -I https://example.com`
-    - Some Firewalls may block curl's default User-Agent and some TLS/SSL errors will also prevent it from returning the correct information, in this case you could try to use the following command:
-    `curl -I -L -k --user-agent "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36" https://example.com`
+    - If a firewall blocks the default User-Agent, try a different User-Agent while retaining certificate verification: `curl -I -L --user-agent "Mozilla/5.0" https://example.com`
+    - Investigate TLS certificate errors separately. For a trusted private CA, use `--cacert` with the appropriate CA certificate; see [curl TLS certificate verification](https://curl.se/docs/sslcerts.html). Avoid `-k` (`--insecure`), which disables certificate verification and can conceal a certificate problem.
 - Browser Developer Tools: Open developer tools (F12), navigate to the **Network** tab, select a request, and view the **Headers** section.
 
 ### Check Individual Headers Against Recommended Values
