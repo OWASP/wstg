@@ -35,7 +35,7 @@ def parse_error_line(line: str) -> Optional[Dict[str, str]]:
     Returns:
         Dictionary with error details or None if not an error line
     """
-    match = re.search(r':(\d+)(?::(\d+))?\s+error\s+(MD\d+/[\w\-]+)\s+(.+)$', line)
+    match = re.search(r':(\d+)(?::(\d+))?\s+error\s+(MD\d+(?:/[\w-]+)+)\s+(.+)$', line)
     if match:
         return {
             'line': match.group(1),
