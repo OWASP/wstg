@@ -86,7 +86,7 @@ If the server responds with 200, serves content over HTTP, or redirects to anoth
 
 ### Cookie Containing Session ID Sent over HTTP
 
-The Session ID Cookie must be transmitted over protected channels. If the cookie does not have the [Secure flag](../10-Session_Management/02-Cookies_Attributes.md) set, it is permitted for the application to transmit it unencrypted. Note below the setting of the cookie is done without the Secure flag, and the entire login process is performed in HTTP and not HTTPS.
+The Session ID Cookie must be transmitted over protected channels. If the cookie does not have the [Secure flag](../10-Session_Management/02-Cookies_Attributes.md) set, it is permitted for the application to transmit it unencrypted. Note below that the login is performed over HTTPS, but the cookie is set without the Secure flag, so the browser also sends it in a later request over HTTP.
 
 ```http
 https://secure.example.com/login
