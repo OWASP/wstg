@@ -142,6 +142,8 @@
 
 ### 8.13 [OpenID Connect Relying Party](08-Authentication/13-OpenID_Connect_Relying_Party.md)
 
+### 8.14 [Client Certificate Authentication](08-Authentication/14-Client_Certificate_Authentication.md)
+
 ## 9. [Authorization](09-Authorization/README.md)
 
 ### 9.1 [Directory Traversal and File Include](09-Authorization/01-Directory_Traversal_File_Include.md)

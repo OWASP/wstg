@@ -25,3 +25,5 @@
 8.12 [Passkeys and WebAuthn](12-Passkeys_and_WebAuthn.md)
 
 8.13 [OpenID Connect Relying Party](13-OpenID_Connect_Relying_Party.md)
+
+8.14 [Client Certificate Authentication](14-Client_Certificate_Authentication.md)
