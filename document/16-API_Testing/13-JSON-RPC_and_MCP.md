@@ -54,6 +54,7 @@ Because one endpoint serves every method, access control has to be applied per m
 - Call each method without credentials, with an expired token, and with a token of a low-privileged user.
 - Change object identifiers in `params` to test object level authorization, as described in [Broken Object Level Authorization](02-Broken_Object_Level_Authorization.md). Call administrative or internal methods as a normal user, as described in [Broken Function Level Authorization](04-Broken_Function_Level_Authorization.md).
 - Supply parameters the client never sets, such as `role` or `owner_id`, to test mass assignment, as described in [Mass Assignment](07-Mass_Assignment.md).
+- Some servers map the `method` string directly to a class and a function. Every public function of the service layer is then callable, including functions that only the web pages should use, and the checks in the web controller do not run. When a known method has a structured name, such as `app.users.getUser`, try the other functions of the same service. Check whether a function takes from `params` a value that the web page takes from the session. In [CVE-2026-76647](https://vokecyber.com/research/leantime-jsonrpc-editown-account-takeover), for example, the web page for editing a profile took the user identifier from the session, but the same function accepted any identifier over JSON-RPC. Any signed-in user could then reset the password of another user.
 - Where a method fetches a URL that the caller supplies, test for [Server-Side Request Forgery](../11-Injection/23-Server-Side_Request_Forgery.md).
 
 ### Malformed Requests and Version Handling
@@ -87,6 +88,7 @@ Identify the protocol version first, because the checks that apply depend on it.
 ## Remediation
 
 - Enforce authentication and authorization for every method and every object a request refers to, not only for the endpoint as a whole.
+- Expose methods through an explicit allowlist. Do not map the `method` string to any public class or function.
 - Validate each request against the protocol: require `jsonrpc` to be `"2.0"`, check parameter names and types, and return the standard error codes. Keep error messages generic and do not place internal details in the `error` object.
 - Cap the number of requests in a batch and the total work it can trigger, and apply rate limits per operation rather than per HTTP request.
 - For HTTP-based MCP servers, validate the `Origin` header, bind the server to `localhost` when it is only for local use, require and check the standard request headers on versions that define them, and follow the [MCP security best practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices).
