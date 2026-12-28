@@ -89,6 +89,7 @@ Identify the protocol version first, because the checks that apply depend on it.
 
 - Enforce authentication and authorization for every method and every object a request refers to, not only for the endpoint as a whole.
 - Expose methods through an explicit allowlist. Do not map the `method` string to any public class or function.
+- Take the identity of the caller from the authenticated session or token, not from `params`. Enforce authorization in the dispatcher or the service layer, because checks in a web controller do not run for RPC calls.
 - Validate each request against the protocol: require `jsonrpc` to be `"2.0"`, check parameter names and types, and return the standard error codes. Keep error messages generic and do not place internal details in the `error` object.
 - Cap the number of requests in a batch and the total work it can trigger, and apply rate limits per operation rather than per HTTP request.
 - For HTTP-based MCP servers, validate the `Origin` header, bind the server to `localhost` when it is only for local use, require and check the standard request headers on versions that define them, and follow the [MCP security best practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices).
