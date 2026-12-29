@@ -15,6 +15,9 @@ from pathlib import Path
 from prepare_site import CHANNELS as _CHANNELS, CURRENT_STABLE
 
 WEBSITE = Path(__file__).resolve().parents[1]
+FRONT_MATTER_RE = re.compile(r"\A---\r?\n.*?\r?\n---[ \t]*\r?\n?", re.DOTALL)
+
+
 def _channels() -> dict:
     out = {}
     for c in _CHANNELS:
@@ -162,6 +165,29 @@ def generate_llms_txt() -> str:
     return "\n".join(lines)
 
 
+def strip_front_matter(text: str) -> str:
+    """Remove a leading Jekyll front matter block."""
+    return FRONT_MATTER_RE.sub("", text, count=1)
+
+
+def section_markdown_files(section_dir: Path) -> list[Path]:
+    """Section landing page first, then the remaining chapters in path order."""
+    pages = sorted(
+        section_dir.rglob("*.md"),
+        key=lambda path: path.relative_to(section_dir).as_posix(),
+    )
+    landing: list[Path] = []
+    chapters: list[Path] = []
+    for md_file in pages:
+        if md_file.name == "README.md" and (md_file.parent / "index.md").is_file():
+            continue
+        if md_file.parent == section_dir and md_file.name in ("index.md", "README.md"):
+            landing.append(md_file)
+        else:
+            chapters.append(md_file)
+    return landing + chapters
+
+
 def generate_llms_full_txt(channel_key: str = "latest") -> str:
     """Generate comprehensive markdown concatenation."""
     channel_dir = WEBSITE / channel_key
@@ -176,33 +202,24 @@ def generate_llms_full_txt(channel_key: str = "latest") -> str:
     ]
 
     for section_dir in sorted(channel_dir.iterdir()):
-        if not section_dir.is_dir() or section_dir.name.startswith("_"):
+        if not section_dir.is_dir() or not re.match(r"^\d+-", section_dir.name):
+            continue
+
+        files = section_markdown_files(section_dir)
+        if not files:
             continue
 
         section_name = section_name_for(section_dir.name)
         lines.append(f"## {section_name}")
         lines.append("")
 
-        # Add section index if it exists
-        index_file = section_dir / "index.md"
-        if not index_file.is_file():
-            index_file = section_dir / "README.md"
+        for md_file in files:
+            text = strip_front_matter(md_file.read_text(encoding="utf-8")).strip()
+            if text:
+                lines.append(text)
+                lines.append("")
 
-        if index_file.is_file():
-            text = index_file.read_text(encoding="utf-8")
-            # Remove front matter
-            if text.startswith("---"):
-                _, _, text = text.split("---", 2)
-            lines.append(text.strip())
-            lines.append("")
-
-    # Check size and truncate if needed (target: < 500 KB)
-    content = "\n".join(lines)
-    if len(content) > 500000:
-        # Keep only first N sections
-        content = content[:480000] + "\n\n[... content truncated for LLM context size ...]"
-
-    return content
+    return "\n".join(lines).rstrip() + "\n"
 
 
 def main() -> None:
