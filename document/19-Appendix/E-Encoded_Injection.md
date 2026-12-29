@@ -81,19 +81,21 @@ The above uses HTML entities to construct the injection string. HTML entity enco
 
 ### Hex Encoding
 
-Hex, short for Hexadecimal, is a base 16 numbering system, meaning it has 16 different values from `0` to `9` and `A` to `F` to represent various characters. Hex encoding is another form of obfuscation that is sometimes used to bypass input validation filters. For instance, the hex-encoded version of the string `<IMG SRC=javascript:alert('XSS')>` is
+Hex, short for Hexadecimal, is a base 16 numbering system, meaning it has 16 different values from `0` to `9` and `A` to `F` to represent various characters. Hex encoding is another form of obfuscation that is sometimes used to bypass input validation filters. For instance, the hex-encoded version of the string `<a href=javascript:alert('XSS')>Link</a>` is
 
 ``` html
-<IMG SRC=%6A%61%76%61%73%63%72%69%70%74%3A%61%6C%65%72%74%28%27%58%53%53%27%29>
+<a href=%6A%61%76%61%73%63%72%69%70%74%3A%61%6C%65%72%74%28%27%58%53%53%27%29>Link</a>
 ```
 
 This form only works if the application percent-decodes the value before writing it to the page. Browsers don't decode percent encoding when they look for the URL scheme, so they treat the encoded string as a relative URL instead of a `javascript:` URL.
 
-A variation that uses HTML character references is given below. The HTML parser decodes these before the URL is read, so it doesn't depend on the application decoding the value. Use it also when `%` is being filtered:
+A variation that uses HTML character references is given below. The HTML parser decodes these before the URL is read, so it doesn't depend on the application decoding the value. Use it also when `%` is being filtered. The script runs when the link is selected:
 
 ``` html
-<IMG SRC=&#x6A&#x61&#x76&#x61&#x73&#x63&#x72&#x69&#x70&#x74&#x3A&#x61&#x6C&#x65&#x72&#x74&#x28&#x27&#x58&#x53&#x53&#x27&#x29>
+<a href=&#x6A&#x61&#x76&#x61&#x73&#x63&#x72&#x69&#x70&#x74&#x3A&#x61&#x6C&#x65&#x72&#x74&#x28&#x27&#x58&#x53&#x53&#x27&#x29>Link</a>
 ```
+
+Older references often show these payloads in `<IMG SRC=...>`. Current browsers don't run `javascript:` URLs in an image source, so that form only applies to very old browsers.
 
 There are other encoding schemes, such as Base64 and Octal, that may be used for obfuscation. Not every encoding scheme works every time, but a bit of trial and error coupled with intelligent manipulations can reveal the loophole in a weakly built input validation filter.
 
