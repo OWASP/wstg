@@ -6,7 +6,7 @@
 
 ## Summary
 
-APIs rely on stateless authentication mechanisms (JSON Web Tokens, OAuth 2.0 flows, API keys, and bearer tokens) to verify callers before granting access. Each mechanism introduces API-specific weaknesses that differ from traditional session-based web application authentication. An API key transmitted in a URL query string leaks into server logs and proxy caches. A bearer token that is never revoked allows indefinite access after credential compromise. An API key issued for a staging environment that is also accepted in production extends the impact of any key leak.
+APIs rely on stateless authentication mechanisms (JSON Web Tokens, OAuth 2.0 flows, API keys, bearer tokens, and signed requests) to verify callers before granting access. Each mechanism introduces API-specific weaknesses that differ from traditional session-based web application authentication. An API key transmitted in a URL query string leaks into server logs and proxy caches. A bearer token that is never revoked allows indefinite access after credential compromise. An API key issued for a staging environment that is also accepted in production extends the impact of any key leak.
 
 This article covers testing procedures for authentication weaknesses specific to API contexts. For general authentication mechanism testing, see [section 8](../08-Authentication/README.md). For JWT structure, signature, claim validation, and header parameter injection (`kid`, `jku`, `x5u`) testing, see [JSON Web Tokens (WSTG-SESS-10)](../10-Session_Management/10-JSON_Web_Tokens.md). For OAuth 2.0 grant types and token leakage, see [OAuth Weaknesses (WSTG-ATHZ-05)](../09-Authorization/05-OAuth_Weaknesses.md), and for authorization server tests including redirect URI validation, PKCE downgrade, and token lifetime, see [OAuth Authorization Server Weaknesses](../09-Authorization/05.1-OAuth_Authorization_Server_Weaknesses.md). For MFA bypass testing, see [Multi-Factor Authentication (WSTG-ATHN-10)](../08-Authentication/10-Multi-Factor_Authentication.md).
 
@@ -18,6 +18,7 @@ This article covers testing procedures for authentication weaknesses specific to
 - Evaluate whether APIs that accept session cookies enforce CSRF defenses.
 - Test whether authentication is enforced for every HTTP method on an endpoint.
 - Confirm that OAuth token endpoints enforce rate limiting.
+- Determine whether signed requests are bound to the method, URL, and body that the server acts on.
 
 ## How to Test
 
@@ -179,6 +180,55 @@ Insecure behavior: the old token continues to work after a password change.
 
 Test refresh token reuse as described in [OAuth Authorization Server Weaknesses](../09-Authorization/05.1-OAuth_Authorization_Server_Weaknesses.md#test-refresh-token-lifetime-validation). When judging the result for API clients, apply RFC 9700 section 4.14.2: reuse is a finding when the client is public (SPA, native app) and the refresh token is neither rotated nor sender-constrained. Confidential clients, such as machine-to-machine integrations that authenticate to the token endpoint, may legitimately reuse refresh tokens.
 
+### Test HTTP Message Signatures
+
+Some APIs identify the caller by a signature over the request, instead of or in addition to a bearer credential. [RFC 9421](https://datatracker.ietf.org/doc/html/rfc9421) defines the format. The `Signature-Input` header lists the parts of the request that the caller signed, and the `Signature` header carries the result:
+
+```http
+POST /v1/transfers HTTP/1.1
+Host: api.example.com
+Content-Type: application/json
+Content-Digest: sha-256=:<digest of the body>:
+Signature-Input: sig1=("@method" "@target-uri" "content-digest");created=1798500000;expires=1798500060;keyid="client-a"
+Signature: sig1=:<signature>:
+
+{"to": "tester-account", "amount": 1}
+```
+
+The signature protects only the listed parts, and the list arrives in the request itself. A server that checks the signature value, but not the list, lets the sender decide what is protected. Use your own test key and tester-owned objects for the tests below.
+
+#### 1. Missing Signature
+
+Remove `Signature` and `Signature-Input` together, then remove each one alone. Insecure behavior: the server processes any of these requests as coming from the signer.
+
+#### 2. Changed Method, URL, or Body
+
+Capture a valid signed request. Keep both signature headers, change one part, and send the request before it expires:
+
+- Change the method, the path, and the query string, one at a time.
+- Change the body and leave `Content-Digest` as it was. A signature over `content-digest` protects the body only if the server also compares the digest with the body it received.
+- Change the body and update `Content-Digest` to match. This succeeds when the signature does not cover `content-digest`.
+
+Insecure behavior: the server acts on the changed request.
+
+#### 3. Missing Coverage
+
+Sign a request with your test key, but leave parts out of the list. Start with an empty list, `sig1=();created=<now>;keyid="client-a"`, then leave out `@method`, `@target-uri`, and `content-digest`, one at a time. All these signatures are cryptographically valid.
+
+Insecure behavior: the server accepts a request whose signature does not cover the method, the URL, or the body. Anyone who obtains one such signature can attach it to a different request. See [RFC 9421 section 7.2.1](https://datatracker.ietf.org/doc/html/rfc9421#section-7.2.1).
+
+#### 4. Replay and Expiry
+
+Send the same signed request twice, send it again after the `expires` time, and send a newly signed request with a `created` time far in the past. If the API uses the `nonce` parameter, send two requests with the same nonce.
+
+Insecure behavior: the server accepts an expired or old signature, or repeats a state-changing action for the same signed request.
+
+#### 5. Key and Identity Mismatch
+
+Sign a request with the key of tester account A, and name tester account B in the parts of the request that identify the caller, such as a client ID header or an account field. Also send a request signed with a key that was removed or rotated.
+
+Insecure behavior: the server takes the identity from the request instead of from the key that verified the signature, or still accepts the old key.
+
 ### Test Session Cookie Acceptance
 
 Some APIs accept both bearer tokens and session cookies. Accepting cookies is not a weakness by itself, but browsers send cookies automatically, so cookie-authenticated API requests need CSRF defenses.
@@ -225,6 +275,7 @@ Insecure behavior: all 50 requests return the same error response (such as `401`
 - [OAuth Authorization Server Weaknesses](../09-Authorization/05.1-OAuth_Authorization_Server_Weaknesses.md)
 - [Multi-Factor Authentication (MFA) (WSTG-ATHN-10)](../08-Authentication/10-Multi-Factor_Authentication.md)
 - [Weak Lock Out Mechanism (WSTG-ATHN-02)](../08-Authentication/02-Weak_Lock_Out_Mechanism.md)
+- [Inbound Webhooks (WSTG-APIT-09)](09-Inbound_Webhooks.md)
 - [Cross Site Request Forgery (WSTG-SESS-05)](../10-Session_Management/05-Cross_Site_Request_Forgery.md)
 - [HTTP Methods (WSTG-CONF-05)](../06-Configuration_and_Deployment_Management/05-HTTP_Methods.md)
 - [API Reconnaissance (WSTG-APIT-01)](01-Reconnaissance.md)
@@ -235,6 +286,7 @@ Insecure behavior: all 50 requests return the same error response (such as `401`
 - Set appropriate token lifetimes. Invalidate refresh tokens and session-backed tokens on logout, password change, and privilege change. For public clients, rotate refresh tokens or sender-constrain them, and revoke the token family on reuse detection.
 - Enforce token scope at the resource server. Reject token requests that exceed the authorized scope.
 - Apply authentication to every route regardless of HTTP method, and deny by default.
+- For signed requests, decide on the server which parts must be covered (at least the method, the target URI, and `content-digest` when there is a body), and reject signatures that leave any of them out. Compare `Content-Digest` with the received body, limit the age of signatures, and take the caller's identity from the verified key.
 - If session cookies are accepted by the API, ensure CSRF defenses (`SameSite`, CSRF token, `Origin` check) are in place.
 - Rate limit authentication and token endpoints, and apply lockout controls as described in [Weak Lock Out Mechanism (WSTG-ATHN-02)](../08-Authentication/02-Weak_Lock_Out_Mechanism.md).
 - For JWT header parameter hardening (`kid`, `jku`, `x5u` allowlisting, algorithm pinning), see [JSON Web Tokens (WSTG-SESS-10)](../10-Session_Management/10-JSON_Web_Tokens.md).
@@ -261,6 +313,8 @@ Insecure behavior: all 50 requests return the same error response (such as `401`
 - [RFC 6749: The OAuth 2.0 Authorization Framework](https://datatracker.ietf.org/doc/html/rfc6749)
 - [RFC 6750: The OAuth 2.0 Authorization Framework - Bearer Token Usage](https://datatracker.ietf.org/doc/html/rfc6750)
 - [RFC 9110: HTTP Semantics](https://datatracker.ietf.org/doc/html/rfc9110)
+- [RFC 9421: HTTP Message Signatures](https://datatracker.ietf.org/doc/html/rfc9421)
+- [RFC 9530: Digest Fields](https://datatracker.ietf.org/doc/html/rfc9530)
 - [RFC 9700: Best Current Practice for OAuth 2.0 Security](https://datatracker.ietf.org/doc/html/rfc9700)
 - [RFC 6750 section 2.3: URI Query Parameter](https://datatracker.ietf.org/doc/html/rfc6750#section-2.3)
 - [CWE-287: Improper Authentication](https://cwe.mitre.org/data/definitions/287.html)
@@ -268,6 +322,7 @@ Insecure behavior: all 50 requests return the same error response (such as `401`
 - [CWE-307: Improper Restriction of Excessive Authentication Attempts](https://cwe.mitre.org/data/definitions/307.html)
 - [CWE-345: Insufficient Verification of Data Authenticity](https://cwe.mitre.org/data/definitions/345.html)
 - [CWE-346: Origin Validation Error](https://cwe.mitre.org/data/definitions/346.html)
+- [CWE-347: Improper Verification of Cryptographic Signature](https://cwe.mitre.org/data/definitions/347.html)
 - [CWE-352: Cross-Site Request Forgery (CSRF)](https://cwe.mitre.org/data/definitions/352.html)
 - [CWE-522: Insufficiently Protected Credentials](https://cwe.mitre.org/data/definitions/522.html)
 - [CWE-798: Use of Hard-coded Credentials](https://cwe.mitre.org/data/definitions/798.html)
