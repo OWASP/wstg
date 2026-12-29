@@ -199,7 +199,9 @@ The signature protects only the listed parts, and the list arrives in the reques
 
 #### 1. Missing Signature
 
-Remove `Signature` and `Signature-Input` together, then remove each one alone. Insecure behavior: the server processes any of these requests as coming from the signer.
+Check first how the endpoint is meant to authenticate callers. If it requires a signature in addition to another credential, such as a bearer token, keep that credential in the request. If it accepts either one, remove the other credential, because it identifies the caller on its own.
+
+Remove `Signature` and `Signature-Input` together, then remove each one alone. Insecure behavior: the server still processes any of these requests as authenticated.
 
 #### 2. Changed Method, URL, or Body
 
@@ -207,7 +209,8 @@ Capture a valid signed request. Keep both signature headers, change one part, an
 
 - Change the method, the path, and the query string, one at a time.
 - Change the body and leave `Content-Digest` as it was. A signature over `content-digest` protects the body only if the server also compares the digest with the body it received.
-- Change the body and update `Content-Digest` to match. This succeeds when the signature does not cover `content-digest`.
+- Change the body and update `Content-Digest` to match. Anyone can calculate a matching digest, so it proves nothing about the sender unless the signature covers `content-digest`. If it does, the signature no longer verifies. If it does not, the server should reject the request for missing coverage.
+- Change any header that the endpoint relies on, such as `Content-Type` when it selects the body parser.
 
 Insecure behavior: the server acts on the changed request.
 
@@ -215,19 +218,19 @@ Insecure behavior: the server acts on the changed request.
 
 Sign a request with your test key, but leave parts out of the list. Start with an empty list, `sig1=();created=<now>;keyid="client-a"`, then leave out `@method`, `@target-uri`, and `content-digest`, one at a time. All these signatures are cryptographically valid.
 
-Insecure behavior: the server accepts a request whose signature does not cover the method, the URL, or the body. Anyone who obtains one such signature can attach it to a different request. See [RFC 9421 section 7.2.1](https://datatracker.ietf.org/doc/html/rfc9421#section-7.2.1).
+Insecure behavior: the server accepts a request whose signature does not cover the method, the URL, or the body. Anyone who obtains such a request can change the parts that were left out, and the signature still verifies. A signature over an empty list protects no part of the request, so it can be attached to any other request until the server rejects it as expired or already used. See RFC 9421 sections [7.2.1](https://datatracker.ietf.org/doc/html/rfc9421#section-7.2.1) and [7.2.2](https://datatracker.ietf.org/doc/html/rfc9421#section-7.2.2).
 
 #### 4. Replay and Expiry
 
 Send the same signed request twice, send it again after the `expires` time, and send a newly signed request with a `created` time far in the past. If the API uses the `nonce` parameter, send two requests with the same nonce.
 
-Insecure behavior: the server accepts an expired or old signature, or repeats a state-changing action for the same signed request.
+Insecure behavior: the server accepts an expired or old signature, accepts the same nonce twice, or repeats a state-changing action for the same signed request.
 
 #### 5. Key and Identity Mismatch
 
-Sign a request with the key of tester account A, and name tester account B in the parts of the request that identify the caller, such as a client ID header or an account field. Also send a request signed with a key that was removed or rotated.
+Sign a request with the key of tester account A, and name tester account B in the parts of the request that identify the caller, such as a client ID header or an account field. Also send a request signed with a revoked key, and one signed with a rotated key after its overlap period has ended.
 
-Insecure behavior: the server takes the identity from the request instead of from the key that verified the signature, or still accepts the old key.
+Insecure behavior: the server takes the identity from the request instead of from the key that verified the signature, or accepts a key that it should no longer trust. Accepting the previous key during a defined overlap period is expected.
 
 ### Test Session Cookie Acceptance
 
@@ -286,7 +289,8 @@ Insecure behavior: all 50 requests return the same error response (such as `401`
 - Set appropriate token lifetimes. Invalidate refresh tokens and session-backed tokens on logout, password change, and privilege change. For public clients, rotate refresh tokens or sender-constrain them, and revoke the token family on reuse detection.
 - Enforce token scope at the resource server. Reject token requests that exceed the authorized scope.
 - Apply authentication to every route regardless of HTTP method, and deny by default.
-- For signed requests, decide on the server which parts must be covered (at least the method, the target URI, and `content-digest` when there is a body), and reject signatures that leave any of them out. Compare `Content-Digest` with the received body, limit the age of signatures, and take the caller's identity from the verified key.
+- For signed requests, decide on the server which parts must be covered, and reject signatures that leave any of them out. Require at least the method, the target URI, and `content-digest` when there is a body. Also require any header that the endpoint relies on, such as `Content-Type` when it selects the body parser, unless the endpoint accepts only one fixed value for it. Compare `Content-Digest` with the received body, and take the caller's identity from the verified key.
+- Limit the age of signatures. This does not stop a replay while the signature is still valid, so for state-changing requests also require a `nonce` and reject reuse with an atomic check, or make the operation idempotent.
 - If session cookies are accepted by the API, ensure CSRF defenses (`SameSite`, CSRF token, `Origin` check) are in place.
 - Rate limit authentication and token endpoints, and apply lockout controls as described in [Weak Lock Out Mechanism (WSTG-ATHN-02)](../08-Authentication/02-Weak_Lock_Out_Mechanism.md).
 - For JWT header parameter hardening (`kid`, `jku`, `x5u` allowlisting, algorithm pinning), see [JSON Web Tokens (WSTG-SESS-10)](../10-Session_Management/10-JSON_Web_Tokens.md).
