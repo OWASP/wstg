@@ -55,7 +55,7 @@ Potentially producing client-side output such as:
 
 ```html
 [...]
-<link src="https://www.attacker.com/link" />
+<link href="https://www.attacker.com/link" />
 [...]
 ```
 
@@ -75,7 +75,7 @@ The following will be served from the web cache, when a victim visits the vulner
 
 ```html
 [...]
-<link src="https://www.attacker.com/link" />
+<link href="https://www.attacker.com/link" />
 [...]
 ```
 
@@ -87,7 +87,7 @@ The example below shows a password reset link that is generated in PHP using the
 
 ```php
 $reset_url = "https://" . $_SERVER['HTTP_HOST'] . "/reset.php?token=" .$token;
-send_reset_email($email,$rset_url);
+send_reset_email($email,$reset_url);
 ```
 
 By making an HTTP request to the password reset page with a tampered Host header, you can modify where the URL points:
