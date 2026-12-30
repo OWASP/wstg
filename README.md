@@ -37,6 +37,7 @@ For the last stable release, [check release 4.2](https://github.com/OWASP/wstg/r
 - [How To Reference WSTG Scenarios](#how-to-reference-wstg-scenarios)
     - [Linking](#linking)
 - [Contributions, Feature Requests, and Feedback](#contributions-feature-requests-and-feedback)
+    - [Contributor Recognition](#contributor-recognition)
 - [Chat With Us](#chat-with-us)
 - [Project Leaders](#project-leaders)
 - [Core Team](#core-team)
