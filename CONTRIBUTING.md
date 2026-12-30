@@ -8,11 +8,16 @@ Here are some ways you can make a helpful contribution. The [Open Source Guide f
 - [Become a Reviewer or Editor](#become-a-reviewer-or-editor)
     - [Technical Review](#technical-review)
     - [Editorial Review](#editorial-review)
+    - [Translation](#translation)
 - [How to Open an Issue](#how-to-open-an-issue)
 - [How to Submit a Pull Request](#how-to-submit-a-pull-request)
 - [How to Set Up Your Contributor Environment](#how-to-set-up-your-contributor-environment)
+    - [Using Visual Studio Code](#using-visual-studio-code)
+    - [Using Other Editors](#using-other-editors)
     - [Optional CLI Checks Using npx](#optional-cli-checks-using-npx)
 - [Contributing with GitHub Dev Environments](#contributing-with-github-dev-environments)
+    - [Using github.dev](#using-githubdev)
+    - [Using GitHub Codespaces](#using-github-codespaces)
 
 ## Become an Author
 
