@@ -53,15 +53,14 @@ The following example shows the Authorization Code grant with PKCE.
 ```http
 POST /oauth/token HTTP/1.1
 Host: as.example.com
+Content-Type: application/x-www-form-urlencoded
 [...]
 
-{
-  "client_id":"example-client",
-  "code_verifier":"example",
-  "grant_type":"authorization_code",
-  "code":"example",
-  "redirect_uri":"https://client.example.com"
-}
+grant_type=authorization_code
+    &client_id=example-client
+    &code_verifier=example
+    &code=example
+    &redirect_uri=https%3A%2F%2Fclient.example.com
 ```
 
 The values for the `grant_type` parameter and the grant type they indicate are:
@@ -137,8 +136,10 @@ If you know the `client_id` and `client_secret`, it is possible to obtain a toke
 ```bash
 $ curl --request POST \
   --url https://as.example.com/oauth/token \
-  --header 'content-type: application/json' \
-  --data '{"client_id":"<some_client_id>","client_secret":"<some_client_secret>","grant_type":"client_credentials"}' --proxy https://localhost:8080/ -k
+  --data 'grant_type=client_credentials' \
+  --data-urlencode 'client_id=<some_client_id>' \
+  --data-urlencode 'client_secret=<some_client_secret>' \
+  --proxy http://localhost:8080/ -k
 ```
 
 ### Credential Leakage
