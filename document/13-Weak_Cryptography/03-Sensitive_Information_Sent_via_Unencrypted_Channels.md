@@ -131,11 +131,16 @@ Use one of the following techniques to search for sensitive information.
 
 Check if a password or encryption key is hardcoded in the source code or configuration files.
 
-`grep -r -E "Pass | password | pwd |user | guest| admin | encry | key | decrypt | sharekey " ./PathToSearch/`
+```bash
+grep -r -i -E "pass|pwd|user|guest|admin|crypt|key" ./PathToSearch/
+```
 
-Check if logs or source code contain phone number, email address, ID or any other PII. Change the regular expression based on the format of the PII.
+Check if logs or source code contain phone number, email address, ID or any other PII. Change the regular expression based on the format of the PII. For example, to find email addresses and US phone numbers:
 
-`grep -r " {2\}[0-9]\{6\} "  ./PathToSearch/`
+```bash
+grep -r -E "[[:alnum:]._%+-]+@[[:alnum:].-]+\.[[:alpha:]]{2,}" ./PathToSearch/
+grep -r -E "\(?[0-9]{3}\)?[-. ][0-9]{3}[-. ][0-9]{4}" ./PathToSearch/
+```
 
 ## Remediation
 
