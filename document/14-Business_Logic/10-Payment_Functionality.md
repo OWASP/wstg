@@ -292,6 +292,35 @@ Merchants normally have to pay fees for every transaction processed, which are t
 
 This issue is rarely exploitable on e-commerce sites, as the price of the cheapest item is usually high enough to prevent it. However, if the site allows customers to make payments with arbitrary amounts (such as donations), check that it enforces a sensible minimum value.
 
+### Rounding and Precision Errors
+
+Applications round amounts when they convert currencies, calculate fees, or split a total between items. If the rounding favors the customer, each operation can gain part of the smallest currency unit, and repeating the operation adds up those gains. The same can happen when two components, such as a wallet and a payment gateway, round the same amount differently.
+
+Identify the functions that calculate an amount, then test each one with small values. For example, convert the smallest amount that the application accepts:
+
+```http
+POST /api/wallet/convert HTTP/1.1
+Host: example.org
+Content-Type: application/x-www-form-urlencoded
+
+from=USD&to=EUR&amount=0.01
+```
+
+At a rate of 1.25 USD to 1 EUR, 0.01 USD is worth 0.008 EUR. If the application credits 0.01 EUR, 100 of these requests turn 1.00 USD into 1.00 EUR, which converts back to 1.25 USD at the same rate.
+
+If the smallest amount gives no gain, try slightly larger amounts whose exact result would be rounded up. Test both directions, and also test requests that specify the amount to receive instead of the amount to pay.
+
+Also test the following cases:
+
+- Fees: split one transfer into many small ones. A 1% fee on 0.49 USD is 0.0049 USD, which the application may round down to zero.
+- Partial refunds: refund the items of an order one at a time. If three equally priced items cost 20.00 USD in total after a discount, three refunds of 6.67 USD return 20.01 USD. See also [Refunds and Partial Captures](#refunds-and-partial-captures).
+- Extra decimal places: send an amount such as `0.019`. If one component truncates it and another rounds it, the application may charge 0.01 USD and credit 0.02 USD.
+- Currencies without two decimal places: some payment APIs take the amount as an integer in the smallest unit of the currency, so `500` means 5.00 USD but 500 JPY, because JPY is a [zero-decimal currency](https://docs.stripe.com/currencies#zero-decimal). If the application supports such a currency, check that the amounts shown, charged, credited, and refunded all match.
+
+Compare the final balances with the exact calculation. Do not rely only on the responses. Repeat the operation until the difference is larger than one unit, which takes about ten conversions in the example above. This also rules out an application that only rounds the displayed balance.
+
+A difference of one unit in a single operation is often normal. Report it if repeating the operation gives a real gain after fees, minimum amounts, and usage limits. Report a larger difference, such as an amount that is 100 times too high, even if it happens only once.
+
 ### Refunds and Partial Captures
 
 If the application allows refunds, cancellations or partial captures, test whether it is possible to:
@@ -475,6 +504,13 @@ A single unexpected response is not proof of a race. Repeat the burst several ti
 - Handle all pricing related information on server-side:
     - The only things included in client-side requests should be item IDs and quantities.
 - Implement appropriate input validation and business logic constraints (such as checking for negative item numbers or values).
+- Prevent gains from rounding:
+    - Use integers in the smallest currency unit or a decimal type for amounts, not binary floating point.
+    - Reject amounts with more decimal places than the currency supports, and make sure that every component uses the same rounded amount.
+    - When converting, round amounts credited to the customer down and amounts debited from the customer up.
+    - Round percentage fees up, or set a minimum transfer amount that is high enough to make splitting a transfer pointless.
+    - Use the number of decimal places that the payment provider defines for each currency, rather than assuming two.
+    - Limit the sum of all refunds for an order to the amount paid.
 - Ensure that application payment flow is robust and that steps can't be performed out of sequence.
 - Confirm the payment status with the payment provider server-to-server before fulfilling an order, and do not rely on browser redirects or client-side events.
 - Bind any 3-D Secure or wallet authentication result to the order, amount and currency it was issued for, and reject reuse.
@@ -508,8 +544,11 @@ A single unexpected response is not proof of a race. Repeat the burst several ti
 - [EMVCo: EMV 3-D Secure](https://www.emvco.com/emv-technologies/3-d-secure/)
 - [PCI SSC: Payment Page Security and Preventing E-Skimming](https://blog.pcisecuritystandards.org/new-information-supplement-payment-page-security-and-preventing-e-skimming)
 - [Stripe: Receive Stripe events in your webhook endpoint](https://docs.stripe.com/webhooks)
+- [Stripe: Supported currencies](https://docs.stripe.com/currencies)
 - [Visa Processing E-Commerce Payments guidance](https://web.archive.org/web/2023/https://www.visa.co.uk/dam/VCOM/regional/ve/unitedkingdom/PDF/risk/processing-e-commerce-payments-guide-73-17337.pdf)
 - [PortSwigger Research: Smashing the state machine: the true potential of web race conditions](https://portswigger.net/research/smashing-the-state-machine)
 - [PortSwigger Web Security Academy: Race conditions](https://portswigger.net/web-security/race-conditions)
 - [CWE-362: Concurrent Execution using Shared Resource with Improper Synchronization](https://cwe.mitre.org/data/definitions/362.html)
 - [CWE-367: Time-of-check Time-of-use (TOCTOU) Race Condition](https://cwe.mitre.org/data/definitions/367.html)
+- [CWE-1339: Insufficient Precision or Accuracy of a Real Number](https://cwe.mitre.org/data/definitions/1339.html)
+- [NCC Group: Common Security Issues in Financially-Oriented Web Applications](https://soroush.me/downloadable/common-security-issues-in-financially-orientated-web-applications.pdf)
