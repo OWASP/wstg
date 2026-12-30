@@ -480,8 +480,11 @@ def is_removed_placeholder_document(content: str) -> bool:
     return last_meaningful_line == "This content has been removed"
 
 
-def _nonblank_lines_in_objectives_section(content: str) -> list[str]:
-    """Lines under ``## Test Objectives`` until the next ``## `` heading; skips blank lines."""
+_OBJECTIVE_LIST_ITEM_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(.*)$")
+
+
+def _objectives_section_lines(content: str) -> list[str]:
+    """Raw lines under ``## Test Objectives`` until the next ``## `` heading."""
     lines = content.splitlines()
     i = 0
     while i < len(lines):
@@ -497,35 +500,58 @@ def _nonblank_lines_in_objectives_section(content: str) -> list[str]:
         line = lines[i]
         if re.match(r"^## ", line):
             break
-        if line.split():
-            out.append(line)
+        out.append(line)
         i += 1
     return out
 
 
+def _normalize_objective_text(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip()
+
+
 def extract_test_objectives(content: str) -> list[str]:
     """
-    Bullet text from the Test Objectives section: drop leading ``- `` on each line,
-    normalize line breaks, and strip tab/CR/LF characters from each line body.
+    Extract objective strings from the ``## Test Objectives`` section.
 
-    If the section has no bullet lines, returns ``[\"\"]`` so downstream consumers
-    still see a single (empty) objective like an empty checklist row.
+    Recognizes unordered (``-``, ``*``, ``+``) and ordered (``1.``, ``1)``) list
+    items (including nested bullets as separate entries to preserve the flat
+    ``list[str]`` schema), joins wrapped continuation lines onto the active item
+    with a single space, preserves standalone non-bullet lines without slicing,
+    and normalizes internal whitespace.
+
+    If the section is missing or has no non-empty content, returns ``[""]`` so
+    downstream consumers still see a single (empty) objective row.
     """
-    section_lines = _nonblank_lines_in_objectives_section(content)
-    block = "\n".join(section_lines)
-    block = block.rstrip("\n")
-    if block == "":
-        physical_lines = [""]
-    else:
-        physical_lines = block.split("\n")
-
     objectives: list[str] = []
-    for line in physical_lines:
-        line = line.strip(" \t\n")
-        cleaned = line.translate(str.maketrans("", "", "\t\r\n"))
-        text = cleaned[2:] if len(cleaned) >= 2 else ""
-        objectives.append(text)
-    return objectives
+    saw_blank = True
+    active_is_bullet = False
+
+    for line in _objectives_section_lines(content):
+        if not line.strip():
+            saw_blank = True
+            continue
+
+        match = _OBJECTIVE_LIST_ITEM_RE.match(line)
+        if match:
+            objectives.append(_normalize_objective_text(match.group(1)))
+            active_is_bullet = True
+            saw_blank = False
+            continue
+
+        text = _normalize_objective_text(line)
+        is_indented = line[0] in (" ", "\t")
+        if objectives and (not saw_blank or (active_is_bullet and is_indented)):
+            if objectives[-1]:
+                objectives[-1] = f"{objectives[-1]} {text}"
+            else:
+                objectives[-1] = text
+        else:
+            objectives.append(text)
+            active_is_bullet = False
+        saw_blank = False
+
+    cleaned = [obj for obj in objectives if obj]
+    return cleaned if cleaned else [""]
 
 
 def first_wstg_id_in_document(content: str) -> str | None:
