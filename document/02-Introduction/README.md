@@ -122,7 +122,7 @@ This document is structured as follows:
 - Reporting (Section 18): Guidance on test reporting formats, severity assessment, and communicating results to different audiences.
 - Appendices (Appendix A-G): Testing tools, suggested reading, versioning history.
 
-Readers new to security testing should start here and then progress to [Section 3](../03-The_OWASP_Testing_Framework/README.md) for an understanding of when and how testing fits into modern development practices. Practitioners looking for specific test procedures should jump directly to [Sections 4-17](../04-Introduction_and_Objectives/README.md).
+Readers new to security testing should start here and then progress to [Section 3](../03-The_OWASP_Testing_Framework/README.md) for an understanding of when and how testing fits into modern development practices. For the testing methodology, see [Section 4](../04-Introduction_and_Objectives/README.md). To find a specific test procedure, select a category from Sections 5–17 in the [table of contents](../README.md).
 
 ## How to Reference WSTG Scenarios
 
