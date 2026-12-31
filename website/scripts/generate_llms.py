@@ -15,7 +15,7 @@ from pathlib import Path
 from prepare_site import CHANNELS as _CHANNELS, CURRENT_STABLE
 
 WEBSITE = Path(__file__).resolve().parents[1]
-FRONT_MATTER_RE = re.compile(r"\A---\r?\n.*?\r?\n---[ \t]*\r?\n?", re.DOTALL)
+DOCUMENT = Path(__file__).resolve().parents[2] / "document"
 
 
 def _channels() -> dict:
@@ -165,11 +165,6 @@ def generate_llms_txt() -> str:
     return "\n".join(lines)
 
 
-def strip_front_matter(text: str) -> str:
-    """Remove a leading Jekyll front matter block."""
-    return FRONT_MATTER_RE.sub("", text, count=1)
-
-
 def section_markdown_files(section_dir: Path) -> list[Path]:
     """Section landing page first, then the remaining chapters in path order."""
     pages = sorted(
@@ -190,18 +185,19 @@ def section_markdown_files(section_dir: Path) -> list[Path]:
 
 def generate_llms_full_txt(channel_key: str = "latest") -> str:
     """Generate comprehensive markdown concatenation."""
-    channel_dir = WEBSITE / channel_key
-    if not channel_dir.is_dir():
+    if not DOCUMENT.is_dir():
         return ""
 
     lines = [
         f"# OWASP Web Security Testing Guide - {CHANNELS[channel_key]['label']}",
         "",
-        "Complete markdown reference for LLM consumption.",
+        "> Complete markdown reference for LLM consumption.",
+        ">",
+        "> This file is large (about 2 MB). If you only need certain topics, start with https://wstg.owasp.org/llms.txt and fetch individual chapters. Every chapter is available as plain text at `https://wstg.owasp.org/md/latest/<section>/<chapter>.txt`.",
         "",
     ]
 
-    for section_dir in sorted(channel_dir.iterdir()):
+    for section_dir in sorted(DOCUMENT.iterdir()):
         if not section_dir.is_dir() or not re.match(r"^\d+-", section_dir.name):
             continue
 
@@ -214,7 +210,7 @@ def generate_llms_full_txt(channel_key: str = "latest") -> str:
         lines.append("")
 
         for md_file in files:
-            text = strip_front_matter(md_file.read_text(encoding="utf-8")).strip()
+            text = md_file.read_text(encoding="utf-8").strip()
             if text:
                 lines.append(text)
                 lines.append("")
