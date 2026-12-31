@@ -430,13 +430,26 @@ def channel_rel_url(md: Path, channel_root: Path) -> str:
     return f"/{rel.with_suffix('').as_posix()}/"
 
 
+# Retitled test pages: old title key -> current title key.
+TITLE_ALIASES = {
+    "conductsearchenginediscoveryreconnaissanceinformationleakage":
+        "conductsearchenginereconnaissanceinformationleakage",
+    "filepermission": "filepermissions",
+    "weakencryption": "weakcryptographicprimitives",
+    "weakpasswordpolicy": "weakauthenticationmethods",
+    "weakssltlsciphersinsufficienttransportlayerprotection": "weaktransportlayersecurity",
+    "webpagecommentsandmetadatainformationleakage": "webpagecontentinformationleakage",
+}
+
+
 def title_key(rel_url: str) -> str:
     """Comparable page title from a URL slug, ignoring numbering and filler words."""
     slug = rel_url.strip("/").split("/")[-1].lower()
     slug = re.sub(r"^[\d.]+-", "", slug)
     slug = re.sub(r"^(testing_for_|testing_|test_|review_)", "", slug)
     slug = re.sub(r"(^|_)(for|the)(?=_)", "", slug)
-    return re.sub(r"[^a-z0-9]", "", slug)
+    key = re.sub(r"[^a-z0-9]", "", slug)
+    return TITLE_ALIASES.get(key, key)
 
 
 def write_version_map() -> None:

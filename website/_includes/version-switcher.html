@@ -32,11 +32,14 @@
   <div class="version-switcher-panel">
     <p class="version-switcher-heading">Switch version</p>
     <ul class="version-switcher-list">
+      {% comment %} The list is newest first, so targets after the current page are older. {% endcomment %}
+      {% assign moved_note = "Same scenario (renamed)" %}
       {% for ver in site.data.versions.list %}
         {% assign vk = ver.key %}
         {% assign vlabel = ver.label %}
         {% assign vpath = ver.path %}
         {% if vk == page.collection_name %}
+          {% assign moved_note = "Same scenario (different name)" %}
         <li class="version-switcher-item is-current">
           <span class="version-switcher-version">{{ vlabel }}</span>
           <span class="version-switcher-note">(You are here)</span>
@@ -55,7 +58,7 @@
             {% assign title_url = bytitle[vk] %}
             {% if title_url %}
               {% assign target = title_url %}
-              {% assign note = "Same scenario (renamed)" %}
+              {% assign note = moved_note %}
             {% endif %}
           {% endif %}
           {% if target == nil %}
