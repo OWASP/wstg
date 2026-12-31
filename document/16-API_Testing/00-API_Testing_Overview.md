@@ -19,6 +19,7 @@ Before making assumptions about the type of API under test, it can be helpful to
 3. GraphQL APIs
 4. gRPC Remote Procedure Calls (gRPC)
 5. WebSockets APIs
+6. JSON-RPC APIs, including HTTP-based Model Context Protocol (MCP) endpoints
 
 ## REST (Representational State Transfer) APIs
 
@@ -109,7 +110,7 @@ Application APIs that conform to REST principles use the response status code of
 
 ## Mapping to the OWASP API Security Top 10
 
-The tests in this chapter, together with related tests elsewhere in this guide, map to the [OWASP API Security Top 10 2023](https://owasp.org/API-Security/editions/2023/en/0x11-t10/). The [GraphQL](08-GraphQL.md), [gRPC](10-gRPC.md), and [SOAP Web Services](12-SOAP_Web_Services.md) tests apply several of these risks to those technologies.
+The tests in this chapter, together with related tests elsewhere in this guide, map to the [OWASP API Security Top 10 2023](https://owasp.org/API-Security/editions/2023/en/0x11-t10/). The [GraphQL](08-GraphQL.md), [gRPC](10-gRPC.md), [SOAP Web Services](12-SOAP_Web_Services.md), and [JSON-RPC and HTTP-Based MCP Endpoints](13-JSON-RPC_and_MCP.md) tests apply several of these risks to those technologies.
 
 | OWASP API Security Top 10 2023 | Tests |
 |---|---|
