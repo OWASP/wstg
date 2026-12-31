@@ -97,6 +97,7 @@ This document is released under the [Creative Commons 4.0 License](https://creat
 - Srinivas Chippagiri
 - Thomas Lim
 - Tom Bowyer
+- Trang Thanh Tu (thanhtu1305)
 - Victoria Drake
 
 ## Trademarks
