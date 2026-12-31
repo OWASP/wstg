@@ -445,7 +445,8 @@ def write_version_map() -> None:
     by_channel: channel key → {channel-relative URL: title key or ""}
     by_title:   title key → {channel key: site-absolute URL}
     Test pages (those with a WSTG ID row) are matched across channels by title,
-    because IDs are renumbered between releases.
+    because IDs are renumbered between releases. Titles used by more than one
+    page in a channel are not matched.
     Only real pages are recorded, so the switcher never invents a target.
     """
     by_channel: dict[str, dict[str, str]] = {}
@@ -467,6 +468,9 @@ def write_version_map() -> None:
                 pages[rel_url] = title
             else:
                 pages.setdefault(rel_url, title)
+        # A title shared by several pages cannot identify a match, so drop it.
+        titles = list(pages.values())
+        pages = {u: t if titles.count(t) == 1 else "" for u, t in pages.items()}
         by_channel[key] = pages
         for rel_url, title in pages.items():
             if title:
