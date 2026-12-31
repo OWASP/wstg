@@ -430,15 +430,40 @@ def channel_rel_url(md: Path, channel_root: Path) -> str:
     return f"/{rel.with_suffix('').as_posix()}/"
 
 
+# Retitled test pages: old title key -> current title key.
+TITLE_ALIASES = {
+    "conductsearchenginediscoveryreconnaissanceinformationleakage":
+        "conductsearchenginereconnaissanceinformationleakage",
+    "filepermission": "filepermissions",
+    "weakencryption": "weakcryptographicprimitives",
+    "weakpasswordpolicy": "weakauthenticationmethods",
+    "weakssltlsciphersinsufficienttransportlayerprotection": "weaktransportlayersecurity",
+    "webpagecommentsandmetadatainformationleakage": "webpagecontentinformationleakage",
+}
+
+
+def title_key(rel_url: str) -> str:
+    """Comparable page title from a URL slug, ignoring numbering and filler words."""
+    slug = rel_url.strip("/").split("/")[-1].lower()
+    slug = re.sub(r"^[\d.]+-", "", slug)
+    slug = re.sub(r"^(testing_for_|testing_|test_|review_)", "", slug)
+    slug = re.sub(r"(^|_)(for|the)(?=_)", "", slug)
+    key = re.sub(r"[^a-z0-9]", "", slug)
+    return TITLE_ALIASES.get(key, key)
+
+
 def write_version_map() -> None:
     """Emit _data/version_map.yaml for the per-page version switcher.
 
-    by_channel: channel key → {channel-relative URL: WSTG ID or ""}
-    by_id:      WSTG ID → {channel key: site-absolute URL}
+    by_channel: channel key → {channel-relative URL: title key or ""}
+    by_title:   title key → {channel key: site-absolute URL}
+    Test pages (those with a WSTG ID row) are matched across channels by title,
+    because IDs are renumbered between releases. Titles used by more than one
+    page in a channel are not matched.
     Only real pages are recorded, so the switcher never invents a target.
     """
     by_channel: dict[str, dict[str, str]] = {}
-    by_id: dict[str, dict[str, str]] = {}
+    by_title: dict[str, dict[str, str]] = {}
     for channel in CHANNELS:
         root = WEBSITE / channel["path"]
         if not root.is_dir():
@@ -450,16 +475,19 @@ def write_version_map() -> None:
             match = WSTG_ID_ROW.search(
                 md.read_text(encoding="utf-8", errors="ignore")
             )
-            pid = match.group(1).upper() if match else ""
+            title = title_key(rel_url) if match else ""
             # index.md carries the content; a same-URL README redirect has no ID.
-            if pages.get(rel_url, "") == "" and pid:
-                pages[rel_url] = pid
+            if pages.get(rel_url, "") == "" and title:
+                pages[rel_url] = title
             else:
-                pages.setdefault(rel_url, pid)
+                pages.setdefault(rel_url, title)
+        # A title shared by several pages cannot identify a match, so drop it.
+        titles = list(pages.values())
+        pages = {u: t if titles.count(t) == 1 else "" for u, t in pages.items()}
         by_channel[key] = pages
-        for rel_url, pid in pages.items():
-            if pid:
-                by_id.setdefault(pid, {}).setdefault(
+        for rel_url, title in pages.items():
+            if title:
+                by_title.setdefault(title, {}).setdefault(
                     key, f"/{channel['path']}{rel_url}"
                 )
 
@@ -469,11 +497,11 @@ def write_version_map() -> None:
     ]
     for key, pages in by_channel.items():
         out.append(f"  {key}:")
-        for rel_url, pid in pages.items():
-            out.append(f'    "{rel_url}": "{pid}"')
-    out.append("by_id:")
-    for pid, targets in sorted(by_id.items()):
-        out.append(f"  {pid}:")
+        for rel_url, title in pages.items():
+            out.append(f'    "{rel_url}": "{title}"')
+    out.append("by_title:")
+    for title, targets in sorted(by_title.items()):
+        out.append(f'  "{title}":')
         for key, url in targets.items():
             out.append(f"    {key}: {url}")
     data_dir = WEBSITE / "_data"
@@ -481,7 +509,7 @@ def write_version_map() -> None:
     (data_dir / "version_map.yaml").write_text("\n".join(out) + "\n", encoding="utf-8")
     print(
         f"Wrote version map ({sum(len(p) for p in by_channel.values())} pages, "
-        f"{len(by_id)} IDs)"
+        f"{len(by_title)} titles)"
     )
 
 
