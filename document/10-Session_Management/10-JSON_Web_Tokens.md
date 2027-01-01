@@ -81,7 +81,7 @@ This JWT includes the username and administrative status of the user, as well as
 
 The JWS signature or message authentication code is calculated using the declared algorithm, then base64url encoded and appended to the token. The verifier must enforce its expected algorithm. Modifying the protected header or payload without producing a valid signature should cause the token to be rejected by the server.
 
-To read these three parts from a token, decode it with a JWT tool. Gori's JWT tab decodes a token as you paste it and keeps the claims editable for re-signing. `gori run jwt` prints the same decode:
+Gori's JWT tab decodes a JWS when you paste it and lets you edit the claims for re-signing. For a JWE, Gori displays the protected header but does not decrypt the claims. In this example, `gori run jwt` decodes a JWS without verifying its signature.
 
 ```text
 $ gori run jwt "$TOKEN"

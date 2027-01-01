@@ -21,7 +21,7 @@ The list contains only tools that are freely available to download and use (alth
 - [Telerik Fiddler](https://www.telerik.com/fiddler)
     - Fiddler is an intercepting web proxy that is primarily aimed at developers rather than penetration testers, but still provides useful functionality. It also hooks directly into the Windows HTTP APIs, allowing it to intercept traffic from some software that doesn't allow custom proxies to be set.
 - [Gori](https://github.com/hahwul/gori)
-    - Gori is an intercepting proxy driven from a terminal user interface (TUI), with tabs for history, repeater and fuzzer, access control replay, JWT, session token analysis, and out-of-band testing. The same project is scriptable through `gori run` and reachable by AI tools through a Model Context Protocol server.
+    - Gori is an open-source intercepting proxy for HTTP/1.1, HTTP/2, WebSocket, gRPC, and server-sent events. It also supports HTTP/3 in transparent and reverse proxy modes. Its terminal user interface (TUI), command-line interface (`gori run`), and Model Context Protocol (MCP) server share the same engine and project data.
 - [mitmproxy](https://mitmproxy.org/)
     - mitmproxy is an open-source intercepting proxy with a console interface, a web interface (`mitmweb`), and a Python API for scripting changes to requests and responses.
 

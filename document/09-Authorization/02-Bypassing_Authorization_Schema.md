@@ -123,7 +123,6 @@ Running it against a request for one user's shopping basket in OWASP Juice Shop:
 
 ```text
 $ gori run authorize --query "path:/rest/basket/6" --identities identities.json
-authorizing 1 request × 3 identities (victim (baseline), other-user, anonymous) = 3 requests
 [!] BYPASS    #1     GET    http://localhost:3000/rest/basket/6  · 1 of 2 identities matched the baseline
       victim (baseline)   baseline  200  154B     -
       other-user          same      200  154B     Δ status 200 · size same · time -11 ms
