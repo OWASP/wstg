@@ -132,12 +132,12 @@ Some web applications generate dynamic pages using values and parameters stored 
 
 Additionally, by reviewing the source code it is possible to analyze the functions that are supposed to handle invalid input: some developers try to change invalid input to make it valid, avoiding warnings and errors. These functions are usually prone to security flaws.
 
-Consider a web application with these instructions:
+Consider a classic ASP application with these instructions:
 
-```php
-filename = Request.QueryString("file");
-Replace(filename, "/","\");
-Replace(filename, "..\","");
+```asp
+filename = Request.QueryString("file")
+filename = Replace(filename, "/", "\")
+filename = Replace(filename, "..\", "")
 ```
 
 Testing for the flaw is achieved by:
@@ -145,8 +145,9 @@ Testing for the flaw is achieved by:
 ```text
 file=....//....//boot.ini
 file=....\\....\\boot.ini
-file= ..\..\boot.ini
 ```
+
+The filter removes `..\` only once, so what is left of both strings is `..\..\boot.ini`. A plain `..\..\boot.ini` is reduced to `boot.ini`.
 
 ## Related Test Cases
 
