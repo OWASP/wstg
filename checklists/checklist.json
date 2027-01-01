@@ -1385,7 +1385,8 @@
             "Verify that OAuth 2.0 token scope is enforced at the authorization server and the resource server.",
             "Evaluate whether APIs that accept session cookies enforce CSRF defenses.",
             "Test whether authentication is enforced for every HTTP method on an endpoint.",
-            "Confirm that OAuth token endpoints enforce rate limiting."
+            "Confirm that OAuth token endpoints enforce rate limiting.",
+            "Determine whether signed requests are bound to the method, URL, and body that the server acts on."
           ],
           "cre_ids": []
         },
