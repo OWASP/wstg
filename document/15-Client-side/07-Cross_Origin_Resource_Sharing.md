@@ -30,7 +30,7 @@ These two headers are used between the browser and the server to determine which
 
 ### Access-Control-Allow-Credentials
 
-This response header allows browsers to read the response when credentials are passed. When the header is sent, the web application must set an origin to the value of the `Access-Control-Allow-Origin` header. The `Access-Control-Allow-Credentials` header cannot be used along with the `Access-Control-Allow-Origin` header whose value is the `*` wildcard like the following:
+This response header allows browsers to read the response when credentials are passed. When the header is sent, the web application must set the value of the `Access-Control-Allow-Origin` header to a specific origin. The `Access-Control-Allow-Credentials` header cannot be used along with the `Access-Control-Allow-Origin` header whose value is the `*` wildcard like the following:
 
 ```http
 Access-Control-Allow-Origin: *
@@ -39,7 +39,7 @@ Access-Control-Allow-Credentials: true
 
 ### Input Validation
 
-CORS allows cross-domain requests to be made with the `fetch()` and XHR APIs, which can introduce security vulnerabilities that did not exist when requests were limited to the same origin. Interesting points of the code to exploit would be URLs that are passed to `fetch()` or `XMLHttpRequest` without validation, specially if absolute URLs are allowed because that could lead to code injection. Likewise, other part of the application that can be exploited is if the response data is not escaped and the tester can control it by providing user-supplied input.
+CORS allows cross-domain requests to be made with the `fetch()` and XHR APIs, which can introduce security vulnerabilities that did not exist when requests were limited to the same origin. Interesting points of the code to exploit would be URLs that are passed to `fetch()` or `XMLHttpRequest` without validation, especially if absolute URLs are allowed because that could lead to code injection. Likewise, another part of the application that can be exploited is if the response data is not escaped and the tester can control it by providing user-supplied input.
 
 ### Other Headers
 
