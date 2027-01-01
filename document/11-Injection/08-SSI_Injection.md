@@ -39,7 +39,7 @@ The below example returns the value of the variable. The [references](#reference
 <!--#echo var="VAR" -->
 ```
 
-When using the `include` directive, if the supplied file is a CGI script, this directive will include the output of the CGI script. This directive may also be used to include the content of a file or list files in a directory:
+When using the `include` directive, if the supplied file is a CGI script, this directive will include the output of the CGI script. This directive may also be used to include the content of a file or list files in a directory. The value of `virtual` is a URL path on the web server, not a file system path, so use a page that you know exists:
 
 ```html
 <!--#include virtual="FILENAME" -->
@@ -59,7 +59,7 @@ The SSI directives can also be injected in the HTTP headers, if the web applicat
 GET / HTTP/1.1
 Host: www.example.com
 Referer: <!--#exec cmd="/bin/ps ax"-->
-User-Agent: <!--#include virtual="/proc/version"-->
+User-Agent: <!--#include virtual="/robots.txt"-->
 ```
 
 ## Tools
