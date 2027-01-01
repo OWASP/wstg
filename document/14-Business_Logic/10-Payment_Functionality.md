@@ -107,14 +107,14 @@ The transfer to the gateway may be performed using a cross-domain POST to the ga
 
 ```html
 <form action="https://example.org/process_payment" method="POST">
-    <input type="hidden" id="merchant_id" value="123" />
-    <input type="hidden" id="basket_id" value="456" />
-    <input type="hidden" id="item_id" value="1" />
-    <input type="hidden" id="item_quantity" value="5" />
-    <input type="hidden" id="item_total" value="20.00" />
-    <input type="hidden" id="shipping_total" value="2.00" />
-    <input type="hidden" id="basket_total" value="22.00" />
-    <input type="hidden" id="currency" value="GBP" />
+    <input type="hidden" name="merchant_id" value="123" />
+    <input type="hidden" name="basket_id" value="456" />
+    <input type="hidden" name="item_id" value="1" />
+    <input type="hidden" name="item_quantity" value="5" />
+    <input type="hidden" name="item_total" value="20.00" />
+    <input type="hidden" name="shipping_total" value="2.00" />
+    <input type="hidden" name="basket_total" value="22.00" />
+    <input type="hidden" name="currency" value="GBP" />
     <input type="submit" id="submit" value="submit" />
 </form>
 ```
