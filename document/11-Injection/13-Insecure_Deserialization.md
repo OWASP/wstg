@@ -57,8 +57,16 @@ Cookie: rememberMe=rO0ABXNyABpY...
 PHP serialization is human-readable and uses specific characters to represent data types
 (for example, `O` for object, `a` for array, `s` for string).
 
+```php
+O:4:"User":2:{s:8:"username";s:5:"admin";s:7:"isAdmin";b:1;}
+```
+
+In a cookie, this value is normally URL-encoded or base64-encoded, because an unencoded `;`
+separates cookies and would cut the value short. Decode the value before editing it, and
+encode it again before sending it. The URL-encoded form of the object above is:
+
 ```http
-Cookie: user_data=O:4:"User":2:{s:8:"username";s:5:"admin";s:8:"isAdmin";b:1;}
+Cookie: user_data=O%3A4%3A%22User%22%3A2%3A%7Bs%3A8%3A%22username%22%3Bs%3A5%3A%22admin%22%3Bs%3A7%3A%22isAdmin%22%3Bb%3A1%3B%7D
 ```
 
 ##### Python Pickle
@@ -134,7 +142,7 @@ Example (PHP):
 A serialized object representing user state:
 
 ```php
-O:4:"User":2:{s:8:"username";s:3:"bob";s:8:"isAdmin";b:0;}
+O:4:"User":2:{s:8:"username";s:3:"bob";s:7:"isAdmin";b:0;}
 ```
 
 If the application relies on this object for authorization decisions, change `b:0;` to
