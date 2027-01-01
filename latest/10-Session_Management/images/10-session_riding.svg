@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1000" height="420" fill="#ffffff"/>
+
+  <!-- victim device -->
+  <g>
+    <rect x="70" y="150" width="150" height="104" rx="10" fill="#bfe3f7" stroke="#5f9fd0" stroke-width="2"/>
+    <rect x="86" y="166" width="118" height="62" rx="4" fill="#ffffff" stroke="#5f9fd0" stroke-width="1.5"/>
+    <rect x="132" y="254" width="26" height="12" fill="#5f9fd0"/>
+    <rect x="112" y="266" width="66" height="7" rx="3" fill="#5f9fd0"/>
+    <text x="145" y="292" text-anchor="middle" fill="#2f3a86" font-size="15" font-weight="bold">victim</text>
+    <text x="145" y="314" text-anchor="middle" fill="#1f2a44" font-size="13" font-family="monospace">cookie: SESSIONID=mysessionid</text>
+  </g>
+
+  <!-- site device + server -->
+  <g>
+    <rect x="770" y="150" width="150" height="104" rx="10" fill="#bfe3f7" stroke="#5f9fd0" stroke-width="2"/>
+    <rect x="786" y="166" width="118" height="62" rx="4" fill="#ffffff" stroke="#5f9fd0" stroke-width="1.5"/>
+    <rect x="832" y="254" width="26" height="12" fill="#5f9fd0"/>
+    <rect x="812" y="266" width="66" height="7" rx="3" fill="#5f9fd0"/>
+    <!-- server tower -->
+    <rect x="930" y="150" width="40" height="104" rx="6" fill="#bfe3f7" stroke="#5f9fd0" stroke-width="2"/>
+    <circle cx="950" cy="166" r="3.5" fill="#2f3a86"/>
+    <circle cx="950" cy="178" r="3.5" fill="#5f9fd0"/>
+    <text x="845" y="292" text-anchor="middle" fill="#2f3a86" font-size="15" font-weight="bold">site</text>
+    <text x="845" y="314" text-anchor="middle" fill="#1f2a44" font-size="13" font-family="monospace">www.company.example</text>
+  </g>
+
+  <!-- request arrow -->
+  <defs>
+    <marker id="ar" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 Z" fill="#3a6ea5"/>
+    </marker>
+  </defs>
+  <line x1="250" y1="202" x2="735" y2="202" stroke="#3a6ea5" stroke-width="3" marker-end="url(#ar)"/>
+
+  <!-- labels above the arrow: the request -->
+  <text x="492" y="128" text-anchor="middle" fill="#1f2a44" font-size="15" font-family="monospace">https://www.example.com/delete?rule=*</text>
+  <text x="492" y="152" text-anchor="middle" fill="#45569e" font-size="14">This is the request to the application</text>
+
+  <!-- labels below the arrow: the cookie -->
+  <text x="492" y="238" text-anchor="middle" fill="#1f2a44" font-size="15" font-family="monospace">SESSIONID=mysessionid</text>
+  <text x="492" y="262" text-anchor="middle" fill="#45569e" font-size="14">The cookie is automatically sent by the browser</text>
+</svg>

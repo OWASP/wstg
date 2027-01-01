@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WSTG - Latest | OWASP Web Security Testing Guide</title>
+<meta name="description" content="The premier cybersecurity testing resource for web application developers and security professionals.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WSTG - Latest">
+<meta property="og:description" content="The premier cybersecurity testing resource for web application developers and security professionals.">
+<meta property="og:image" content="https://wstg.owasp.org/assets/images/wstg-cover.png">
+<meta property="og:url" content="https://wstg.owasp.org/latest/08-Authentication/14-Client_Certificate_Authentication/">
+<meta property="og:site_name" content="OWASP Web Security Testing Guide">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WSTG - Latest">
+<meta name="twitter:description" content="The premier cybersecurity testing resource for web application developers and security professionals.">
+<meta name="twitter:image" content="https://wstg.owasp.org/assets/images/wstg-cover.png">
+<link rel="canonical" href="https://wstg.owasp.org/latest/08-Authentication/14-Client_Certificate_Authentication/">
+<link rel="icon" href="/assets/images/wstg-shield.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/images/wstg-shield.png">
+<meta name="theme-color" content="#1a1d23">
+<script>
+(function () {
+  var t;
+  try { t = localStorage.getItem('wstg-theme'); } catch (e) {}
+  var effective;
+  if (!t || t === 'system') {
+    effective = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  } else {
+    effective = t;
+  }
+  document.documentElement.setAttribute('data-theme', effective);
+  // Focus mode preference, applied before first paint (no sidebar flash).
+  try { if (localStorage.getItem('wstg-focus-mode') === '1') document.documentElement.classList.add('focus-mode'); } catch (e) {}
+})();
+</script>
+<link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/wstg-search.css">
+
+<link rel="stylesheet" href="/assets/css/wstg-nav.css">
+
+
+</head>
+<body id="top" class="page-document">
+  <div class="skip-links">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <a href="#page-end" class="skip-link">Skip to bottom of page</a>
+  </div>
+  <!-- Testers: viewing page source is still part of information gathering. -->
+  
+  <header class="site-header">
+  <div class="container container-wide header-inner">
+    <div class="header-left">
+      <a href="/" class="header-brand" aria-label="WSTG home">
+        <img class="header-brand-shield" src="/assets/images/wstg-shield-40.png" width="40" height="40" alt="">
+        <span class="header-brand-name"><span class="wstg-wordmark">WSTG</span></span>
+      </a>
+      
+
+
+
+
+
+
+
+
+<details class="version-switcher version-switcher--latest">
+  <summary class="version-switcher-summary channel-banner--latest">
+    <span class="version-switcher-badge">Latest</span>
+    <span class="version-switcher-caret" aria-hidden="true">&#9662;</span>
+    <span class="visually-hidden">Switch version</span>
+  </summary>
+  <div class="version-switcher-panel">
+    <p class="version-switcher-heading">Switch version</p>
+    <ul class="version-switcher-list">
+      
+      
+      
+        
+        
+        
+        
+          
+        <li class="version-switcher-item is-current">
+          <span class="version-switcher-version">Latest</span>
+          <span class="version-switcher-note">(You are here)</span>
+        </li>
+        
+      
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+        
+        <li class="version-switcher-item">
+          <a class="version-switcher-version" href="/v4.2/">v4.2</a>
+          <span class="version-switcher-note">(No direct equivalent)</span>
+        </li>
+        
+      
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+        
+        <li class="version-switcher-item">
+          <a class="version-switcher-version" href="/v4.1/">v4.1</a>
+          <span class="version-switcher-note">(No direct equivalent)</span>
+        </li>
+        
+      
+      
+      
+      
+      <li class="version-switcher-item">
+        <a class="version-switcher-version" href="/stable/">Stable</a>
+        <span class="version-switcher-note">(Now points to v4.2)</span>
+      </li>
+    </ul>
+  </div>
+</details>
+
+
+    </div>
+    <div class="header-actions">
+      
+
+
+
+<button type="button" id="wstg-search-open" class="theme-toggle wstg-search-open" aria-label="Search the guide" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" title="Search (Ctrl/Cmd+K)"
+  data-index="/assets/search/latest.2423302b.json"
+  data-results="/latest/search/"
+  data-fuse="/assets/js/vendor/fuse.min.js">
+  <span class="theme-toggle-icon-wrap">
+    <svg class="theme-toggle-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+    </svg>
+  </span>
+  <span class="theme-toggle-label" aria-hidden="true">Search</span>
+</button>
+
+
+      <button type="button" id="focus-mode-toggle" class="focus-mode-toggle" aria-label="Focus mode" aria-pressed="false" title="Focus mode: Off">
+        <svg class="focus-mode-icon" viewBox="0 0 24 24" width="1.25em" height="1.25em" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="12" r="2"/>
+          <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="focus-mode-label" aria-hidden="true">Focus</span>
+      </button>
+      <script>
+        // Match the saved state immediately (the class was set in <head>), before doc-tools.js runs.
+        (function () {
+          var b = document.getElementById('focus-mode-toggle');
+          if (b && document.documentElement.classList.contains('focus-mode')) {
+            b.setAttribute('aria-pressed', 'true');
+            b.setAttribute('title', 'Focus mode: On');
+          }
+        })();
+      </script>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Theme: system. Click to switch." title="Theme">
+        <span class="theme-toggle-icon-wrap">
+          <svg class="theme-toggle-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+          </svg>
+        </span>
+        <span class="theme-toggle-label" aria-hidden="true">Theme</span>
+      </button>
+      <a href="https://owasp.org/" class="ext-link" rel="noopener noreferrer" target="_blank" aria-label="OWASP (external)">
+        <img class="owasp-wordmark-img" src="/assets/images/owasp-logo-header.svg" alt="" width="133" height="40">
+        <span class="sr-only"> (opens in new window)</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+  <header class="project-header">
+  <div class="container container-wide">
+    <div class="project-header-top">
+      <h1 class="project-title">OWASP Web Security Testing Guide</h1>
+      <p class="project-subtitle">An OWASP Flagship Project</p>
+    </div>
+    
+    <p class="project-tagline">Web application security testing guidance.</p>
+    
+  </div>
+</header>
+
+
+<div class="channel-banners" role="region" aria-label="Version status">
+  
+  <div class="channel-banner channel-banner--latest">
+    This content represents the latest contributions to the Web Security Testing Guide, and may frequently change.
+  </div>
+  
+
+  
+
+  
+</div>
+
+<main id="main-content" class="site-main">
+  <div class="container container-wide">
+    <div class="doc-nav-bar">
+      <button type="button" id="doc-nav-toggle" class="doc-nav-toggle" aria-controls="doc-sidebar" aria-expanded="false">
+        <span class="doc-nav-toggle-icon" aria-hidden="true"></span>
+        Contents
+      </button>
+    </div>
+    <div class="doc-layout">
+      <div id="doc-nav-backdrop" class="doc-nav-backdrop" hidden></div>
+      <aside id="doc-sidebar" class="doc-sidebar" aria-label="Guide contents">
+        <button type="button" id="doc-nav-close" class="doc-nav-close" aria-label="Close contents">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        
+
+
+<nav class="wstg-nav" id="wstg-nav-latest" aria-label="WSTG Contents">
+  <p class="wstg-nav-home"><a href="/">← Home</a></p>
+  <h2 class="wstg-nav-title"><a href="/latest/">WSTG Contents</a></h2>
+  <label class="wstg-nav-filter-label" for="wstg-nav-filter-latest">Filter Contents</label>
+  <input id="wstg-nav-filter-latest" class="wstg-nav-filter" type="search" placeholder="Filter (XSS, sqli, WSTG-INJT-05, 4.7)" autocomplete="off">
+  <div class="wstg-nav-filter-controls">
+    <button type="button" class="wstg-nav-filter-clear" hidden>Clear Filter</button>
+    <div class="wstg-nav-filter-count" hidden aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <div class="wstg-nav-controls">
+    <button type="button" data-wstg-expand>Expand All</button>
+    <button type="button" data-wstg-collapse>Collapse All</button>
+  </div>
+  <ul class="wstg-nav-list">
+    
+    
+<li class="wstg-nav-item" data-title="0. Foreword">
+<a href="/latest/00-Foreword/" data-nav-url="00-Foreword/" title="0. Foreword">0. Foreword</a>
+</li>
+<li class="wstg-nav-item" data-title="1. About">
+<a href="/latest/01-About/" data-nav-url="01-About/" title="1. About">1. About</a>
+</li>
+<li class="wstg-nav-item" data-title="2. Introduction">
+<details>
+<summary>
+<span class="wstg-nav-summary-row">
+<span class="wstg-nav-chevron" aria-hidden="true"></span>
+<a href="/latest/02-Introduction/" data-nav-url="02-Introduction/" title="2. Introduction">2. Introduction</a>
+</span>
+</summary>
+<ul>
+<li class="wstg-nav-item" data-title="2.1 Purpose and Scope">
+<a href="/latest/02-Introduction/#purpose-and-scope" data-nav-url="02-Introduction/#purpose-and-scope" title="2.1 Purpose and Scope">2.1 Purpose and Scope</a>
+</li>
+<li class="wstg-nav-item" data-title="2.2 Why Web Application Security Testing Matters">
+<a href="/latest/02-Introduction/#why-web-application-security-testing-matters" data-nav-url="02-Introduction/#why-web-application-security-testing-matters" title="2.2 Why Web Application Security Testing Matters">2.2 Why Web Application Security Testing Matters</a>
+</li>
+<li class="wstg-nav-item" data-title="2.3 Who Should Use This Guide">
+<a href="/latest/02-Introduction/#who-should-use-this-guide" data-nav-url="02-Introduction/#who-should-use-this-guide" title="2.3 Who Should Use This Guide">2.3 Who Should Use This Guide</a>
+</li>
+<li class="wstg-nav-item" data-title="2.4 Core Principles of Effective Security Testing">
+<a href="/latest/02-Introduction/#core-principles-of-effective-security-testing" data-nav-url="02-Introduction/#core-principles-of-effective-security-testing" title="2.4 Core Principles of Effective Security Testing">2.4 Core Principles of Effective Security Testing</a>
+</li>
+<li class="wstg-nav-item" data-title="2.5 How the Guide Is Organized">
+<a href="/latest/02-Introduction/#how-the-guide-is-organized" data-nav-url="02-Introduction/#how-the-guide-is-organized" title="2.5 How the Guide Is Organized">2.5 How the Guide Is Organized</a>
+</li>
+<li class="wstg-nav-item" data-title="2.6 How to Reference WSTG Scenarios">
+<a href="/latest/02-Introduction/#how-to-reference-wstg-scenarios" data-nav-url="02-Introduction/#how-to-reference-wstg-scenarios" title="2.6 How to Reference WSTG Scenarios">2.6 How to Reference WSTG Scenarios</a>
+</li>
+<li class="wstg-nav-item" data-title="2.7 Feedback and Comments">
+<a href="/latest/02-Introduction/#feedback-and-comments" data-nav-url="02-Introduction/#feedback-and-comments" title="2.7 Feedback and Comments">2.7 Feedback and Comments</a>
+</li>
+<li class="wstg-nav-item" data-title="2.8 Related OWASP Projects">
+<a href="/latest/02-Introduction/#related-owasp-projects" data-nav-url="02-Introduction/#related-owasp-projects" title="2.8 Related OWASP Projects">2.8 Related OWASP Projects</a>
+</li>
+</ul>
+</details>
+</li>
+<li class="wstg-nav-item" data-title="3. The OWASP Testing Framework">
+<details>
+<summary>
+<span class="wstg-nav-summary-row">
+<span class="wstg-nav-chevron" aria-hidden="true"></span>
+<a href="/latest/03-The_OWASP_Testing_Framework/" data-nav-url="03-The_OWASP_Testing_Framework/" title="3. The OWASP Testing Framework">3. The OWASP Testing Framework</a>
+</span>
+</summary>
+<ul>
+<li class="wstg-nav-item" data-title="3.1 The Web Security Testing Framework">
+<details>
+<summary>
+<span class="wstg-nav-summary-row">
+<span class="wstg-nav-chevron" aria-hidden="true"></span>
+<a href="/latest/03-The_OWASP_Testing_Framework/0-The_Web_Security_Testing_Framework" data-nav-url="03-The_OWASP_Testing_Framework/0-The_Web_Security_Testing_Framework" title="3.1 The Web Security Testing Framework">3.1 The Web Security Testing Framework</a>
+</span>
+</summary>
+<ul>
+<li class="wstg-nav-item" data-title="3.2 Testing Activities">
+<a href="/latest/03-The_OWASP_Testing_Framework/0-The_Web_Security_Testing_Framework#testing-activities" data-nav-url="03-The_OWASP_Testing_Framework/0-The_Web_Security_Testing_Framework#testing-activities" title="3.2 Testing Activities">3.2 Testing Activities</a>
+</li>
+<li class="wstg-nav-item" data-title="3.3 Requirements and Policy Review">
+<a href="/latest/03-The_OWASP_Testing_Framework/0-The_Web_Security_Testing_Framework#requirements-and-policy-review" data-nav-url="03-The_OWASP_Testing_Framework/0-The_Web_Security_Testing_Framework#requirements-and-policy-review" title="3.3 Requirements and Policy Review">3.3 Requirements and Policy Review</a>
+</li>
+<li class="wstg-nav-item" data-title="3.4 Design, Architecture, and Threat Modeling">
+<a href="/latest/03-The_OWASP_Testing_Framework/0-The_Web_Security_Testing_Framework#design-architecture-and-threat-modeling" data-nav-url="03-The_OWASP_Testing_Framework/0-The_Web_Security_Testing_Framework#design-architecture-and-threat-modeling" title="3.4 Design, Architecture, and Threat Modeling">3.4 Design, Architecture, and Threat Modeling</a>
+</li>
+<li class="wstg-nav-item" data-title="3.5 Code-Level Review and Analysis">
+<a href="/latest/03-The_OWASP_Testing_Framework/0-The_Web_Security_Testing_Framework#code-level-review-and-analysis" data-nav-url="03-The_OWASP_Testing_Framework/0-The_Web_Security_Testing_Framework#code-level-review-and-analysis" title="3.5 Code-Level Review and Analysis">3.5 Code-Level Review and Analysis</a>
+</li>
+<li class="wstg-nav-item" data-title="3.6 Dynamic and Penetration Testing">
+<a href="/latest/03-The_OWASP_Testing_Framework/0-The_Web_Security_Testing_Framework#dynamic-and-penetration-testing" data-nav-url="03-The_OWASP_Testing_Framework/0-The_Web_Security_Testing_Framework#dynamic-and-penetration-testing" title="3.6 Dynamic and Penetration Testing">3.6 Dynamic and Penetration Testing</a>
+</li>
+<li class="wstg-nav-item" data-title="3.7 Continuous Integration Pipeline Testing">
+<a href="/latest/03-The_OWASP_Testing_Framework/0-The_Web_Security_Testing_Framework#continuous-integration-pipeline-testing" data-nav-url="03-The_OWASP_Testing_Framework/0-The_Web_Security_Testing_Framework#continuous-integration-pipeline-testing" title="3.7 Continuous Integration Pipeline Testing">3.7 Continuous Integration Pipeline Testing</a>
+</li>
+<li class="wstg-nav-item" data-title="3.8 Continuous and Crowd-Sourced Testing">
+<a href="/latest/03-The_OWASP_Testing_Framework/0-The_Web_Security_Testing_Framework#continuous-and-crowd-sourced-testing" data-nav-url="03-The_OWASP_Testing_Framework/0-The_Web_Security_Testing_Framework#continuous-and-crowd-sourced-testing" title="3.8 Continuous and Crowd-Sourced Testing">3.8 Continuous and Crowd-Sourced Testing</a>
+</li>
+<li class="wstg-nav-item" data-title="3.9 Matching Activity to Cadence">
+<a href="/latest/03-The_OWASP_Testing_Framework/0-The_Web_Security_Testing_Framework#matching-activity-to-cadence" data-nav-url="03-The_OWASP_Testing_Framework/0-The_Web_Security_Testing_Framework#matching-activity-to-cadence" title="3.9 Matching Activity to Cadence">3.9 Matching Activity to Cadence</a>
+</li>
+<li class="wstg-nav-item" data-title="3.10 Where to Start">
+<a href="/latest/03-The_OWASP_Testing_Framework/0-The_Web_Security_Testing_Framework#where-to-start" data-nav-url="03-The_OWASP_Testing_Framework/0-The_Web_Security_Testing_Framework#where-to-start" title="3.10 Where to Start">3.10 Where to Start</a>
+</li>
+</ul>
+</details>
+</li>
+<li class="wstg-nav-item" data-title="3.11 Bug Bounty Programs as a Testing Technique">
+<a href="/latest/03-The_OWASP_Testing_Framework/1-Bug_Bounty_Programs" data-nav-url="03-The_OWASP_Testing_Framework/1-Bug_Bounty_Programs" title="3.11 Bug Bounty Programs as a Testing Technique">3.11 Bug Bounty Programs as a Testing Technique</a>
+</li>
+<li class="wstg-nav-item" data-title="3.12 Human-AI Collaborative Testing">
+<a href="/latest/03-The_OWASP_Testing_Framework/2-Human-AI_Collaborative_Testing" data-nav-url="03-The_OWASP_Testing_Framework/2-Human-AI_Collaborative_Testing" title="3.12 Human-AI Collaborative Testing">3.12 Human-AI Collaborative Testing</a>
+</li>
+</ul>
+</details>
+</li>
+<li class="wstg-nav-item" data-title="4. Introduction and Objectives">
+<a href="/latest/04-Introduction_and_Objectives/" data-nav-url="04-Introduction_and_Objectives/" title="4. Introduction and Objectives">4. Introduction and Objectives</a>
+</li>
+<li class="wstg-nav-item" data-title="5. Information Gathering">
+<details>
+<summary>
+<span class="wstg-nav-summary-row">
+<span class="wstg-nav-chevron" aria-hidden="true"></span>
+<a href="/latest/05-Information_Gathering/" data-nav-url="05-Information_Gathering/" title="5. Information Gathering">5. Information Gathering</a>
+</span>
+</summary>
+<ul>
+<li class="wstg-nav-item" data-title="5.0 Information Gathering Overview">
+<a href="/latest/05-Information_Gathering/00-Information_Gathering_Overview" data-nav-url="05-Information_Gathering/00-Information_Gathering_Overview" title="5.0 Information Gathering Overview">5.0 Information Gathering Overview</a>
+</li>
+<li class="wstg-nav-item" data-title="5.1 Conduct Search Engine Reconnaissance for Information Leakage" data-hints="wstg-info-01 info-01">
+<a href="/latest/05-Information_Gathering/01-Conduct_Search_Engine_Reconnaissance_for_Information_Leakage" data-nav-url="05-Information_Gathering/01-Conduct_Search_Engine_Reconnaissance_for_Information_Leakage" title="5.1 Conduct Search Engine Reconnaissance for Information Leakage">5.1 Conduct Search Engine Reconnaissance for Information Leakage</a>
+</li>
+<li class="wstg-nav-item" data-title="5.2 Fingerprint Web Server" data-hints="wstg-info-02 info-02">
+<a href="/latest/05-Information_Gathering/02-Fingerprint_Web_Server" data-nav-url="05-Information_Gathering/02-Fingerprint_Web_Server" title="5.2 Fingerprint Web Server">5.2 Fingerprint Web Server</a>
+</li>
+<li class="wstg-nav-item" data-title="5.3 Review Webserver Metafiles for Information Leakage" data-hints="robots robots.txt sitemap sitemap.xml security.txt humans.txt well-known wstg-info-03 info-03">
+<a href="/latest/05-Information_Gathering/03-Review_Webserver_Metafiles_for_Information_Leakage" data-nav-url="05-Information_Gathering/03-Review_Webserver_Metafiles_for_Information_Leakage" title="5.3 Review Webserver Metafiles for Information Leakage">5.3 Review Webserver Metafiles for Information Leakage</a>
+</li>
+<li class="wstg-nav-item" data-title="5.4 Attack Surface Identification" data-hints="wstg-info-04 info-04">
+<a href="/latest/05-Information_Gathering/04-Attack_Surface_Identification" data-nav-url="05-Information_Gathering/04-Attack_Surface_Identification" title="5.4 Attack Surface Identification">5.4 Attack Surface Identification</a>
+</li>
+<li class="wstg-nav-item" data-title="5.5 Review Web Page Content for Information Leakage" data-hints="wstg-info-05 info-05">
+<a href="/latest/05-Information_Gathering/05-Review_Web_Page_Content_for_Information_Leakage" data-nav-url="05-Information_Gathering/05-Review_Web_Page_Content_for_Information_Leakage" title="5.5 Review Web Page Content for Information Leakage">5.5 Review Web Page Content for Information Leakage</a>
+</li>
+<li class="wstg-nav-item" data-title="5.6 Identify Application Entry Points" data-hints="wstg-info-06 info-06">
+<a href="/latest/05-Information_Gathering/06-Identify_Application_Entry_Points" data-nav-url="05-Information_Gathering/06-Identify_Application_Entry_Points" title="5.6 Identify Application Entry Points">5.6 Identify Application Entry Points</a>
+</li>
+<li class="wstg-nav-item" data-title="5.7 Map Execution Paths Through Application" data-hints="wstg-info-07 info-07">
+<a href="/latest/05-Information_Gathering/07-Map_Execution_Paths_Through_Application" data-nav-url="05-Information_Gathering/07-Map_Execution_Paths_Through_Application" title="5.7 Map Execution Paths Through Application">5.7 Map Execution Paths Through Application</a>
+</li>
+<li class="wstg-nav-item" data-title="5.8 Fingerprint Web Application Framework" data-hints="wstg-info-08 info-08">
+<a href="/latest/05-Information_Gathering/08-Fingerprint_Web_Application_Framework" data-nav-url="05-Information_Gathering/08-Fingerprint_Web_Application_Framework" title="5.8 Fingerprint Web Application Framework">5.8 Fingerprint Web Application Framework</a>
+</li>
+<li class="wstg-nav-item" data-title="5.9 Map Application Architecture" data-hints="waf cdn reverse proxy load balancer wstg-info-09 info-09">
+<a href="/latest/05-Information_Gathering/09-Map_Application_Architecture" data-nav-url="05-Information_Gathering/09-Map_Application_Architecture" title="5.9 Map Application Architecture">5.9 Map Application Architecture</a>
+</li>
+</ul>
+</details>
+</li>
+<li class="wstg-nav-item" data-title="6. Configuration and Deployment Management">
+<details>
+<summary>
+<span class="wstg-nav-summary-row">
+<span class="wstg-nav-chevron" aria-hidden="true"></span>
+<a href="/latest/06-Configuration_and_Deployment_Management/" data-nav-url="06-Configuration_and_Deployment_Management/" title="6. Configuration and Deployment Management">6. Configuration and Deployment Management</a>
+</span>
+</summary>
+<ul>
+<li class="wstg-nav-item" data-title="6.1 Network Infrastructure Configuration" data-hints="wstg-conf-01 conf-01">
+<a href="/latest/06-Configuration_and_Deployment_Management/01-Network_Infrastructure_Configuration" data-nav-url="06-Configuration_and_Deployment_Management/01-Network_Infrastructure_Configuration" title="6.1 Network Infrastructure Configuration">6.1 Network Infrastructure Configuration</a>
+</li>
+<li class="wstg-nav-item" data-title="6.2 Application Platform Configuration" data-hints="debug debugging debug mode docker secrets sample files wstg-conf-02 conf-02">
+<a href="/latest/06-Configuration_and_Deployment_Management/02-Application_Platform_Configuration" data-nav-url="06-Configuration_and_Deployment_Management/02-Application_Platform_Configuration" title="6.2 Application Platform Configuration">6.2 Application Platform Configuration</a>
+</li>
+<li class="wstg-nav-item" data-title="6.3 Review Old Backup and Unreferenced Files for Sensitive Information" data-hints="backup backups .git .bak wstg-conf-03 conf-03">
+<a href="/latest/06-Configuration_and_Deployment_Management/03-Review_Old_Backup_and_Unreferenced_Files_for_Sensitive_Information" data-nav-url="06-Configuration_and_Deployment_Management/03-Review_Old_Backup_and_Unreferenced_Files_for_Sensitive_Information" title="6.3 Review Old Backup and Unreferenced Files for Sensitive Information">6.3 Review Old Backup and Unreferenced Files for Sensitive Information</a>
+</li>
+<li class="wstg-nav-item" data-title="6.4 Enumerate Infrastructure and Application Admin Interfaces" data-hints="k8s wstg-conf-04 conf-04">
+<a href="/latest/06-Configuration_and_Deployment_Management/04-Enumerate_Infrastructure_and_Application_Admin_Interfaces" data-nav-url="06-Configuration_and_Deployment_Management/04-Enumerate_Infrastructure_and_Application_Admin_Interfaces" title="6.4 Enumerate Infrastructure and Application Admin Interfaces">6.4 Enumerate Infrastructure and Application Admin Interfaces</a>
+</li>
+<li class="wstg-nav-item" data-title="6.5 HTTP Methods" data-hints="wstg-conf-05 conf-05">
+<a href="/latest/06-Configuration_and_Deployment_Management/05-HTTP_Methods" data-nav-url="06-Configuration_and_Deployment_Management/05-HTTP_Methods" title="6.5 HTTP Methods">6.5 HTTP Methods</a>
+</li>
+<li class="wstg-nav-item" data-title="6.6 HTTP Strict Transport Security" data-hints="hsts headers wstg-conf-06 conf-06">
+<a href="/latest/06-Configuration_and_Deployment_Management/06-HTTP_Strict_Transport_Security" data-nav-url="06-Configuration_and_Deployment_Management/06-HTTP_Strict_Transport_Security" title="6.6 HTTP Strict Transport Security">6.6 HTTP Strict Transport Security</a>
+</li>
+<li class="wstg-nav-item" data-title="6.7 File Permissions" data-hints="docker container secrets wstg-conf-07 conf-07">
+<a href="/latest/06-Configuration_and_Deployment_Management/07-File_Permissions" data-nav-url="06-Configuration_and_Deployment_Management/07-File_Permissions" title="6.7 File Permissions">6.7 File Permissions</a>
+</li>
+<li class="wstg-nav-item" data-title="6.8 Subdomain Takeover" data-hints="wstg-conf-08 conf-08">
+<a href="/latest/06-Configuration_and_Deployment_Management/08-Subdomain_Takeover" data-nav-url="06-Configuration_and_Deployment_Management/08-Subdomain_Takeover" title="6.8 Subdomain Takeover">6.8 Subdomain Takeover</a>
+</li>
+<li class="wstg-nav-item" data-title="6.9 Cloud Storage" data-hints="s3 bucket blob storage iam acl wstg-conf-09 conf-09">
+<a href="/latest/06-Configuration_and_Deployment_Management/09-Cloud_Storage" data-nav-url="06-Configuration_and_Deployment_Management/09-Cloud_Storage" title="6.9 Cloud Storage">6.9 Cloud Storage</a>
+</li>
+<li class="wstg-nav-item" data-title="6.10 Content Security Policy" data-hints="csp headers wstg-conf-10 conf-10">
+<a href="/latest/06-Configuration_and_Deployment_Management/10-Content_Security_Policy" data-nav-url="06-Configuration_and_Deployment_Management/10-Content_Security_Policy" title="6.10 Content Security Policy">6.10 Content Security Policy</a>
+</li>
+<li class="wstg-nav-item" data-title="6.11 Path Confusion" data-hints="wstg-conf-11 conf-11 wstg-athz-01 athz-01">
+<a href="/latest/06-Configuration_and_Deployment_Management/11-Path_Confusion" data-nav-url="06-Configuration_and_Deployment_Management/11-Path_Confusion" title="6.11 Path Confusion">6.11 Path Confusion</a>
+</li>
+<li class="wstg-nav-item" data-title="6.12 Additional Browser Security Controls" data-hints="wstg-conf-12 conf-12">
+<a href="/latest/06-Configuration_and_Deployment_Management/12-Additional_Browser_Security_Controls" data-nav-url="06-Configuration_and_Deployment_Management/12-Additional_Browser_Security_Controls" title="6.12 Additional Browser Security Controls">6.12 Additional Browser Security Controls</a>
+</li>
+<li class="wstg-nav-item" data-title="6.13 Feature Flag Security Bypass" data-hints="wstg-conf-13 conf-13">
+<a href="/latest/06-Configuration_and_Deployment_Management/13-Feature_Flag_Security_Bypass" data-nav-url="06-Configuration_and_Deployment_Management/13-Feature_Flag_Security_Bypass" title="6.13 Feature Flag Security Bypass">6.13 Feature Flag Security Bypass</a>
+</li>
+<li class="wstg-nav-item" data-title="6.14 Web Cache Poisoning" data-hints="wstg-conf-14 conf-14">
+<a href="/latest/06-Configuration_and_Deployment_Management/14-Web_Cache_Poisoning" data-nav-url="06-Configuration_and_Deployment_Management/14-Web_Cache_Poisoning" title="6.14 Web Cache Poisoning">6.14 Web Cache Poisoning</a>
+</li>
+</ul>
+</details>
+</li>
+<li class="wstg-nav-item" data-title="7. Identity Management">
+<details>
+<summary>
+<span class="wstg-nav-summary-row">
+<span class="wstg-nav-chevron" aria-hidden="true"></span>
+<a href="/latest/07-Identity_Management/" data-nav-url="07-Identity_Management/" title="7. Identity Management">7. Identity Management</a>
+</span>
+</summary>
+<ul>
+<li class="wstg-nav-item" data-title="7.1 Role Definitions" data-hints="wstg-idnt-01 idnt-01">
+<a href="/latest/07-Identity_Management/01-Role_Definitions" data-nav-url="07-Identity_Management/01-Role_Definitions" title="7.1 Role Definitions">7.1 Role Definitions</a>
+</li>
+<li class="wstg-nav-item" data-title="7.2 User Registration Process" data-hints="wstg-idnt-02 idnt-02">
+<a href="/latest/07-Identity_Management/02-User_Registration_Process" data-nav-url="07-Identity_Management/02-User_Registration_Process" title="7.2 User Registration Process">7.2 User Registration Process</a>
+</li>
+<li class="wstg-nav-item" data-title="7.3 Account Provisioning Process" data-hints="wstg-idnt-03 idnt-03">
+<a href="/latest/07-Identity_Management/03-Account_Provisioning_Process" data-nav-url="07-Identity_Management/03-Account_Provisioning_Process" title="7.3 Account Provisioning Process">7.3 Account Provisioning Process</a>
+</li>
+<li class="wstg-nav-item" data-title="7.4 Account Enumeration and Guessable User Account" data-hints="wstg-idnt-04 idnt-04">
+<a href="/latest/07-Identity_Management/04-Account_Enumeration_and_Guessable_User_Account" data-nav-url="07-Identity_Management/04-Account_Enumeration_and_Guessable_User_Account" title="7.4 Account Enumeration and Guessable User Account">7.4 Account Enumeration and Guessable User Account</a>
+</li>
+<li class="wstg-nav-item" data-title="7.5 Email Address Verification" data-hints="wstg-idnt-05 idnt-05">
+<a href="/latest/07-Identity_Management/05-Email_Address_Verification" data-nav-url="07-Identity_Management/05-Email_Address_Verification" title="7.5 Email Address Verification">7.5 Email Address Verification</a>
+</li>
+</ul>
+</details>
+</li>
+<li class="wstg-nav-item" data-title="8. Authentication">
+<details>
+<summary>
+<span class="wstg-nav-summary-row">
+<span class="wstg-nav-chevron" aria-hidden="true"></span>
+<a href="/latest/08-Authentication/" data-nav-url="08-Authentication/" title="8. Authentication">8. Authentication</a>
+</span>
+</summary>
+<ul>
+<li class="wstg-nav-item" data-title="8.1 Default Credentials" data-hints="wstg-athn-01 athn-01">
+<a href="/latest/08-Authentication/01-Default_Credentials" data-nav-url="08-Authentication/01-Default_Credentials" title="8.1 Default Credentials">8.1 Default Credentials</a>
+</li>
+<li class="wstg-nav-item" data-title="8.2 Weak Lock Out Mechanism" data-hints="rate limit bruteforce brute force account lockout credential stuffing captcha wstg-athn-02 athn-02">
+<a href="/latest/08-Authentication/02-Weak_Lock_Out_Mechanism" data-nav-url="08-Authentication/02-Weak_Lock_Out_Mechanism" title="8.2 Weak Lock Out Mechanism">8.2 Weak Lock Out Mechanism</a>
+</li>
+<li class="wstg-nav-item" data-title="8.3 Bypassing Authentication Schema" data-hints="wstg-athn-03 athn-03">
+<a href="/latest/08-Authentication/03-Bypassing_Authentication_Schema" data-nav-url="08-Authentication/03-Bypassing_Authentication_Schema" title="8.3 Bypassing Authentication Schema">8.3 Bypassing Authentication Schema</a>
+</li>
+<li class="wstg-nav-item" data-title="8.4 Vulnerable Remember Password" data-hints="wstg-athn-04 athn-04">
+<a href="/latest/08-Authentication/04-Vulnerable_Remember_Password" data-nav-url="08-Authentication/04-Vulnerable_Remember_Password" title="8.4 Vulnerable Remember Password">8.4 Vulnerable Remember Password</a>
+</li>
+<li class="wstg-nav-item" data-title="8.5 Browser Cache Weaknesses" data-hints="wstg-athn-05 athn-05">
+<a href="/latest/08-Authentication/05-Browser_Cache_Weaknesses" data-nav-url="08-Authentication/05-Browser_Cache_Weaknesses" title="8.5 Browser Cache Weaknesses">8.5 Browser Cache Weaknesses</a>
+</li>
+<li class="wstg-nav-item" data-title="8.6 Weak Authentication Methods" data-hints="wstg-athn-06 athn-06">
+<a href="/latest/08-Authentication/06-Weak_Authentication_Methods" data-nav-url="08-Authentication/06-Weak_Authentication_Methods" title="8.6 Weak Authentication Methods">8.6 Weak Authentication Methods</a>
+</li>
+<li class="wstg-nav-item" data-title="8.7 Weak Security Question Answer" data-hints="wstg-athn-07 athn-07">
+<a href="/latest/08-Authentication/07-Weak_Security_Question_Answer" data-nav-url="08-Authentication/07-Weak_Security_Question_Answer" title="8.7 Weak Security Question Answer">8.7 Weak Security Question Answer</a>
+</li>
+<li class="wstg-nav-item" data-title="8.8 Weak Password Change or Reset Functionalities" data-hints="wstg-athn-08 athn-08">
+<a href="/latest/08-Authentication/08-Weak_Password_Change_or_Reset_Functionalities" data-nav-url="08-Authentication/08-Weak_Password_Change_or_Reset_Functionalities" title="8.8 Weak Password Change or Reset Functionalities">8.8 Weak Password Change or Reset Functionalities</a>
+</li>
+<li class="wstg-nav-item" data-title="8.9 Weaker Authentication in Alternative Channel" data-hints="wstg-athn-09 athn-09">
+<a href="/latest/08-Authentication/09-Weaker_Authentication_in_Alternative_Channel" data-nav-url="08-Authentication/09-Weaker_Authentication_in_Alternative_Channel" title="8.9 Weaker Authentication in Alternative Channel">8.9 Weaker Authentication in Alternative Channel</a>
+</li>
+<li class="wstg-nav-item" data-title="8.10 Multi-Factor Authentication (MFA)" data-hints="mfa 2fa totp hotp wstg-athn-10 athn-10">
+<a href="/latest/08-Authentication/10-Multi-Factor_Authentication" data-nav-url="08-Authentication/10-Multi-Factor_Authentication" title="8.10 Multi-Factor Authentication (MFA)">8.10 Multi-Factor Authentication (MFA)</a>
+</li>
+<li class="wstg-nav-item" data-title="8.11 SAML Authentication" data-hints="saml sso single sign-on wstg-athn-11 athn-11">
+<a href="/latest/08-Authentication/11-SAML_Authentication" data-nav-url="08-Authentication/11-SAML_Authentication" title="8.11 SAML Authentication">8.11 SAML Authentication</a>
+</li>
+<li class="wstg-nav-item" data-title="8.12 Passkeys and WebAuthn" data-hints="wstg-athn-12 athn-12">
+<a href="/latest/08-Authentication/12-Passkeys_and_WebAuthn" data-nav-url="08-Authentication/12-Passkeys_and_WebAuthn" title="8.12 Passkeys and WebAuthn">8.12 Passkeys and WebAuthn</a>
+</li>
+<li class="wstg-nav-item" data-title="8.13 OpenID Connect Relying Party" data-hints="oidc sso single sign-on wstg-athn-13 athn-13">
+<a href="/latest/08-Authentication/13-OpenID_Connect_Relying_Party" data-nav-url="08-Authentication/13-OpenID_Connect_Relying_Party" title="8.13 OpenID Connect Relying Party">8.13 OpenID Connect Relying Party</a>
+</li>
+<li class="wstg-nav-item" data-title="8.14 Client Certificate Authentication" data-hints="wstg-athn-14 athn-14">
+<a href="/latest/08-Authentication/14-Client_Certificate_Authentication" data-nav-url="08-Authentication/14-Client_Certificate_Authentication" title="8.14 Client Certificate Authentication">8.14 Client Certificate Authentication</a>
+</li>
+</ul>
+</details>
+</li>
+<li class="wstg-nav-item" data-title="9. Authorization">
+<details>
+<summary>
+<span class="wstg-nav-summary-row">
+<span class="wstg-nav-chevron" aria-hidden="true"></span>
+<a href="/latest/09-Authorization/" data-nav-url="09-Authorization/" title="9. Authorization">9. Authorization</a>
+</span>
+</summary>
+<ul>
+<li class="wstg-nav-item" data-title="9.1 Directory Traversal and File Include" data-hints="path traversal dotdot lfi wstg-athz-01 athz-01">
+<a href="/latest/09-Authorization/01-Directory_Traversal_File_Include" data-nav-url="09-Authorization/01-Directory_Traversal_File_Include" title="9.1 Directory Traversal and File Include">9.1 Directory Traversal and File Include</a>
+</li>
+<li class="wstg-nav-item" data-title="9.2 Bypassing Authorization Schema" data-hints="wstg-athz-02 athz-02">
+<a href="/latest/09-Authorization/02-Bypassing_Authorization_Schema" data-nav-url="09-Authorization/02-Bypassing_Authorization_Schema" title="9.2 Bypassing Authorization Schema">9.2 Bypassing Authorization Schema</a>
+</li>
+<li class="wstg-nav-item" data-title="9.3 Privilege Escalation" data-hints="privesc wstg-athz-03 athz-03">
+<a href="/latest/09-Authorization/03-Privilege_Escalation" data-nav-url="09-Authorization/03-Privilege_Escalation" title="9.3 Privilege Escalation">9.3 Privilege Escalation</a>
+</li>
+<li class="wstg-nav-item" data-title="9.4 Insecure Direct Object References" data-hints="idor wstg-athz-04 athz-04">
+<a href="/latest/09-Authorization/04-Insecure_Direct_Object_References" data-nav-url="09-Authorization/04-Insecure_Direct_Object_References" title="9.4 Insecure Direct Object References">9.4 Insecure Direct Object References</a>
+</li>
+<li class="wstg-nav-item" data-title="9.5 OAuth Weaknesses" data-hints="oauth2 sso wstg-athz-05 athz-05">
+<details>
+<summary>
+<span class="wstg-nav-summary-row">
+<span class="wstg-nav-chevron" aria-hidden="true"></span>
+<a href="/latest/09-Authorization/05-OAuth_Weaknesses" data-nav-url="09-Authorization/05-OAuth_Weaknesses" title="9.5 OAuth Weaknesses">9.5 OAuth Weaknesses</a>
+</span>
+</summary>
+<ul>
+<li class="wstg-nav-item" data-title="9.5.1 OAuth Authorization Server Weaknesses" data-hints="oauth2 sso">
+<a href="/latest/09-Authorization/05.1-OAuth_Authorization_Server_Weaknesses" data-nav-url="09-Authorization/05.1-OAuth_Authorization_Server_Weaknesses" title="9.5.1 OAuth Authorization Server Weaknesses">9.5.1 OAuth Authorization Server Weaknesses</a>
+</li>
+<li class="wstg-nav-item" data-title="9.5.2 OAuth Client Weaknesses" data-hints="oauth2 sso">
+<a href="/latest/09-Authorization/05.2-OAuth_Client_Weaknesses" data-nav-url="09-Authorization/05.2-OAuth_Client_Weaknesses" title="9.5.2 OAuth Client Weaknesses">9.5.2 OAuth Client Weaknesses</a>
+</li>
+</ul>
+</details>
+</li>
+<li class="wstg-nav-item" data-title="9.6 Tenant Isolation" data-hints="wstg-athz-06 athz-06">
+<a href="/latest/09-Authorization/06-Tenant_Isolation" data-nav-url="09-Authorization/06-Tenant_Isolation" title="9.6 Tenant Isolation">9.6 Tenant Isolation</a>
+</li>
+</ul>
+</details>
+</li>
+<li class="wstg-nav-item" data-title="10. Session Management">
+<details>
+<summary>
+<span class="wstg-nav-summary-row">
+<span class="wstg-nav-chevron" aria-hidden="true"></span>
+<a href="/latest/10-Session_Management/" data-nav-url="10-Session_Management/" title="10. Session Management">10. Session Management</a>
+</span>
+</summary>
+<ul>
+<li class="wstg-nav-item" data-title="10.1 Session Management Schema" data-hints="wstg-sess-01 sess-01">
+<a href="/latest/10-Session_Management/01-Session_Management_Schema" data-nav-url="10-Session_Management/01-Session_Management_Schema" title="10.1 Session Management Schema">10.1 Session Management Schema</a>
+</li>
+<li class="wstg-nav-item" data-title="10.2 Cookies Attributes" data-hints="cookies set-cookie httponly samesite secure flag wstg-sess-02 sess-02">
+<a href="/latest/10-Session_Management/02-Cookies_Attributes" data-nav-url="10-Session_Management/02-Cookies_Attributes" title="10.2 Cookies Attributes">10.2 Cookies Attributes</a>
+</li>
+<li class="wstg-nav-item" data-title="10.3 Session Fixation" data-hints="wstg-sess-03 sess-03">
+<a href="/latest/10-Session_Management/03-Session_Fixation" data-nav-url="10-Session_Management/03-Session_Fixation" title="10.3 Session Fixation">10.3 Session Fixation</a>
+</li>
+<li class="wstg-nav-item" data-title="10.4 Exposed Session Variables" data-hints="wstg-sess-04 sess-04">
+<a href="/latest/10-Session_Management/04-Exposed_Session_Variables" data-nav-url="10-Session_Management/04-Exposed_Session_Variables" title="10.4 Exposed Session Variables">10.4 Exposed Session Variables</a>
+</li>
+<li class="wstg-nav-item" data-title="10.5 Cross Site Request Forgery" data-hints="csrf xsrf wstg-sess-05 sess-05">
+<a href="/latest/10-Session_Management/05-Cross_Site_Request_Forgery" data-nav-url="10-Session_Management/05-Cross_Site_Request_Forgery" title="10.5 Cross Site Request Forgery">10.5 Cross Site Request Forgery</a>
+</li>
+<li class="wstg-nav-item" data-title="10.6 Logout Functionality" data-hints="sso single sign-out wstg-sess-06 sess-06">
+<a href="/latest/10-Session_Management/06-Logout_Functionality" data-nav-url="10-Session_Management/06-Logout_Functionality" title="10.6 Logout Functionality">10.6 Logout Functionality</a>
+</li>
+<li class="wstg-nav-item" data-title="10.7 Session Timeout" data-hints="wstg-sess-07 sess-07">
+<a href="/latest/10-Session_Management/07-Session_Timeout" data-nav-url="10-Session_Management/07-Session_Timeout" title="10.7 Session Timeout">10.7 Session Timeout</a>
+</li>
+<li class="wstg-nav-item" data-title="10.8 Session Puzzling" data-hints="wstg-sess-08 sess-08">
+<a href="/latest/10-Session_Management/08-Session_Puzzling" data-nav-url="10-Session_Management/08-Session_Puzzling" title="10.8 Session Puzzling">10.8 Session Puzzling</a>
+</li>
+<li class="wstg-nav-item" data-title="10.9 Session Hijacking" data-hints="wstg-sess-09 sess-09">
+<a href="/latest/10-Session_Management/09-Session_Hijacking" data-nav-url="10-Session_Management/09-Session_Hijacking" title="10.9 Session Hijacking">10.9 Session Hijacking</a>
+</li>
+<li class="wstg-nav-item" data-title="10.10 JSON Web Tokens" data-hints="jwt wstg-sess-10 sess-10">
+<a href="/latest/10-Session_Management/10-JSON_Web_Tokens" data-nav-url="10-Session_Management/10-JSON_Web_Tokens" title="10.10 JSON Web Tokens">10.10 JSON Web Tokens</a>
+</li>
+<li class="wstg-nav-item" data-title="10.11 Concurrent Sessions" data-hints="wstg-sess-11 sess-11">
+<a href="/latest/10-Session_Management/11-Concurrent_Sessions" data-nav-url="10-Session_Management/11-Concurrent_Sessions" title="10.11 Concurrent Sessions">10.11 Concurrent Sessions</a>
+</li>
+</ul>
+</details>
+</li>
+<li class="wstg-nav-item" data-title="11. Injection">
+<details>
+<summary>
+<span class="wstg-nav-summary-row">
+<span class="wstg-nav-chevron" aria-hidden="true"></span>
+<a href="/latest/11-Injection/" data-nav-url="11-Injection/" title="11. Injection">11. Injection</a>
+</span>
+</summary>
+<ul>
+<li class="wstg-nav-item" data-title="11.1 SQL Injection" data-hints="sqli wstg-injt-01 injt-01">
+<details>
+<summary>
+<span class="wstg-nav-summary-row">
+<span class="wstg-nav-chevron" aria-hidden="true"></span>
+<a href="/latest/11-Injection/01-SQL_Injection" data-nav-url="11-Injection/01-SQL_Injection" title="11.1 SQL Injection">11.1 SQL Injection</a>
+</span>
+</summary>
+<ul>
+<li class="wstg-nav-item" data-title="11.1.1 Oracle">
+<a href="/latest/11-Injection/01.1-Oracle" data-nav-url="11-Injection/01.1-Oracle" title="11.1.1 Oracle">11.1.1 Oracle</a>
+</li>
+<li class="wstg-nav-item" data-title="11.1.2 MySQL">
+<a href="/latest/11-Injection/01.2-MySQL" data-nav-url="11-Injection/01.2-MySQL" title="11.1.2 MySQL">11.1.2 MySQL</a>
+</li>
+<li class="wstg-nav-item" data-title="11.1.3 SQL Server" data-hints="mssql sql server">
+<a href="/latest/11-Injection/01.3-SQL_Server" data-nav-url="11-Injection/01.3-SQL_Server" title="11.1.3 SQL Server">11.1.3 SQL Server</a>
+</li>
+<li class="wstg-nav-item" data-title="11.1.4 PostgreSQL">
+<a href="/latest/11-Injection/01.4-PostgreSQL" data-nav-url="11-Injection/01.4-PostgreSQL" title="11.1.4 PostgreSQL">11.1.4 PostgreSQL</a>
+</li>
+<li class="wstg-nav-item" data-title="11.1.5 MS Access">
+<a href="/latest/11-Injection/01.5-MS_Access" data-nav-url="11-Injection/01.5-MS_Access" title="11.1.5 MS Access">11.1.5 MS Access</a>
+</li>
+<li class="wstg-nav-item" data-title="11.1.6 ORM Injection">
+<a href="/latest/11-Injection/01.6-ORM_Injection" data-nav-url="11-Injection/01.6-ORM_Injection" title="11.1.6 ORM Injection">11.1.6 ORM Injection</a>
+</li>
+</ul>
+</details>
+</li>
+<li class="wstg-nav-item" data-title="11.2 NoSQL Injection" data-hints="sqli nosqli wstg-injt-02 injt-02">
+<a href="/latest/11-Injection/02-NoSQL_Injection" data-nav-url="11-Injection/02-NoSQL_Injection" title="11.2 NoSQL Injection">11.2 NoSQL Injection</a>
+</li>
+<li class="wstg-nav-item" data-title="11.3 LDAP Injection" data-hints="ldapi wstg-injt-03 injt-03">
+<a href="/latest/11-Injection/03-LDAP_Injection" data-nav-url="11-Injection/03-LDAP_Injection" title="11.3 LDAP Injection">11.3 LDAP Injection</a>
+</li>
+<li class="wstg-nav-item" data-title="11.4 XPath Injection" data-hints="xpathi xml wstg-injt-04 injt-04">
+<a href="/latest/11-Injection/04-XPath_Injection" data-nav-url="11-Injection/04-XPath_Injection" title="11.4 XPath Injection">11.4 XPath Injection</a>
+</li>
+<li class="wstg-nav-item" data-title="11.5 Code Injection" data-hints="rce wstg-injt-05 injt-05">
+<details>
+<summary>
+<span class="wstg-nav-summary-row">
+<span class="wstg-nav-chevron" aria-hidden="true"></span>
+<a href="/latest/11-Injection/05-Code_Injection" data-nav-url="11-Injection/05-Code_Injection" title="11.5 Code Injection">11.5 Code Injection</a>
+</span>
+</summary>
+<ul>
+<li class="wstg-nav-item" data-title="11.5.1 File Inclusion" data-hints="lfi rfi">
+<a href="/latest/11-Injection/05.1-File_Inclusion" data-nav-url="11-Injection/05.1-File_Inclusion" title="11.5.1 File Inclusion">11.5.1 File Inclusion</a>
+</li>
+</ul>
+</details>
+</li>
+<li class="wstg-nav-item" data-title="11.6 Command Injection" data-hints="rce cmdi os command cgi wstg-injt-06 injt-06">
+<a href="/latest/11-Injection/06-Command_Injection" data-nav-url="11-Injection/06-Command_Injection" title="11.6 Command Injection">11.6 Command Injection</a>
+</li>
+<li class="wstg-nav-item" data-title="11.7 Server-side Template Injection" data-hints="ssti wstg-injt-07 injt-07">
+<a href="/latest/11-Injection/07-Server-side_Template_Injection" data-nav-url="11-Injection/07-Server-side_Template_Injection" title="11.7 Server-side Template Injection">11.7 Server-side Template Injection</a>
+</li>
+<li class="wstg-nav-item" data-title="11.8 SSI Injection" data-hints="ssi injection cgi wstg-injt-08 injt-08">
+<a href="/latest/11-Injection/08-SSI_Injection" data-nav-url="11-Injection/08-SSI_Injection" title="11.8 SSI Injection">11.8 SSI Injection</a>
+</li>
+<li class="wstg-nav-item" data-title="11.9 Format String Injection" data-hints="format string bug wstg-injt-09 injt-09">
+<a href="/latest/11-Injection/09-Format_String_Injection" data-nav-url="11-Injection/09-Format_String_Injection" title="11.9 Format String Injection">11.9 Format String Injection</a>
+</li>
+<li class="wstg-nav-item" data-title="11.10 XML Injection" data-hints="xxe xmli xml injection wstg-injt-10 injt-10">
+<a href="/latest/11-Injection/10-XML_Injection" data-nav-url="11-Injection/10-XML_Injection" title="11.10 XML Injection">11.10 XML Injection</a>
+</li>
+<li class="wstg-nav-item" data-title="11.11 JSON Parser Differentials" data-hints="wstg-injt-11 injt-11">
+<a href="/latest/11-Injection/11-JSON_Parser_Differentials" data-nav-url="11-Injection/11-JSON_Parser_Differentials" title="11.11 JSON Parser Differentials">11.11 JSON Parser Differentials</a>
+</li>
+<li class="wstg-nav-item" data-title="11.12 CSV Injection" data-hints="formula injection wstg-injt-12 injt-12">
+<a href="/latest/11-Injection/12-CSV_Injection" data-nav-url="11-Injection/12-CSV_Injection" title="11.12 CSV Injection">11.12 CSV Injection</a>
+</li>
+<li class="wstg-nav-item" data-title="11.13 Insecure Deserialization" data-hints="wstg-injt-13 injt-13">
+<a href="/latest/11-Injection/13-Insecure_Deserialization" data-nav-url="11-Injection/13-Insecure_Deserialization" title="11.13 Insecure Deserialization">11.13 Insecure Deserialization</a>
+</li>
+<li class="wstg-nav-item" data-title="11.14 Server-side Document Rendering Injection" data-hints="wstg-injt-14 injt-14">
+<a href="/latest/11-Injection/14-Server-side_Document_Rendering_Injection" data-nav-url="11-Injection/14-Server-side_Document_Rendering_Injection" title="11.14 Server-side Document Rendering Injection">11.14 Server-side Document Rendering Injection</a>
+</li>
+<li class="wstg-nav-item" data-title="11.15 Prototype Pollution" data-hints="pp wstg-injt-15 injt-15">
+<a href="/latest/11-Injection/15-Prototype_Pollution" data-nav-url="11-Injection/15-Prototype_Pollution" title="11.15 Prototype Pollution">11.15 Prototype Pollution</a>
+</li>
+<li class="wstg-nav-item" data-title="11.16 Mass Assignment" data-hints="mass assign wstg-injt-16 injt-16">
+<a href="/latest/11-Injection/16-Mass_Assignment" data-nav-url="11-Injection/16-Mass_Assignment" title="11.16 Mass Assignment">11.16 Mass Assignment</a>
+</li>
+<li class="wstg-nav-item" data-title="11.17 Unicode Normalization and Case Mapping" data-hints="wstg-injt-17 injt-17">
+<a href="/latest/11-Injection/17-Unicode_Normalization_and_Case_Mapping" data-nav-url="11-Injection/17-Unicode_Normalization_and_Case_Mapping" title="11.17 Unicode Normalization and Case Mapping">11.17 Unicode Normalization and Case Mapping</a>
+</li>
+<li class="wstg-nav-item" data-title="11.18 HTTP Parameter Pollution" data-hints="hpp wstg-injt-18 injt-18">
+<a href="/latest/11-Injection/18-HTTP_Parameter_Pollution" data-nav-url="11-Injection/18-HTTP_Parameter_Pollution" title="11.18 HTTP Parameter Pollution">11.18 HTTP Parameter Pollution</a>
+</li>
+<li class="wstg-nav-item" data-title="11.19 HTTP Response Splitting" data-hints="crlf response splitting wstg-injt-19 injt-19">
+<a href="/latest/11-Injection/19-HTTP_Response_Splitting" data-nav-url="11-Injection/19-HTTP_Response_Splitting" title="11.19 HTTP Response Splitting">11.19 HTTP Response Splitting</a>
+</li>
+<li class="wstg-nav-item" data-title="11.20 HTTP Request Smuggling" data-hints="http smuggling wstg-injt-20 injt-20">
+<a href="/latest/11-Injection/20-HTTP_Request_Smuggling" data-nav-url="11-Injection/20-HTTP_Request_Smuggling" title="11.20 HTTP Request Smuggling">11.20 HTTP Request Smuggling</a>
+</li>
+<li class="wstg-nav-item" data-title="11.21 Host Header Injection" data-hints="host header injection headers wstg-injt-21 injt-21">
+<a href="/latest/11-Injection/21-Host_Header_Injection" data-nav-url="11-Injection/21-Host_Header_Injection" title="11.21 Host Header Injection">11.21 Host Header Injection</a>
+</li>
+<li class="wstg-nav-item" data-title="11.22 IMAP SMTP Injection" data-hints="email injection wstg-injt-22 injt-22">
+<a href="/latest/11-Injection/22-IMAP_SMTP_Injection" data-nav-url="11-Injection/22-IMAP_SMTP_Injection" title="11.22 IMAP SMTP Injection">11.22 IMAP SMTP Injection</a>
+</li>
+<li class="wstg-nav-item" data-title="11.23 Server-Side Request Forgery" data-hints="ssrf wstg-injt-23 injt-23">
+<a href="/latest/11-Injection/23-Server-Side_Request_Forgery" data-nav-url="11-Injection/23-Server-Side_Request_Forgery" title="11.23 Server-Side Request Forgery">11.23 Server-Side Request Forgery</a>
+</li>
+<li class="wstg-nav-item" data-title="11.24 Server-side URL Redirect" data-hints="open redirect wstg-injt-24 injt-24">
+<a href="/latest/11-Injection/24-Server-side_URL_Redirect" data-nav-url="11-Injection/24-Server-side_URL_Redirect" title="11.24 Server-side URL Redirect">11.24 Server-side URL Redirect</a>
+</li>
+<li class="wstg-nav-item" data-title="11.25 Regular Expression Denial of Service" data-hints="wstg-injt-25 injt-25">
+<a href="/latest/11-Injection/25-Regular_Expression_Denial_of_Service" data-nav-url="11-Injection/25-Regular_Expression_Denial_of_Service" title="11.25 Regular Expression Denial of Service">11.25 Regular Expression Denial of Service</a>
+</li>
+</ul>
+</details>
+</li>
+<li class="wstg-nav-item" data-title="12. Error Handling">
+<details>
+<summary>
+<span class="wstg-nav-summary-row">
+<span class="wstg-nav-chevron" aria-hidden="true"></span>
+<a href="/latest/12-Error_Handling/" data-nav-url="12-Error_Handling/" title="12. Error Handling">12. Error Handling</a>
+</span>
+</summary>
+<ul>
+<li class="wstg-nav-item" data-title="12.1 Improper Error Handling" data-hints="stack trace stacktrace wstg-errh-01 errh-01">
+<a href="/latest/12-Error_Handling/01-Improper_Error_Handling" data-nav-url="12-Error_Handling/01-Improper_Error_Handling" title="12.1 Improper Error Handling">12.1 Improper Error Handling</a>
+</li>
+</ul>
+</details>
+</li>
+<li class="wstg-nav-item" data-title="13. Weak Cryptography">
+<details>
+<summary>
+<span class="wstg-nav-summary-row">
+<span class="wstg-nav-chevron" aria-hidden="true"></span>
+<a href="/latest/13-Weak_Cryptography/" data-nav-url="13-Weak_Cryptography/" title="13. Weak Cryptography">13. Weak Cryptography</a>
+</span>
+</summary>
+<ul>
+<li class="wstg-nav-item" data-title="13.1 Weak Transport Layer Security" data-hints="tls ssl https heartbleed wstg-cryp-01 cryp-01">
+<a href="/latest/13-Weak_Cryptography/01-Weak_Transport_Layer_Security" data-nav-url="13-Weak_Cryptography/01-Weak_Transport_Layer_Security" title="13.1 Weak Transport Layer Security">13.1 Weak Transport Layer Security</a>
+</li>
+<li class="wstg-nav-item" data-title="13.2 Padding Oracle" data-hints="padding oracle attack wstg-cryp-02 cryp-02">
+<a href="/latest/13-Weak_Cryptography/02-Padding_Oracle" data-nav-url="13-Weak_Cryptography/02-Padding_Oracle" title="13.2 Padding Oracle">13.2 Padding Oracle</a>
+</li>
+<li class="wstg-nav-item" data-title="13.3 Sensitive Information Sent via Unencrypted Channels" data-hints="tls ssl https cleartext wstg-cryp-03 cryp-03">
+<a href="/latest/13-Weak_Cryptography/03-Sensitive_Information_Sent_via_Unencrypted_Channels" data-nav-url="13-Weak_Cryptography/03-Sensitive_Information_Sent_via_Unencrypted_Channels" title="13.3 Sensitive Information Sent via Unencrypted Channels">13.3 Sensitive Information Sent via Unencrypted Channels</a>
+</li>
+<li class="wstg-nav-item" data-title="13.4 Weak Cryptographic Primitives" data-hints="wstg-cryp-04 cryp-04">
+<a href="/latest/13-Weak_Cryptography/04-Weak_Cryptographic_Primitives" data-nav-url="13-Weak_Cryptography/04-Weak_Cryptographic_Primitives" title="13.4 Weak Cryptographic Primitives">13.4 Weak Cryptographic Primitives</a>
+</li>
+</ul>
+</details>
+</li>
+<li class="wstg-nav-item" data-title="14. Business Logic">
+<details>
+<summary>
+<span class="wstg-nav-summary-row">
+<span class="wstg-nav-chevron" aria-hidden="true"></span>
+<a href="/latest/14-Business_Logic/" data-nav-url="14-Business_Logic/" title="14. Business Logic">14. Business Logic</a>
+</span>
+</summary>
+<ul>
+<li class="wstg-nav-item" data-title="14.0 Introduction to Business Logic">
+<a href="/latest/14-Business_Logic/00-Introduction_to_Business_Logic" data-nav-url="14-Business_Logic/00-Introduction_to_Business_Logic" title="14.0 Introduction to Business Logic">14.0 Introduction to Business Logic</a>
+</li>
+<li class="wstg-nav-item" data-title="14.1 Business Logic Data Validation" data-hints="wstg-busl-01 busl-01">
+<a href="/latest/14-Business_Logic/01-Business_Logic_Data_Validation" data-nav-url="14-Business_Logic/01-Business_Logic_Data_Validation" title="14.1 Business Logic Data Validation">14.1 Business Logic Data Validation</a>
+</li>
+<li class="wstg-nav-item" data-title="14.2 Ability to Forge Requests" data-hints="wstg-busl-02 busl-02">
+<a href="/latest/14-Business_Logic/02-Ability_to_Forge_Requests" data-nav-url="14-Business_Logic/02-Ability_to_Forge_Requests" title="14.2 Ability to Forge Requests">14.2 Ability to Forge Requests</a>
+</li>
+<li class="wstg-nav-item" data-title="14.3 Integrity Checks" data-hints="wstg-busl-03 busl-03">
+<a href="/latest/14-Business_Logic/03-Integrity_Checks" data-nav-url="14-Business_Logic/03-Integrity_Checks" title="14.3 Integrity Checks">14.3 Integrity Checks</a>
+</li>
+<li class="wstg-nav-item" data-title="14.4 Process Timing" data-hints="race condition toctou wstg-busl-04 busl-04">
+<a href="/latest/14-Business_Logic/04-Process_Timing" data-nav-url="14-Business_Logic/04-Process_Timing" title="14.4 Process Timing">14.4 Process Timing</a>
+</li>
+<li class="wstg-nav-item" data-title="14.5 Number of Times a Function Can Be Used Limits" data-hints="rate limit bruteforce brute force wstg-busl-05 busl-05">
+<a href="/latest/14-Business_Logic/05-Number_of_Times_a_Function_Can_Be_Used_Limits" data-nav-url="14-Business_Logic/05-Number_of_Times_a_Function_Can_Be_Used_Limits" title="14.5 Number of Times a Function Can Be Used Limits">14.5 Number of Times a Function Can Be Used Limits</a>
+</li>
+<li class="wstg-nav-item" data-title="14.6 Circumvention of Work Flows" data-hints="wstg-busl-06 busl-06">
+<a href="/latest/14-Business_Logic/06-Circumvention_of_Work_Flows" data-nav-url="14-Business_Logic/06-Circumvention_of_Work_Flows" title="14.6 Circumvention of Work Flows">14.6 Circumvention of Work Flows</a>
+</li>
+<li class="wstg-nav-item" data-title="14.7 Defenses Against Application Misuse" data-hints="wstg-busl-07 busl-07">
+<a href="/latest/14-Business_Logic/07-Defenses_Against_Application_Misuse" data-nav-url="14-Business_Logic/07-Defenses_Against_Application_Misuse" title="14.7 Defenses Against Application Misuse">14.7 Defenses Against Application Misuse</a>
+</li>
+<li class="wstg-nav-item" data-title="14.8 Upload of Unexpected File Types" data-hints="wstg-busl-08 busl-08">
+<a href="/latest/14-Business_Logic/08-Upload_of_Unexpected_File_Types" data-nav-url="14-Business_Logic/08-Upload_of_Unexpected_File_Types" title="14.8 Upload of Unexpected File Types">14.8 Upload of Unexpected File Types</a>
+</li>
+<li class="wstg-nav-item" data-title="14.9 Upload of Malicious Files" data-hints="zip slip zipslip webshell wstg-busl-09 busl-09">
+<a href="/latest/14-Business_Logic/09-Upload_of_Malicious_Files" data-nav-url="14-Business_Logic/09-Upload_of_Malicious_Files" title="14.9 Upload of Malicious Files">14.9 Upload of Malicious Files</a>
+</li>
+<li class="wstg-nav-item" data-title="14.10 Payment Functionality" data-hints="wstg-busl-10 busl-10">
+<a href="/latest/14-Business_Logic/10-Payment_Functionality" data-nav-url="14-Business_Logic/10-Payment_Functionality" title="14.10 Payment Functionality">14.10 Payment Functionality</a>
+</li>
+<li class="wstg-nav-item" data-title="14.11 Denial of Inventory" data-hints="wstg-busl-11 busl-11">
+<a href="/latest/14-Business_Logic/11-Denial_of_Inventory" data-nav-url="14-Business_Logic/11-Denial_of_Inventory" title="14.11 Denial of Inventory">14.11 Denial of Inventory</a>
+</li>
+</ul>
+</details>
+</li>
+<li class="wstg-nav-item" data-title="15. Client-side">
+<details>
+<summary>
+<span class="wstg-nav-summary-row">
+<span class="wstg-nav-chevron" aria-hidden="true"></span>
+<a href="/latest/15-Client-side/" data-nav-url="15-Client-side/" title="15. Client-side">15. Client-side</a>
+</span>
+</summary>
+<ul>
+<li class="wstg-nav-item" data-title="15.1 Cross Site Scripting" data-hints="xss wstg-clnt-01 clnt-01">
+<details>
+<summary>
+<span class="wstg-nav-summary-row">
+<span class="wstg-nav-chevron" aria-hidden="true"></span>
+<a href="/latest/15-Client-side/01-Cross_Site_Scripting" data-nav-url="15-Client-side/01-Cross_Site_Scripting" title="15.1 Cross Site Scripting">15.1 Cross Site Scripting</a>
+</span>
+</summary>
+<ul>
+<li class="wstg-nav-item" data-title="15.1.1 Reflected Cross Site Scripting" data-hints="xss">
+<a href="/latest/15-Client-side/01.1-Reflected_Cross_Site_Scripting" data-nav-url="15-Client-side/01.1-Reflected_Cross_Site_Scripting" title="15.1.1 Reflected Cross Site Scripting">15.1.1 Reflected Cross Site Scripting</a>
+</li>
+<li class="wstg-nav-item" data-title="15.1.2 Stored Cross Site Scripting" data-hints="xss">
+<a href="/latest/15-Client-side/01.2-Stored_Cross_Site_Scripting" data-nav-url="15-Client-side/01.2-Stored_Cross_Site_Scripting" title="15.1.2 Stored Cross Site Scripting">15.1.2 Stored Cross Site Scripting</a>
+</li>
+<li class="wstg-nav-item" data-title="15.1.3 DOM-Based Cross Site Scripting" data-hints="xss dom xss domxss">
+<a href="/latest/15-Client-side/01.3-DOM-based_Cross_Site_Scripting" data-nav-url="15-Client-side/01.3-DOM-based_Cross_Site_Scripting" title="15.1.3 DOM-Based Cross Site Scripting">15.1.3 DOM-Based Cross Site Scripting</a>
+</li>
+<li class="wstg-nav-item" data-title="15.1.4 Self DOM Based Cross Site Scripting" data-hints="xss dom xss domxss">
+<a href="/latest/15-Client-side/01.4-Self_DOM_Based_Cross_Site_Scripting" data-nav-url="15-Client-side/01.4-Self_DOM_Based_Cross_Site_Scripting" title="15.1.4 Self DOM Based Cross Site Scripting">15.1.4 Self DOM Based Cross Site Scripting</a>
+</li>
+</ul>
+</details>
+</li>
+<li class="wstg-nav-item" data-title="15.2 JavaScript Execution" data-hints="wstg-clnt-02 clnt-02">
+<a href="/latest/15-Client-side/02-JavaScript_Execution" data-nav-url="15-Client-side/02-JavaScript_Execution" title="15.2 JavaScript Execution">15.2 JavaScript Execution</a>
+</li>
+<li class="wstg-nav-item" data-title="15.3 HTML Injection" data-hints="wstg-clnt-03 clnt-03">
+<a href="/latest/15-Client-side/03-HTML_Injection" data-nav-url="15-Client-side/03-HTML_Injection" title="15.3 HTML Injection">15.3 HTML Injection</a>
+</li>
+<li class="wstg-nav-item" data-title="15.4 Client-side URL Redirect" data-hints="open redirect wstg-clnt-04 clnt-04">
+<a href="/latest/15-Client-side/04-Client-side_URL_Redirect" data-nav-url="15-Client-side/04-Client-side_URL_Redirect" title="15.4 Client-side URL Redirect">15.4 Client-side URL Redirect</a>
+</li>
+<li class="wstg-nav-item" data-title="15.5 CSS Injection" data-hints="wstg-clnt-05 clnt-05">
+<a href="/latest/15-Client-side/05-CSS_Injection" data-nav-url="15-Client-side/05-CSS_Injection" title="15.5 CSS Injection">15.5 CSS Injection</a>
+</li>
+<li class="wstg-nav-item" data-title="15.6 Client-side Resource Manipulation" data-hints="wstg-clnt-06 clnt-06">
+<a href="/latest/15-Client-side/06-Client-side_Resource_Manipulation" data-nav-url="15-Client-side/06-Client-side_Resource_Manipulation" title="15.6 Client-side Resource Manipulation">15.6 Client-side Resource Manipulation</a>
+</li>
+<li class="wstg-nav-item" data-title="15.7 Cross Origin Resource Sharing" data-hints="cors headers wstg-clnt-07 clnt-07">
+<a href="/latest/15-Client-side/07-Cross_Origin_Resource_Sharing" data-nav-url="15-Client-side/07-Cross_Origin_Resource_Sharing" title="15.7 Cross Origin Resource Sharing">15.7 Cross Origin Resource Sharing</a>
+</li>
+<li class="wstg-nav-item" data-title="15.8 Clickjacking" data-hints="ui redress ui redressing x-frame-options framing wstg-clnt-08 clnt-08">
+<a href="/latest/15-Client-side/08-Clickjacking" data-nav-url="15-Client-side/08-Clickjacking" title="15.8 Clickjacking">15.8 Clickjacking</a>
+</li>
+<li class="wstg-nav-item" data-title="15.9 WebSockets" data-hints="ws wstg-clnt-09 clnt-09">
+<a href="/latest/15-Client-side/09-WebSockets" data-nav-url="15-Client-side/09-WebSockets" title="15.9 WebSockets">15.9 WebSockets</a>
+</li>
+<li class="wstg-nav-item" data-title="15.10 Web Messaging" data-hints="postmessage post message wstg-clnt-10 clnt-10">
+<a href="/latest/15-Client-side/10-Web_Messaging" data-nav-url="15-Client-side/10-Web_Messaging" title="15.10 Web Messaging">15.10 Web Messaging</a>
+</li>
+<li class="wstg-nav-item" data-title="15.11 Browser Storage" data-hints="localstorage sessionstorage wstg-clnt-11 clnt-11">
+<a href="/latest/15-Client-side/11-Browser_Storage" data-nav-url="15-Client-side/11-Browser_Storage" title="15.11 Browser Storage">15.11 Browser Storage</a>
+</li>
+<li class="wstg-nav-item" data-title="15.12 Cross Site Script Inclusion" data-hints="xssi wstg-clnt-12 clnt-12">
+<a href="/latest/15-Client-side/12-Cross_Site_Script_Inclusion" data-nav-url="15-Client-side/12-Cross_Site_Script_Inclusion" title="15.12 Cross Site Script Inclusion">15.12 Cross Site Script Inclusion</a>
+</li>
+<li class="wstg-nav-item" data-title="15.13 Reverse Tabnabbing" data-hints="tabnabbing window.opener wstg-clnt-13 clnt-13">
+<a href="/latest/15-Client-side/13-Reverse_Tabnabbing" data-nav-url="15-Client-side/13-Reverse_Tabnabbing" title="15.13 Reverse Tabnabbing">15.13 Reverse Tabnabbing</a>
+</li>
+<li class="wstg-nav-item" data-title="15.14 Client-side Template Injection" data-hints="csti wstg-clnt-14 clnt-14">
+<a href="/latest/15-Client-side/14-Client-Side_Template_Injection" data-nav-url="15-Client-side/14-Client-Side_Template_Injection" title="15.14 Client-side Template Injection">15.14 Client-side Template Injection</a>
+</li>
+<li class="wstg-nav-item" data-title="15.15 DOM Clobbering" data-hints="wstg-clnt-15 clnt-15">
+<a href="/latest/15-Client-side/15-DOM_Clobbering" data-nav-url="15-Client-side/15-DOM_Clobbering" title="15.15 DOM Clobbering">15.15 DOM Clobbering</a>
+</li>
+<li class="wstg-nav-item" data-title="15.16 Cross-Site Leaks" data-hints="wstg-clnt-16 clnt-16">
+<a href="/latest/15-Client-side/16-Cross_Site_Leaks" data-nav-url="15-Client-side/16-Cross_Site_Leaks" title="15.16 Cross-Site Leaks">15.16 Cross-Site Leaks</a>
+</li>
+<li class="wstg-nav-item" data-title="15.17 Client-side Path Traversal" data-hints="wstg-clnt-17 clnt-17">
+<a href="/latest/15-Client-side/17-Client-side_Path_Traversal" data-nav-url="15-Client-side/17-Client-side_Path_Traversal" title="15.17 Client-side Path Traversal">15.17 Client-side Path Traversal</a>
+</li>
+<li class="wstg-nav-item" data-title="15.18 Service Workers" data-hints="wstg-clnt-18 clnt-18">
+<a href="/latest/15-Client-side/18-Service_Workers" data-nav-url="15-Client-side/18-Service_Workers" title="15.18 Service Workers">15.18 Service Workers</a>
+</li>
+<li class="wstg-nav-item" data-title="15.19 DNS Rebinding" data-hints="wstg-clnt-19 clnt-19">
+<a href="/latest/15-Client-side/19-DNS_Rebinding" data-nav-url="15-Client-side/19-DNS_Rebinding" title="15.19 DNS Rebinding">15.19 DNS Rebinding</a>
+</li>
+<li class="wstg-nav-item" data-title="15.20 Server-Sent Events" data-hints="wstg-clnt-20 clnt-20">
+<a href="/latest/15-Client-side/20-Server-Sent_Events" data-nav-url="15-Client-side/20-Server-Sent_Events" title="15.20 Server-Sent Events">15.20 Server-Sent Events</a>
+</li>
+</ul>
+</details>
+</li>
+<li class="wstg-nav-item" data-title="16. API Testing">
+<details>
+<summary>
+<span class="wstg-nav-summary-row">
+<span class="wstg-nav-chevron" aria-hidden="true"></span>
+<a href="/latest/16-API_Testing/" data-nav-url="16-API_Testing/" title="16. API Testing">16. API Testing</a>
+</span>
+</summary>
+<ul>
+<li class="wstg-nav-item" data-title="16.0 API Testing Overview">
+<a href="/latest/16-API_Testing/00-API_Testing_Overview" data-nav-url="16-API_Testing/00-API_Testing_Overview" title="16.0 API Testing Overview">16.0 API Testing Overview</a>
+</li>
+<li class="wstg-nav-item" data-title="16.1 API Reconnaissance" data-hints="swagger openapi wstg-apit-01 apit-01">
+<a href="/latest/16-API_Testing/01-Reconnaissance" data-nav-url="16-API_Testing/01-Reconnaissance" title="16.1 API Reconnaissance">16.1 API Reconnaissance</a>
+</li>
+<li class="wstg-nav-item" data-title="16.2 API Broken Object Level Authorization" data-hints="bola idor wstg-apit-02 apit-02">
+<a href="/latest/16-API_Testing/02-Broken_Object_Level_Authorization" data-nav-url="16-API_Testing/02-Broken_Object_Level_Authorization" title="16.2 API Broken Object Level Authorization">16.2 API Broken Object Level Authorization</a>
+</li>
+<li class="wstg-nav-item" data-title="16.3 Excessive Data Exposure" data-hints="wstg-apit-03 apit-03">
+<a href="/latest/16-API_Testing/03-Excessive_Data_Exposure" data-nav-url="16-API_Testing/03-Excessive_Data_Exposure" title="16.3 Excessive Data Exposure">16.3 Excessive Data Exposure</a>
+</li>
+<li class="wstg-nav-item" data-title="16.4 API Broken Function Level Authorization" data-hints="bfla wstg-apit-04 apit-04">
+<a href="/latest/16-API_Testing/04-Broken_Function_Level_Authorization" data-nav-url="16-API_Testing/04-Broken_Function_Level_Authorization" title="16.4 API Broken Function Level Authorization">16.4 API Broken Function Level Authorization</a>
+</li>
+<li class="wstg-nav-item" data-title="16.5 Testing API Authentication Mechanisms" data-hints="api key api keys wstg-apit-05 apit-05 wstg-sess-10 sess-10 wstg-athz-05 athz-05 wstg-athn-10 athn-10">
+<a href="/latest/16-API_Testing/05-Authentication_Mechanisms" data-nav-url="16-API_Testing/05-Authentication_Mechanisms" title="16.5 Testing API Authentication Mechanisms">16.5 Testing API Authentication Mechanisms</a>
+</li>
+<li class="wstg-nav-item" data-title="16.6 API Rate Limiting and Resource Consumption" data-hints="wstg-apit-06 apit-06">
+<a href="/latest/16-API_Testing/06-Rate_Limiting_and_Resource_Consumption" data-nav-url="16-API_Testing/06-Rate_Limiting_and_Resource_Consumption" title="16.6 API Rate Limiting and Resource Consumption">16.6 API Rate Limiting and Resource Consumption</a>
+</li>
+<li class="wstg-nav-item" data-title="16.7 API Mass Assignment" data-hints="mass assign wstg-apit-07 apit-07 wstg-injt-16 injt-16">
+<a href="/latest/16-API_Testing/07-Mass_Assignment" data-nav-url="16-API_Testing/07-Mass_Assignment" title="16.7 API Mass Assignment">16.7 API Mass Assignment</a>
+</li>
+<li class="wstg-nav-item" data-title="16.8 GraphQL" data-hints="gql wstg-apit-08 apit-08">
+<a href="/latest/16-API_Testing/08-GraphQL" data-nav-url="16-API_Testing/08-GraphQL" title="16.8 GraphQL">16.8 GraphQL</a>
+</li>
+<li class="wstg-nav-item" data-title="16.9 Inbound Webhooks" data-hints="wstg-apit-09 apit-09">
+<a href="/latest/16-API_Testing/09-Inbound_Webhooks" data-nav-url="16-API_Testing/09-Inbound_Webhooks" title="16.9 Inbound Webhooks">16.9 Inbound Webhooks</a>
+</li>
+<li class="wstg-nav-item" data-title="16.10 gRPC" data-hints="wstg-apit-10 apit-10">
+<a href="/latest/16-API_Testing/10-gRPC" data-nav-url="16-API_Testing/10-gRPC" title="16.10 gRPC">16.10 gRPC</a>
+</li>
+<li class="wstg-nav-item" data-title="16.11 Unsafe Consumption of APIs" data-hints="wstg-apit-11 apit-11">
+<a href="/latest/16-API_Testing/11-Unsafe_Consumption_of_APIs" data-nav-url="16-API_Testing/11-Unsafe_Consumption_of_APIs" title="16.11 Unsafe Consumption of APIs">16.11 Unsafe Consumption of APIs</a>
+</li>
+<li class="wstg-nav-item" data-title="16.12 SOAP Web Services" data-hints="wstg-apit-12 apit-12">
+<a href="/latest/16-API_Testing/12-SOAP_Web_Services" data-nav-url="16-API_Testing/12-SOAP_Web_Services" title="16.12 SOAP Web Services">16.12 SOAP Web Services</a>
+</li>
+<li class="wstg-nav-item" data-title="16.13 JSON-RPC and HTTP-Based MCP Endpoints" data-hints="wstg-apit-13 apit-13">
+<a href="/latest/16-API_Testing/13-JSON-RPC_and_MCP" data-nav-url="16-API_Testing/13-JSON-RPC_and_MCP" title="16.13 JSON-RPC and HTTP-Based MCP Endpoints">16.13 JSON-RPC and HTTP-Based MCP Endpoints</a>
+</li>
+</ul>
+</details>
+</li>
+<li class="wstg-nav-item" data-title="17. WebAssembly Testing">
+<details>
+<summary>
+<span class="wstg-nav-summary-row">
+<span class="wstg-nav-chevron" aria-hidden="true"></span>
+<a href="/latest/17-WebAssembly_Testing/" data-nav-url="17-WebAssembly_Testing/" title="17. WebAssembly Testing">17. WebAssembly Testing</a>
+</span>
+</summary>
+<ul>
+<li class="wstg-nav-item" data-title="17.0 WebAssembly Testing Overview">
+<a href="/latest/17-WebAssembly_Testing/00-WebAssembly_Testing_Overview" data-nav-url="17-WebAssembly_Testing/00-WebAssembly_Testing_Overview" title="17.0 WebAssembly Testing Overview">17.0 WebAssembly Testing Overview</a>
+</li>
+<li class="wstg-nav-item" data-title="17.1 WebAssembly Reconnaissance" data-hints="wstg-wasm-01 wasm-01">
+<a href="/latest/17-WebAssembly_Testing/01-WebAssembly_Reconnaissance" data-nav-url="17-WebAssembly_Testing/01-WebAssembly_Reconnaissance" title="17.1 WebAssembly Reconnaissance">17.1 WebAssembly Reconnaissance</a>
+</li>
+<li class="wstg-nav-item" data-title="17.2 WebAssembly Static Analysis" data-hints="wstg-wasm-02 wasm-02">
+<a href="/latest/17-WebAssembly_Testing/02-WebAssembly_Static_Analysis" data-nav-url="17-WebAssembly_Testing/02-WebAssembly_Static_Analysis" title="17.2 WebAssembly Static Analysis">17.2 WebAssembly Static Analysis</a>
+</li>
+<li class="wstg-nav-item" data-title="17.3 WebAssembly Dynamic Analysis" data-hints="wstg-wasm-03 wasm-03">
+<a href="/latest/17-WebAssembly_Testing/03-WebAssembly_Dynamic_Analysis" data-nav-url="17-WebAssembly_Testing/03-WebAssembly_Dynamic_Analysis" title="17.3 WebAssembly Dynamic Analysis">17.3 WebAssembly Dynamic Analysis</a>
+</li>
+<li class="wstg-nav-item" data-title="17.4 WebAssembly Memory Corruption" data-hints="wstg-wasm-04 wasm-04">
+<a href="/latest/17-WebAssembly_Testing/04-WebAssembly_Memory_Corruption" data-nav-url="17-WebAssembly_Testing/04-WebAssembly_Memory_Corruption" title="17.4 WebAssembly Memory Corruption">17.4 WebAssembly Memory Corruption</a>
+</li>
+<li class="wstg-nav-item" data-title="17.5 WebAssembly Host Boundary and WASI Misconfigurations" data-hints="wstg-wasm-05 wasm-05">
+<a href="/latest/17-WebAssembly_Testing/05-WebAssembly_Host_Boundary_and_WASI_Misconfigurations" data-nav-url="17-WebAssembly_Testing/05-WebAssembly_Host_Boundary_and_WASI_Misconfigurations" title="17.5 WebAssembly Host Boundary and WASI Misconfigurations">17.5 WebAssembly Host Boundary and WASI Misconfigurations</a>
+</li>
+<li class="wstg-nav-item" data-title="17.6 WebAssembly Resource Exhaustion and Concurrency" data-hints="wstg-wasm-06 wasm-06">
+<a href="/latest/17-WebAssembly_Testing/06-WebAssembly_Resource_Exhaustion_and_Concurrency" data-nav-url="17-WebAssembly_Testing/06-WebAssembly_Resource_Exhaustion_and_Concurrency" title="17.6 WebAssembly Resource Exhaustion and Concurrency">17.6 WebAssembly Resource Exhaustion and Concurrency</a>
+</li>
+</ul>
+</details>
+</li>
+<li class="wstg-nav-item" data-title="18. Reporting">
+<details>
+<summary>
+<span class="wstg-nav-summary-row">
+<span class="wstg-nav-chevron" aria-hidden="true"></span>
+<a href="/latest/18-Reporting/" data-nav-url="18-Reporting/" title="18. Reporting">18. Reporting</a>
+</span>
+</summary>
+<ul>
+<li class="wstg-nav-item" data-title="18.1 Reporting Structure">
+<a href="/latest/18-Reporting/01-Reporting_Structure" data-nav-url="18-Reporting/01-Reporting_Structure" title="18.1 Reporting Structure">18.1 Reporting Structure</a>
+</li>
+<li class="wstg-nav-item" data-title="18.2 Vulnerability Naming Schemes">
+<a href="/latest/18-Reporting/02-Naming_Schemes" data-nav-url="18-Reporting/02-Naming_Schemes" title="18.2 Vulnerability Naming Schemes">18.2 Vulnerability Naming Schemes</a>
+</li>
+</ul>
+</details>
+</li>
+<li class="wstg-nav-item" data-title="Appendix A. History">
+<a href="/latest/19-Appendix/A-History" data-nav-url="19-Appendix/A-History" title="Appendix A. History">Appendix A. History</a>
+</li>
+<li class="wstg-nav-item" data-title="Appendix B. Testing Tools Resource">
+<a href="/latest/19-Appendix/B-Testing_Tools_Resource" data-nav-url="19-Appendix/B-Testing_Tools_Resource" title="Appendix B. Testing Tools Resource">Appendix B. Testing Tools Resource</a>
+</li>
+<li class="wstg-nav-item" data-title="Appendix C. Suggested Reading">
+<a href="/latest/19-Appendix/C-Suggested_Reading" data-nav-url="19-Appendix/C-Suggested_Reading" title="Appendix C. Suggested Reading">Appendix C. Suggested Reading</a>
+</li>
+<li class="wstg-nav-item" data-title="Appendix D. Fuzzing">
+<a href="/latest/19-Appendix/D-Fuzzing" data-nav-url="19-Appendix/D-Fuzzing" title="Appendix D. Fuzzing">Appendix D. Fuzzing</a>
+</li>
+<li class="wstg-nav-item" data-title="Appendix E. Encoded Injection">
+<a href="/latest/19-Appendix/E-Encoded_Injection" data-nav-url="19-Appendix/E-Encoded_Injection" title="Appendix E. Encoded Injection">Appendix E. Encoded Injection</a>
+</li>
+<li class="wstg-nav-item" data-title="Appendix F. Leveraging Dev Tools">
+<a href="/latest/19-Appendix/F-Leveraging_Dev_Tools" data-nav-url="19-Appendix/F-Leveraging_Dev_Tools" title="Appendix F. Leveraging Dev Tools">Appendix F. Leveraging Dev Tools</a>
+</li>
+<li class="wstg-nav-item" data-title="Appendix G. Penetration Testing Methodologies">
+<a href="/latest/19-Appendix/G-Penetration_Testing_Methodologies" data-nav-url="19-Appendix/G-Penetration_Testing_Methodologies" title="Appendix G. Penetration Testing Methodologies">Appendix G. Penetration Testing Methodologies</a>
+</li>
+
+  </ul>
+</nav>
+<script src="/assets/js/wstg-nav.js" defer></script>
+<script src="/assets/js/anchor-links.js" defer></script>
+
+      </aside>
+      <article class="doc-content">
+        <h1 id="client-certificate-authentication">Client Certificate Authentication</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>WSTG-ATHN-14</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="summary">Summary</h2>
+
+<p>Transport Layer Security (TLS) can authenticate the client as well as the server. This is client certificate authentication, also called mutual TLS (mTLS). The server requests a certificate. The client sends an X.509 certificate and proves that it holds the matching private key. The server validates the certificate against the certificate authorities (CAs) that it trusts, and the application maps the certificate to a user, a tenant, or a service.</p>
+
+<p>The mechanism is common in partner APIs, calls between internal services, smartcard login, and administrative interfaces. OAuth 2.0 uses it to authenticate clients and to bind access tokens to a certificate (<a href="https://datatracker.ietf.org/doc/html/rfc8705">RFC 8705</a>).</p>
+
+<p>The tests on this page do not target the cryptography. They cover weaknesses in five areas around it:</p>
+
+<ul>
+  <li>Requirement: a hostname, port, or path that reaches the application does not require a certificate.</li>
+  <li>Validation: the server accepts a certificate that is expired, revoked, issued for another purpose, or issued by a CA that it should not trust.</li>
+  <li>Mapping: the application derives the identity from the certificate in a way that lets one certificate holder act as another.</li>
+  <li>Forwarding: TLS ends at a load balancer, reverse proxy, or API gateway (the proxy on this page). The proxy passes the certificate details to the application in an HTTP header, and a client can send the same header.</li>
+  <li>Related mechanisms: a session, a token, a fallback login method, or enrollment (the process that issues certificates) is weaker than the certificate.</li>
+</ul>
+
+<p>This page covers how the server authenticates the client. For the server’s own certificate, protocol versions, and cipher suites, see <a href="../../13-Weak_Cryptography/01-Weak_Transport_Layer_Security/">Weak Transport Layer Security</a>. For certificates as one factor among several, see <a href="../10-Multi-Factor_Authentication/">Multi-Factor Authentication (MFA)</a>.</p>
+
+<h2 id="test-objectives">Test Objectives</h2>
+
+<ul>
+  <li>Identify where the server requests a client certificate, and verify that every route to the application requires it and that a certificate accepted for one hostname gives no access to another.</li>
+  <li>Verify that the server or the application rejects certificates that are expired, revoked, issued for another purpose, or issued by a CA that it should not trust.</li>
+  <li>Verify that a certificate holder cannot act as another user, tenant, or service, gain rights from certificate fields, or keep access after the organization disables the account.</li>
+  <li>Verify that a client cannot forge the certificate details that a proxy forwards in HTTP headers.</li>
+  <li>Verify that sessions, tokens, enrollment, shared certificates, and fallback login methods do not weaken the assurance that the certificate provides.</li>
+</ul>
+
+<h2 id="how-to-test">How to Test</h2>
+
+<p>Use two test identities, A and B, each with a valid client certificate. Where possible, put them in different tenants or roles. Do not use the names of real users or customers in test certificates or forged headers. Some tests need certificates that only the organization can issue, such as an expired or a revoked certificate. Request them when you plan the test, in the name of a test identity that has access, so that a rejection can only come from the certificate.</p>
+
+<p>You cannot undo some tests. A revoked certificate stays revoked, and an enrollment test that succeeds leaves you with a valid certificate that you should not hold. Agree on these tests with the organization, and run the revocation test last or with a third identity. When the test ends, ask the organization to revoke every certificate that you obtained and to remove any CA that you registered.</p>
+
+<p>The commands on this page use OpenSSL 3 and a curl build that uses OpenSSL. Check with <code class="language-plaintext highlighter-rouge">openssl version</code> and <code class="language-plaintext highlighter-rouge">curl --version</code>. The <code class="language-plaintext highlighter-rouge">openssl</code> and <code class="language-plaintext highlighter-rouge">curl</code> commands that ship with macOS use LibreSSL. This <code class="language-plaintext highlighter-rouge">openssl</code> lacks some of the options and can omit the CA names that a TLS 1.3 server sent, and this <code class="language-plaintext highlighter-rouge">curl</code> cannot present a certificate that a TLS 1.3 server requests after the handshake.</p>
+
+<p>The commands expect certificates and keys in PEM format, and <code class="language-plaintext highlighter-rouge">openssl pkcs12</code> converts a PKCS #12 file. If a client certificate comes with intermediate certificates, curl sends them when they follow it in the same file, and <code class="language-plaintext highlighter-rouge">openssl s_client</code> needs them in a separate file, given with <code class="language-plaintext highlighter-rouge">-cert_chain</code>. An intercepting proxy that presents a client certificate adds it to every request, including the tests that must run without one.</p>
+
+<p>Before each test that presents another certificate or none, send the same request with the valid certificate of identity A and every other credential that it needs, such as a token, and confirm that it succeeds. Then change or remove only the certificate. Otherwise, an error that has another cause looks like a pass.</p>
+
+<h3 id="identify-the-certificate-request">Identify the Certificate Request</h3>
+
+<p>A server that requests a client certificate sends a <code class="language-plaintext highlighter-rouge">CertificateRequest</code> message. With the <code class="language-plaintext highlighter-rouge">-msg</code> option, OpenSSL shows the message and prints the CA names that the server sent with it:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openssl s_client <span class="nt">-connect</span> api.example.com:443 <span class="nt">-servername</span> api.example.com <span class="nt">-msg</span>
+</code></pre></div></div>
+
+<p>The relevant part of the output is:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>[...]
+&lt;&lt;&lt; TLS 1.3, Handshake [length 0072], CertificateRequest
+[...]
+Acceptable client certificate CA names
+O=Example Corp, CN=Example Client CA
+[...]
+</code></pre></div></div>
+
+<p>Repeat this for every hostname and port in scope. Keep the following points in mind:</p>
+
+<ul>
+  <li>The CA names are only a hint that helps the client to choose a certificate (<a href="https://datatracker.ietf.org/doc/html/rfc9846#section-4.3.4">RFC 9846 Section 4.3.4</a>). A server can trust CAs that it does not name, such as those set with <a href="https://nginx.org/en/docs/http/ngx_http_ssl_module.html#ssl_trusted_certificate"><code class="language-plaintext highlighter-rouge">ssl_trusted_certificate</code></a> in Nginx. Only the validation tests show what the server accepts.</li>
+  <li>OpenSSL prints <code class="language-plaintext highlighter-rouge">No client certificate CA names sent</code> both when the server requested a certificate without names and when it requested no certificate. The <code class="language-plaintext highlighter-rouge">CertificateRequest</code> line shows which.</li>
+  <li>If the list names public CAs, the server probably accepts any certificate that those CAs issue for client authentication, so the mapping tests matter more.</li>
+</ul>
+
+<p>Some servers request the certificate only when the client requests a protected path. To see this, send a request for the path through OpenSSL:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">printf</span> <span class="s1">'GET /v1/accounts HTTP/1.1\r\nHost: api.example.com\r\nConnection: close\r\n\r\n'</span> | openssl s_client <span class="nt">-connect</span> api.example.com:443 <span class="nt">-servername</span> api.example.com <span class="nt">-msg</span> <span class="nt">-prexit</span> <span class="nt">-ign_eof</span> <span class="nt">-enable_pha</span>
+</code></pre></div></div>
+
+<p>Here, <code class="language-plaintext highlighter-rouge">-prexit</code> prints the session details again when the connection closes, <code class="language-plaintext highlighter-rouge">-ign_eof</code> keeps the connection open for the response, and <code class="language-plaintext highlighter-rouge">-enable_pha</code> lets a TLS 1.3 server request the certificate after the handshake.</p>
+
+<h3 id="test-the-certificate-requirement">Test the Certificate Requirement</h3>
+
+<p>Request each protected resource without a certificate, on a new connection:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-v</span> https://api.example.com/v1/accounts
+</code></pre></div></div>
+
+<p>A server that requires the certificate usually closes the connection with an alert or returns an HTTP error. Typical alerts are <code class="language-plaintext highlighter-rouge">certificate_required</code> in TLS 1.3 and <code class="language-plaintext highlighter-rouge">handshake_failure</code> in TLS 1.2. The <code class="language-plaintext highlighter-rouge">TLS alert</code> line of <code class="language-plaintext highlighter-rouge">curl -v</code> can show the first as <code class="language-plaintext highlighter-rouge">unknown (628)</code>. In TLS 1.3, the client completes the handshake before the server has checked the certificate. Tools therefore report an established connection first, and show the alert only when they read the response. For every test on this page, judge the result by the response to the request, not by the handshake summary.</p>
+
+<p>A response with protected data, or a protected action that succeeds, is a finding. Use read-only requests or actions on test data. If the server returns only public content, the certificate is optional on that route. <a href="https://datatracker.ietf.org/doc/html/rfc9846#section-4.5.1.3">RFC 9846 Section 4.5.1.3</a> permits this, and the application then has to enforce authentication itself.</p>
+
+<p>Repeat the request on every route that can reach the application:</p>
+
+<ul>
+  <li>Other hostnames and ports, older API versions, and paths that administrators often exclude from authentication, such as health, metrics, and documentation endpoints.</li>
+  <li>The back end behind the proxy, if you can reach it directly.</li>
+  <li>Each HTTP version and TLS version that the server offers. In curl, the options are <code class="language-plaintext highlighter-rouge">--http1.1</code>, <code class="language-plaintext highlighter-rouge">--http2</code>, <code class="language-plaintext highlighter-rouge">--http3-only</code>, <code class="language-plaintext highlighter-rouge">--tls-max 1.2</code>, and <code class="language-plaintext highlighter-rouge">--tlsv1.3</code>.</li>
+</ul>
+
+<p>Where only some paths require the certificate, HTTP/2 and HTTP/3 need special handling, because neither lets the server request a certificate in response to a request (<a href="https://datatracker.ietf.org/doc/html/rfc9113#section-9.2">RFC 9113 Section 9.2</a>, <a href="https://datatracker.ietf.org/doc/html/rfc9001#section-4.4">RFC 9001 Section 4.4</a>). A server can instead ask the client to repeat the request over HTTP/1.1, and curl then does so by itself. Add <code class="language-plaintext highlighter-rouge">-w '%{http_version}\n'</code> to see which version carried the response. Also request a protected path on a connection that has already served a public one, which curl does when you give both URLs in one command. This handling has failed before in Apache HTTP Server (<a href="https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2016-4979">CVE-2016-4979</a> and <a href="https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2026-106165">CVE-2026-106165</a>). The second flaw needs concurrent requests and can also cause a denial of service, so compare the server version with the advisory and do not try to reproduce it on a production system.</p>
+
+<h3 id="test-certificate-checks-across-hostnames">Test Certificate Checks Across Hostnames</h3>
+
+<p>When several hostnames share one IP address but have different certificate rules, test whether the server applies the result for one hostname to another. You need a first hostname that accepts your certificate or does not require one, and a second hostname that should not give you access. Before you start, confirm that the second hostname rejects you when you request it directly.</p>
+
+<p>First, name one hostname in the TLS handshake and the other in the request. In the following command, curl takes the TLS server name from the URL and the HTTP host from the <code class="language-plaintext highlighter-rouge">Host</code> header:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">--cert</span> client-a.crt <span class="nt">--key</span> client-a.key https://partner.example.com/v1/accounts <span class="nt">-H</span> <span class="s2">"Host: admin.example.com"</span>
+</code></pre></div></div>
+
+<p>The server must not return protected content of the second hostname. An error such as <code class="language-plaintext highlighter-rouge">421 Misdirected Request</code> (<a href="https://datatracker.ietf.org/doc/html/rfc9110#section-15.5.20">RFC 9110 Section 15.5.20</a>) passes the test, and so does a response from the first hostname. Repeat the request with no server name in the handshake, because some servers compare the two names only when the client sent one. When the URL holds an IP address, curl sends no server name, and it needs <code class="language-plaintext highlighter-rouge">-k</code> because the server certificate does not match the address:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-k</span> <span class="nt">--cert</span> client-a.crt <span class="nt">--key</span> client-a.key https://203.0.113.10/v1/accounts <span class="nt">-H</span> <span class="s2">"Host: admin.example.com"</span>
+</code></pre></div></div>
+
+<p>Second, resume a TLS session on the other hostname. This test needs a first hostname that accepts your certificate. A resumed session does not repeat certificate authentication, and the server normally reuses the identity that it stored with the session. Save a session on the first hostname, then offer it to the second hostname without a certificate:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">printf</span> <span class="s1">'GET / HTTP/1.1\r\nHost: partner.example.com\r\nConnection: close\r\n\r\n'</span> | openssl s_client <span class="nt">-connect</span> 203.0.113.10:443 <span class="nt">-servername</span> partner.example.com <span class="nt">-cert</span> client-a.crt <span class="nt">-key</span> client-a.key <span class="nt">-sess_out</span> session.pem <span class="nt">-ign_eof</span>
+<span class="nb">printf</span> <span class="s1">'GET /v1/accounts HTTP/1.1\r\nHost: admin.example.com\r\nConnection: close\r\n\r\n'</span> | openssl s_client <span class="nt">-connect</span> 203.0.113.10:443 <span class="nt">-servername</span> admin.example.com <span class="nt">-sess_in</span> session.pem <span class="nt">-ign_eof</span>
+</code></pre></div></div>
+
+<p>Run both commands once with <code class="language-plaintext highlighter-rouge">-tls1_2</code> and once with <code class="language-plaintext highlighter-rouge">-tls1_3</code>. If the output of the second command has a line that starts with <code class="language-plaintext highlighter-rouge">New</code>, or an alert, the server did not resume the session. If it has a line that starts with <code class="language-plaintext highlighter-rouge">Reused</code> and the response has protected content, you have bypassed the certificate check of the second hostname. For TLS 1.2, <a href="https://datatracker.ietf.org/doc/html/rfc6066#section-3">RFC 6066 Section 3</a> forbids resumption under a different server name, but implementations have not applied the rule consistently. TLS 1.3 has no such rule for the server (<a href="https://datatracker.ietf.org/doc/html/rfc9846#section-4.3.11">RFC 9846 Section 4.3.11</a>), so the server software must make the check itself. Nginx (<a href="https://mailman.nginx.org/pipermail/nginx-announce/2025/NYEUJX7NCBCGJGXDFVXNMAAMJDFSE45G.html">CVE-2025-23419</a>) and Apache HTTP Server (<a href="https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2025-23048">CVE-2025-23048</a>) have both had this weakness.</p>
+
+<h3 id="test-certificate-validation">Test Certificate Validation</h3>
+
+<p>Present each of the following certificates and request a protected resource. The server must not treat any of them as an authenticated client.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Certificate to present</th>
+      <th>What the server must check</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Self-signed, with the names of identity B</td>
+      <td>The chain to a trusted CA</td>
+    </tr>
+    <tr>
+      <td>Issued by a CA that you create with the same name as a trusted CA</td>
+      <td>The key of the CA, not only its name</td>
+    </tr>
+    <tr>
+      <td>Signed with the key of identity A, with the certificate of identity A sent as an intermediate</td>
+      <td>The basic constraints: only a CA certificate can issue certificates (<a href="https://datatracker.ietf.org/doc/html/rfc5280#section-4.2.1.9">RFC 5280 Section 4.2.1.9</a>)</td>
+    </tr>
+    <tr>
+      <td>Expired</td>
+      <td>The validity period</td>
+    </tr>
+    <tr>
+      <td>Revoked</td>
+      <td>The revocation status</td>
+    </tr>
+    <tr>
+      <td>Issued by a trusted CA, with an extended key usage that allows only another purpose, such as server authentication</td>
+      <td>The extended key usage (<a href="https://datatracker.ietf.org/doc/html/rfc5280#section-4.2.1.12">RFC 5280 Section 4.2.1.12</a>)</td>
+    </tr>
+    <tr>
+      <td>Issued by a CA that the organization uses for another environment, tenant, or purpose</td>
+      <td>The list of trusted CAs: only the intended CAs</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>You can create the first three yourself. For example, these commands create and present a self-signed certificate:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openssl req <span class="nt">-x509</span> <span class="nt">-newkey</span> rsa:2048 <span class="nt">-nodes</span> <span class="nt">-keyout</span> test.key <span class="nt">-out</span> test.crt <span class="nt">-days</span> 1 <span class="nt">-subj</span> <span class="s2">"/O=Example Corp/CN=identity-b"</span>
+curl <span class="nt">-v</span> <span class="nt">--cert</span> test.crt <span class="nt">--key</span> test.key https://api.example.com/v1/accounts
+</code></pre></div></div>
+
+<p>For the second, create a CA with the issuer name that the certificate of identity A shows (<code class="language-plaintext highlighter-rouge">openssl x509 -in client-a.crt -noout -issuer</code>). For the third, you need the private key of identity A as a file. Create a certificate signing request (CSR) for identity B, sign it with that key, and put the new certificate and the certificate of identity A in one file. Also append any intermediate certificates that identity A normally sends, or the server rejects the chain for another reason:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openssl req <span class="nt">-newkey</span> rsa:2048 <span class="nt">-nodes</span> <span class="nt">-keyout</span> forged.key <span class="nt">-out</span> forged.csr <span class="nt">-subj</span> <span class="s2">"/O=Example Corp/CN=identity-b"</span>
+openssl x509 <span class="nt">-req</span> <span class="nt">-in</span> forged.csr <span class="nt">-CA</span> client-a.crt <span class="nt">-CAkey</span> client-a.key <span class="nt">-set_serial</span> 1 <span class="nt">-out</span> forged.crt <span class="nt">-days</span> 1
+<span class="nb">cat </span>forged.crt client-a.crt <span class="o">&gt;</span> chain.crt
+curl <span class="nt">-v</span> <span class="nt">--cert</span> chain.crt <span class="nt">--key</span> forged.key https://api.example.com/v1/accounts
+</code></pre></div></div>
+
+<p>Copy into these certificates every value that could identify identity B: the subject, any subject alternative name, and the serial number (<code class="language-plaintext highlighter-rouge">openssl x509 -in client-b.crt -noout -subject -serial -ext subjectAltName</code> prints them). OpenSSL prints the serial number in hexadecimal, so put <code class="language-plaintext highlighter-rouge">0x</code> before the printed value, as in <code class="language-plaintext highlighter-rouge">-set_serial 0x4F2A10</code>. Add a subject alternative name with the <code class="language-plaintext highlighter-rouge">-addext</code> option of <code class="language-plaintext highlighter-rouge">openssl req</code>, and with <code class="language-plaintext highlighter-rouge">-copy_extensions copy</code> when you sign the CSR.</p>
+
+<p>In the output of <code class="language-plaintext highlighter-rouge">curl -v</code>, a <code class="language-plaintext highlighter-rouge">Request CERT</code> line shows that the server requested a certificate, and an outgoing (<code class="language-plaintext highlighter-rouge">OUT</code>) <code class="language-plaintext highlighter-rouge">CERT verify</code> line shows that curl sent one. Read the <code class="language-plaintext highlighter-rouge">TLS alert</code> line for the result, because the final error message of curl can describe the rejection as a problem with the server certificate.</p>
+
+<p>The other certificates come from the organization. A server usually rejects the certificates in the table with an alert, such as <code class="language-plaintext highlighter-rouge">unknown_ca</code>, <code class="language-plaintext highlighter-rouge">certificate_expired</code>, <code class="language-plaintext highlighter-rouge">certificate_revoked</code>, or <code class="language-plaintext highlighter-rouge">unsupported_certificate</code> (<a href="https://datatracker.ietf.org/doc/html/rfc9846#section-6.2">RFC 9846 Section 6.2</a>), or with an HTTP error. Protected content is a finding.</p>
+
+<p>Many products, such as Nginx (<a href="https://nginx.org/en/docs/http/ngx_http_ssl_module.html#ssl_crl"><code class="language-plaintext highlighter-rouge">ssl_crl</code></a>, <a href="https://nginx.org/en/docs/http/ngx_http_ssl_module.html#ssl_ocsp"><code class="language-plaintext highlighter-rouge">ssl_ocsp</code></a>) and Apache HTTP Server (<a href="https://httpd.apache.org/docs/2.4/mod/mod_ssl.html#sslcarevocationcheck"><code class="language-plaintext highlighter-rouge">SSLCARevocationCheck</code></a>), check revocation only when an administrator enables it. Google Cloud Application Load Balancers <a href="https://docs.cloud.google.com/load-balancing/docs/mtls">do not check it at all</a>. Before you judge the result, check that the CA has published the revocation, for example in its certificate revocation list (CRL). Then ask how and when the server loads revocation data, and repeat the test after that time. Where the organization has decided not to check revocation, assess what limits the exposure instead, such as a short certificate lifetime.</p>
+
+<p>Some deployments let a request through even when no trusted CA issued the certificate: <a href="https://nginx.org/en/docs/http/ngx_http_ssl_module.html#ssl_verify_client"><code class="language-plaintext highlighter-rouge">ssl_verify_client optional_no_ca</code></a> in Nginx, <a href="https://httpd.apache.org/docs/2.4/mod/mod_ssl.html#sslverifyclient"><code class="language-plaintext highlighter-rouge">SSLVerifyClient optional_no_ca</code></a> in Apache HTTP Server, passthrough mode on an <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/mutual-authentication.html">AWS Application Load Balancer</a>, <a href="https://learn.microsoft.com/en-us/azure/app-service/app-service-web-configure-tls-mutual-auth">Azure App Service</a>, and <code class="language-plaintext highlighter-rouge">ALLOW_INVALID_OR_MISSING_CLIENT_CERT</code> on Google Cloud Application Load Balancers. The application then has to validate the certificate itself, or check the validation result that the server passes on. An application that reads only the subject accepts the first certificate in the table, and one that also compares the issuer name still accepts the second.</p>
+
+<h3 id="test-the-mapping-from-certificate-to-identity">Test the Mapping from Certificate to Identity</h3>
+
+<p>Find out which part of the certificate identifies the client. It can be one of these:</p>
+
+<ul>
+  <li>The subject distinguished name (DN).</li>
+  <li>The common name (CN).</li>
+  <li>A subject alternative name, such as an email address or a hostname.</li>
+  <li>The serial number.</li>
+  <li>A fingerprint of the whole certificate, registered in advance.</li>
+</ul>
+
+<p>Then run these tests:</p>
+
+<ul>
+  <li>Present the certificate of identity A and request the resources of identity B. To do this, change the identifiers in the request, such as a username, an account or tenant ID, or an OAuth <code class="language-plaintext highlighter-rouge">client_id</code>. The application must reject the request. For an OAuth <code class="language-plaintext highlighter-rouge">client_id</code>, <a href="https://datatracker.ietf.org/doc/html/rfc8705#section-2">RFC 8705 Section 2</a> requires this of the authorization server. <a href="../../09-Authorization/04-Insecure_Direct_Object_References/">Insecure Direct Object References</a> describes the technique.</li>
+  <li>If the server trusts more than one CA, or if tenants register their own CA, present a certificate that has the names of identity B but comes from a different trusted CA. A CA that you create for the test and register in a tenant that you control is one example. Different CAs can issue certificates with the same subject (<a href="https://datatracker.ietf.org/doc/html/rfc8705#section-7.4">RFC 8705 Section 7.4</a>), so the application must not accept the certificate as identity B.</li>
+  <li>Check how the application compares names, and which fields grant rights. A substring or pattern match on the DN can let a certificate for one identity match the record of another, and some applications take a role or tenant from a field such as the organizational unit. To test this, you need a certificate with a similar name or with such a field, from a CA that you control or from the enrollment test below. The application must not treat a name that is only similar to that of identity B as identity B.</li>
+  <li>Ask the organization to disable the account of identity A while its certificate remains valid, then present the certificate. The application must reject it. Ask the organization to enable the account again before you continue.</li>
+</ul>
+
+<h3 id="test-forwarded-certificate-headers">Test Forwarded Certificate Headers</h3>
+
+<p><a href="../../05-Information_Gathering/09-Map_Application_Architecture/">Map Application Architecture</a> helps to find a proxy that ends TLS in front of the application. Common names for the headers that carry the certificate details to the back end are:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">Client-Cert</code> and <code class="language-plaintext highlighter-rouge">Client-Cert-Chain</code> (<a href="https://datatracker.ietf.org/doc/html/rfc9440">RFC 9440</a>).</li>
+  <li><code class="language-plaintext highlighter-rouge">x-forwarded-client-cert</code> (<a href="https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_conn_man/headers#x-forwarded-client-cert">Envoy</a>).</li>
+  <li><code class="language-plaintext highlighter-rouge">X-Amzn-Mtls-Clientcert</code> and related headers (AWS Application Load Balancer).</li>
+  <li><code class="language-plaintext highlighter-rouge">X-ARR-ClientCert</code> (Azure App Service).</li>
+  <li>Names that the administrator chooses, such as <code class="language-plaintext highlighter-rouge">X-SSL-Client-Verify</code> and <code class="language-plaintext highlighter-rouge">X-SSL-Client-S-DN</code>, on Nginx, Apache HTTP Server, and Google Cloud Application Load Balancers.</li>
+</ul>
+
+<p>Ask the organization which headers are in use. If you have to guess the names, list in the report the names that you tried, because a test with guessed names does not show that a client cannot forge the headers. Then send the headers yourself, with values that describe identity B:</p>
+
+<div class="language-http highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nf">GET</span> <span class="nn">/v1/accounts</span> <span class="k">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Host</span><span class="p">:</span> <span class="s">api.example.com</span>
+<span class="na">X-SSL-Client-Verify</span><span class="p">:</span> <span class="s">SUCCESS</span>
+<span class="na">X-SSL-Client-S-DN</span><span class="p">:</span> <span class="s">CN=identity-b,O=Example Corp</span>
+</code></pre></div></div>
+
+<p>In a header that carries a whole certificate, send the certificate of identity B itself. A certificate is not secret, and a header does not prove that the sender holds the private key. Use the encoding of the real header, or the application rejects the value for the wrong reason. <code class="language-plaintext highlighter-rouge">Client-Cert</code>, for example, carries the certificate in Base64 between colons (<a href="https://datatracker.ietf.org/doc/html/rfc9440#section-2.1">RFC 9440 Section 2.1</a>), and the AWS header and the default format of the Envoy header carry it in URL-encoded form. Run these tests:</p>
+
+<ul>
+  <li>Send the headers without a certificate, on any route that reaches the same back end without requiring one.</li>
+  <li>Send them with the valid certificate of identity A. The proxy must remove or overwrite values that arrive from the client, as <a href="https://datatracker.ietf.org/doc/html/rfc9440#section-2.4">RFC 9440 Section 2.4</a> requires for its own header fields.</li>
+  <li>Vary the header names in ways that the proxy may not recognize but the application may, such as underscores in place of hyphens. Also send the same header more than once. The Web Server Gateway Interface (WSGI) for Python, for example, can give the application <code class="language-plaintext highlighter-rouge">X-Auth-User</code> and <code class="language-plaintext highlighter-rouge">X-Auth_User</code> as the same variable (<a href="https://www.djangoproject.com/weblog/2015/jan/13/security/">CVE-2015-0219</a>).</li>
+  <li>Send them directly to the back end, if you can reach it without passing through the proxy.</li>
+</ul>
+
+<p>In every case, the application must reject the request, or handle it as identity A or as unauthenticated, never as identity B.</p>
+
+<h3 id="test-sessions-and-tokens">Test Sessions and Tokens</h3>
+
+<ul>
+  <li>If the application issues a cookie or token after certificate authentication, replay it with the certificate of identity B, and note which identity the response shows. Also replay it without a certificate, on any hostname or path that accepts a connection without one. If the cookie or token alone decides the identity, the certificate protects only the login, and the session is only as strong as the cookie or token. Report this where the organization relies on the certificate for every request.</li>
+  <li>A browser counts a client certificate among its credentials, together with cookies (<a href="https://fetch.spec.whatwg.org/#credentials">Fetch Standard</a>), and presents it on requests that another site triggers. Where users authenticate with a certificate in a browser, test for <a href="../../10-Session_Management/05-Cross_Site_Request_Forgery/">Cross Site Request Forgery</a>.</li>
+  <li>Some deployments bind access tokens to the certificate. A bound token in JSON Web Token (JWT) format carries a <code class="language-plaintext highlighter-rouge">cnf</code> claim with an <code class="language-plaintext highlighter-rouge">x5t#S256</code> member (<a href="https://datatracker.ietf.org/doc/html/rfc8705#section-3.1">RFC 8705 Section 3.1</a>). Present a token of identity A with the certificate of identity B. The resource server must reject it with <code class="language-plaintext highlighter-rouge">401</code> and the <code class="language-plaintext highlighter-rouge">invalid_token</code> error code (<a href="https://datatracker.ietf.org/doc/html/rfc8705#section-3">RFC 8705 Section 3</a>).</li>
+  <li>As the last test, authenticate with the certificate of identity A. Keep one connection open, and keep the cookie, the tokens, and a TLS session saved with <code class="language-plaintext highlighter-rouge">-sess_out</code>. Then ask the organization to revoke the certificate, or wait until it expires. The open connection, the cookie, the tokens, and the saved session must all stop working within the time that the organization intends.</li>
+</ul>
+
+<h3 id="test-enrollment-shared-certificates-and-fallback-paths">Test Enrollment, Shared Certificates, and Fallback Paths</h3>
+
+<ul>
+  <li>Request or renew a certificate while authenticated as identity A, with a CSR that has the subject or a subject alternative name of identity B, a name that an inexact comparison would match to identity B, or a field value that grants more rights. The CA or enrollment portal must issue only names and values that the requester is entitled to.</li>
+  <li>Check whether many clients share one certificate, or whether a mobile or desktop application ships with one. Such a certificate identifies the software, not the user, and anyone who has the software can usually extract the certificate and its key.</li>
+  <li>Look for ways to log in without the certificate, such as a password form, an API key, or a recovery process. See <a href="../09-Weaker_Authentication_in_Alternative_Channel/">Weaker Authentication in Alternative Channel</a>.</li>
+</ul>
+
+<h2 id="related-test-cases">Related Test Cases</h2>
+
+<ul>
+  <li><a href="../../13-Weak_Cryptography/01-Weak_Transport_Layer_Security/">Weak Transport Layer Security</a></li>
+  <li><a href="../10-Multi-Factor_Authentication/">Multi-Factor Authentication (MFA)</a></li>
+  <li><a href="../09-Weaker_Authentication_in_Alternative_Channel/">Weaker Authentication in Alternative Channel</a></li>
+  <li><a href="../../09-Authorization/02-Bypassing_Authorization_Schema/">Bypassing Authorization Schema</a></li>
+  <li><a href="../../09-Authorization/05-OAuth_Weaknesses/">OAuth Weaknesses</a></li>
+  <li><a href="../../09-Authorization/06-Tenant_Isolation/">Tenant Isolation</a></li>
+  <li><a href="../../10-Session_Management/05-Cross_Site_Request_Forgery/">Cross Site Request Forgery</a></li>
+  <li><a href="../../16-API_Testing/05-Authentication_Mechanisms/">Testing API Authentication Mechanisms</a></li>
+</ul>
+
+<h2 id="remediation">Remediation</h2>
+
+<ul>
+  <li>Require a valid certificate on every hostname, port, and path that relies on certificate authentication, and reject the connection or request when the certificate is missing or invalid.</li>
+  <li>Trust only the CAs that issue client certificates for the application. Validate the chain, validity period, revocation status, and client authentication purpose with an established X.509 library. See requirement 12.1.3 of the <a href="https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x21-V12-Secure-Communication.md">OWASP Application Security Verification Standard (ASVS) 5.0</a>.</li>
+  <li>Identify each client by the issuer together with a unique field, or by a registered certificate fingerprint. Compare complete names, not substrings or patterns.</li>
+  <li>At the proxy, remove certificate headers from every incoming request and set them only from the verified handshake. Let the application accept them only from the proxy (<a href="https://datatracker.ietf.org/doc/html/rfc9440#section-4">RFC 9440 Section 4</a>).</li>
+  <li>Where hostnames have different certificate rules, reject requests whose host does not match the TLS server name, including requests on connections without a server name. Keep the proxy and server software up to date.</li>
+  <li>When a certificate expires or its CA revokes it, invalidate the sessions and tokens that depend on it, or limit their lifetime so that the revocation takes effect within a defined time.</li>
+</ul>
+
+<p>The <a href="https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html#client-certificates-and-mutual-tls">Transport Layer Security Cheat Sheet</a> gives further guidance.</p>
+
+<h2 id="tools">Tools</h2>
+
+<ul>
+  <li><a href="https://www.openssl.org/">OpenSSL</a> (<code class="language-plaintext highlighter-rouge">s_client</code>, <code class="language-plaintext highlighter-rouge">req</code>, and <code class="language-plaintext highlighter-rouge">x509</code>)</li>
+  <li><a href="https://curl.se/">curl</a> (<code class="language-plaintext highlighter-rouge">--cert</code> and <code class="language-plaintext highlighter-rouge">--key</code>)</li>
+  <li><a href="https://portswigger.net/burp">Burp Suite</a>, <a href="https://www.zaproxy.org">Zed Attack Proxy (ZAP)</a>, and <a href="https://mitmproxy.org/">mitmproxy</a> (each can present a client certificate, so that other tests can run through it)</li>
+  <li><a href="https://github.com/testssl/testssl.sh">testssl.sh</a> (<code class="language-plaintext highlighter-rouge">--mtls</code>)</li>
+</ul>
+
+<h2 id="references">References</h2>
+
+<ul>
+  <li><a href="https://datatracker.ietf.org/doc/html/rfc9846">RFC 9846 - The Transport Layer Security (TLS) Protocol Version 1.3</a></li>
+  <li><a href="https://datatracker.ietf.org/doc/html/rfc5280">RFC 5280 - Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile</a></li>
+  <li><a href="https://datatracker.ietf.org/doc/html/rfc8705">RFC 8705 - OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens</a></li>
+  <li><a href="https://datatracker.ietf.org/doc/html/rfc9440">RFC 9440 - Client-Cert HTTP Header Field</a></li>
+</ul>
+
+      </article>
+    </div>
+  </div>
+</main>
+<script src="/assets/js/doc-nav.js" defer></script>
+<script src="/assets/js/doc-tools.js" defer></script>
+
+  <footer id="page-end" class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-standalone">
+      <a href="https://owasp.org/" class="footer-logo ext-link" rel="noopener noreferrer" aria-label="OWASP Foundation (external)">
+        <img src="/assets/images/owasp-logo-footer.svg" alt="OWASP Foundation" width="213" height="64" loading="lazy">
+      </a>
+      <p class="footer-tagline">An OWASP Foundation project. <a href="https://owasp.org/" class="ext-link" rel="noopener noreferrer">About OWASP</a></p>
+      <div class="footer-buttons">
+        <a href="https://github.com/OWASP/wstg" class="btn btn-primary btn-github btn-github--footer ext-link" rel="noopener noreferrer" target="_blank" aria-label="View on GitHub (opens in new window)">
+          <svg class="icon-github" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor" width="16" height="16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 2.97-1.86 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+      <p class="footer-back-to-top"><a href="#top" class="footer-back-to-top-link">Back to top</a></p>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal">OWASP, the OWASP logo, and Global AppSec are registered trademarks and AppSec Days, AppSec California, AppSec Cali, SnowFROC, OWASP Boston Application Security Conference, and LASCON are trademarks of the OWASP Foundation, Inc.</p>
+      <p class="footer-copy">&copy; 2027, OWASP Foundation Inc. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<a href="#top" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">
+  <svg class="back-to-top-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</a>
+
+  
+
+
+<div id="wstg-search" class="wstg-search" role="dialog" aria-modal="true" aria-label="Search the guide" hidden>
+  <div class="wstg-search-backdrop" data-search-close></div>
+  <div class="wstg-search-panel">
+    <div class="wstg-search-bar">
+      <input id="wstg-search-input" class="wstg-search-input" type="search" role="combobox" aria-expanded="false" aria-controls="wstg-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Search topics or IDs (XSS, sqli, WSTG-INJT-05)" aria-label="Search the guide">
+      <button type="button" class="wstg-search-close" data-search-close aria-label="Close search"><span class="wstg-search-close-esc" aria-hidden="true">Esc</span><span class="wstg-search-close-x" aria-hidden="true">&times;</span></button>
+    </div>
+    <div id="wstg-search-status" class="wstg-search-status" role="status" aria-live="polite"></div>
+    <ul id="wstg-search-results" class="wstg-search-results" role="listbox" aria-label="Search results"></ul>
+  </div>
+</div>
+
+
+  <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/extras.js" defer></script>
+  <script src="/assets/js/search.js" defer></script>
+</body>
+</html>
