@@ -165,8 +165,11 @@ The following JSON PATCH request could be used to change the role of this user t
 ```http
 PATCH /api/users/foo HTTP/1.1
 Host: example.org
+Content-Type: application/json-patch+json
 
-{ "op": "replace", "path": "/role", "value": "admin" }
+[
+    { "op": "replace", "path": "/role", "value": "admin" }
+]
 ```
 
 Although the RFC states that it should include instructions for how the object should be modified, the `PATCH` method is commonly (mis)used to include the changed content instead, as shown below. Much like the previous request, this would change the "role" value to "admin" without modifying the rest of the object. This is in contrast to the `PUT` method, which would overwrite the entire object, and thus result in an object with no "email" attribute.
