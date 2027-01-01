@@ -1,6 +1,7 @@
 import unittest
 
 from format_lint_output import (
+    format_error_line,
     generate_formatted_output,
     parse_error_line,
     parse_lint_output,
@@ -8,6 +9,32 @@ from format_lint_output import (
 
 
 class FormatterTests(unittest.TestCase):
+    def test_literal_diagnostic_context(self):
+        for source, delimiter in (
+            ("## [Setup](guide.md)", "`"),
+            ("##[Install](install.md)", "`"),
+            ("**bold** and _emphasis_", "`"),
+            ("`code`", "``"),
+            ('``a ` b`` and "quotes"]', "```"),
+        ):
+            with self.subTest(source=source):
+                context = f'[Context: "{source}"]'
+                error = parse_error_line(
+                    f"demo.md:4:1 error MD022/blanks-around-headings Missing blank line {context}"
+                )
+                self.assertEqual(
+                    format_error_line(error),
+                    "- **Line 4:1** - `MD022/blanks-around-headings`: Missing blank line "
+                    f"{delimiter}{context}{delimiter}",
+                )
+
+    def test_plain_diagnostic_message(self):
+        error = parse_error_line("demo.md:5 error MD009/no-trailing-spaces Trailing spaces")
+        self.assertEqual(
+            format_error_line(error),
+            "- **Line 5** - `MD009/no-trailing-spaces`: Trailing spaces",
+        )
+
     def test_single_alias_with_column(self):
         line = "demo.md:5:5 error MD009/no-trailing-spaces Trailing spaces"
 

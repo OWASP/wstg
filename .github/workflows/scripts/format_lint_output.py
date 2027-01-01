@@ -139,7 +139,16 @@ def format_error_line(error: Dict[str, str]) -> str:
     line_info = f"Line {error['line']}"
     if error['col']:
         line_info += f":{error['col']}"
-    return f"- **{line_info}** - `{error['rule']}`: {error['message']}"
+
+    message = error['message']
+    prefix, marker, rest = message.partition('[Context: "')
+    if marker and rest.endswith('"]'):
+        # Use a longer delimiter than any backtick run in the source.
+        longest = max(map(len, re.findall(r'`+', rest)), default=0)
+        delimiter = '`' * (longest + 1)
+        message = f"{prefix}{delimiter}{marker}{rest}{delimiter}"
+
+    return f"- **{line_info}** - `{error['rule']}`: {message}"
 
 
 def format_file_block(block: Dict) -> str:
