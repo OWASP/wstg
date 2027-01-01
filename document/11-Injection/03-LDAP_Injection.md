@@ -95,7 +95,15 @@ the search filter will results in:
 
 `searchlogin="(&(uid=*)(uid=*))(|(uid=*)(userPassword={MD5}X03MO1qnZdYdgyfeuILPmQ==))";`
 
-which is correct and always true. This way, the tester will gain logged-in status as the first user in LDAP tree.
+This string contains two filters. The first one, `(&(uid=*)(uid=*))`, is always true and no longer checks the password. If only that filter is evaluated, the tester will gain logged-in status as the first user in the LDAP tree.
+
+A search request takes a single filter, so the string as a whole is not valid under [RFC 4515](https://www.rfc-editor.org/rfc/rfc4515), and the result depends on the LDAP client library and server. For example, the OpenLDAP client library rejects it with `Bad search filter (-7)` before sending a request, while the LDAP provider in Java encodes both filters and sends a malformed request, which the server may or may not accept. An error for this payload can therefore still indicate that the input reaches the filter.
+
+If the payload is rejected, try one that keeps the filter valid. With `user=*` and `pass=password`, the filter becomes:
+
+`searchlogin="(&(uid=*)(userPassword={MD5}X03MO1qnZdYdgyfeuILPmQ==))";`
+
+which matches any user who has that password, without knowing a username.
 
 ## Tools
 
