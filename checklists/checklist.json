@@ -1386,7 +1386,7 @@
             "Verify that per-client and per-endpoint rate limits are enforced.",
             "Identify bypass techniques for existing rate limits.",
             "Confirm that pagination, batch operations, and query complexity are bounded.",
-            "Verify that upload size, response size, and timeout controls exist."
+            "Verify that request body size, decompression, upload size, response size, and timeout controls exist."
           ],
           "cre_ids": []
         },
