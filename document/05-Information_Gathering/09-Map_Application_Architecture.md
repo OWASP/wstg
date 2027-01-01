@@ -39,13 +39,7 @@ In some cases, it is possible to identify the use of PaaS, as the application ma
 
 In a Serverless model, the developers provide code which is directly run on a hosting platform as individual functions, rather than running a traditional larger web application deployed in a webroot. This makes it well suited for microservice-based architecture. As with a PaaS environment, infrastructure testing is likely to be out-of-scope.
 
-In some cases, the use of Serverless code may be indicated by the presence of specific HTTP headers. For example, AWS Lambda functions will typically return the following headers:
-
-```http
-X-Amz-Invocation-Type
-X-Amz-Log-Type
-X-Amz-Client-Context
-```
+In some cases, the use of Serverless code may be indicated by the presence of specific HTTP headers. For example, responses from an AWS Lambda function URL include an `x-amzn-RequestId` header. Other AWS services use the same header, so also check the domain name: function URLs have the form [`https://<url-id>.lambda-url.<region>.on.aws`](https://docs.aws.amazon.com/lambda/latest/dg/urls-invocation.html), although a custom domain may hide it.
 
 Azure Functions are less obvious. They typically return the `Server: Kestrel` header - but this on its own is not enough to determine that it is an Azure App function, as it could be some other code running on Kestrel.
 

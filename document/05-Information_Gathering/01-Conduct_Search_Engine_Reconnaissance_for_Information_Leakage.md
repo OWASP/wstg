@@ -138,20 +138,21 @@ https://example.com/backup.zip
 [unfurl](https://github.com/tomnomnom/unfurl) is useful for extracting components such as keys, paths, and domains from large URL lists produced by the tools above.
 
 ```bash
-# Expand and clean URLs (optional)
-cat gau.txt wayback.txt waymore.txt | unfurl --unique keys | sort -u > urls.txt
+# Extract the unique paths (use "keys" instead of "paths" for the query string parameter names)
+cat gau.txt wayback.txt waymore.txt | unfurl --unique paths | sort -u > paths.txt
 ```
 
 ```text
-db.sql
-login
-old-api
-robots.txt
-sitemap.xml
+/
+/backup.zip
+/careers
+/db.sql
+/login
+/old-api/v1/users
 ...
 ```
 
-The resulting URL list can be filtered for interesting extensions, parameters, or status codes and later fed into content-discovery or vulnerability scanners. Always validate that discovered hosts and paths remain in scope.
+The resulting list can be filtered for interesting extensions, parameters, or status codes and later fed into content-discovery or vulnerability scanners. Always validate that discovered hosts and paths remain in scope.
 
 ### Google Hacking or Dorking
 
