@@ -48,7 +48,7 @@ First, store the values of cookies that are used to identify a session. Invoke t
 
 ### Session Termination in Single Sign-On Environments (Single Sign-Off)
 
-Perform a log out in the tested application. Verify if there is a central portal or application directory which allows the user to log back in to the application without authentication. Test if the application requests the user to authenticate, if the URL of an entry point to the application is requested. While logged in in the tested application, perform a log out in the SSO system. Then try to access an authenticated area of the tested application.
+Perform a log out in the tested application. Verify if there is a central portal or application directory which allows the user to log back in to the application without authentication. Test if the application requests the user to authenticate, if the URL of an entry point to the application is requested. While logged in to the tested application, perform a log out in the SSO system. Then try to access an authenticated area of the tested application.
 
 > It is expected that the invocation of a log out function in a web application connected to a SSO system or in the SSO system itself causes global termination of all sessions. An authentication of the user should be required to gain access to the application after log out in the SSO system and connected application.
 
