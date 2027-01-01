@@ -453,6 +453,19 @@
             "Confirm the RP enforces requested authentication strength claims when it asks for MFA or recent authentication."
           ],
           "cre_ids": []
+        },
+        {
+          "name": "Client Certificate Authentication",
+          "id": "WSTG-ATHN-14",
+          "reference": "https://wstg.owasp.org/latest/08-Authentication/14-Client_Certificate_Authentication",
+          "objectives": [
+            "Identify where the server requests a client certificate, and verify that every route to the application requires it and that a certificate accepted for one hostname gives no access to another.",
+            "Verify that the server or the application rejects certificates that are expired, revoked, issued for another purpose, or issued by a CA that it should not trust.",
+            "Verify that a certificate holder cannot act as another user, tenant, or service, gain rights from certificate fields, or keep access after the organization disables the account.",
+            "Verify that a client cannot forge the certificate details that a proxy forwards in HTTP headers.",
+            "Verify that sessions, tokens, enrollment, shared certificates, and fallback login methods do not weaken the assurance that the certificate provides."
+          ],
+          "cre_ids": []
         }
       ]
     },
@@ -767,12 +780,10 @@
           "id": "WSTG-INJT-13",
           "reference": "https://wstg.owasp.org/latest/11-Injection/13-Insecure_Deserialization",
           "objectives": [
-            "Identify entry points where the application accepts serialized objects from untrusted",
-            "urces (for example, HTTP headers, parameters, or cookies).",
+            "Identify entry points where the application accepts serialized objects from untrusted sources (for example, HTTP headers, parameters, or cookies).",
             "Determine the serialization format used by the application.",
             "Assess whether serialized input is validated or restricted prior to deserialization.",
-            "Evaluate whether manipulation of serialized data leads to unsafe behavior or security",
-            "pact."
+            "Evaluate whether manipulation of serialized data leads to unsafe behavior or security impact."
           ],
           "cre_ids": []
         },
