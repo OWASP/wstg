@@ -125,12 +125,14 @@ In its simplest form, this involves running a list of common filenames through a
 server=example.org
 port=80
 
-while read url
+while read -r url
 do
-echo -ne "$url\t"
-echo -e "GET /$url HTTP/1.0\nHost: $server\n" | netcat $server $port | head -1
+printf '%s\t' "$url"
+printf 'GET /%s HTTP/1.0\r\nHost: %s\r\n\r\n' "$url" "$server" | netcat "$server" "$port" | head -n 1
 done | tee outputfile
 ```
+
+Keep the `\r\n` line endings. By default, Apache HTTP Server answers `400 Bad Request` to any request that uses a bare `\n` (see [`HttpProtocolOptions`](https://httpd.apache.org/docs/2.4/mod/core.html#httpprotocoloptions)), so existing and missing files look the same.
 
 Depending upon the server, GET may be replaced with HEAD for faster results. The output file specified can be grepped for "interesting" response codes. The response code 200 (OK) usually indicates that a valid resource has been found (provided the server does not deliver a custom "not found" page using the 200 code). But also look out for 301 (Moved), 302 (Found), 401 (Unauthorized), 403 (Forbidden) and 500 (Internal error), which may also indicate resources or directories that are worthy of further investigation.
 
