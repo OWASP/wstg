@@ -38,9 +38,9 @@ if (redir) {
 }
 ```
 
-In this example, the script does not perform any validation of the variable `redir` which contains the user-supplied input via the query string. Since no form of encoding is applied, this unvalidated input is passed to the `windows.location` object, creating a URL redirection vulnerability.
+In this example, the script does not perform any validation of the variable `redir` which contains the user-supplied input via the URL fragment. Since no form of encoding is applied, this unvalidated input is passed to the `window.location` object, creating a URL redirection vulnerability.
 
-This implies that an attacker could redirect the victim to a malicious site simply by submitting the following query string:
+This implies that an attacker could redirect the victim to a malicious site simply by submitting the following URL:
 
 ```text
 https://www.victim.site/?#www.malicious.site
@@ -55,7 +55,7 @@ if (redir) {
 }
 ```
 
-This can be exploited by submitting the following query string:
+This can be exploited by submitting the following URL:
 
 ```text
 https://www.victim.site/?#javascript:alert(document.cookie)
