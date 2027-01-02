@@ -130,7 +130,7 @@ gau example.com
     - Usage:
 
 ```bash
-unfurl "https://example.com/page?query=123"
+echo "https://example.com/page?query=123" | unfurl keys
 ```
 
 ### Attack Surface Detection

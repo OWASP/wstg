@@ -244,7 +244,7 @@ After endpoint and parameter discovery, use collected request values to optimize
 
 [ffuf](https://github.com/ffuf/ffuf), [Gobuster](https://github.com/OJ/gobuster), and [feroxbuster](https://github.com/epi052/feroxbuster) are designed to discover hidden paths and files on web servers through brute-forcing techniques. All three use customizable wordlists to generate requests to the target web server, attempting to identify valid directories and files. All three support multi-threaded or highly efficient processing to speed up the brute-forcing process.
 
-Some common wordlist files for APIs include: [SecLists](https://github.com/danielmiessler/SecLists) in the Discovery/Web-Content/API section, [GraphQL Wordlist](https://github.com/Escape-Technologies/graphql-wordlist), and [Assetnote](https://wordlists.assetnote.io/).
+Some common wordlist files for APIs include: [SecLists](https://github.com/danielmiessler/SecLists) in the `Discovery/Web-Content/api` directory, [GraphQL Wordlist](https://github.com/Escape-Technologies/graphql-wordlist), and [Assetnote](https://wordlists.assetnote.io/).
 
 For APIs, match all status codes and filter out the ones that mean "not found", since an API often answers unknown routes with `400`, `401`, or `405` rather than `404`. For example, with ffuf:
 
