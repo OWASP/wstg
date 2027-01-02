@@ -46,7 +46,7 @@ The MongoDB API expects BSON (Binary JSON) calls, and includes a secure BSON que
 
 The MongoDB `$where` operator typically is used as a simple filter or check, as it is within SQL.
 
-`db.myCollection.find( { $where: "this.credits`` ``==`` ``this.debits" } );`
+`db.myCollection.find( { $where: "this.credits == this.debits" } );`
 
 Optionally JavaScript is also evaluated to allow more advanced conditions.
 
