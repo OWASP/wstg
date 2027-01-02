@@ -17,7 +17,7 @@ OS command injection is a vulnerability that occurs when user input is directly 
 
 ## How to Test
 
-When viewing a file in a web application, the filename is often shown in the URL. Perl allows piping data from a process into an open statement. The user can simply append the Pipe symbol `|` onto the end of the filename.
+When viewing a file in a web application, the filename is often shown in the URL. Perl allows piping data from a process into an open statement: if the value passed to a two-argument [`open`](https://perldoc.perl.org/functions/open) ends with the pipe symbol `|`, Perl runs it as a command and reads its output. The user can append a command to the filename and end the value with a pipe.
 
 Example URL before alteration:
 
@@ -25,9 +25,9 @@ Example URL before alteration:
 
 Example URL modified:
 
-`https://sensitive/cgi-bin/userData.pl?doc=user1.txt|/bin/ls`
+`https://sensitive/cgi-bin/userData.pl?doc=user1.txt|/bin/ls|`
 
-This will execute the command `/bin/ls`.
+This will execute the command `/bin/ls`. Without the last pipe, Perl tries to open a file named `user1.txt|/bin/ls` instead.
 
 Appending a semicolon to the end of a URL for a .PHP page followed by an operating system command, will execute the command. `%3B` is URL encoded and decodes to semicolon
 
