@@ -66,9 +66,11 @@ As with testing other types of injection, one does not need to fully exploit the
 
 With normal SQL injection, a similar vulnerability would allow an attacker to execute arbitrary SQL commands - exposing or manipulating data at will. However, because JavaScript is a fully featured language, not only does this allow an attacker to manipulate data, but also to run arbitrary code. For example, instead of just causing an error when testing, a full exploit would use the special characters to craft valid JavaScript.
 
-This input `0;var date=new Date(); do{curDate = new Date();}while(curDate-date<10000)` inserted into `$userInput` in the above example code would result in the following JavaScript function being executed. This specific attack string would case the entire MongoDB instance to execute at 100% CPU usage for 10 second.
+This input `(function(){var date=new Date(),curDate; do{curDate = new Date();}while(curDate-date<10000); return 0;})()` inserted into `$userInput` in the above example code would result in the following JavaScript function being executed. This specific attack string would keep a CPU core of the MongoDB server busy for ten seconds for each document that the function checks.
 
-`function() { return obj.credits - obj.debits < 0;var date=new Date(); do{curDate = new Date();}while(curDate-date<10000); }`
+`function() { return obj.credits - obj.debits < (function(){var date=new Date(),curDate; do{curDate = new Date();}while(curDate-date<10000); return 0;})(); }`
+
+The loop has to be part of the returned expression. Code that follows `0;` never runs, because the `return` statement has already ended the function. MongoDB [runs the function for each document](https://www.mongodb.com/docs/manual/reference/operator/query/where/) that matches the other query conditions, so the delay adds up. Use a short delay when testing, and expect none if no document matches.
 
 ### Example 2
 
