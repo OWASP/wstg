@@ -22,7 +22,7 @@ The OWASP project maintains testing guides for different application types:
 
 ## PCI Penetration Testing Guide
 
-[PCI DSS Requirement 11.3](https://www.pcisecuritystandards.org/documents/Penetration-Testing-Guidance-v1_1.pdf) mandates penetration testing for organizations handling payment card data. The PCI guidance covers:
+[PCI DSS Requirement 11.4](https://www.pcisecuritystandards.org/documents/Penetration-Testing-Guidance-v1_1.pdf) (11.3 before version 4.0) mandates penetration testing for organizations handling payment card data. The PCI guidance covers:
 
 - Penetration testing components and qualifications
 - Industry-accepted testing methodologies
