@@ -84,7 +84,7 @@ username=example_user
 Valid and legitimate response:
 
 ```html
-HTTP1.1 200 OK
+HTTP/1.1 200 OK
 [other HTTP headers]
 
 {

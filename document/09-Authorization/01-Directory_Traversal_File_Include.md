@@ -52,7 +52,7 @@ Here are some examples of the checks to be performed at this stage:
 
 #### Testing Techniques
 
-The next stage of testing is analyzing the input validation functions present in the web application. Using the previous example, the dynamic page `/user/profile` loads static information from a file and shows the content to users. An attacker could insert the malicious string `../../../../etc/passwd` to include the password hash file of a Linux/UNIX system. Obviously, this kind of attack is possible only if the validation checkpoint fails; according to the file system privileges, the web application itself must be able to read the file.
+The next stage of testing is analyzing the input validation functions present in the web application. Using the previous example, the dynamic page `/user/profile` loads static information from a file and shows the content to users. An attacker could insert the malicious string `../../../../etc/passwd` to include the user account file of a Linux/UNIX system. Obviously, this kind of attack is possible only if the validation checkpoint fails; according to the file system privileges, the web application itself must be able to read the file.
 
 > Note: To successfully test for this flaw, the tester needs to have knowledge of the system being tested and the location of the files being requested. There is no point requesting `/etc/passwd` from an IIS web server.
 
