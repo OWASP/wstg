@@ -37,7 +37,7 @@ Determine which roles are able to provision users and what sort of accounts they
 - Can an administrator or user de-provision themselves?
 - How are the files or resources owned by the de-provisioned user managed? Are they deleted? Is access transferred?
 
-### Example
+### Provisioning and De-provisioning in WordPress
 
 In WordPress, only a username and an email address are required to provision a user, as shown below:
 

@@ -14,25 +14,25 @@ Vulnerabilities related to business data validation is unique in that they are a
 
 The front end and the back end of the application should be verifying and validating that the data it has, is using, and is passing along is logically valid. Even if the user provides valid data to an application the business logic may make the application behave differently depending on data or circumstances.
 
-### Example 1
+### Out-of-Stock Orders Fulfilled by a Third Party
 
 Suppose you manage a multi-tiered e-commerce site that allows users to order carpet. The user selects their carpet, enters the size, makes the payment, and the front-end application has verified that all entered information is correct and valid for contact information, size, make and color of the carpet. But, the business logic in the background has two paths, if the carpet is in stock it is directly shipped from your warehouse, but if it is out of stock in your warehouse a call is made to a partner’s system and if they have it in-stock they will ship the order from their warehouse and reimbursed by them.
 
 What happens if an attacker is able to continue a valid in-stock transaction and send it as out-of-stock to your partner? What happens if an attacker is able to get in the middle and send messages to the partner warehouse ordering carpet without payment?
 
-### Example 2
+### Delayed Credit Card Balance Updates
 
 Many credit card systems are now downloading account balances nightly so the customers can check out more quickly for amounts under a certain value. The inverse is also true. If a user pays off their credit card in the morning, they may not be able to use the available credit that evening. Another example is when a user uses their credit card at multiple locations very quickly it may be possible to exceed their limit if the systems are basing decisions on last night’s data.
 
-### Example 3
+### SMS Pumping
 
 [SMS pumping](https://www.twilio.com/docs/verify/preventing-toll-fraud) abuses sign-up, login or password reset forms that send a one-time code by SMS. Attackers submit large numbers of premium-rate or high-cost international phone numbers that they share revenue with, so every code the application sends costs the business money and earns the attacker a cut. The phone number field is valid as far as its format goes, so the problem is that the application doesn't limit which countries or number ranges it will send to, or how many codes a session, account or number can request.
 
-### Example 4
+### Avatar URL in Place of Image Data
 
 A profile page lets users pick an avatar. The front end always sends the image as a base64 `data:` URI, so the developers never validate what the `avatar` parameter contains. An attacker intercepts the request and replaces the value with `http://attacker.example/pixel.png`. The application accepts it and, later, a server-side job or an administrator's browser fetches that URL. The request reaches the attacker, who learns that the input was never validated and may use it to reach internal hosts or to track other users.
 
-### Example 5
+### Out-of-Range Product Ratings
 
 A product review form offers a rating from one to five stars through a set of radio buttons. If the back end only checks that the value is a number, `rating=-100` or `rating=99999` is stored and skews the average score, and a value such as `rating=NaN` may break the pages that display it.
 

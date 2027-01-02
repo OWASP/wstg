@@ -54,7 +54,7 @@ Optionally JavaScript is also evaluated to allow more advanced conditions.
 
 Starting in MongoDB 8.0, server-side JavaScript (`$where`, `$function`, and `$accumulator`) is deprecated, but it still runs unless it has been disabled in the server configuration, so test for it on any version.
 
-### Example 1
+### JavaScript Injection in a `$where` Clause
 
 If an attacker were able to manipulate the data passed into the `$where` operator, that attacker could include arbitrary JavaScript to be evaluated as part of the MongoDB query. An example vulnerability is exposed in the following code, if user input is passed directly into the MongoDB query without sanitization.
 
@@ -70,7 +70,7 @@ This input `0;var date=new Date(); do{curDate = new Date();}while(curDate-date<1
 
 `function() { return obj.credits - obj.debits < 0;var date=new Date(); do{curDate = new Date();}while(curDate-date<10000); }`
 
-### Example 2
+### Overriding `$where` with Parameter Pollution
 
 Even if the input used within queries is completely sanitized or parameterized, there is an alternate path in which one might trigger NoSQL injection. Many NoSQL instances have their own reserved variable names, independent of the application programming language.
 

@@ -126,7 +126,7 @@ Testing Approach:
 - Observe back-end behavior via timing discrepancies or response splitting
 - Monitor for request queue poisoning
 
-##### Example: HTTP/2 Downgrade Smuggling via Request Reconstruction
+##### HTTP/2 Downgrade Smuggling via Request Reconstruction
 
 In this scenario, the client communicates with the front end over HTTP/2, while the back end only supports HTTP/1.1. The intermediary reconstructs an HTTP/1.1 request from multiple HTTP/2 DATA frames.
 

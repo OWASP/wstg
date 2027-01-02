@@ -12,7 +12,7 @@ Block ciphers encrypt data only in blocks of certain sizes. Block sizes used by 
 
 Padding oracles are only possible with padded block cipher modes such as CBC. Authenticated encryption modes such as AES-GCM and ChaCha20-Poly1305 do not use padding and verify integrity before releasing any plaintext, and TLS 1.3 removed CBC cipher suites entirely, so the issue is now mostly found in application-level cryptography and legacy systems. Common places to look include encrypted cookies, tokens, hidden fields and URL parameters that use custom or framework-provided CBC encryption (for example legacy ASP.NET ViewState and resource handlers, or Java code using `AES/CBC/PKCS5Padding` without a MAC), JSON Web Encryption (JWE) implementations using `A128CBC-HS256` and similar algorithms where the MAC is not verified before decryption, and older appliances or TLS stacks that still offer CBC cipher suites (see [Zombie POODLE and GOLDENDOODLE](https://blog.qualys.com/product-tech/2019/04/22/zombie-poodle-and-goldendoodle-vulnerabilities)).
 
-### Example 1
+### Padding Errors as an Oracle
 
 If the padding has a length of five bytes, the byte value `0x05` is repeated five times after the plain text.
 
@@ -38,7 +38,7 @@ First, identify the possible input points for padding oracles. Generally, the fo
 1. The data is encrypted. Good candidates are values which appear to be random.
 2. A block cipher is used. The length of the decoded (Base64 is used often) cipher text is a multiple of common cipher block sizes like 8 or 16 bytes. Different cipher texts (for example, gathered by different sessions or manipulation of session state) share a common divisor in the length.
 
-#### Example 2
+#### Bit-Flipping the Initialization Vector
 
 `Dg6W8OiWMIdVokIDH15T/A==` results after base64 decoding in `0e 0e 96 f0 e8 96 30 87 55 a2 42 03 1f 5e 53 fc`. This seems to be random and 16 bytes long.
 
@@ -54,7 +54,7 @@ The tests and the base value should at least cause three different states while 
 
 Compare the responses carefully. Search especially for exceptions and messages which state that something is wrong with the padding. If such messages appear, the application contains a padding oracle. If the three different states described above are observable implicitly (different error messages, timing side-channels), there is a high probability that there is a padding oracle present at this point. Try to perform the padding oracle attack to ensure this.
 
-##### Example 3
+##### Padding Error Messages by Platform
 
 Common messages when the padding of a decrypted cipher text is broken:
 
@@ -75,7 +75,7 @@ Verify that all places where encrypted data from the client, that should only be
 1. The integrity of the cipher text should be verified by a secure mechanism, like HMAC (verified in constant time, before decryption, i.e. encrypt-then-MAC) or, preferably, authenticated encryption (AEAD) modes like AES-GCM, AES-CCM or ChaCha20-Poly1305, which do not use padding at all.
 2. All error states while decryption and further processing are handled uniformly.
 
-### Example 4
+### Visualizing the Decryption Process
 
 [Visualization of the decryption process](https://erlend.oftedal.no/blog/poet/)
 

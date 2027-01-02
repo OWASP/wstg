@@ -52,7 +52,7 @@ A successful exploitation of an LDAP injection vulnerability could allow the tes
 
 ## How to Test
 
-### Example 1: Search Filters
+### Manipulating Search Filters
 
 Suppose a web application uses a search filter like the following one:
 
@@ -76,7 +76,7 @@ If the application is vulnerable to LDAP injection, it will display some or all 
 
 A tester could use a trial-and-error approach, by inserting in the parameter `(`, `|`, `&`, `*` and the other characters, in order to check the application for errors.
 
-### Example 2: Login
+### Bypassing Login
 
 If a web application uses LDAP to check user credentials during the login process and it is vulnerable to LDAP injection, it is possible to bypass the authentication check by injecting an always true LDAP query (in a similar way to SQL and XPATH injection ).
 
