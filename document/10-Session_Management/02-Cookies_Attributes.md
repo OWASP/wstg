@@ -150,7 +150,7 @@ For this reason, the cookie `Set-Cookie: __Host-SID=12345; Secure; Path=/` would
 
 #### Secure Prefix
 
-The [`__Secure-`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies#cookie_prefixes) prefix is less restrictive and can be introduced by adding the case-sensitive string `__Secure-` to the cookie name. Any cookie that matches the prefix `__Secure-` would be expected to fulfill the following conditions:
+The [`__Secure-`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies#cookie_prefixes) prefix is less restrictive and can be introduced by adding the string `__Secure-` to the cookie name. Any cookie that matches the prefix `__Secure-` would be expected to fulfill the following conditions:
 
   1. The cookie must be set with the `Secure` attribute.
   2. The cookie must be set from a URI considered secure by the user agent.

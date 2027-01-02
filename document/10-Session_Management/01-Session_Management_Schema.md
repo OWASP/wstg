@@ -46,7 +46,7 @@ All interaction between the client and application should be tested at least aga
 - What `Expires` times are used on persistent cookies, and are they reasonable?
 - Are cookies that are expected to be transient configured as such?
 - What HTTP/1.1 `Cache-Control` settings are used to protect Cookies?
-- What HTTP/1.0 `Cache-Control` settings are used to protect Cookies?
+- What HTTP/1.0 `Pragma` and `Expires` settings are used to protect Cookies?
 
 #### Cookie Collection
 
