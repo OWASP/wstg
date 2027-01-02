@@ -35,7 +35,7 @@ Submit requests with different file extensions and verify how they are handled, 
 
 If the web application architecture is load-balanced or otherwise heterogeneous (for example, a mix of IIS and Apache nodes), assess all of the servers, since configuration may vary slightly between nodes and introduce asymmetric behavior or vulnerabilities.
 
-##### Source Disclosure Through an Include File
+##### Source Disclosure through an Include File
 
 The tester has identified the existence of a file named `connection.inc`. Trying to access it directly gives back its contents, which are:
 

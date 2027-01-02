@@ -25,7 +25,7 @@ A similar issue may be present in password reset functionality that would send a
 ![Example Control Flow of Login Form](images/14-control_flow_of_login_form.jpg)\
 *Figure 14.4-1: Example Control Flow of Login Form*
 
-### Holding Seats Without Paying
+### Holding Seats without Paying
 
 Most arenas or travel agencies have ticketing applications that allow users to purchase tickets and reserve seats. When the user requests the tickets, seats they pick are locked or reserved pending payment. What if an attacker keeps reserving seats but not checking out? Will the seats be released, or will no tickets be sold? Some ticket vendors now only allow users 5 minutes to complete a transaction or the transaction is invalidated.
 
