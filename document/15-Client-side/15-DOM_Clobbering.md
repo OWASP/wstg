@@ -89,7 +89,7 @@ Some details of these techniques matter when choosing a payload:
 - The nested frame technique only works if the sanitizer allows `iframe` elements with the `srcdoc` attribute. The frame loads asynchronously, so `window.x.y` is still `undefined` when a script reads it right away; the technique works when the reference is read after the frame has loaded, for example in an event handler or a timer.
 - Clobbering a built-in property of a form can break filters that inspect it. For example, a filter that removes event handlers by looping over `form.attributes` skips the `onclick` attribute of `<form onclick="alert(1)"><input id="attributes">`, because `attributes` is now an input element without a `length`.
 
-#### Example: Clobbering a Script URL
+#### Clobbering a Script URL
 
 Consider a page that renders user comments after sanitizing them with DOMPurify in its default configuration, and that loads an optional script with the following code:
 

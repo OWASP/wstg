@@ -35,7 +35,7 @@ Example:
 
 `https://sensitive/something.php?dir=%3Bcat%20/etc/passwd`
 
-### Example
+### Injecting into a Document Filename Parameter
 
 Consider an application that lets you browse a set of documents from the internet. Use an intercepting proxy (such as ZAP or Burp Suite) to capture the request that retrieves a document:
 

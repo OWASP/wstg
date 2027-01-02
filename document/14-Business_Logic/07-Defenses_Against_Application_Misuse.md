@@ -10,7 +10,7 @@ The misuse and invalid use of valid functionality can identify attacks attemptin
 
 The lack of active defenses allows an attacker to hunt for vulnerabilities without any recourse. The application's owner will thus not know their application is under attack.
 
-### Example
+### Escalating Response to Suspicious Requests
 
 An authenticated user undertakes the following (unlikely) sequence of actions:
 

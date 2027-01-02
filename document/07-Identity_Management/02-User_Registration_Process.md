@@ -29,7 +29,7 @@ Validate the registration process:
 1. Can identity information be easily forged or faked?
 2. Can the exchange of identity information be manipulated during registration?
 
-### Example
+### Comparing WordPress and Google Registration
 
 In the WordPress example below, registration asks only for a username and an email address. The password is set through a link sent to that address, so the only identification requirement is access to the mailbox.
 

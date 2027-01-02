@@ -32,7 +32,7 @@ Bear in mind the focus of this test is on alternative channels; some authenticat
 
 Even if the scope of the test does not allow the alternative channels to be tested, their existence should be documented. These may undermine the degree of assurance in the authentication mechanisms and may be a precursor to additional testing.
 
-## Example
+## Mobile Site without TLS
 
 The primary website is `https://www.example.com` and authentication functions always take place on pages using TLS `https://www.example.com/myaccount/`.
 

@@ -8,7 +8,7 @@
 
 Web applications commonly use server-side templating technologies (such as Jinja2, Twig, and FreeMarker) to generate dynamic HTML responses. Server-side Template Injection vulnerabilities (SSTI) occur when user input is embedded in a template in an unsafe manner and results in remote code execution on the server. Any features that support advanced user-supplied markup may be vulnerable to SSTI including wiki pages, reviews, marketing applications, and content management systems (CMS). Some template engines employ protection mechanisms against SSTI, such as sandboxing or allowlisting.
 
-### Example - Twig
+### Twig Filter Callback Injection
 
 The following example is an excerpt from the [Extreme Vulnerable Web Application](https://github.com/s4n7h0/xvwa) project.
 
@@ -30,7 +30,7 @@ In the getFilter function the `call_user_func($callback, $name)` is vulnerable t
 ![SSTI XVWA Example](images/11-ssti_xvwa.jpeg)\
 *Figure 11.7-1: SSTI XVWA Example*
 
-### Example - Flask/Jinja2
+### Flask and Jinja2 Template Injection
 
 The following example uses Flask and Jinja2 templating engine. The `page` function accepts a 'name' parameter from an HTTP GET request and renders an HTML response with the `name` variable content:
 

@@ -98,7 +98,7 @@ HTML Injection and Cross-Site Scripting (XSS) can undermine Cross-Site Request F
 
 If an attacker can inject a functional HTML form into a trusted application page, the browser may submit that form with a legitimate, trusted `Origin` header. If JavaScript execution is also possible, XSS may initiate authenticated state-changing requests automatically after the script runs. Neither scenario requires the attacker to spoof an HTTP header.
 
-#### Example: Origin-Based CSRF Protection
+#### Bypassing Origin-Based CSRF Protection
 
 Consider an authenticated Flask application hosted at `http://localhost:5000`. The application validates the `Origin` header on POST requests:
 
