@@ -1,3 +1,4 @@
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -92,6 +93,79 @@ class FullTextTests(unittest.TestCase):
                 "https://wstg.owasp.org/md/latest/<section>/<chapter>.txt",
                 text,
             )
+
+
+class SummaryTests(unittest.TestCase):
+    def render(self, files: dict[str, str]) -> str:
+        """llms.txt for a prepared "latest" channel with these files."""
+        old_website = generate_llms.WEBSITE
+        old_channels = generate_llms.CHANNELS
+        with tempfile.TemporaryDirectory() as tmp:
+            generate_llms.WEBSITE = Path(tmp)
+            generate_llms.CHANNELS = {
+                "latest": {
+                    "label": "Latest",
+                    "description": "Latest development version",
+                    "url_prefix": "https://wstg.owasp.org/latest",
+                    "md_prefix": "https://wstg.owasp.org/md/latest",
+                }
+            }
+            for name, text in files.items():
+                path = Path(tmp) / "latest" / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text, encoding="utf-8")
+            try:
+                return generate_llms.generate_llms_txt()
+            finally:
+                generate_llms.WEBSITE = old_website
+                generate_llms.CHANNELS = old_channels
+
+    def test_lists_every_chapter(self):
+        files = {f"11-Injection/{n:02}-Test.md": f"# Test {n}\n" for n in range(1, 13)}
+
+        text = self.render(files)
+
+        for n in range(1, 13):
+            self.assertIn(
+                f"- [Test {n}](https://wstg.owasp.org/md/latest/11-Injection/{n:02}-Test.txt)",
+                text,
+            )
+
+    def test_links_only_to_published_files(self):
+        files = {
+            "README.md": "redirect\n",
+            "index.md": "# 0. Foreword\n",
+            "4-Testing/00-Introduction/README.md": "redirect\n",
+            "4-Testing/00-Introduction/index.md": "# Introduction\n",
+            "4-Testing/01-Gathering/01-Search.md": "# Search\n",
+        }
+
+        text = self.render(files)
+
+        links = re.findall(r"\(https://wstg\.owasp\.org/md/latest/([^)]*)\)", text)
+        self.assertEqual(
+            links,
+            [
+                "index.txt",
+                "4-Testing/00-Introduction/index.txt",
+                "4-Testing/01-Gathering/01-Search.txt",
+            ],
+        )
+
+    def test_keeps_chapter_order_and_drops_heading_ids(self):
+        files = {
+            "05-Information_Gathering/01-Search.md": "# Search\n",
+            "10-Session_Management/01-Schema.md": "# Schema\n",
+            "19-Appendix/D-Fuzzing.md": "# D. Fuzzing {#fuzzing}\n",
+        }
+
+        text = self.render(files)
+
+        self.assertLess(
+            text.index("### 5. Information Gathering"),
+            text.index("### 10. Session Management"),
+        )
+        self.assertIn("- [D. Fuzzing](", text)
 
 
 if __name__ == "__main__":

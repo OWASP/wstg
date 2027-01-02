@@ -76,7 +76,8 @@ def get_section_title(path: Path) -> str:
         # Find first H1
         for line in text.split("\n"):
             if line.startswith("# "):
-                return line[2:].strip()
+                # Drop a trailing heading id, e.g. "D. Fuzzing {#fuzzing}"
+                return re.sub(r"\s*\{#[^}]*\}$", "", line[2:].strip())
     except Exception:
         pass
     return path.stem.replace("_", " ")
@@ -99,6 +100,9 @@ def gather_content_tree(channel_key: str) -> dict:
         for md_file in sorted(section_dir.rglob("*.md")):
             # Skip README and index files at section root
             if md_file.name in ("README.md", "index.md") and md_file.parent == section_dir:
+                continue
+            # prepare_site.py turns a README next to an index into a redirect
+            if md_file.name == "README.md" and (md_file.parent / "index.md").is_file():
                 continue
 
             # Get path relative to channel root (not section root)
@@ -142,17 +146,16 @@ def generate_llms_txt() -> str:
             continue
 
         lines.append(f"- [Interactive Guide]({channel_info['url_prefix']}/)")
-        lines.append(f"- [Markdown Version]({channel_info['md_prefix']}/README.md)")
+        lines.append(f"- [Markdown Version]({channel_info['md_prefix']}/index.txt)")
         lines.append("")
 
-        for section_name, docs in sorted(tree.items()):
+        for section_name, docs in tree.items():
             lines.append(f"### {section_name}")
             lines.append("")
-            for doc in docs[:10]:  # Limit to first 10 per section in summary
-                url = f"{channel_info['md_prefix']}/{doc['path']}".replace("README.md", "").replace(".md", ".txt")
-                lines.append(f"- [{doc['title']}]({url})")
-            if len(docs) > 10:
-                lines.append(f"- ... and {len(docs) - 10} more")
+            for doc in docs:
+                # copy_markdown_for_agents.py publishes each .md file as .txt
+                path = Path(doc["path"]).with_suffix(".txt").as_posix()
+                lines.append(f"- [{doc['title']}]({channel_info['md_prefix']}/{path})")
             lines.append("")
 
     lines.append("## Resources")
