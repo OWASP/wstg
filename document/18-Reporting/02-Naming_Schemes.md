@@ -20,7 +20,7 @@ Each SWID tag uses a standardized Extensible Markup Language (XML) format. A SWI
 
 ```xml
 <SoftwareIdentity
-                  xmlns="https://standards.iso.org/iso/19770/-2/2015/schema.xsd"
+                  xmlns="http://standards.iso.org/iso/19770/-2/2015/schema.xsd"
                   name="ACME Roadrunner Service Pack 1"
                   tagId="com.acme.rms-ce-sp1-v1-0-0"
                   patch="true"
@@ -39,9 +39,9 @@ Each SWID tag uses a standardized Extensible Markup Language (XML) format. A SWI
 
 ```xml
 <SoftwareIdentity
-                  xmlns="https://standards.iso.org/iso/19770/-2/2015/schema.xsd"
-                  xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance"
-                  xsi:schemaLocation="https://standards.iso.org/iso/19770/-2/2015/schema.xsd"
+                  xmlns="http://standards.iso.org/iso/19770/-2/2015/schema.xsd"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://standards.iso.org/iso/19770/-2/2015/schema.xsd http://standards.iso.org/iso/19770/-2/2015-current/schema.xsd"
                   xml:lang="en-US"
                   name="Red Hat Enterprise Linux"
                   tagId="com.redhat.RHEL-8-x86_64"
@@ -58,7 +58,7 @@ Common Platform Enumeration (CPE) is a structured naming scheme for IT systems, 
 NVD maintains CPE as a dictionary of registered values. You can express each CPE identifier as a well-formatted name or as a URL. Each value must follow this structure:
 
 ```abnf
-cpe-name = "cpe:" component-list
+cpe-name = "cpe:/" component-list
 component-list = part ":" vendor ":" product ":" version ":" update ":" edition ":" lang
 component-list = part ":" vendor ":" product ":" version ":" update ":" edition
 component-list = part ":" vendor ":" product ":" version ":" update
